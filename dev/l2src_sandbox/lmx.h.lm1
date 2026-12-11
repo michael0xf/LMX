@@ -1,6 +1,5 @@
 include: "<stddef.h>" "<stdint.h>"
 
-
 # lmx.h - the one Lmx header and the registered address ranges.
 #
 # Lingvamyxa_spec.txt 2, 6.5, 12.1, 19.20; struct_refactoring_version_2.txt
@@ -24,63 +23,50 @@ prototype:
     fn: lmx_msg_poll_escape () int
 end: prototype
 
-# K07 implementation migration: Lmx is the common graph header. A graph Array
-# is this same object, allocated from its element-typed Array pool; it is NOT
-# the raw {size,data} C descriptor at the start of a larger Structure.
+# SPEC 2 / ABI 3.1: the only universal Structure representation, settled by the user
+# on 2026-09-12.  Field order is normative.
 #
-#   parent  the immediate structural parent; NULL at a structural root. Merge and new Message
+#   parent  the immediate structural parent; NULL at a structural root.  Merge and new Message
 #         creation copy the used graph with the same traversal, rewriting
 #         destination parent links through the source-to-copy map.  This field is
 #         not the reserved source word / call parameter `node`: that parameter is
 #         the lexical space above the method and stays fixed for its activation.
-#   native  a direct reference to this Structure's native body implementation (the C entry),
-#         or null when there is none -- any Structure can be interpreted, a native form is
-#         never required.  Not a lexical element and not a graph field/child slot: execution
-#         (§10/§11) dispatches on this word alone (non-null -> native entry, null -> the
-#         walker over the body operators) and never writes it; graph copy carries it verbatim,
-#         never descends into it, never remaps it.  Replaces the transitional physical
-#         child[0] LmxCallable/METHOD descriptor and its `sig` word entirely -- a callable's
-#         signature (args/return) is now ordinary lexical fields of the Structure itself.
+#   len   exclusively the number of immediate children.  Not bytes, not
+#         characters, not an Array length (that is LmxArrayDesc.len).
+#   data  points to an ordered array of len child pointers of type void *:
 #
-#   array   fixed physical storage, AFTER the graph header. Its size is a
-#           size_t element/child count, never bytes or capacity. An ordinary
-#           Structure stores void* child references. A graph Array's actual
-#           typed pool determines its backing T: never reinterpret int[] as
-#           void*[]. This inline pair is storage, not another graph value.
+#             void **children = (void **)s->data;
+#             void *child = children[i];        0 <= i < s->len
 #
 # A child VALUE is the address of that child in the typed array/range of its type
 # T: a Structure child points at another Lmx header; a primitive child points
 # directly at its cell (an interned char is &all_chars['!']); an Array child points
-# at its LmxArray graph header. Children are never inline Lmx records. Both
-# Structure and Array values have array/parent/native. A callable is an ordinary
-# Structure M: its own declared fields (args/return/body, in lexical order -- L2_spec_ru
-# §10) are its later slots from 0, no reserved slot.  M.parent
+# at its {len, data} record; a known function child points at its {addr, sig}
+# record.  Children are never inline Lmx records, and only a target classified as a
+# Structure has parent/len/data.  A callable is an ordinary Structure M: physical slot 0 points at
+# the shared LmxCallable descriptor (which refers to METHOD), and later slots hold that callable
+# occurrence's own fields.  The old direct-METHOD value in slot 0 is transitional only.  M.parent
 # is its immediate structural parent.  At method entry the reserved `Lmx *node` argument is
 # M.parent: the lexical space above the method.  It stays fixed while nested bodies execute;
 # their own parent links do not rebind it. `node\field` starts at that above-method space, while
-# the separate hidden `self` is the activation's data instance.
+# the separate hidden `self` is M and owns load/dirty state.
 #
 # The field count is fixed at construction (ABI 14.22).  Nested code may replace the
 # void * references in the slots; it never adds, moves or removes slots.  Nothing
-# else per node beyond `native` above -- no name, no type tag, no vtable.
-# Raw C fixed-storage view. It is also the prefix of the independent List,
-# not the representation of a language Array. &node.array may be borrowed by
-# physical C helpers, but it is not node's address or a classifiable graph value.
-struct: VoidArray
-    size_t: size
-    @: void data
-end: VoidArray
-
+# else per node - no name, no type tag, no descriptor, no vtable.
+#
+# THIS STRUCTURE IS CLOSED.  NOTHING IS ADDED TO IT.  Three fields are the whole
+# universal Structure; anything else a node might want to remember lives in a
+# structure of its own, reachable from its owner -- lmx_post for mail, lmx_schedule
+# for a deadline, lmx_thread for what executes, lmx_manager for the schedule, the
+# arena modules for storage -- and is identified by the registered address range it
+# falls into, never by a tag stored here.  A fourth field here is a DEFECT, not a
+# convenience.
 struct: Lmx
     @: Lmx parent
-    LmxEntry: native
-    VoidArray: array
+    int: len
+    @: void data
 end: Lmx
-
-# Array has exactly the common Lmx graph header, not a second header or a
-# wrapper around a standalone descriptor. Its typed address pool distinguishes
-# element T. The C alias preserves that explicit API type without another object.
-type: LmxArray struct Lmx
 
 # What a registered range means.  2 lists the child interpretations; these are the
 # ones this tree registers.
@@ -105,9 +91,8 @@ enum: LmxType
     LMX_TYPE_INT 2
     # mutable primitive pool of size_t
     LMX_TYPE_SIZE_T 3
-    # k.4 (2026-09-25): LmxMethod is gone (Lmx.native replaces it); number kept reserved
-    # so no other value moves.
-    LMX_TYPE_RESERVED_4 4
+    # 2's all_methods_array
+    LMX_TYPE_METHOD 4
     # 6.5's all_array_of_T for T = char
     LMX_TYPE_ARRAY_OF_CHAR 5
     # the same for T = int
@@ -125,17 +110,17 @@ enum: LmxType
     # this T.  Graph / Array-descriptor / METHOD referents.
     # T = graph node (pointer to Lmx)
     LMX_TYPE_LMX 8
-    # T = graph Array (pointer to LmxArray)
+    # T = Array descriptor (pointer to LmxArrayDesc)
     LMX_TYPE_DESC 9
     # all_array_of_T for T = Lmx*
     LMX_TYPE_ARRAY_OF_LMX 10
-    # all_array_of_T for T = LmxArray*
+    # all_array_of_T for T = LmxArrayDesc*
     LMX_TYPE_ARRAY_OF_DESC 11
-    # k.4 (2026-09-25): the LmxMethod pool/array is gone with LmxMethod itself; reserved.
-    LMX_TYPE_RESERVED_12 12
+    # all_array_of_T for T = LmxMethod*
+    LMX_TYPE_ARRAY_OF_METHOD 12
     # an Lmx header: the Structure domain itself
     LMX_TYPE_STRUCT 13
-    # SPEC 11.2.1 / ABI 3.3: the L2 form `@: ptr char "hello"` stores a child pointer into a
+    # SPEC 11.2.1 / ABI 3.3: the L2 form `@: char "hello"` is a child pointer into a
     # typed array of char * values, each pointing directly at a C string.  No length,
     # no Array record.  Kind PRIMITIVE, stride sizeof(char *).
     LMX_TYPE_CHAR_PTR 14
@@ -151,21 +136,10 @@ enum: LmxType
     LMX_TYPE_ARRAY_OF_UNSIGNED_CHAR 18
     LMX_TYPE_ULONG 19
     LMX_TYPE_ARRAY_OF_ULONG 20
-    # Independent source-name service storage; never a graph child/value tag.
-    # 21..34 are the existing LMX_DOMAIN_* values; do not reuse them.
-    LMX_TYPE_SOURCE_NAME 35
-    # Identity-only source symbol occurrence. Spelling lives in the external
-    # name table, not in this cell; it is not a machine operation record.
-    LMX_TYPE_SOURCE_SYMBOL 36
     # Scalar pointer variables live in pointer cells.  The concrete source pointer
     # type is encoded as LMX_TYPE_POINTER_BASE + a closed-unit type id, so @T and @@T
     # occupy distinct address domains.
     LMX_TYPE_POINTER_BASE 1024
-    # The Message reference -- a pointer cell holding a Message record's address, a letter's
-    # sender -- is LMX_TYPE_POINTER_BASE + 29 (29 is l2trans's l2_msg_ref_ty()).  Named once here:
-    # the kernel, the driver, the selftests and the cells the translator emits all say
-    # LMX_TYPE_MSG_REF.  (An L1 enum value is one literal; the sum is written out.)
-    LMX_TYPE_MSG_REF 1053
     # Array<@T> descriptors have their own exact address domain.  For the same
     # closed-unit T id, backing cells use POINTER_BASE + id and the descriptor uses
     # ARRAY_OF_POINTER_BASE + id.  Array length is dynamic; these values classify
@@ -178,64 +152,61 @@ enum: LmxKind
     LMX_KIND_NONE 0
     # primitive pool entry, e.g. all_chars_array
     LMX_KIND_PRIMITIVE 1
-    # k.4 (2026-09-25): LmxMethod is gone (Lmx.native replaces it); reserved.
-    LMX_KIND_RESERVED_2 2
-    # typed graph Array pool entry (the common Lmx header)
+    # all_methods_array {addr, sig} record
+    LMX_KIND_METHOD 2
+    # typed Array pool entry {len, data}
     LMX_KIND_ARRAY 3
     # a Structure's void * child-pointer array: a storage location, not a value
     LMX_KIND_CHILDREN 4
     # pointer-valued array element; type is T
     LMX_KIND_REF 5
-    # an ordinary Lmx header {parent, native, array}
+    # an Lmx header {parent, len, data}
     LMX_KIND_STRUCT 6
-    # independent L1 dynamic container (VoidArray); not an Array.  lmx_range_classify
+    # independent L1 dynamic container (LmxArrayDesc); not an Array.  lmx_range_classify
     # answers LmxKind and the domain kinds (lmx_implements.h.lm1, 7..20) in ONE number space,
     # so this value follows the last domain kind: 7 was LMX_DOMAIN_KIND_MSG_RECORD, and a
     # Thread/Message record classified as a List.
     LMX_KIND_LIST 21
-    # Weak address-keyed source payloads outside the graph's child arrays.
-    LMX_KIND_SOURCE_NAME 22
-    LMX_KIND_SOURCE_SYMBOL 23
-    # Physical field-address backing. Each void * cell holds the ALREADY
-    # resolved address of a canonical CHILDREN cell, not its value. This is
-    # storage for noncontiguous aliases, not a model tag or an operation.
-    LMX_KIND_FIELD_ADDRESSES 24
 end: LmxKind
 
-# The generic native-entry function-pointer shape (cast to the real prim ABI,
-# LmxPrimitiveEntry, at the one call site that invokes it -- lmx_call.lm1).  Stored
-# directly as Lmx.native (lmx.h.lm1 above); k.4 (2026-09-25) removed the LmxMethod/
-# LmxCallable boxing this type used to be stored through.  A child pointer to a known
-# native function used to be the address of a shared LmxMethod record; that indirection
-# is gone -- `native` is the address of the entry itself, or null.
+# 2: an immutable method record.  addr is the generated C entry; sig fixes the typed
+# input list.  Stored in a pool, never in the Lmx header.  A child pointer to a known
+# function is the address of this record directly.  Methods and their immutable
+# descriptors are shared: graph copying preserves this pointer, while
+# Structure/parent links are remapped.  The record stores no structural parent.
 fnptr: LmxEntry () void
 
-# Physical access to one pointer-value cell in a primitive pool.  The pool,
-# not each cell, carries the C99 access operations for its actual pointer
-# object type.  The compiler supplies these for imported C pointer types;
-# ordinary graph references use the void * operations.  Neither callback
-# is a source name or a graph child.
-fnptr: LmxPointerCellRead (@: void cell) @: void
-fnptr: LmxPointerCellWrite (@: void cell; @: void value) int
+struct: LmxMethod
+    LmxEntry: addr
+    unsigned: sig
+end: LmxMethod
 
-# One executable node in the body tree.  Not a name: the arena range says it is an op.
-# Remaining children of the hosting Structure are its operands, in order.
+# Callable descriptor in physical child[0] of an ordinary Structure M.  Its physical address
+# selects the native `(node,self,...)` call ABI: node is the lexical space above the method and
+# self=M.  A direct METHOD in
+# child[0] remains the temporary one-node compatibility ABI.
+# Holds a REFERENCE to the native METHOD record and the descriptor tree itself.
+# The body tree is M after slot 0, in order: every return: and the rest live
+# there (there can be many returns). Copies SHARE this descriptor. M stays
+# the three-field Lmx.
+struct: LmxCallable
+    @: LmxMethod method
+    @: Lmx header
+end: LmxCallable
+
+# One executable node in the body tree (after M's slot 0). Not a name: the
+# arena range says it is an op. Remaining children of the hosting Structure
+# are its operands, in order. return: is this record, not a field of LmxCallable.
 struct: LmxOp
     int: code
 end: LmxOp
 
-# VoidArray is only the raw physical fixed-storage view. It has no graph
-# identity, parent or native. Graph Arrays use LmxArray above. Independent
-# DynamicArray/List storage may still compose this raw view.
-
-# Dynamic array of void* cells: List public shape; copier map keys/vals.
-# offsetof(array) == 0 so a DynamicArray* may be read as VoidArray* for size/data.
-struct: VoidDynamicArray
-    VoidArray: array
-    size_t: capacity
-end: VoidDynamicArray
-
-
+# An Array descriptor has no Lmx node. `len` is the logical element count.
+# The backing is exactly `len` cells. Dynamic membership is an L1 list (KIND_LIST), not Array.
+struct: LmxArrayDesc
+    size_t: len
+    @: void data
+end: LmxArrayDesc
 
 # One entry of an arena's address index: the half-open interval [lo, hi) of ONE
 # typed array, the descriptor of that array, and the arena that truly owns its
@@ -247,22 +218,6 @@ end: VoidDynamicArray
 # representation and the optional physical profile are read through `array`.
 # Arrays never move, so it is these ENTRIES that are ordered and bisected, never
 # the arrays.
-
-# Fixed char-array descriptor `{size_t len; char *data}` (author 2026-09-24: string = this
-# descriptor with exact len, no NUL). One type for the char element: string values and
-# pool chunk cells (`LmxChunk.cells`) share it. `char *` is the LM1 spelling; chunk
-# helpers still count capacity/len in BYTES and convert via lmx_chunk_cells/lmx_chunk_room.
-struct: LmxCharArray
-    size_t: len
-    @: char data
-end: LmxCharArray
-
-# Compositional DynamicArray: fixed char descriptor + capacity (Q18 / FABLE-134; LmxCharArray).
-struct: LmxCharDynamicArray
-    LmxCharArray: array
-    size_t: capacity
-end: LmxCharDynamicArray
-
 struct: LmxRange
     @: void lo
     @: void hi
@@ -272,10 +227,8 @@ struct: LmxRange
     @: void owner
 end: LmxRange
 
-
-
 # A typed service array.  2 lists them and 6.5 spells the Array one out: one per
-# primitive C type, one of {addr, sig} method records, one of {size, data} Array
+# primitive C type, one of {addr, sig} method records, one of {len, data} Array
 # descriptors per element type, and one of Lmx headers.
 #
 # This record IS the array's descriptor: the arena's index entry for an address
@@ -304,25 +257,10 @@ end: LmxRange
 # lmx_pool_over, storage the caller keeps in its own frame.  lmx_pool_release therefore
 # retires only the interval of each chunk and the array itself; the arena's block list is
 # what frees the storage, at lmx_arena_release.
-# Chunk payload is stride-generic RAW storage (coordinator -134): element type is known
-# only at run time via the pool's stride/kind/type. Static descriptor is LmxCharArray
-# (one char-element type for strings and chunk cells; author 2026-09-24).
-# cells.array.len / cells.capacity are BYTES; cell counts go through lmx_chunk_cells / lmx_chunk_room
-# (the sole cell-arithmetic helper pair). Not a void cast, not a wrapper/union, not per-T families.
-# Fixed array of arena index entries.
-struct: LmxRangeArray
-    size_t: len
-    @: LmxRange data
-end: LmxRangeArray
-
-# Compositional DynamicArray over LmxRangeArray (Q18 / FABLE-134 REVIEW).
-struct: LmxRangeDynamicArray
-    LmxRangeArray: array
-    size_t: capacity
-end: LmxRangeDynamicArray
-
 struct: LmxChunk
-    LmxCharDynamicArray: cells
+    @: void base
+    size_t: capacity
+    size_t: count
     @: LmxChunk next
     # The collection pass that last WALKED this chunk (lmx_gc): a chunk whose stamp is the
     # arena's current generation was reached from a root, so it stays.  A stamp and not a
@@ -332,8 +270,6 @@ struct: LmxChunk
     unsigned: mark
 end: LmxChunk
 
-define: LMX_POOL_ROLE_PLAIN 0
-define: LMX_POOL_ROLE_FN 1
 struct: LmxPool
     @: LmxChunk head
     @: LmxChunk tail
@@ -341,12 +277,6 @@ struct: LmxPool
     size_t: chunk_capacity
     int: kind
     int: type
-    # A receiver-produced Structure uses the same Lmx representation in a
-    # distinct arena pool. This is physical classification, not an opcode or
-    # a name stored in the graph. Ordinary data Structures remain role 0.
-    unsigned: role
-    LmxPointerCellRead: pointer_read
-    LmxPointerCellWrite: pointer_write
     # Optional PHYSICAL receiver-expression/profile identity.  This is the address of an
     # ordinary graph Structure in its owner's arena, not a wrapper or numeric qualifier.
     # kind/type continue to say exactly how cells are represented; two arrays may therefore

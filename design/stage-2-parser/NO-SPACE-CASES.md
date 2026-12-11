@@ -666,6 +666,8 @@ differently and one of them names no entry here, or a record names an entry that
 
 ### Square glued before a word (`[2]field`) (Haiku, 8 Dec)
 
+**Author clarification, 11 Dec.** For an occurrence selection `[k]field`, the required mutable graph is a square Structure headed `[` whose fields contain the expression graph for `k` and a final `]field` atom. The current draft's single atom with a composite NAME is a defect. See [the graph contract](../../docs/spec/BRACKET_SUBPARSER.ru.md#7-закрывающая-и-вход-семантического-анализа) and the [parser work item](../../work_plan.md#parser-apart-from-language-20261208). The earlier investigation below is historical, not the selected graph representation.
+
 - The two sources: `[2]field` (glued) and `[2] field` (spaced). Only the spacing rule of 2.5 separates them.
 - 2.5 says that a square region «can stand alone, precede a head or follow another item», and that a square glued to a word «belongs to that word», as `@` does. Its examples show the square after the word (`arr[index]`) and the spaced square after a word (`arr [index]`). None shows a square glued before a word without a colon.
 - 6.1, for the path `s\[2]field`: «the square region and the name `field` form one step for the translator; in the graph the square stays glued to `field`, as the prefix of a composite head does (4.2)». The text names no tree for that glued square.

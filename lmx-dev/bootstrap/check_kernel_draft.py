@@ -1051,11 +1051,21 @@ def run_lowered(ledger: Ledger, runner: Runner, target: dict | None, args, confi
             print("lowered-" + name + ": " + work["result"].upper(), flush=True)
 
 
+def selected_case_names(requested: list[str] | None, all_cases: bool, lowered: list[str]) -> list[str]:
+    ordinary = list(CASES) if all_cases else requested or []
+    if lowered:
+        ordinary = ["lower_case", *ordinary]
+    return list(dict.fromkeys(ordinary or CASES))
+
+
 def main(argv=None) -> int:
     parser = argparse.ArgumentParser(description=__doc__, allow_abbrev=False)
-    parser.add_argument("--case", choices=tuple(CASES), action="append", dest="cases",
-                        help="Run a selected program in its own process; repeatable. Each chosen case is translated "
-                             "on its own, one after another, through its own draft closure.")
+    cases = parser.add_mutually_exclusive_group()
+    cases.add_argument("--case", choices=tuple(CASES), action="append", dest="cases",
+                       help="Run a selected program in its own process; repeatable. Each chosen case is translated "
+                            "on its own, one after another, through its own draft closure.")
+    cases.add_argument("--all-cases", action="store_true",
+                       help="Run all ordinary programs, including when --lowered is selected.")
     parser.add_argument("--lowered", choices=tuple(CASES), action="append", default=[],
                         help="Run lower_case, then have its verified translator lower NAME and compile and run the C "
                              "it writes with the same native checks. Repeatable.")
@@ -1143,7 +1153,7 @@ def main(argv=None) -> int:
     if target is not None and (args.target_os == "win") != (os.name == "nt"):
         parser.error("--target-os must name the host platform: the verified executable runs on this host")
     lowered_names = list(dict.fromkeys(args.lowered))
-    chosen = list(dict.fromkeys(["lower_case", *(args.cases or [])] if lowered_names else args.cases or CASES))
+    chosen = selected_case_names(args.cases, args.all_cases, lowered_names)
     covered = list(dict.fromkeys(chosen + lowered_names))
     entries = [CASES[name] for name in covered]
     run_id = datetime.now(timezone.utc).strftime("verification-%Y%m%d-%H%M%S-") + uuid.uuid4().hex[:12]

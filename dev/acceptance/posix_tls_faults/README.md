@@ -9,13 +9,16 @@ The Python-bootstrap case combines the TLS registry
 [`posix_tls_failure_tls.lm2`](../../../lmx-dev/bootstrap/tests/fixtures/posix_tls_failure_tls.lm2)
 with the package
 [`posix_tls_failure.lm2`](../../../lmx-dev/bootstrap/tests/fixtures/posix_tls_failure.lm2).
-From the repository root, translate the pair (choose `lp64` on Linux):
+From the repository root, translate the pair (choose `lp64` on Linux). All generated
+files stay under the disposable build directory:
 
 ```sh
+mkdir -p build/lmx_dev/posix_tls_faults
 python -B lmx-dev/bootstrap/bootstrap.py \
   lmx-dev/bootstrap/tests/fixtures/posix_tls_failure_tls.lm2 \
   lmx-dev/bootstrap/tests/fixtures/posix_tls_failure.lm2 \
-  --entry 'probe\run' --data-model lp64 -o generated.c
+  --entry 'probe\run' --data-model lp64 \
+  -o build/lmx_dev/posix_tls_faults/generated.c
 ```
 
 On POSIX, compile its generated C with:
@@ -23,7 +26,8 @@ On POSIX, compile its generated C with:
 ```sh
 gcc -std=c99 -Wall -Wextra -Werror=implicit-function-declaration \
   -DLMX_USE_PTHREAD_TLS=1 -include dev/acceptance/posix_tls_faults/interpose.h \
-  generated.c -o tls-faults -pthread \
+  build/lmx_dev/posix_tls_faults/generated.c \
+  -o build/lmx_dev/posix_tls_faults/tls-faults -pthread \
   -Wl,--wrap=pthread_key_create -Wl,--wrap=pthread_getspecific \
   -Wl,--wrap=pthread_setspecific -Wl,--wrap=malloc -Wl,--wrap=free
 ```
@@ -38,7 +42,7 @@ behavior.
 
 ```sh
 for mode in none key allocation attach release; do
-  LMX_TLS_FAULT_MODE="$mode" ./tls-faults
+  LMX_TLS_FAULT_MODE="$mode" build/lmx_dev/posix_tls_faults/tls-faults
   printf 'exit=%s\n' "$?"
 done
 ```

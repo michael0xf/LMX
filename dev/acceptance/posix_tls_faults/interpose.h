@@ -131,6 +131,7 @@ int __wrap_pthread_setspecific(pthread_key_t key, const void *value) {
 void __wrap_free(void *pointer) {
     if (lmx_tls_fault_block != NULL && pointer == lmx_tls_fault_block) {
         lmx_tls_fault_block_frees++;
+        lmx_tls_fault_block = NULL;
     } else {
         lmx_tls_fault_other_free_calls++;
         lmx_tls_fault_other_free_delegated++;

@@ -241,8 +241,8 @@ class BootstrapTests(unittest.TestCase):
             self.native(inputs, expected, libraries=["-pthread"], compiler_flags=["-DLMX_USE_PTHREAD_TLS=1"])
 
     def test_posix_tls_failure_injection(self):
-        if os.name != "posix":
-            self.skipTest("POSIX pthread TLS fault injection runs in the agreed WSL window")
+        if not sys.platform.startswith("linux"):
+            self.skipTest("GNU ld --wrap POSIX TLS fault injection runs in the agreed Linux window")
         source = FIXTURES / "posix_tls_failure.lm2"
         output = self.work / "posix_tls_failure.c"
         tls_registry = FIXTURES / "posix_tls_failure_tls.lm2"

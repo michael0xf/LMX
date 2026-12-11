@@ -480,11 +480,11 @@ Empty `()` is a bounded Structure. `(): value` instead has the distinct head `()
 
 A closing bracket without an opener is an error. A bracket inside Mix cannot close an outer pair: `x: a {)} b` is invalid. Protected literal and raw-comment contents do not supply structural brackets. The [blank-line rule](#blank-line-boundary) also applies inside a bounded form and reports a missing internal closer at that boundary.
 
-**A space before `[` changes the name.** In `arr[index]` the bracket belongs to the head `arr[`. In `arr [index]` there are two fields, the name `arr` and a separate Structure headed by `[`.
+**The opening `[` of an index must immediately follow the expression being indexed.** In `arr[index]` the opening bracket belongs to the head `arr[`. In `arr [index]` the parser reads the name `arr` and a separate Structure headed by `[`. Using that separated bracket as an index of `arr` is an error.
 
-After a closing bracket or parenthesis, a second field begins even without a space. Thus `m[i][j]` and `m[i] [j]` give the same pair of Structures. In `f(a)[i]` the Frame `f` precedes a separate group `[i]`.
+The same rule applies after `)` and `]`. In `f(a)[i]` the index selects an element of the call result. In `m[i][j]` the second index selects an element of `m[i]`. Indexing across the space in `f(a) [i]` or `m[i] [j]` is an error.
 
-The position of the group and the meaning of adjacent fields determine whether it indexes a value. See [composite heads](#paths) and [square brackets](#array-rank-and-values).
+In `f(a, [i])` the comma ends the first argument. The second argument is the Array `[i]`. See [composite heads](#paths) and [square brackets](#array-rank-and-values).
 
 <a id="trailers"></a>
 ### 2.6 Structural boundaries
@@ -949,7 +949,7 @@ An ordinary nonblank line break inside a continuing bounded form adds no group b
 
 ### 5.5 Index suffixes
 
-A square region following an item forms an attached suffix. Several suffixes can appear consecutively:
+An index suffix starts immediately after the expression it indexes. Successive suffixes index each result in turn.
 
 ```lmx
 arr[k]
@@ -964,7 +964,7 @@ In the last line the bounded region contains an `index` Frame with an empty body
 
 The general parser reads colons inside a suffix as anywhere else. A colon right after a name heads a Frame; a colon with no head on its left, after a number, after another colon or at the start of the region, is an atom. A number, signed or not, is never a head. So `values[-1:1:0]` and `values[-1 : 1 : 0]` give the same atoms, and `values[lo:hi]` gives a Frame `lo` with the body `hi`.
 
-The semantic analysis at compilation or interpretation reads a square region that names no matrix operation (5.7) as an index or a slice of the item before it, with or without a space between them. In slice notation one or two colons separate start, stop and step, and any of these can be omitted:
+Semantic analysis first checks whether the group denotes a matrix operation (§5.7). An index follows the [adjacency rule](#bounded). In a slice, one or two colons separate start, stop and step. Any of the three may be omitted.
 
 ```lmx
 values[lo():hi():step()]
@@ -1042,11 +1042,14 @@ A path selects successive fields inside a structure. Backslashes separate its st
 result\harvest
 struct\struct2\field
 struct[i]\[j]
+struct \ [i] \ [j] \ [k]
 s\[2]field
 s\[myIndex()]field
 ```
 
-In the last two lines, the square region and the name `field` form one step for the translator; in the graph the square stays glued to `field`, as the prefix of a composite head does (4.2). The bracket contents are a complete source form: `myIndex()` is retained as a Frame. How the index selects a field occurrence is described in the [semantics of paths](LMX_semantics.en.md#graph-field-occurrences).
+In `struct \ [i] \ [j] \ [k]`, the backslashes separate three path steps through nested Arrays. Each step indexes the Array reached so far.
+
+In an occurrence step, the field name must immediately follow `]`. Both `struct\[i]field` and `struct\ [i]field` select occurrence `i` of `field`. The space in `struct\[i] field` is an error for that selection. In `s\[myIndex()]field` the parser preserves the call `myIndex()` as a Frame and its result supplies the index. [Counting field occurrences](LMX_semantics.en.md#graph-field-occurrences)
 
 An occurrence index distinguishes repeated names in data:
 
@@ -1491,9 +1494,10 @@ The graph retains every written group. Empty `f()`, `f:` and vertical forms have
     path_step           ::= "\" name
                           | "\" square_form
                           | "\" square_form name
-    // These productions describe the written form of a path. The parser
-    // keeps the backslash as an ordinary sign atom, and spaces around it
-    // change nothing; the translator assembles the steps (6.1).
+    // An index suffix starts immediately after the expression it indexes.
+    // In an occurrence step, the name starts immediately after ']'.
+    // A space between the backslash and '[' is allowed in that step (6.1).
+    // The parser keeps the backslash as a sign atom. The translator assembles the path steps.
     // `@` before a path addresses its last step: in `@struct\field\field2`
     // the semantic analysis joins the path and takes the address of `field2`.
 

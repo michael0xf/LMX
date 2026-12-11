@@ -1095,20 +1095,24 @@ L1EmitExpr:
             if: calls = 0
                 return: 0U
             size_t: count L1Graph\slots\count(list)
-            if: start >= count
+            if: start >= count || count - start < 3U
                 return: 0U
             @@: first L1Graph\slot_at\address(list start)
             if: plain_word\check(first) = 0
                 return: 0U
             size_t: k start + 1U
-            while: k < count
-                @@: cell L1Graph\slot_at\address(list k)
+            while: k + 1U < count
+                @@: step L1Graph\slot_at\address(list k)
+                @lmx: step_name L1Graph\cell_name\lookup(arena step)
+                if: step_name = 0 || length(step_name) != 1U || (cast: (int) ((cast: (@byte) step_name\storage)[0])) != 92
+                    return: 0U
+                @@: cell L1Graph\slot_at\address(list k + 1U)
                 @BindingResult: bound Binding\walk_slot_to_ref_result\result(calls, cell)
                 if: bound != 0 && bound\noun = Binding\nouns\call && bound\kind = Binding\denotes\method
-                    return: k
-                if: path_part\check(cell) = 0
+                    return: k + 1U
+                if: plain_word\check(cell) = 0
                     return: 0U
-                k := k + 1U
+                k := k + 2U
             return: 0U
         ---
     ---

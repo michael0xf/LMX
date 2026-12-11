@@ -1,0 +1,213 @@
+include: "<stddef.h>"
+
+# P2's internal L1 control statements, checked both as a statement block and
+# as complete C units. This does not assert P5 exception or cleanup semantics.
+L1ControlFlowCheck:
+    return: int
+    run:
+        @KernelArena: canonical Message\chunk_size\open(4096U)
+        if: canonical = 0
+            return: 1
+        @KernelArena: arena Message\canonical_chunk_size\open(canonical 4096U)
+        if: arena = 0
+            Ownership\arena\release(canonical)
+            return: 2
+        @lmx: thread Thread\arena_graph_limit\create(arena Graph\arena_parent_count\create(arena 0 0U) 1000U)
+        if: thread = 0
+            Ownership\arena\release(arena)
+            Ownership\arena\release(canonical)
+            return: 3
+        if: ParserService\arena_thread\start(arena thread) != 0
+            ThreadMail\arena_item\close(arena thread)
+            Ownership\arena\release(arena)
+            Ownership\arena\release(canonical)
+            return: 4
+        Thread\item\make_current(thread)
+        int: result L1ControlFlowCheck\arena\checks(arena)
+        Thread\item\make_current(0)
+        if: Settle\item_arena_deadline\one_level(thread, arena, Clock\size_t\now() + 10000U) != 0 || ThreadMail\arena_item\close(arena thread) != 0 || Ownership\arena\release(arena) != 0 || Ownership\arena\release(canonical) != 0
+            return: 5
+        if: result = 0
+            Platform\text\line("l1 control flow: PASS")
+        return: result
+    ---
+    arena:
+        @KernelArena: arena
+        return: int
+        # A block is one function's statements. No labels leak into another.
+        block:
+            @char: source
+            @char: expected
+            @char: expected_rule
+            return: int
+            check:
+                @lmx: graph L1Graph\read\source(PrinterCheck\arena_text\made(arena source))
+                if: graph = 0 || L1Graph\slots\count(graph) = 0U
+                    return: 1
+                @char: rule 0
+                @lmx: culprit 0
+                @char: printed L1EmitStmt\block_text(arena := arena, list := graph, first := 0U, last := L1Graph\slots\count(graph) - 1U, indent := 4U, refused_rule := @rule, refused_node := @culprit)
+                if: expected_rule != 0
+                    if: printed != 0
+                        Memory\address\free(printed)
+                        return: 2
+                    if: rule = 0 || c.strcmp(rule expected_rule) != 0
+                        return: 3
+                    return: 0
+                if: printed = 0
+                    if: rule != 0
+                        Platform\text\line(rule)
+                    return: 4
+                int: wrong c.strcmp(printed expected)
+                Memory\address\free(printed)
+                return: wrong != 0
+        ---
+        unit:
+            @char: source
+            @char: expected_rule
+            int: with_binding
+            return: int
+            check:
+                @lmx: decl L1Graph\read\source(PrinterCheck\arena_text\made(arena "include: \"<stddef.h>\"\n"))
+                @lmx: methods L1Graph\read\source(PrinterCheck\arena_text\made(arena source))
+                if: decl = 0 || methods = 0
+                    return: 1
+                @BindingWalk: walk 0
+                @BindingWork: work 0
+                if: with_binding != 0
+                    @lmx: roots Graph\arena_parent_count\create(arena 0 2U)
+                    if: roots = 0
+                        return: 9
+                    @@: items (cast: (@@) roots\storage)
+                    items[0] := (cast: (@) methods),
+                    items[1] := (cast: (@) decl)
+                    work := (cast: (@BindingWork) Memory\count_size\allocate(1U sizeof(BindingWork)))
+                    walk := Binding\arena_roots_target_to_ref_walk\make(arena roots 0)
+                    if: work = 0 || walk = 0
+                        if: walk != 0
+                            Binding\walk_to_int\release(walk)
+                        Memory\address\free(work)
+                        return: 10
+                    walk\declarations := decl
+                    if: with_binding = 1
+                        if: L1Unit\arena_methods_work_to_int\exports(arena methods work) != 0 || unit\bind\run(walk work) != 0
+                            Binding\walk_to_int\release(walk)
+                            Memory\address\free(work\items)
+                            Memory\address\free(work)
+                            return: 11
+                @char: rule 0
+                @lmx: culprit 0
+                @char: printed L1Unit\write(arena := arena, declarations := decl, methods := methods, source := "l1_control_flow.lm2", calls := walk, work := work, refused_rule := @rule, refused_node := @culprit)
+                if: with_binding = 2 && (walk\group != 0 || walk\code != 0 || walk\work != 0 || walk\result_count != 0U || walk\list_count != 0U || walk\depth != 0U || walk\kind != 0 || walk\slot != 0 || walk\container != 0 || work\count != 0U)
+                    if: printed != 0
+                        Memory\address\free(printed)
+                    Binding\walk_to_int\release(walk)
+                    Memory\address\free(work\items)
+                    Memory\address\free(work)
+                    return: 12
+                if: walk != 0
+                    Binding\walk_to_int\release(walk)
+                if: work != 0
+                    Memory\address\free(work\items)
+                    Memory\address\free(work)
+                if: expected_rule != 0
+                    if: printed != 0
+                        Memory\address\free(printed)
+                        return: 2
+                    if: rule = 0 || c.strcmp(rule expected_rule) != 0
+                        return: 3
+                    return: 0
+                if: printed = 0
+                    if: rule != 0
+                        Platform\text\line(rule)
+                    return: 4
+                if: c.strstr(printed "goto lm_l1_label_done;") = 0 || c.strstr(printed "lm_l1_label_done: ;") = 0
+                    Memory\address\free(printed)
+                    return: 5
+                # These are control forms, not generated calls or C doors.
+                if: c.strstr(printed "l1_label(") != 0 || c.strstr(printed "l1_jump(") != 0 || c.strstr(printed "/* LMX atomic operations used by this translation unit. */") != 0
+                    Memory\address\free(printed)
+                    return: 8
+                @char: output Platform\name\environment("LMX_P2_CONTROL_PROBE_OUT")
+                if: output != 0
+                    @: stream Platform\path_mode\open(output "wb")
+                    if: stream = 0
+                        Memory\address\free(printed)
+                        return: 6
+                    size_t: bytes Memory\text\measure(printed)
+                    size_t: written Platform\stream_bytes_count\write(stream (cast: (@) printed) bytes)
+                    Platform\stream\close(stream)
+                    if: written != bytes
+                        Memory\address\free(printed)
+                        return: 7
+                Memory\address\free(printed)
+                return: 0
+            ---
+            bind:
+                @BindingWalk: walk
+                @BindingWork: work
+                return: int
+                run:
+                    size_t: at 0U
+                    while: at < work\count
+                        @lmx: code (cast: (@lmx) work\items[at])
+                        @BindingRefusal: refusal (cast: (@BindingRefusal) Memory\count_size\allocate(1U sizeof(BindingRefusal)))
+                        if: refusal = 0
+                            return: 1
+                        int: bound Binding\walk_group_code_refusal_work_to_int\bind_l1(walk code\parent code refusal work)
+                        if: bound != 0 && refusal\rule != 0
+                            Platform\text\line(refusal\rule)
+                        Memory\address\free(refusal\path)
+                        Memory\address\free(refusal)
+                        if: bound != 0
+                            return: 2
+                        at := at + 1U
+                    return: 0
+                ---
+        ---
+        checks:
+            if: block\check("l1_jump(done)\nl1_label(begin)\nl1_jump(begin)\nl1_label(done)\nreturn: 0\n" "    goto lm_l1_label_done;\n    lm_l1_label_begin: ;\n    goto lm_l1_label_begin;\n    lm_l1_label_done: ;\n    return 0;\n" 0) != 0
+                return: 10
+            if: block\check("l1_jump(absent)\n" 0 L1EmitStmt\rule\control_missing()) != 0
+                return: 11
+            if: block\check("l1_label(twice)\nl1_label(twice)\n" 0 L1EmitStmt\rule\control_duplicate()) != 0
+                return: 12
+            if: block\check("l1_jump(first second)\n" 0 L1EmitStmt\rule\control_form()) != 0
+                return: 13
+            if: block\check("l1_label(123)\n" 0 L1EmitStmt\rule\control_form()) != 0
+                return: 14
+            if: block\check("while: 1\n    if: x\n        break\n    continue\n" "    while (1) {\n    if (x) {\n    break;\n    }\n    continue;\n    }\n" 0) != 0
+                return: 15
+            # C labels are function-scoped even when their statements are in
+            # nested blocks. P5 remains responsible for safe entry and cleanup.
+            if: block\check("l1_jump(inside)\nif: x\n    l1_label(inside)\n    return: 0\n" "    goto lm_l1_label_inside;\n    if (x) {\n    lm_l1_label_inside: ;\n    return 0;\n    }\n" 0) != 0
+                return: 18
+            if: block\check("if: x\n    l1_label(shared)\n    return: 0\nwhile: x\n    l1_label(shared)\n    break\n" 0 L1EmitStmt\rule\control_duplicate()) != 0
+                return: 19
+            # Bind and print a nested lexical list through the actual L1 unit.
+            @char: nested "external:\n    return: int\n    main:\n        if: 1\n            l1_jump(done)\n            l1_label(done)\n            return: 0\n        return: 1\n"
+            if: unit\check(nested 0 1) != 0
+                return: 22
+            # A binary operator before a qualified method call is not part of
+            # the method path. Bind and emit through the ordinary unit path.
+            @char: arithmetic "Normal:\n    return: int\n    value:\n        return: 7\nexternal:\n    return: int\n    main:\n        l1_jump(done)\n        l1_label(done)\n        return: 2 + Normal\\value() - 9\n"
+            if: unit\check(arithmetic 0 1) != 0
+                return: 23
+            # Distinct functions may each define the same label; the generated
+            # main tests both forward and backward transfer without looping.
+            @char: pair "external:\n    return: int\n    first:\n        l1_jump(done)\n        l1_label(again)\n        return: 4\n        l1_label(done)\n        l1_jump(again)\n    second:\n        l1_label(done)\n        return: 0\n    main:\n        return: first() - 4 + second()\n"
+            if: unit\check(pair 0 1) != 0
+                return: 16
+            @char: crossed "external:\n    return: int\n    first:\n        l1_label(done)\n        return: 0\n    second:\n        l1_jump(done)\n        return: 0\n"
+            if: unit\check(crossed L1EmitStmt\rule\control_missing() 1) != 0
+                return: 17
+            if: unit\check(pair L1EmitStmt\rule\control_binding() 0) != 0
+                return: 20
+            # An unrelated, empty walk is no authority to reinterpret a bare
+            # name that actually denotes ordinary CODE as a control form.
+            @char: collision "external:\n    return: int\n    l1_label:\n        return: 7\n    main:\n        l1_label(done)\n        return: 0\n"
+            if: unit\check(collision L1EmitStmt\rule\control_reserved() 2) != 0
+                return: 21
+            return: 0
+        ---
+    ---

@@ -2,8 +2,8 @@ fn: top () int
     return: 2147483647
 end: top
 
-if: top() != 2147483647
-    sendMessage: exit(exit_code: 81; stdout: ""; stderr: "")
-    return
-sendMessage: exit(exit_code: 0; stdout: ""; stderr: "")
-return
+fn: main () int
+    if: top() != 2147483647
+        return: 81
+    return: 0
+end: main

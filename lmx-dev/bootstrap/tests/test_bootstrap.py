@@ -24,6 +24,7 @@ FIXTURES = Path(__file__).resolve().parent / "fixtures"
 PROBES = ROOT / "lmx-dev/redesign/fable/bootstrap-probe"
 AUTHOR_C_CALL = ROOT / "tests/l2/current/cdoor/c_call_one_actual.lm2"
 DRAFT_LAYOUT = ROOT / "lmx-dev/kernel-draft/kernel/layout.lm2"
+POSIX_TLS_INTERPOSER = ROOT / "dev/acceptance/posix_tls_faults/interpose.h"
 ENTRY = "probe\\run"
 DATA_MODEL = "llp64" if sys.platform == "win32" else "lp64"  # the model of the machine these checks compile for
 MARKER = "LMX_BOOTSTRAP_MUST_NOT_EXECUTE"
@@ -238,6 +239,87 @@ class BootstrapTests(unittest.TestCase):
         self.native(inputs, expected, libraries=["-pthread"])
         if os.name == "posix":
             self.native(inputs, expected, libraries=["-pthread"], compiler_flags=["-DLMX_USE_PTHREAD_TLS=1"])
+
+    def test_posix_tls_failure_injection(self):
+        if os.name != "posix":
+            self.skipTest("POSIX pthread TLS fault injection runs in the agreed WSL window")
+        source = FIXTURES / "posix_tls_failure.lm2"
+        output = self.work / "posix_tls_failure.c"
+        tls_registry = FIXTURES / "posix_tls_failure_tls.lm2"
+        translated = self.translate([tls_registry, source], output)
+        self.require_success(translated, "POSIX TLS failure source translation")
+        self.assertTrue(output.is_file(), "Successful translation did not publish C")
+
+        executable = self.work / "posix_tls_failure"
+        wrappers = [
+            "-Wl,--wrap=pthread_key_create",
+            "-Wl,--wrap=pthread_getspecific",
+            "-Wl,--wrap=pthread_setspecific",
+            "-Wl,--wrap=malloc",
+            "-Wl,--wrap=free",
+        ]
+        compiled = self.run_process([
+            self.gcc, "-std=c99", "-Wall", "-Wextra", "-Werror=implicit-function-declaration",
+            "-DLMX_USE_PTHREAD_TLS=1", "-include", POSIX_TLS_INTERPOSER,
+            output, "-o", executable, "-pthread", *wrappers,
+        ])
+        self.require_success(compiled, "POSIX TLS failure interposer compilation")
+
+        cases = {
+            "none": (0, None, {
+                "tls_allocs": "1", "injected_alloc_failures": "0", "attach_calls": "1",
+                "release_calls": "1", "release_failures": "0", "tls_block_frees": "1",
+            }),
+            "key": (70, "LMX: POSIX TLS key creation failed", {
+                "key_calls": "1", "key_failures": "1", "tls_allocs": "0", "tls_block_frees": "0",
+            }),
+            "allocation": (70, "LMX: POSIX TLS allocation failed", {
+                "tls_allocs": "1", "injected_alloc_failures": "1", "attach_calls": "0",
+                "tls_block_frees": "0",
+            }),
+            "attach": (70, "LMX: POSIX TLS attachment failed", {
+                "tls_allocs": "1", "attach_failures": "1", "tls_block_frees": "1",
+            }),
+            "release": (70, "LMX: POSIX TLS release failed", {
+                "tls_allocs": "1", "attach_calls": "1", "release_failures": "1",
+                "tls_block_frees": "0",
+            }),
+        }
+        for mode, (exit_code, message, expected) in cases.items():
+            with self.subTest(mode=mode):
+                environment = os.environ.copy()
+                environment["LMX_TLS_FAULT_MODE"] = mode
+                executed = self.run_process([executable], env=environment)
+                self.assertEqual(
+                    executed.returncode, exit_code,
+                    f"{mode} returned {executed.returncode}\nstdout:\n{executed.stdout}\nstderr:\n{executed.stderr}",
+                )
+                self.assertEqual(executed.stdout, "")
+                lines = executed.stderr.splitlines()
+                if message is not None:
+                    self.assertEqual(lines[0], message)
+                else:
+                    self.assertFalse(any(line.startswith("LMX:") for line in lines))
+                report = next((line for line in lines if line.startswith("TLS_FAULT ")), None)
+                self.assertIsNotNone(report, f"missing interposer report for {mode}: {executed.stderr}")
+                actual = dict(token.split("=", 1) for token in report.split()[1:])
+                for name, value in expected.items():
+                    self.assertEqual(actual.get(name), value, f"{mode}: {report}")
+                self.assertEqual(
+                    actual["other_malloc_calls"], actual["other_malloc_delegated"],
+                    f"{mode}: non-target malloc calls were not all delegated: {report}",
+                )
+                self.assertGreater(int(actual["other_malloc_calls"]), 0, report)
+                self.assertEqual(
+                    actual["other_free_calls"], actual["other_free_delegated"],
+                    f"{mode}: non-target free calls were not all delegated: {report}",
+                )
+
+    def test_posix_tls_failure_fixture_on_native_windows_tls(self):
+        if os.name != "nt":
+            self.skipTest("this short control exercises MinGW native TLS, not the POSIX failure path")
+        inputs = [FIXTURES / "posix_tls_failure_tls.lm2", FIXTURES / "posix_tls_failure.lm2"]
+        self.native(inputs, {}, entry="probe\\run")
 
     def test_a_callback_entered_again_takes_no_memory(self):
         self.native([FIXTURES / "native_callback_again.lm2"],

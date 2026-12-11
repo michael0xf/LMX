@@ -199,9 +199,9 @@ Methods in the `sys` group serve the graph and its execution. They use ordinary 
 
 The group also includes read, write and operation methods for a [dynamic place without a written type](#dynamic-binding). Ordinary methods `length` and `parent` are available directly; their contracts follow below.
 
-Checks return diagnostics without executing the application, initializers or user `test` forms. `sys\translate(@S)` returns a Structure with `l1` and `errors`: on success l1 contains L1 text; on error there is no completed L1. Required checks are part of translation, so a separate preceding `check` is optional. Translation neither installs a machine implementation nor starts S.
+Checks return diagnostics without executing the application, initializers or user `test` forms. `sys\translate([@S])` returns a Structure with `l1` and `errors`: on success l1 contains L1 text; on error there is no completed L1. Required checks are part of translation, so a separate preceding `check` is optional. Translation neither installs a machine implementation nor starts S.
 
-`sys\compile(@S)` applies the complete chain to selected root S: it checks the graph, creates L1/C, runs the required build-test phase, then compiles, links and registers the machine result. The test phase interprets checking expressions and calls they explicitly make. It is neither an initializer pass nor an invocation of the application entry. Failure leaves the new machine result uninstalled. [Checking phases](#admission).
+`sys\compile([@S])` applies the complete chain to selected root S: it checks the graph, creates L1/C, runs the required build-test phase, then compiles, links and registers the machine result. The test phase interprets checking expressions and calls they explicitly make. It is neither an initializer pass nor an invocation of the application entry. Failure leaves the new machine result uninstalled. [Checking phases](#admission).
 
 <a id="system-indexof"></a>
 #### A field's index in its parent Structure
@@ -2357,7 +2357,9 @@ A transparent reference does not extend the place's lifetime. After `yield`, it 
 <a id="explicit-compilation"></a>
 ### Explicit compilation and the `endturn` boundary
 
-`sys\compile(@S)` prepares machine execution for selected root S. An existing graph is used directly; when source text is supplied, its graph is built first. The remaining stages form one sequence:
+`sys\compile` has one formal parameter, an array of entry addresses. `sys\compile([@S])` selects one method S. In `sys\compile([@A, @B])` the square brackets construct one Array of two addresses. In `sys\compile(@(@A, @B))` the outer `@` takes the address of the anonymous Structure containing the same elements. An array variable of the appropriate type is passed by value, as in `sys\compile(entries)`. Array assignment copies the contents of `storage` into the DATA field. The receiving elements refer to the original methods in the same order. The compiler follows known calls from each entry. [Array assignment](#pointer-assignment)
+
+When starting from source text, `sys\fromLmx` builds the graph first. The entry addresses for compilation come from that graph. The following stages then run in order.
 
 1. Check used calls and requirements without starting the application.
 2. Prepare the selected code-generation route; the C99 chain produces L1 and C.
@@ -2369,7 +2371,7 @@ The test phase executes reached checking expressions and calls they explicitly m
 
 If a test fails, machine compilation does not run and no new entry is installed. Diagnostics are retained normally. Already performed test actions are not rolled back. For independent mutable state, a test explicitly constructs the values it needs or uses deep `merge`; shallow `copy` retains shared targets.
 
-`sys\translate(@S)` stops at L1 text and diagnostics. It executes neither the application nor build tests and installs no machine result. `sys\endturn` alone also compiles nothing; it marks activation of an update already prepared.
+`sys\translate` accepts the same array of entries. `sys\translate([@S])` returns L1 text and diagnostics for the calls reached from S. Translation ends before application execution, build tests and installation of a machine result. `sys\endturn` marks the activation of a prepared update.
 
 #### Generation routes and machine-implementation descriptions
 

@@ -85,4 +85,17 @@ TranslationPacketOwnerCheck:
                                         result := 11
             if: TranslationPacket\packet\close(packet) != 0
                 return: 12
+            @lmx: outsider RuntimeRecords\arena_parent_count\create_shape(arena 0 0U)
+            @lmx: invalid_entries Graph\arena_parent_count\create(arena 0 1U)
+            if: outsider = 0 || invalid_entries = 0
+                return: 13
+            @@: invalid_requested (cast: (@@) invalid_entries\storage)
+            invalid_requested[0] := outsider
+            @TranslationPacketState: rejected TranslationPacket\arena_roots_entries_number\prepare(arena roots invalid_entries 18U)
+            if: rejected != 0
+                if: TranslationPacket\packet\close(rejected) != 0
+                    return: 14
+                return: 15
+            if: Ownership\arena\releasable(arena) != 0
+                return: 16
             return: result

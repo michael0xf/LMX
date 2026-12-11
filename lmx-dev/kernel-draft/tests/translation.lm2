@@ -33,6 +33,8 @@ TranslationCheck:
                 result := TranslationServiceStartCheck\run()
             if: result = 0
                 result := TranslationPacketSmokeCheck\run()
+            if: result = 0
+                result := TranslationPacketOwnerCheck\run()
         Arena\arena\release(arena)
         return: result
     ---

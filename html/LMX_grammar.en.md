@@ -1025,7 +1025,7 @@ Now compare `[f(x)]` with `[f: x]`. Both contain the same Frame. For an operator
 
 Each part of a slice can be computed independently. In `values[lo():hi():step()]` three methods supply the start, end and step. The extra parentheses in `a[(f(x))]` explicitly group the contents as one expression.
 
-**Order of interpretation.** The graph records the head `[` or `arr[` according to the [adjacency rule](#bounded). In the path `STRUCT\[index]field` the brackets belong to `field`. Once the name is resolved, the [matrix operator template](../docs/spec/TENSOR_EXPRESSIONS.md#matrix-operator-template) reads the operation arguments. Otherwise the expression grouper identifies the index or slice expressions.
+**Order of interpretation.** The graph records the head `[` or `arr[` according to the [adjacency rule](#bounded). In the path `STRUCT\[index]field`, `[index]field` [selects a field occurrence](#field-paths-and-updates). Once the name is resolved, the [matrix operator template](../docs/spec/TENSOR_EXPRESSIONS.md#matrix-operator-template) reads the operation arguments. Otherwise the expression grouper identifies the index or slice expressions.
 
 An empty group `()` and an absent group are retained separately. An output part `->` or setting field does not supply an empty group in place of an absent one.
 
@@ -1049,7 +1049,9 @@ s\[myIndex()]field
 
 In `struct \ [i] \ [j] \ [k]`, the backslashes separate three path steps through nested Arrays. Each step indexes the Array reached so far.
 
-In an occurrence step, the field name must immediately follow `]`. Both `struct\[i]field` and `struct\ [i]field` select occurrence `i` of `field`. The space in `struct\[i] field` is an error for that selection. In `s\[myIndex()]field` the parser preserves the call `myIndex()` as a Frame and its result supplies the index. [Counting field occurrences](LMX_semantics.en.md#graph-field-occurrences)
+In an occurrence step, the field name must immediately follow `]`. Both `struct\[i]field` and `struct\ [i]field` select occurrence `i` of `field`. The space in `struct\[i] field` is an error for that selection.
+
+In the clean graph, `[i]field` is a Structure headed by `[`. Its body contains the expression graph for `i` and ends with a single atom `]field`. In `s\[myIndex()]field`, the call `myIndex()` remains an editable Frame inside this Structure. Its result selects the occurrence. [Counting field occurrences](LMX_semantics.en.md#graph-field-occurrences)
 
 An occurrence index distinguishes repeated names in data:
 

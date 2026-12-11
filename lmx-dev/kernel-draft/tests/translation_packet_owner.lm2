@@ -1,0 +1,88 @@
+include: "<stddef.h>"
+
+# Owner-side materialization of one small rooted graph and its ordered entry IDs.
+TranslationPacketOwnerCheck:
+    return: int
+    run:
+        @KernelArena: arena Message\chunk_size\open(4096U)
+        if: arena = 0
+            return: 1
+        int: result TranslationPacketOwnerCheck\arena_to_int\check(arena)
+        if: Ownership\arena\release(arena) != 0
+            return: 2
+        return: result
+    ---
+    arena_to_int:
+        @KernelArena: arena
+        return: int
+        check:
+            @lmx: roots Graph\arena_parent_count\create(arena 0 1U)
+            @lmx: root RuntimeRecords\arena_parent_count\create_shape(arena 0 2U)
+            @lmx: child RuntimeRecords\arena_parent_count\create_shape(arena root 1U)
+            @lmx: entries Graph\arena_parent_count\create(arena 0 3U)
+            if: roots = 0 || root = 0 || child = 0 || entries = 0
+                return: 3
+            @@: root_list (cast: (@@) roots\storage)
+            @@: root_slots (cast: (@@) root\storage)
+            @@: child_slots (cast: (@@) child\storage)
+            @@: requested (cast: (@@) entries\storage)
+            root_list[0] := root,
+            root_slots[0] := child,
+            root_slots[1] := child,
+            child_slots[0] := root,
+            requested[0] := child,
+            requested[1] := root,
+            requested[2] := child
+            @TranslationPacketState: packet TranslationPacket\arena_roots_entries_number\prepare(arena roots entries 17U)
+            if: packet = 0
+                return: 4
+            int: result 0
+            if: packet\map = 0 || packet\map\nodes = 0 || packet\donor = 0 || packet\payload = 0 || packet\map\node_count != 2U
+                result := 5
+            else:
+                @@: payload (cast: (@@) packet\payload\storage)
+                @lmx: copied_roots (cast: (@lmx) payload[TranslationService\request_fields\roots])
+                @lmx: packet_nodes (cast: (@lmx) payload[TranslationService\request_fields\nodes])
+                @lmx: ids (cast: (@lmx) payload[TranslationService\request_fields\entries])
+                @byte: number_record (cast: (@byte) payload[TranslationService\request_fields\number])
+                if: copied_roots = 0 || length(copied_roots) != 1U || copied_roots\storage = 0 || packet_nodes = 0 || length(packet_nodes) != 2U || packet_nodes\storage = 0 || ids = 0 || length(ids) != 3U || ids\storage = 0 || number_record = 0
+                    result := 6
+                else:
+                    size_t: copied_number \(cast: (@size_t) number_record)
+                    @@: copied_root_list (cast: (@@) copied_roots\storage)
+                    @@: copied_nodes (cast: (@@) packet_nodes\storage)
+                    @@: written (cast: (@@) ids\storage)
+                    @lmx: copied_root (cast: (@lmx) copied_root_list[0])
+                    @lmx: copied_child 0
+                    size_t: root_id 0U
+                    size_t: child_id 0U
+                    size_t: i 0U
+                    while: i < packet\map\node_count
+                        if: packet\map\nodes[i]\original = root
+                            root_id := i + 1U
+                        if: packet\map\nodes[i]\original = child
+                            child_id := i + 1U
+                        i += 1U
+                    if: root_id = 0U || child_id = 0U || root_id = child_id
+                        result := 7
+                    else:
+                        if: written[0] = 0 || written[1] = 0 || written[2] = 0
+                            result := 8
+                        else:
+                            size_t: first_id \(cast: (@size_t) written[0])
+                            size_t: second_id \(cast: (@size_t) written[1])
+                            size_t: repeated_id \(cast: (@size_t) written[2])
+                            copied_child := (cast: (@lmx) copied_nodes[child_id - 1U])
+                            if: copied_number != 17U || first_id != child_id || second_id != root_id || repeated_id != first_id || copied_root = 0 || copied_child = 0
+                                result := 9
+                            else:
+                                if: packet\map\nodes[root_id - 1U]\representation != copied_root || packet\map\nodes[child_id - 1U]\representation != copied_child || TranslationMap\map_id_to_ref_lmx\resolve(packet\map root_id) != root || TranslationMap\map_id_to_ref_lmx\resolve(packet\map child_id) != child
+                                    result := 10
+                                else:
+                                    @@: copied_root_slots (cast: (@@) copied_root\storage)
+                                    @@: copied_child_slots (cast: (@@) copied_child\storage)
+                                    if: copied_root = root || copied_child = child || copied_root_slots[0] != copied_child || copied_root_slots[1] != copied_child || copied_child_slots[0] != copied_root || copied_child\parent != copied_root
+                                        result := 11
+            if: TranslationPacket\packet\close(packet) != 0
+                return: 12
+            return: result

@@ -5,6 +5,33 @@
 39 модулей ядра и 14 файлов проверок, включая общий dispatcher. Все исходники находятся
 в `lmx-dev/kernel-draft/`; `src/` и seed этим прогоном не изменяются.
 
+## Проверка P5 и ссылок на методы от 11 декабря 2026 года
+
+На коммите `104746b245a9d285c8459e7df2aaf61f0189b812` в WSL Ubuntu
+прошли пять проверок `lower_case`, `lower`, `lower_run`, `binding_draft` и `callback`
+с целью `linux`, моделью `lp64`, GCC, ASan и UBSan. У всех код сборки и запуска `0`,
+`stale=false`. В `--lowered base` перевод черновиком, сборка напечатанного им C
+и запуск завершились с кодами `0/0/0`. Отчёт находится в
+`/opt/apps/LMX/build/kernel-draft/verification-20261211-103551-877b7a085d06/report.json`.
+
+В исходном наборе мутационной проверки совпали результаты всех 21 C-пробы,
+включая пять проб `ref_*`. Изменённый вариант собрался. При запуске он завершился
+кодом `1` после срабатывания ASan на чтении за концом 46002-байтного буфера.
+При печати ожидаемого правила `LowerCheck` передал `puts` срез эталона без
+завершающего NUL. Стенд не успел записать ни одного из восьми ожидаемых отказов.
+Журнал находится в
+`/opt/apps/LMX/build/reference-signature-mutation-icr10r_f/mutated-lower.log`, строка 1454.
+
+```bash
+.venv/lmx-dev/bin/python -I -B lmx-dev/bootstrap/check_kernel_draft.py \
+  --config build/lmx_dev/config.json --target-os linux --data-model lp64 --cc gcc \
+  --jobs 1 --run-jobs 1 --case lower --case lower_run --case binding_draft \
+  --case callback --lowered base
+.venv/lmx-dev/bin/python -I -B lmx-dev/redesign/sonnet/lowering/verify_signature_mutation.py \
+  --config build/lmx_dev/config.json \
+  build/kernel-draft/verification-20261211-103551-877b7a085d06/report.json
+```
+
 <a id="part-b-native-runs"></a>
 ## Прогоны после правок части Б
 

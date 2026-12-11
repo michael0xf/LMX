@@ -1,0 +1,42 @@
+# Regression for the ordinary local Array constructor, independent of sys receivers.
+# Both source Structures keep their identities and physical parents. The second
+# initializer evaluates its element producers once, in source order.
+P6ArrayLocalValues:
+    A:
+        int: identity 11
+    B:
+        int: identity 22
+    Trace:
+        int: order 0
+    Sources:
+        return: @
+        first:
+            Trace\order := Trace\order * 10 + 1
+            return: @A
+        second:
+            Trace\order := Trace\order * 10 + 2
+            return: @B
+    ---
+    return: int
+    run:
+        @lmx: original_a @A
+        @lmx: original_b @B
+        @lmx: parent_a original_a\parent
+        @lmx: parent_b original_b\parent
+        []@: direct [@A, @B]
+        []@: produced [Sources\first(), Sources\second()]
+        if: length(direct) != 2U || length(produced) != 2U
+            return: 1
+        if: direct[0] != original_a || direct[1] != original_b
+            return: 2
+        if: produced[0] != original_a || produced[1] != original_b
+            return: 3
+        if: @direct[0] = @produced[0] || @direct[1] = @produced[1]
+            return: 4
+        if: Trace\order != 12
+            return: 5
+        if: original_a\parent != parent_a || original_b\parent != parent_b
+            return: 6
+        if: A\identity != 11 || B\identity != 22
+            return: 7
+        return: 0

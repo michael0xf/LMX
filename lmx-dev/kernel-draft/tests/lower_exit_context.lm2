@@ -1,0 +1,111 @@
+include: "<stddef.h>"
+
+# Component check for the optional Ctx field and the explicit borrowed-state entry.
+# No handler, propagation, catch or finally is implemented by this test.
+LowerExitContextCheck:
+    return: int
+    run:
+        @char: source "probe:\n    return: int\n    run:\n        return: 0\n"
+        @KernelArena: arena Message\chunk_size\open(4096U)
+        if: arena = 0
+            return: 1
+        int: result 2
+        @P0Document: document Parser\arena_source_count\parse(arena source Memory\text\measure(source))
+        if: document != 0
+            if: document\code = 0 && Builder\arena_root\graph(arena document\root) = 0
+                result := LowerExitContextCheck\arena_root_to_int\check(arena document\root)
+            Parser\document\close(document)
+        if: Ownership\arena\release(arena) != 0
+            return: 3
+        return: result
+    ---
+    arena_root_to_int:
+        @KernelArena: arena
+        @lmx: root
+        return: int
+        check:
+            @lmx: group BindingCheck\arena_root_to_lmx\probe(arena root)
+            @lmx: method 0
+            if: group != 0
+                method := BindingCheck\arena_group\method(arena group)
+            @lmx: roots Graph\arena_parent_count\create(arena 0 1U)
+            if: method = 0 || roots = 0
+                return: 4
+            @@: fields (cast: (@@) roots\storage)
+            fields[0] := root
+            @LowerUnit: disabled LowerPlan\to_ref_unit\new(roots 0)
+            @LowerUnit: enabled LowerPlan\to_ref_unit\new(roots 0)
+            @LowerUnit: buffered LowerPlan\to_ref_unit\new(roots 0)
+            if: disabled = 0 || enabled = 0 || buffered = 0
+                if: disabled != 0
+                    LowerPlan\unit_to_int\release(disabled)
+                if: enabled != 0
+                    LowerPlan\unit_to_int\release(enabled)
+                if: buffered != 0
+                    LowerPlan\unit_to_int\release(buffered)
+                return: 5
+            int: result LowerExitContextCheck\arena_method_units_to_int\inspect(arena method disabled enabled buffered)
+            int: cleanup LowerPlan\unit_to_int\release(disabled)
+            cleanup := cleanup + LowerPlan\unit_to_int\release(enabled)
+            cleanup := cleanup + LowerPlan\unit_to_int\release(buffered)
+            if: cleanup != 0
+                return: 6
+            return: result
+    ---
+    arena_method_units_to_int:
+        @KernelArena: arena
+        @lmx: method
+        @LowerUnit: disabled
+        @LowerUnit: enabled
+        @LowerUnit: buffered
+        return: int
+        inspect:
+            # Preserve these across nested calls, whose DATA belongs to the called method.
+            @KernelArena: owner arena
+            @lmx: entry_method method
+            @LowerUnit: ordinary disabled
+            @LowerUnit: needs_exit enabled
+            @LowerUnit: dynamic buffered
+            @char: off "include: \"<string.h>\"\nstruct: Ctx\n    @@: cells 0\n"
+            @char: on "include: \"<string.h>\"\nstruct: LmExit\n    @char: name 0\nstruct: Ctx\n    @@: cells 0\n    @LmExit: exit_state 0\n"
+            if: LowerPlan\unit_arena_to_int\declarations(ordinary owner) != 0
+                return: 10
+            if: ordinary\declarations\used != Memory\text\measure(off) || Memory\left_right_count\compare(ordinary\declarations\bytes off ordinary\declarations\used) != 0
+                return: 11
+            if: LowerPlan\unit_arena_lmx_char_to_int\internal_entry(ordinary owner entry_method "lmx_unavailable" 0) != 3 || ordinary\methods_text\used != 0U
+                return: 17
+            @char: legacy "external:\n    return: int\n    lmx_probe:\n        Ctx: lm_context\n        @Ctx: lm_e @lm_context\n        lm_e\\cells := 0,\n        int: lm_r probe\\run(lm_e)\n        return: lm_r\n"
+            if: LowerPlan\unit_arena_lmx_char_to_int\entry(ordinary owner entry_method "lmx_probe" 0) != 0
+                return: 18
+            if: ordinary\methods_text\used != Memory\text\measure(legacy) || Memory\left_right_count\compare(ordinary\methods_text\bytes legacy ordinary\methods_text\used) != 0
+                return: 19
+            needs_exit\exit_needed := 1
+            if: LowerPlan\unit_arena_to_int\declarations(needs_exit owner) != 0
+                return: 12
+            if: needs_exit\declarations\used != Memory\text\measure(on) || Memory\left_right_count\compare(needs_exit\declarations\bytes on needs_exit\declarations\used) != 0
+                return: 13
+            @char: sentinel "existing method text\n"
+            if: LowerOut\text_word_to_int\add(needs_exit\methods_text sentinel) != 0
+                return: 16
+            size_t: before needs_exit\methods_text\used
+            size_t: declaration_bytes needs_exit\declarations\used
+            if: LowerPlan\unit_arena_lmx_char_to_int\entry(needs_exit owner entry_method "lmx_probe" 0) != 3
+                return: 14
+            if: needs_exit\methods_text\used != before || needs_exit\declarations\used != declaration_bytes || Memory\left_right_count\compare(needs_exit\methods_text\bytes sentinel before) != 0
+                return: 15
+            if: LowerPlan\unit_arena_lmx_char_flags_to_int\emit(needs_exit owner entry_method "bad_process_entry" 1 1) != 3 || needs_exit\methods_text\used != before || Memory\left_right_count\compare(needs_exit\methods_text\bytes sentinel before) != 0
+                return: 24
+            @char: bound "existing method text\nexternal:\n    @LmExit: lm_exit_state\n    return: int\n    lmx_internal:\n        Ctx: lm_context\n        @Ctx: lm_e @lm_context\n        lm_e\\cells := 0,\n        lm_e\\exit_state := lm_exit_state,\n        int: lm_r probe\\run(lm_e)\n        return: lm_r\n"
+            if: LowerPlan\unit_arena_lmx_char_to_int\internal_entry(needs_exit owner entry_method "lmx_internal" 0) != 0
+                return: 20
+            if: needs_exit\methods_text\used != Memory\text\measure(bound) || Memory\left_right_count\compare(needs_exit\methods_text\bytes bound needs_exit\methods_text\used) != 0
+                return: 21
+            dynamic\exit_needed := 1,
+            dynamic\reference_count := 1U
+            @char: allocated "external:\n    @LmExit: lm_exit_state\n    return: int\n    lmx_internal_dynamic:\n        @@: lm_cells c.calloc(1 sizeof(@))\n        @Ctx: lm_e c.calloc(1 sizeof(Ctx))\n        lm_e\\cells := lm_cells,\n        lm_e\\exit_state := lm_exit_state,\n        lm_e\\methods := c.calloc(1 sizeof(@)),\n        int: lm_r probe\\run(lm_e)\n        c.free(lm_e\\methods)\n        c.free(lm_e)\n        c.free(lm_cells)\n        return: lm_r\n"
+            if: LowerPlan\unit_arena_lmx_char_to_int\internal_entry(dynamic owner entry_method "lmx_internal_dynamic" 0) != 0
+                return: 22
+            if: dynamic\methods_text\used != Memory\text\measure(allocated) || Memory\left_right_count\compare(dynamic\methods_text\bytes allocated dynamic\methods_text\used) != 0
+                return: 23
+            Platform\text\line("optional exit context: PASS")
+            return: 0

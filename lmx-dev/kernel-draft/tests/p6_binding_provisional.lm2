@@ -1,0 +1,248 @@
+include: "<stddef.h>"
+
+# Only the outer grouping is exercised. It is not a successful ROLE subwalk or translation.
+P6BindingProvisionalCheck:
+    return: int
+    run:
+        @char: source "A:\n    int: mark 1\nB:\n    int: mark 2\nTarget:\n    []@: first\n    []@: second\n    []@: third\n    return: int\n    run:\n        return: 0\nprobe:\n    return: int\n    run:\n        return: Target\\run(@(@A, @B), @(@A, @B), [@A, @B])\n"
+        @KernelArena: arena Arena\chunk_size\create(4096U)
+        if: arena = 0
+            return: 1
+        int: result 2
+        if: Types\arena_to_int\start(arena) = 0
+            @P0Document: document Parser\arena_source_count\parse(arena source Memory\text\measure(source))
+            if: document != 0
+                if: document\code = 0 && Builder\arena_root\graph(arena document\root) = 0
+                    result := P6BindingProvisionalCheck\arena_root_to_int\check(arena document\root)
+                Parser\document\close(document)
+        Arena\arena\release(arena)
+        if: result = 0
+            Platform\text\line("binding provisional outer: PASS")
+        return: result
+    ---
+    arena_root_to_int:
+        @KernelArena: arena
+        @lmx: root
+        return: int
+        check:
+            @lmx: group BindingCheck\arena_root_to_lmx\probe(arena root)
+            if: group = 0
+                return: 3
+            @lmx: code BindingCheck\arena_group\method(arena group)
+            @lmx: roots Graph\arena_parent_count\create(arena 0 1U)
+            if: code = 0 || roots = 0
+                return: 4
+            @@: entries (cast: (@@) roots\storage)
+            entries[0] := (cast: (@) root)
+            @BindingWalk: binding Binding\arena_roots_target_to_ref_walk\make(arena roots 0)
+            @BindingWork: work (cast: (@BindingWork) Memory\count_size\allocate(1U sizeof(BindingWork)))
+            @BindingRefusal: refusal (cast: (@BindingRefusal) Memory\count_size\allocate(1U sizeof(BindingRefusal)))
+            int: result 5
+            if: binding != 0 && work != 0 && refusal != 0
+                int: bound Binding\walk_group_code_refusal_work_to_int\provisional(binding group code refusal work)
+                if: bound = 0 && binding\provisional = 1 && binding\deferred_count = 2U
+                    result := P6BindingProvisionalCheck\binding_work_refusal_to_int\grouped(binding work refusal)
+                    if: result = 0
+                        result := P6BindingProvisionalCheck\arena_roots_code_slot_to_int\translation(arena roots code binding\deferred[0]\slot)
+            if: binding != 0
+                Binding\walk_to_int\release(binding)
+            if: work != 0
+                Memory\address\free(work\items)
+            if: refusal != 0
+                Memory\address\free(refusal\path)
+            Memory\address\free(work)
+            Memory\address\free(refusal)
+            return: result
+    ---
+    arena_roots_code_slot_to_int:
+        @KernelArena: arena
+        @lmx: roots
+        @lmx: code
+        @@: slot
+        return: int
+        translation:
+            @TranslationJob: job Translation\arena_roots_target_entries_count_to_ref_job\open(arena roots 0 (cast: (@@) @code) 1U)
+            if: job = 0
+                Platform\text\line("translation open refused")
+                return: 27
+            int: outcome Translation\job_to_int\calls(job)
+            int: result 0
+            @BindingRefusal: refusal job\refusal
+            if: outcome != 1 || job\failed = 0 || job\finished != 0 || job\cursor != 1U || job\work\count != 1U || job\unit\method_count != 0U
+                result := 28
+            if: refusal = 0 || refusal\rule = 0 || refusal\slot != slot
+                result := 29
+            else:
+                if: Memory\text\measure(refusal\rule) != 22U || Memory\left_right_count\compare(refusal\rule "array_address_lowering" 22U) != 0
+                    result := 30
+            if: job\unit\methods_text = 0 || job\unit\methods_text\used != 0U || Translation\job_to_int\finish(job) = 0
+                result := 31
+            if: result != 0
+                Platform\text_code\line("translation outcome" outcome)
+                Platform\text_code\line("translation refusal slot matches" (cast: (int) (refusal != 0 && refusal\slot = slot)))
+                if: refusal != 0 && refusal\rule != 0
+                    Platform\text\line(refusal\rule)
+                if: refusal != 0 && refusal\slot != 0
+                    @lmx: name Names\arena_slot\lookup(arena refusal\slot)
+                    if: name != 0
+                        Platform\text_count\line((cast: (@char) name\storage) length(name))
+            else:
+                Platform\text\line("translation array address lowering: expected refusal")
+            Translation\job\release(job)
+            return: result
+    ---
+    binding_work_refusal_to_int:
+        @BindingWalk: binding
+        @BindingWork: work
+        @BindingRefusal: refusal
+        return: int
+        grouped:
+            @ExpressionWalk: expression Expression\binding_to_ref_walk\make(binding)
+            if: expression = 0
+                return: 6
+            int: result 7
+            @@: first_formal 0
+            @@: second_formal 0
+            @@: third_formal 0
+            int: priority_status Expression\walk_words_to_int\priorities(expression refusal)
+            int: outer_status -1
+            if: priority_status = 0
+                outer_status := Expression\walk_refusal_to_int\provisional_outer(expression refusal)
+            if: priority_status != 0 || outer_status != 0
+                Platform\text_code\line("provisional priorities" priority_status)
+                Platform\text_code\line("provisional outer" outer_status)
+                if: refusal\rule != 0
+                    Platform\text\line(refusal\rule)
+                if: refusal\slot != 0
+                    @lmx: refused_name Names\arena_slot\lookup(binding\arena refusal\slot)
+                    if: refused_name != 0
+                        Platform\text_count\line((cast: (@char) refused_name\storage) length(refused_name))
+                P6BindingProvisionalCheck\binding_expression_to_int\trace(binding expression)
+            if: priority_status = 0 && outer_status = 0
+                result := P6BindingProvisionalCheck\binding_expression_work_to_int\assert_outer(binding expression work)
+                if: result = 0
+                    first_formal := Expression\walk_deferred_to_ref_slot\formal(expression 0U),
+                    second_formal := Expression\walk_deferred_to_ref_slot\formal(expression 1U),
+                    third_formal := Expression\walk_slot_to_ref_formal\square_element(expression binding\addresses[0]\source)
+                    if: first_formal = 0 || second_formal = 0 || third_formal = 0 || Expression\walk_slot_to_ref_formal\square_element(expression binding\addresses[1]\source) != third_formal || LowerSynth\arena_slot_to_int\array(binding\arena first_formal) = 0 || LowerSynth\arena_slot_to_int\array(binding\arena second_formal) = 0 || LowerSynth\arena_slot_to_int\array(binding\arena third_formal) = 0
+                        result := 15
+                if: result = 0
+                    if: Expression\walk_refusal_to_int\group(expression refusal) != 1 || refusal\slot != binding\deferred[0]\slot || Memory\left_right_count\compare(refusal\rule "role_unsupported" 17U) != 0
+                        result := 8
+            Expression\walk_to_int\release(expression)
+            if: result = 0
+                # All formal pointers are saved while outer grouping is alive. Attaching changes list_count.
+                if: Binding\walk_index_formal_to_int\confirm_square(binding 0U third_formal) != 0 || Binding\walk_index_formal_to_int\confirm_square(binding 1U third_formal) != 0
+                    return: 23
+                if: Binding\walk_index_formal_to_int\attach_array(binding 0U first_formal) != 0 || Binding\walk_index_formal_to_int\attach_array(binding 1U second_formal) != 0
+                    return: 16
+                if: binding\deferred[0]\state != Binding\deferred_state\attached || binding\deferred[1]\state != Binding\deferred_state\attached || binding\deferred[0]\formal != first_formal || binding\deferred[1]\formal != second_formal
+                    return: 17
+                # Binding readiness alone does not perform final Expression, Typing or Admission.
+                if: Binding\walk_refusal_to_int\ready(binding refusal) != 0
+                    return: 18
+                result := P6BindingProvisionalCheck\binding_refusal_to_int\final_grouping(binding refusal)
+            return: result
+    ---
+    binding_expression_to_int:
+        @BindingWalk: binding
+        @ExpressionWalk: expression
+        return: int
+        trace:
+            size_t: row 0U
+            while: row < binding\list_count
+                if: binding\lists[row]\class = Binding\classes\actuals || binding\lists[row]\squared != 0
+                    Platform\text_code\line("trace row" (cast: (int) row))
+                    Platform\text_code\line("trace class" binding\lists[row]\class)
+                    Platform\text_code\line("trace square" binding\lists[row]\squared)
+                    Platform\text_code\line("trace opening" binding\lists[row]\opening)
+                    Platform\text_code\line("trace roots" (cast: (int) expression\lists[row]\count))
+                    size_t: owner expression\lists[row]\owner
+                    Platform\text_code\line("trace owner" (cast: (int) owner))
+                    if: owner != 0U && owner <= expression\node_count
+                        Platform\text_code\line("trace owner form" expression\nodes[owner - 1U]\form)
+                    size_t: at 0U
+                    while: at < binding\lists[row]\count
+                        @BindingField: field binding\fields + binding\lists[row]\first + at
+                        @lmx: name Names\arena_slot\lookup(binding\arena field\slot)
+                        Platform\text_code\line("trace field index" (cast: (int) at))
+                        Platform\text_code\line("trace field class" field\class)
+                        Platform\text_code\line("trace field after" field\after)
+                        Platform\text_code\line("trace field deferred" (cast: (int) field\deferred))
+                        if: name != 0
+                            Platform\text_count\line((cast: (@char) name\storage) length(name))
+                        at := at + 1U
+                row := row + 1U
+            return: 0
+    ---
+    binding_refusal_to_int:
+        @BindingWalk: binding
+        @BindingRefusal: refusal
+        return: int
+        final_grouping:
+            refusal\rule := 0,
+            refusal\slot := 0
+            @ExpressionWalk: final Expression\binding_to_ref_walk\make(binding)
+            if: final = 0
+                Platform\text\line("final grouping allocation refused")
+                return: 25
+            int: outcome Expression\walk_words_to_int\priorities(final refusal)
+            if: outcome = 0
+                outcome := Expression\walk_refusal_to_int\group(final refusal)
+            if: outcome = 0
+                Platform\text\line("final grouping: PASS")
+                outcome := Typing\walk_to_int\analyse(final)
+                if: outcome = 0
+                    Platform\text\line("final typing: PASS")
+                else:
+                    Platform\text_code\line("final typing refusal" outcome)
+            else:
+                Platform\text_code\line("final grouping refusal" outcome)
+            if: outcome != 0 && refusal\rule != 0
+                Platform\text\line(refusal\rule)
+            Expression\walk_to_int\release(final)
+            if: outcome != 0
+                return: 26
+            return: 0
+    ---
+    binding_expression_work_to_int:
+        @BindingWalk: binding
+        @ExpressionWalk: expression
+        @BindingWork: work
+        return: int
+        assert_outer:
+            if: work\count != 1U || binding\provisional_address_unresolved != 0 || binding\address_count != 2U
+                return: 9
+            size_t: i 0U
+            while: i < binding\list_count
+                if: binding\lists[i]\class = Binding\classes\actuals && expression\lists[i]\count = 3U
+                    size_t: first expression\lists[i]\first
+                    size_t: a Expression\walk_node_to_size_t\unwrapped(expression expression\roots[first])
+                    size_t: b Expression\walk_node_to_size_t\unwrapped(expression expression\roots[first + 1U])
+                    size_t: c Expression\walk_node_to_size_t\unwrapped(expression expression\roots[first + 2U])
+                    if: a = 0U || b = 0U || c = 0U
+                        return: 10
+                    if: expression\nodes[a - 1U]\slot != binding\deferred[0]\slot || expression\nodes[b - 1U]\slot != binding\deferred[1]\slot || expression\nodes[c - 1U]\slot = binding\deferred[0]\slot || expression\nodes[c - 1U]\slot = binding\deferred[1]\slot
+                        return: 11
+                    if: expression\actuals[first]\place != 1U || expression\actuals[first + 1U]\place != 2U || expression\actuals[first + 2U]\place != 3U
+                        return: 12
+                    size_t: owner expression\lists[i]\owner
+                    if: owner = 0U || owner > expression\node_count
+                        return: 19
+                    @BindingResult: target Binding\walk_slot_to_ref_result\result(binding expression\nodes[owner - 1U]\slot)
+                    if: target = 0
+                        return: 20
+                    @@: expected_first Binding\walk_result_size_t_to_ref\formal(binding target 0U)
+                    @@: expected_second Binding\walk_result_size_t_to_ref\formal(binding target 1U)
+                    @@: expected_third Binding\walk_result_size_t_to_ref\formal(binding target 2U)
+                    if: expected_first = 0 || expected_second = 0 || expected_third = 0 || expected_first = expected_second
+                        return: 21
+                    if: Expression\walk_deferred_to_ref_slot\formal(expression 0U) != expected_first || Expression\walk_deferred_to_ref_slot\formal(expression 1U) != expected_second || Expression\walk_deferred_to_ref_slot\formal(expression 2U) != 0
+                        return: 22
+                    if: binding\addresses[0]\state != Binding\address_state\pending || binding\addresses[1]\state != Binding\address_state\pending || binding\addresses[0]\source = binding\addresses[1]\source || Expression\walk_slot_to_ref_formal\square_element(expression binding\addresses[0]\source) != expected_third || Expression\walk_slot_to_ref_formal\square_element(expression binding\addresses[1]\source) != expected_third
+                        return: 24
+                    if: binding\deferred[0]\state != Binding\deferred_state\pending || binding\deferred[1]\state != Binding\deferred_state\pending || binding\deferred[0]\role != Binding\deferred_role\unknown || binding\deferred[1]\role != Binding\deferred_role\unknown
+                        return: 13
+                    return: 0
+                i := i + 1U
+            return: 14

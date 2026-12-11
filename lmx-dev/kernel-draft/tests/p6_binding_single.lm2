@@ -1,0 +1,58 @@
+include: "<stddef.h>"
+
+# The selected method has one Array formal and one unambiguous address group.
+# The current P5 graph-address materializer is deliberately not claimed here.
+P6BindingSingleCheck:
+    return: int
+    run:
+        @char: source "A:\n    int: mark 1\nB:\n    int: mark 2\nTarget:\n    []@: first\n    return: int\n    run:\n        return: 0\nprobe:\n    return: int\n    run:\n        return: Target\\run(@(@A, @B))\n"
+        @KernelArena: arena Arena\chunk_size\create(4096U)
+        if: arena = 0
+            return: 1
+        int: result 2
+        if: Types\arena_to_int\start(arena) = 0
+            @P0Document: document Parser\arena_source_count\parse(arena source Memory\text\measure(source))
+            if: document != 0
+                if: document\code = 0 && Builder\arena_root\graph(arena document\root) = 0
+                    result := P6BindingSingleCheck\arena_root_to_int\check(arena document\root)
+                Parser\document\close(document)
+        Arena\arena\release(arena)
+        return: result
+    ---
+    arena_root_to_int:
+        @KernelArena: arena
+        @lmx: root
+        return: int
+        check:
+            @lmx: group BindingCheck\arena_root_to_lmx\probe(arena root)
+            if: group = 0
+                return: 3
+            @lmx: code BindingCheck\arena_group\method(arena group)
+            @lmx: roots Graph\arena_parent_count\create(arena 0 1U)
+            if: code = 0 || roots = 0
+                return: 4
+            @@: entries (cast: (@@) roots\storage)
+            entries[0] := (cast: (@) root)
+            @TranslationJob: job Translation\arena_roots_target_entries_count_to_ref_job\open(arena roots 0 (cast: (@@) @code) 1U)
+            if: job = 0
+                return: 5
+            int: outcome Translation\job_to_int\calls(job)
+            int: result 0
+            if: outcome != 1 || job\failed = 0 || job\unit\method_count != 0U || job\work\count != 1U || job\refusal = 0 || job\refusal\rule = 0
+                result := 6
+            else:
+                if: Memory\text\measure(job\refusal\rule) != 22U || Memory\left_right_count\compare(job\refusal\rule "array_address_lowering" 22U) != 0
+                    result := 7
+            if: result != 0
+                Platform\text_code\line("single address outcome" outcome)
+                if: job\refusal != 0 && job\refusal\rule != 0
+                    Platform\text\line(job\refusal\rule)
+                    if: job\refusal\slot != 0
+                        @lmx: name Names\arena_slot\lookup(arena job\refusal\slot)
+                        if: name != 0
+                            Platform\text_count\line((cast: (@char) name\storage) length(name))
+            else:
+                Platform\text\line("single address group: expected P5 refusal")
+            Translation\job\release(job)
+            return: result
+    ---

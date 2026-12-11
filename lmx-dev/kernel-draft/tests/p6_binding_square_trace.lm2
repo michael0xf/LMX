@@ -1,0 +1,71 @@
+include: "<stddef.h>"
+
+# A diagnostic of the ordinary Binding work queue, not a P6 acceptance test.
+P6BindingSquareTrace:
+    return: int
+    run:
+        @char: source "A:\n    int: mark 1\nB:\n    int: mark 2\nTarget:\n    []@: first\n    return: int\n    run:\n        return: 0\nprobe:\n    return: int\n    run:\n        return: Target\\run([@A, @B])\n"
+        @KernelArena: arena Arena\chunk_size\create(4096U)
+        if: arena = 0
+            return: 1
+        int: result 2
+        if: Types\arena_to_int\start(arena) = 0
+            @P0Document: document Parser\arena_source_count\parse(arena source Memory\text\measure(source))
+            if: document != 0
+                if: document\code = 0 && Builder\arena_root\graph(arena document\root) = 0
+                    result := P6BindingSquareTrace\arena_root_to_int\check(arena document\root)
+                Parser\document\close(document)
+        Arena\arena\release(arena)
+        return: result
+    ---
+    arena_root_to_int:
+        @KernelArena: arena
+        @lmx: root
+        return: int
+        check:
+            @lmx: group BindingCheck\arena_root_to_lmx\probe(arena root)
+            if: group = 0
+                return: 3
+            @lmx: code BindingCheck\arena_group\method(arena group)
+            @lmx: roots Graph\arena_parent_count\create(arena 0 1U)
+            if: code = 0 || roots = 0
+                return: 3
+            @@: entries (cast: (@@) roots\storage)
+            entries[0] := (cast: (@) root)
+            @BindingWalk: walk Binding\arena_roots_target_to_ref_walk\make(arena roots 0)
+            @BindingWork: work (cast: (@BindingWork) Memory\count_size\allocate(1U sizeof(BindingWork)))
+            @BindingRefusal: refusal (cast: (@BindingRefusal) Memory\count_size\allocate(1U sizeof(BindingRefusal)))
+            int: result 4
+            if: walk != 0 && work != 0 && refusal != 0
+                int: bound Binding\walk_group_code_refusal_work_to_int\bind(walk group code refusal work)
+                Platform\text_code\line("square ordinary binding" bound)
+                Platform\text_code\line("square work count" (cast: (int) work\count))
+                if: refusal\rule != 0
+                    Platform\text\line(refusal\rule)
+                if: bound = 0
+                    result := 0
+                    size_t: at 0U
+                    while: at < work\count
+                        @lmx: item (cast: (@lmx) work\items[at])
+                        if: item != 0 && item\parent != 0
+                            @lmx: parent item\parent
+                            @@: cells (cast: (@@) parent\storage)
+                            size_t: index 0U
+                            while: index < length(parent)
+                                if: (cast: (@lmx) cells[index]) = item
+                                    @lmx: name Names\arena_slot\lookup(arena cells + index)
+                                    if: name != 0
+                                        Platform\text_count\line((cast: (@char) name\storage) length(name))
+                                    break
+                                index := index + 1U
+                        at := at + 1U
+            if: walk != 0
+                Binding\walk_to_int\release(walk)
+            if: work != 0
+                Memory\address\free(work\items)
+            if: refusal != 0
+                Memory\address\free(refusal\path)
+            Memory\address\free(work)
+            Memory\address\free(refusal)
+            return: result
+    ---

@@ -591,6 +591,24 @@ Expression:
         group:
             walk\refusal := refusal
             @BindingWalk: binding walk\binding
+            # A ROLE provider must bind deferred occurrences before grouping may expose them as values.
+            if: Binding\walk_refusal_to_int\ready(binding refusal) != 0
+                return: 1
+            return: collect()
+        # For a private provisional Binding walk only: deferred fields already logged as opaque
+        # operands may be grouped with the ordinary operators and actual matching. Its rows are
+        # temporary facts for selecting each receiving role, never a completed Expression walk.
+        # The caller discards this walk before binding the selected children and regroups after
+        # every deferred occurrence has been resolved. No user expression is evaluated here.
+        provisional_outer:
+            if: walk = 0 || refusal = 0 || walk\binding = 0 || walk\binding\provisional = 0 || walk\binding\deferred_count = 0U || walk\binding\deferred = 0
+                return: 1
+            if: walk\nodes != 0 || walk\values != 0 || walk\roots != 0 || walk\actuals != 0 || walk\lists != 0 || walk\operands != 0 || walk\steps != 0
+                return: 1
+            walk\refusal := refusal
+            return: collect()
+        collect:
+            @BindingWalk: binding walk\binding
             size_t: count binding\list_count
             size_t: widest 0U
             size_t: i 0U
@@ -1370,6 +1388,80 @@ Expression:
             if: result = 0
                 return: 0
             return: Binding\walk_result_size_t_to_ref\formal(binding result place - 1U)
+    ---
+    walk_deferred_to_ref_slot:
+        @ExpressionWalk: walk
+        size_t: deferred
+        return: @@
+        # Resolve an opaque occurrence against the ordinary matched actuals of a private outer
+        # grouping. A returned slot is the receiving formal, not proof of TYPE compatibility.
+        # Unknown, nested and ambiguous uses are left for a later ROLE provider.
+        formal:
+            if: walk = 0 || walk\binding = 0 || walk\binding\provisional = 0 || walk\binding\deferred = 0 || deferred >= walk\binding\deferred_count || walk\lists = 0 || walk\nodes = 0 || walk\roots = 0 || walk\actuals = 0
+                return: 0
+            @@: source walk\binding\deferred[deferred]\slot
+            if: source = 0
+                return: 0
+            @@: found 0
+            size_t: list 0U
+            while: list < walk\binding\list_count
+                if: walk\binding\lists[list]\class = Binding\classes\actuals
+                    size_t: owner walk\lists[list]\owner
+                    if: owner != 0U && owner <= walk\node_count && walk\nodes[owner - 1U]\opens = list + 1U
+                        size_t: at 0U
+                        while: at < walk\lists[list]\count
+                            size_t: actual_node Expression\walk_owner_at_to_size_t\actual(walk owner at)
+                            if: actual_node != 0U && actual_node <= walk\node_count
+                                actual_node := Expression\walk_node_to_size_t\unwrapped(walk actual_node)
+                                if: actual_node != 0U && actual_node <= walk\node_count && walk\nodes[actual_node - 1U]\slot = source
+                                    if: found != 0
+                                        return: 0
+                                    found := Expression\walk_owner_at_to_ref\formal(walk owner at)
+                                    if: found = 0
+                                        return: 0
+                            at := at + 1U
+                list := list + 1U
+            return: found
+    ---
+    walk_slot_to_ref_formal:
+        @ExpressionWalk: walk
+        @@: source
+        return: @@
+        # The receiving formal of one direct element of a free-square actual. This is a
+        # structural ROLE query only: the caller must separately admit its Array TYPE.
+        # An index, nested expression, unknown call, or duplicate occurrence is not admitted.
+        square_element:
+            if: walk = 0 || source = 0 || walk\binding = 0 || walk\binding\provisional = 0 || walk\lists = 0 || walk\nodes = 0 || walk\roots = 0 || walk\actuals = 0
+                return: 0
+            @KernelArena: arena walk\binding\arena
+            @@: found 0
+            size_t: list 0U
+            while: list < walk\binding\list_count
+                if: walk\binding\lists[list]\class = Binding\classes\actuals
+                    size_t: owner walk\lists[list]\owner
+                    if: owner != 0U && owner <= walk\node_count && walk\nodes[owner - 1U]\opens = list + 1U
+                        size_t: at 0U
+                        while: at < walk\lists[list]\count
+                            size_t: actual Expression\walk_owner_at_to_size_t\actual(walk owner at)
+                            if: actual != 0U && actual <= walk\node_count
+                                actual := Expression\walk_node_to_size_t\unwrapped(walk actual)
+                                if: actual != 0U && actual <= walk\node_count
+                                    @ExpressionNode: square walk\nodes + (actual - 1U)
+                                    if: square\form = Expression\forms\operand && Printer\arena_place\field(arena square\slot) = Printer\field\square && square\opens != 0U && square\opens <= walk\binding\list_count && walk\binding\lists[square\opens - 1U]\squared = 1
+                                        @ExpressionRoots: elements walk\lists + (square\opens - 1U)
+                                        size_t: k 0U
+                                        while: k < elements\count
+                                            size_t: item walk\roots[elements\first + k]
+                                            if: item != 0U && item <= walk\node_count && walk\nodes[item - 1U]\form = Expression\forms\operand && walk\nodes[item - 1U]\slot = source && Printer\arena_place\field(arena source) = Printer\field\atom
+                                                if: found != 0
+                                                    return: 0
+                                                found := Expression\walk_owner_at_to_ref\formal(walk owner at)
+                                                if: found = 0
+                                                    return: 0
+                                            k := k + 1U
+                            at := at + 1U
+                list := list + 1U
+            return: found
     ---
     walk_owner_at_to_lmx:
         @ExpressionWalk: walk

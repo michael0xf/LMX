@@ -241,7 +241,8 @@ LowerPlan:
     ---
     # the entry of the unit in L1: an exported method of the name given that makes the context (its cells, one for each frame of the unit) and the frame of
     # the group of the entry method, calls the method with them, gives the memory back and returns what the method returned; appended to the methods text
-    # after the unit is finished. 0, 1 where memory is short, 2 where the method has no path
+    # after the unit is finished. 0, 1 where memory is short, 2 where the method has no path, 3 where this entry does
+    # not match the unit's execution-state requirement. No partial entry text is written for 3.
     unit_arena_lmx_char_to_int:
         @LowerUnit: unit
         @KernelArena: arena
@@ -250,6 +251,28 @@ LowerPlan:
         int: process_entry 0
         return: int
         entry:
+            # This entry currently owns no exit-state provider. Do not emit an apparently runnable null channel.
+            if: unit\exit_needed != 0
+                return: 3
+            return: LowerPlan\unit_arena_lmx_char_flags_to_int\emit(unit arena method exported process_entry 0)
+        # The caller owns the nonnull state and its name. No pending exit is cleared or replaced by this entry.
+        internal_entry:
+            if: unit\exit_needed = 0
+                return: 3
+            return: LowerPlan\unit_arena_lmx_char_flags_to_int\emit(unit arena method exported 0 1)
+    ---
+    unit_arena_lmx_char_flags_to_int:
+        @LowerUnit: unit
+        @KernelArena: arena
+        @lmx: method
+        @char: exported
+        int: process_entry
+        int: has_exit
+        return: int
+        emit:
+            # Keep the shared emitter fail-closed too: only an exit-bearing internal entry can receive a state.
+            if: (has_exit = 0 && unit\exit_needed != 0) || (has_exit != 0 && (unit\exit_needed = 0 || process_entry != 0))
+                return: 3
             @LowerText: out unit\methods_text
             int: dynamic (unit\frame_count != 0U || unit\reference_count != 0U || unit\callback_release != 0)
             if: dynamic != 0 && LowerOut\text_word_word_to_int\once(unit\declarations "include: " "\"<stdlib.h>\"") != 0
@@ -258,7 +281,11 @@ LowerPlan:
             size_t: number 0U
             if: found != 0
                 number := unit\owners[found - 1]\number
-            if: LowerOut\text_word_to_int\add(out "external:\n    return: int\n    ") != 0 || LowerOut\text_word_to_int\add(out exported) != 0 || LowerOut\text_word_to_int\add(out ":\n") != 0
+            if: LowerOut\text_word_to_int\add(out "external:\n") != 0
+                return: 1
+            if: has_exit != 0 && LowerOut\text_word_to_int\add(out "    @LmExit: lm_exit_state\n") != 0
+                return: 1
+            if: LowerOut\text_word_to_int\add(out "    return: int\n    ") != 0 || LowerOut\text_word_to_int\add(out exported) != 0 || LowerOut\text_word_to_int\add(out ":\n") != 0
                 return: 1
             if: dynamic = 0
                 if: LowerOut\text_word_to_int\add(out "        Ctx: lm_context\n        @Ctx: lm_e @lm_context\n        lm_e\\cells := 0,\n") != 0
@@ -266,6 +293,8 @@ LowerPlan:
             else:
                 if: LowerOut\text_word_to_int\add(out "        @@: lm_cells c.calloc(") != 0 || LowerOut\text_number_to_int\write(out unit\frame_count + 1U) != 0 || LowerOut\text_word_to_int\add(out " sizeof(@))\n        @Ctx: lm_e c.calloc(1 sizeof(Ctx))\n        lm_e\\cells := lm_cells,\n") != 0
                     return: 1
+            if: has_exit != 0 && LowerOut\text_word_to_int\add(out "        lm_e\\exit_state := lm_exit_state,\n") != 0
+                return: 1
             if: unit\reference_count != 0U
                 if: LowerOut\text_word_to_int\add(out "        lm_e\\methods := c.calloc(") != 0 || LowerOut\text_number_to_int\write(out unit\reference_count) != 0 || LowerOut\text_word_to_int\add(out " sizeof(@)),\n") != 0
                     return: 1
@@ -306,6 +335,9 @@ LowerPlan:
             int: referenced LowerPlan\unit_arena_to_int\references(unit arena)
             if: referenced != 0
                 return: referenced
+            int: exit_methods LowerExit\unit_to_int\methods(unit)
+            if: exit_methods != 0
+                return: exit_methods
             return: LowerCallback\unit_to_int\context(unit)
         # the groups the references of the unit write at no node of the source, a bridge and a row for each, and the installer that calls the rows: LmInstall\run(e, arena), which
         # sys\bindNatives(arena) is lowered to; 0 written, 1 where memory is short
@@ -336,9 +368,14 @@ LowerPlan:
             int: registered LowerPlan\unit_arena_text_to_int\registries(unit arena out)
             if: registered != 0
                 return: registered
+            if: unit\exit_needed != 0 && LowerOut\text_word_to_int\add(out "struct: LmExit\n    @char: name 0\n") != 0
+                return: 1
             if: LowerOut\text_word_to_int\add(out "struct: Ctx\n    @@: cells 0\n") != 0
                 return: 1
             if: unit\reference_count != 0U && LowerOut\text_word_to_int\add(out "    @@: methods 0\n") != 0
+                return: 1
+            # The pointer is borrowed from the execution. A provider must bind it before any exit-capable entry runs.
+            if: unit\exit_needed != 0 && LowerOut\text_word_to_int\add(out "    @LmExit: exit_state 0\n") != 0
                 return: 1
             size_t: at 0U
             while: at < unit\owner_count

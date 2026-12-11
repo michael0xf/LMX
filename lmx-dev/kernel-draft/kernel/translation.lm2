@@ -93,7 +93,20 @@ Translation:
                 @BindingWalk: binding Binding\arena_roots_target_to_ref_walk\make(arena unit\roots unit\target)
                 if: binding = 0
                     return: 2
+                size_t: before_binding work\count
                 int: outcome Binding\walk_group_code_refusal_work_to_int\bind(binding method\parent method refusal work)
+                # The ordinary path remains unchanged unless it stops at the ambiguous address
+                # receiver. Its append-only work is rolled back before the private ROLE attempt.
+                if: outcome = 1 && refusal\rule != 0 && Memory\text\measure(refusal\rule) = 2U && Memory\left_right_count\compare(refusal\rule "S9" 2U) = 0
+                    @@: original refusal\slot
+                    work\count := before_binding
+                    Binding\walk_to_int\release(binding)
+                    outcome := Translation\arena_unit_method_refusal_slot_to_int\provisional(arena unit method refusal original)
+                    if: outcome < 0
+                        return: 2
+                    if: outcome != 0
+                        return: outcome
+                    continue
                 if: outcome = 0
                     @ExpressionWalk: grouping Expression\binding_to_ref_walk\make(binding)
                     if: grouping = 0
@@ -113,4 +126,112 @@ Translation:
                 if: outcome != 0
                     return: outcome
             return: 0
+    ---
+    arena_unit_method_refusal_slot_to_int:
+        @KernelArena: arena
+        @LowerUnit: unit
+        @lmx: method
+        @BindingRefusal: refusal
+        @@: original
+        return: int
+        # A single transaction for the ambiguous occurrence: private Binding/work and ordinary
+        # outer Expression grouping; no child, work item, or partial grouping is published.
+        # The current subset admits direct Array actuals only and leaves all other roles refused.
+        provisional:
+            @BindingWalk: binding Binding\arena_roots_target_to_ref_walk\make(arena unit\roots unit\target)
+            @BindingWork: staged (cast: (@BindingWork) Memory\count_size\allocate(1U sizeof(BindingWork)))
+            if: binding = 0 || staged = 0
+                if: binding != 0
+                    Binding\walk_to_int\release(binding)
+                Memory\address\free(staged)
+                return: -1
+            refusal\rule := 0,
+            refusal\slot := 0
+            int: outcome Binding\walk_group_code_refusal_work_to_int\provisional(binding method\parent method refusal staged)
+            if: outcome = 0
+                outcome := Translation\binding_arena_refusal_slot_to_int\prepare(binding arena refusal original)
+            if: outcome = 0
+                @ExpressionWalk: grouping Expression\binding_to_ref_walk\make(binding)
+                if: grouping = 0
+                    outcome := -1
+                else:
+                    outcome := Expression\walk_words_to_int\priorities(grouping refusal)
+                    if: outcome = 0
+                        outcome := Expression\walk_refusal_to_int\group(grouping refusal)
+                    if: outcome = 0
+                        outcome := Typing\walk_to_int\analyse(grouping)
+                    if: outcome = 0
+                        # P5 has no original-graph address materializer for this Array yet.
+                        # Do not publish guessed L1 after the staged ROLE check.
+                        refusal\rule := "array_address_lowering",
+                        refusal\slot := original
+                        outcome := 1
+                    Expression\walk_to_int\release(grouping)
+            Binding\walk_to_int\release(binding)
+            Memory\address\free(staged\items)
+            Memory\address\free(staged)
+            if: outcome != 0 && refusal\rule = 0
+                refusal\rule := "S9",
+                refusal\slot := original
+            return: outcome
+    ---
+    binding_arena_refusal_slot_to_int:
+        @BindingWalk: binding
+        @KernelArena: arena
+        @BindingRefusal: refusal
+        @@: original
+        return: int
+        # Formal slots come from the unmodified source graph. Save all of them before a child
+        # visit grows the Binding lists, then discard the provisional grouping before attaching.
+        prepare:
+            if: binding\deferred_count = 0U || binding\deferred = 0
+                return: 1
+            size_t: n binding\deferred_count
+            size_t: total n + binding\address_count
+            size_t: maximum (cast: (size_t) -1)
+            if: total < n || total > maximum / sizeof(@)
+                return: -1
+            @@: formals (cast: (@@) Memory\count_size\allocate(total sizeof(@)))
+            if: formals = 0
+                return: -1
+            @ExpressionWalk: outer Expression\binding_to_ref_walk\make(binding)
+            int: status -1
+            if: outer != 0
+                status := Expression\walk_words_to_int\priorities(outer refusal)
+                if: status = 0
+                    status := Expression\walk_refusal_to_int\provisional_outer(outer refusal)
+                int: selected 0
+                size_t: at 0U
+                while: status = 0 && at < n
+                    if: binding\deferred[at]\slot = original
+                        selected := 1
+                    @@: formal Expression\walk_deferred_to_ref_slot\formal(outer at)
+                    if: formal = 0 || LowerSynth\arena_slot_to_int\array(arena formal) = 0
+                        status := 1
+                    else:
+                        formals[at] := formal
+                    at := at + 1U
+                if: selected = 0
+                    status := 1
+                at := 0U
+                while: status = 0 && at < binding\address_count
+                    @@: formal Expression\walk_slot_to_ref_formal\square_element(outer binding\addresses[at]\source)
+                    if: formal = 0 || LowerSynth\arena_slot_to_int\array(arena formal) = 0
+                        status := 1
+                    else:
+                        formals[n + at] := formal
+                    at := at + 1U
+                Expression\walk_to_int\release(outer)
+            size_t: at 0U
+            while: status = 0 && at < binding\address_count
+                status := Binding\walk_index_formal_to_int\confirm_square(binding at formals[n + at])
+                at := at + 1U
+            at := 0U
+            while: status = 0 && at < n
+                status := Binding\walk_index_formal_to_int\attach_array(binding at formals[at])
+                at := at + 1U
+            if: status = 0
+                status := Binding\walk_refusal_to_int\ready(binding refusal)
+            Memory\address\free(formals)
+            return: status
     ---

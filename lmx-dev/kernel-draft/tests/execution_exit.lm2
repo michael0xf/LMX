@@ -1,0 +1,297 @@
+include: "<stddef.h>"
+
+# Standalone process entry: Counts TLS starts at zero. Do not run from an existing Thread with another counter record.
+ExecutionExitCheck:
+    return: int
+    run:
+        if: Thread\ref_lmx\current() != 0
+            return: 1
+        @KernelArena: arena Message\chunk_size\open(32768U)
+        if: arena = 0
+            return: 2
+        int: result ExecutionExitCheck\arena_to_int\prepare(arena)
+        Counts\set\run(0)
+        if: Ownership\arena\release(arena) != 0
+            return: 3
+        return: result
+    ---
+    arena_to_int:
+        @KernelArena: arena
+        return: int
+        prepare:
+            @lmx: shape ArrayCheck\arena_first_known_first_second_known_second\pair(arena 1 5U 1 1U)
+            @lmx: counter_type Types\arena_element_axes\intern(arena Types\arena_to_ref_lmx\size(arena) shape)
+            @lmx: counters Arrays\arena_description_parent_count_source\create(arena counter_type 0 5U 0)
+            @lmx: oom Graph\arena_parent_count\create(arena 0 0U)
+            @lmx: failure Graph\arena_parent_count\create(arena 0 0U)
+            @lmx: parent Graph\arena_parent_count\create(arena 0 0U)
+            @lmx: payload Graph\arena_parent_count\create(arena parent 0U)
+            if: shape = 0 || counter_type = 0 || counters = 0 || counters\storage = 0 || length(counters) != 5U || oom = 0 || failure = 0 || parent = 0 || payload = 0
+                return: 10
+            Memory\destination_value_count\fill(counters\storage 0 5U * sizeof(size_t))
+            @lmx: counter_root ExecutionRoots\arena_value\retain(arena (cast: (@byte) counters))
+            @lmx: outer_root ExecutionRoots\arena_value\retain(arena (cast: (@byte) oom))
+            @lmx: inner_root ExecutionRoots\arena_value\retain(arena (cast: (@byte) oom))
+            @lmx: name_root ExecutionRoots\arena_value\retain(arena (cast: (@byte) failure))
+            @lmx: payload_root ExecutionRoots\arena_value\retain(arena (cast: (@byte) payload))
+            int: result 0
+            if: counter_root = 0 || outer_root = 0 || inner_root = 0 || name_root = 0 || payload_root = 0
+                result := 11
+            else:
+                result := ExecutionExitCheck\arena_counters_values_tokens_to_int\exercise(arena counters oom failure parent payload @outer_root @inner_root @name_root @payload_root)
+            Counts\set\run(0)
+            int: cleanup 0
+            if: outer_root != 0
+                cleanup := cleanup + ExecutionRoots\arena_token\release(arena outer_root)
+            if: inner_root != 0
+                cleanup := cleanup + ExecutionRoots\arena_token\release(arena inner_root)
+            if: name_root != 0
+                cleanup := cleanup + ExecutionRoots\arena_token\release(arena name_root)
+            if: payload_root != 0
+                cleanup := cleanup + ExecutionRoots\arena_token\release(arena payload_root)
+            if: result = 0 && cleanup = 0
+                result := ExecutionExitCheck\arena_counters_to_int\finally_cases(arena counters)
+            if: counter_root != 0
+                cleanup := cleanup + ExecutionRoots\arena_token\release(arena counter_root)
+            if: cleanup != 0
+                return: 12
+            return: result
+    ---
+    arena_counters_values_tokens_to_int:
+        @KernelArena: arena
+        @lmx: counters
+        @lmx: oom
+        @lmx: failure
+        @lmx: parent
+        @lmx: payload
+        @@lmx: outer_token
+        @@lmx: inner_token
+        @@lmx: name_token
+        @@lmx: payload_token
+        return: int
+        exercise:
+            @KernelArena: owner arena
+            @lmx: record counters
+            @lmx: prepared oom
+            @lmx: named failure
+            @lmx: expected_parent parent
+            @lmx: value payload
+            @@lmx: outer_root outer_token
+            @@lmx: inner_root inner_token
+            @@lmx: name_root name_token
+            @@lmx: value_root payload_token
+            c.KernelExitState: outer sys\c\zero(c.KernelExitState)
+            c.KernelExitState: inner sys\c\zero(c.KernelExitState)
+            @KernelExitState: active 0
+            int: result 0
+            Counts\set\run(record)
+            size_t: before Memory\statistics\allocations()
+            if: ExecutionExit\state_arena_name_token_active_to_int\open(@outer, owner, prepared, \name_root, @active) != ExecutionExit\status\wrong_token || active != 0 || outer\active != 0
+                result := 20
+            if: result = 0
+                if: ExecutionExit\state_arena_name_token_active_to_int\open(@outer, owner, prepared, \outer_root, @active) != ExecutionExit\status\ok
+                    result := 21
+                else:
+                    \outer_root := 0
+            if: result = 0
+                if: ExecutionExit\active_state_to_int\oom(@active @outer) != ExecutionExit\status\ok || outer\name != prepared || outer\payload != 0 || outer\payload_token != 0
+                    result := 22
+            if: result = 0
+                if: ExecutionExit\active_state_to_int\oom(@active @outer) != ExecutionExit\status\pending
+                    result := 23
+            if: result = 0
+                if: ExecutionExit\state_arena_name_token_active_to_int\open(@inner, owner, prepared, \inner_root, @active) != ExecutionExit\status\ok
+                    result := 24
+                else:
+                    \inner_root := 0
+            if: result = 0
+                if: active != @inner || inner\previous != @outer || outer\name != prepared || ExecutionExit\active_state_to_int\close(@active @outer) != ExecutionExit\status\invalid
+                    result := 25
+            if: result = 0
+                if: ExecutionExit\active_state_name_name_token_payload_payload_token_to_int\raise(@active, @inner, named, \name_root, value, outer\oom_token) != ExecutionExit\status\wrong_token || inner\name != 0
+                    result := 26
+            if: result = 0
+                if: ExecutionExit\active_state_name_name_token_payload_payload_token_to_int\raise(@active, @inner, named, \name_root, value, \value_root) != ExecutionExit\status\ok
+                    result := 27
+                else:
+                    \name_root := 0,
+                    \value_root := 0
+            if: result = 0
+                if: inner\name != named || inner\payload != value || ExecutionExit\active_state_to_int\close(@active @inner) != ExecutionExit\status\pending
+                    result := 28
+            size_t: after Memory\statistics\allocations()
+            Counts\set\run(0)
+            if: result = 0 && after != before
+                result := 29
+            # The name and payload are reachable only through their transferred ExecutionRoots tokens here.
+            if: result = 0 && Collection\arena_thread\collect(owner 0) != 0
+                result := 30
+            if: result = 0 && (Arena\arena_address\held_value(owner (cast: (@byte) value)) = 0 || value\parent != expected_parent || inner\payload != value || inner\name != named)
+                result := 31
+            int: cleanup 0
+            if: active = @inner
+                if: inner\name != 0
+                    cleanup := cleanup + ExecutionExit\active_state_to_int\clear(@active @inner)
+                cleanup := cleanup + ExecutionExit\active_state_to_int\close(@active @inner)
+            if: active = @outer
+                if: result = 0 && outer\name != prepared
+                    result := 32
+                if: outer\name != 0
+                    cleanup := cleanup + ExecutionExit\active_state_to_int\clear(@active @outer)
+                cleanup := cleanup + ExecutionExit\active_state_to_int\close(@active @outer)
+            if: cleanup != 0 || active != 0
+                return: 33
+            return: result
+    ---
+    arena_counters_to_int:
+        @KernelArena: arena
+        @lmx: counters
+        return: int
+        finally_cases:
+            @KernelArena: owner arena
+            @lmx: record counters
+            @lmx: oom Graph\arena_parent_count\create(owner 0 0U)
+            @lmx: old_name Graph\arena_parent_count\create(owner 0 0U)
+            @lmx: old_payload Graph\arena_parent_count\create(owner 0 0U)
+            @lmx: new_name Graph\arena_parent_count\create(owner 0 0U)
+            @lmx: parent Graph\arena_parent_count\create(owner 0 0U)
+            @lmx: new_payload Graph\arena_parent_count\create(owner parent 0U)
+            if: oom = 0 || old_name = 0 || old_payload = 0 || new_name = 0 || parent = 0 || new_payload = 0
+                return: 40
+            @lmx: oom_root ExecutionRoots\arena_value\retain(owner (cast: (@byte) oom))
+            @lmx: old_name_root ExecutionRoots\arena_value\retain(owner (cast: (@byte) old_name))
+            @lmx: old_value_root ExecutionRoots\arena_value\retain(owner (cast: (@byte) old_payload))
+            @lmx: new_name_root ExecutionRoots\arena_value\retain(owner (cast: (@byte) new_name))
+            @lmx: new_value_root ExecutionRoots\arena_value\retain(owner (cast: (@byte) new_payload))
+            int: result 0
+            if: oom_root = 0 || old_name_root = 0 || old_value_root = 0 || new_name_root = 0 || new_value_root = 0
+                result := 41
+            else:
+                result := ExecutionExitCheck\arena_counters_values_roots_to_int\finally_steps(owner record oom old_name old_payload new_name parent new_payload @oom_root @old_name_root @old_value_root @new_name_root @new_value_root)
+            Counts\set\run(0)
+            int: cleanup 0
+            if: oom_root != 0
+                cleanup := cleanup + ExecutionRoots\arena_token\release(owner oom_root)
+            if: old_name_root != 0
+                cleanup := cleanup + ExecutionRoots\arena_token\release(owner old_name_root)
+            if: old_value_root != 0
+                cleanup := cleanup + ExecutionRoots\arena_token\release(owner old_value_root)
+            if: new_name_root != 0
+                cleanup := cleanup + ExecutionRoots\arena_token\release(owner new_name_root)
+            if: new_value_root != 0
+                cleanup := cleanup + ExecutionRoots\arena_token\release(owner new_value_root)
+            if: cleanup != 0
+                return: 42
+            return: result
+    ---
+    arena_counters_values_roots_to_int:
+        @KernelArena: arena
+        @lmx: counters
+        @lmx: oom
+        @lmx: old_name
+        @lmx: old_payload
+        @lmx: new_name
+        @lmx: parent
+        @lmx: new_payload
+        @@lmx: oom_token
+        @@lmx: old_name_token
+        @@lmx: old_payload_token
+        @@lmx: new_name_token
+        @@lmx: new_payload_token
+        return: int
+        finally_steps:
+            @KernelArena: owner arena
+            @lmx: record counters
+            @lmx: prepared oom
+            @lmx: first_name old_name
+            @lmx: first_value old_payload
+            @lmx: second_name new_name
+            @lmx: expected_parent parent
+            @lmx: second_value new_payload
+            @@lmx: oom_root oom_token
+            @@lmx: first_name_root old_name_token
+            @@lmx: first_value_root old_payload_token
+            @@lmx: second_name_root new_name_token
+            @@lmx: second_value_root new_payload_token
+            @lmx: old_name_identity \first_name_root
+            @lmx: old_value_identity \first_value_root
+            @lmx: new_name_identity \second_name_root
+            @lmx: new_value_identity \second_value_root
+            c.KernelExitState: state sys\c\zero(c.KernelExitState)
+            c.KernelExitState: child sys\c\zero(c.KernelExitState)
+            c.KernelSavedExit: first sys\c\zero(c.KernelSavedExit)
+            c.KernelSavedExit: second sys\c\zero(c.KernelSavedExit)
+            @KernelExitState: active 0
+            int: result 0
+            Counts\set\run(record)
+            size_t: before Memory\statistics\allocations()
+            if: ExecutionExit\state_arena_name_token_active_to_int\open(@state, owner, prepared, \oom_root, @active) != ExecutionExit\status\ok
+                result := 43
+            else:
+                \oom_root := 0
+            # The prepared OOM token is borrowed by both suspended and new OOM exits, not released at resume.
+            if: result = 0 && (ExecutionExit\active_state_to_int\oom(@active @state) != ExecutionExit\status\ok || ExecutionExit\active_state_saved_to_int\suspend(@active @state @first) != ExecutionExit\status\ok || ExecutionExit\active_state_to_int\oom(@active @state) != ExecutionExit\status\ok || ExecutionExit\active_state_saved_to_int\resume(@active @state @first) != ExecutionExit\status\ok)
+                result := 44
+            if: result = 0 && (state\name != prepared || ExecutionExit\arena_token_value_to_int\matches(owner state\oom_token prepared) = 0 || ExecutionExit\active_state_to_int\clear(@active @state) != ExecutionExit\status\ok)
+                result := 45
+            if: result = 0
+                if: ExecutionExit\active_state_name_name_token_payload_payload_token_to_int\raise(@active, @state, first_name, \first_name_root, first_value, \first_value_root) != ExecutionExit\status\ok
+                    result := 46
+                else:
+                    \first_name_root := 0,
+                    \first_value_root := 0
+            # First preserve an old named exit through two clean nested cleanups in strict LIFO order.
+            if: result = 0 && ExecutionExit\active_state_saved_to_int\suspend(@active @state @first) != ExecutionExit\status\ok
+                result := 47
+            if: result = 0 && (ExecutionExit\active_state_saved_to_int\suspend(@active @state @first) != ExecutionExit\status\invalid || ExecutionExit\active_state_to_int\close(@active @state) != ExecutionExit\status\pending)
+                result := 48
+            if: result = 0 && ExecutionExit\active_state_name_name_token_payload_payload_token_to_int\raise(@active @state first_name old_name_identity first_value old_value_identity) != ExecutionExit\status\wrong_token
+                result := 49
+            if: result = 0 && ExecutionExit\state_arena_name_token_active_to_int\open(@child owner first_name old_name_identity @active) != ExecutionExit\status\wrong_token
+                result := 50
+            if: result = 0 && ExecutionExit\active_state_saved_to_int\suspend(@active @state @second) != ExecutionExit\status\ok
+                result := 51
+            if: result = 0 && ExecutionExit\active_state_saved_to_int\resume(@active @state @first) != ExecutionExit\status\invalid
+                result := 52
+            if: result = 0 && (ExecutionExit\active_state_saved_to_int\resume(@active @state @second) != ExecutionExit\status\ok || state\name != 0 || ExecutionExit\active_state_saved_to_int\resume(@active @state @first) != ExecutionExit\status\ok)
+                result := 53
+            if: result = 0 && (state\name != first_name || state\payload != first_value || state\name_token != old_name_identity || state\payload_token != old_value_identity)
+                result := 54
+            # A new exit in the inner cleanup survives; old tokens are released only when the outer layer resumes.
+            if: result = 0 && (ExecutionExit\active_state_saved_to_int\suspend(@active @state @first) != ExecutionExit\status\ok || ExecutionExit\active_state_saved_to_int\suspend(@active @state @second) != ExecutionExit\status\ok)
+                result := 55
+            if: result = 0
+                if: ExecutionExit\active_state_name_name_token_payload_payload_token_to_int\raise(@active, @state, second_name, \second_name_root, second_value, \second_value_root) != ExecutionExit\status\ok
+                    result := 56
+                else:
+                    \second_name_root := 0,
+                    \second_value_root := 0
+            if: result = 0 && (ExecutionExit\active_state_saved_to_int\resume(@active @state @second) != ExecutionExit\status\ok || ExecutionExit\active_state_saved_to_int\resume(@active @state @first) != ExecutionExit\status\ok)
+                result := 57
+            if: result = 0 && (state\name != second_name || state\payload != second_value || state\name_token != new_name_identity || state\payload_token != new_value_identity || first\active != 0 || second\active != 0)
+                result := 58
+            if: result = 0 && (ExecutionExit\arena_token_value_to_int\matches(owner old_name_identity first_name) != 0 || ExecutionExit\arena_token_value_to_int\matches(owner old_value_identity first_value) != 0 || ExecutionExit\arena_token_value_to_int\matches(owner new_name_identity second_name) = 0 || ExecutionExit\arena_token_value_to_int\matches(owner new_value_identity second_value) = 0)
+                result := 59
+            size_t: after Memory\statistics\allocations()
+            Counts\set\run(0)
+            if: result = 0 && before != after
+                result := 60
+            if: result = 0 && Collection\arena_thread\collect(owner 0) != 0
+                result := 61
+            if: result = 0 && (Arena\arena_address\held_value(owner (cast: (@byte) second_value)) = 0 || second_value\parent != expected_parent || state\payload != second_value || state\name != second_name)
+                result := 62
+            # Clean up in LIFO order even if an earlier assertion failed.
+            int: cleanup 0
+            if: active = @child && child\name = 0
+                cleanup := cleanup + ExecutionExit\active_state_to_int\close(@active @child)
+            if: active = @state
+                if: state\suspended = @second
+                    cleanup := cleanup + ExecutionExit\active_state_saved_to_int\resume(@active @state @second)
+                if: state\suspended = @first
+                    cleanup := cleanup + ExecutionExit\active_state_saved_to_int\resume(@active @state @first)
+                if: state\name != 0
+                    cleanup := cleanup + ExecutionExit\active_state_to_int\clear(@active @state)
+                cleanup := cleanup + ExecutionExit\active_state_to_int\close(@active @state)
+            if: cleanup != 0 || active != 0
+                return: 63
+            return: result

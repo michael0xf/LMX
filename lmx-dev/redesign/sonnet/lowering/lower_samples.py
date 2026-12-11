@@ -418,6 +418,16 @@ CASES = {
         + give_back(1, 1, 8)
         + "        @lmx: values lm_r1\n        @int: lm_d1 cast: (@int) values\\storage\n        lm_d1[0] := 3,\n        lm_d1[1] := 4,\n"
         "        return: \\((cast: (@int) values\\storage) + (1))\n"),
+    # A typed pointer to an Array indexes its target's storage, not the pointer cell.
+    "array_pointer_index": whole(
+        "probe:\n    @[]int: values\n    return: int\n    run:\n        values[0] := 7\n        return: values[0]\n",
+        "struct: Frame_1\n    @@lmx: values 0\n",
+        "init_Frame_1:\n    @Frame_1: f\n    init:\n        c.memset(f 0 sizeof(Frame_1))\n"
+        "probe:\n    @Ctx: e\n    @Frame_1: f\n    return: int\n    run:\n"
+        "        \\((cast: (@int) (\\ (f\\values))\\storage) + (0)) := 7,\n"
+        "        return: \\((cast: (@int) (\\ (f\\values))\\storage) + (0))\n"),
+    # Scalar pointers retain ordinary pointer indexing.
+    "scalar_pointer_index": case([("@int", "values", "")], "int", ["return: values[0]"], ["return: f\\values[0]"]),
     # a program without the library of lowered code has no Array: the form is refused
     "refuse_array_library": (
         "probe:\n    return: int\n    run:\n        []@char: names [\"a\"]\n        return: 0\n",

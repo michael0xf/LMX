@@ -1,5 +1,6 @@
 {
   "documents": {
+    "AGENT_RULES.md": "implementation",
     "docs/spec/LMX_semantics.en.md": "normative",
     "docs/spec/REVISION_2026-12-01_LMX.md": "explanation",
     "docs/spec/REVISION_2026-12-02_ARRAYS.md": "explanation",
@@ -37,6 +38,7 @@
     "docs/spec/L2_L3_CODING_INSTRUCTION.md": "implementation"
   },
   "rules": [
+    {"id":"agents.work_storage", "source":"AGENT_RULES.md#agent-work-storage", "aliases":["где хранить работу агента","черновики агента","agent work storage"], "related":["plan.stages"]},
     {"id":"types.admission", "source":"docs/spec/LMX_semantics.en.md#admission", "aliases":["type refinement","допуск типов","более конкретизированные типы"], "related":["array.admission","docs/spec/LMX_semantics.en.md#admission"]},
     {"id":"array.admission", "budget":3500, "source":"docs/spec/ARRAY_STORAGE.en.md#array-admission", "aliases":["flat array formal","допуск массивов","матрица в []int"], "related":["types.admission"]},
     {"id":"program.root_startup", "source":"docs/spec/LMX_semantics.en.md#source-entry-profiles", "aliases":["R0","Main","root startup","запуск корня"], "related":["program.root_data"]},

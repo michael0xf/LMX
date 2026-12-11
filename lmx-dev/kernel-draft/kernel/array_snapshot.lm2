@@ -41,6 +41,17 @@ ArraySnapshot:
             if: Arrays\arena_description_count\admits(owner description length(original)) = 0 || (length(original) != 0U && original\storage = 0)
                 ExecutionRoots\arena_token\release(owner held)
                 return: 1
+            @lmx: element Arrays\arena_description\dense(owner description)
+            if: element = 0
+                ExecutionRoots\arena_token\release(owner held)
+                return: 1
+            size_t: width Types\item\bytes(element)
+            if: width = 0U || length(original) > (cast: (size_t) -1) / width
+                ExecutionRoots\arena_token\release(owner held)
+                return: 1
+            if: length(original) != 0U && Arena\arena_address_count\held(owner (cast: (@byte) original\storage) length(original) * width) = 0
+                ExecutionRoots\arena_token\release(owner held)
+                return: 1
             @lmx: made Arrays\arena_description_parent_count_source\create(owner description 0 length(original) original\storage)
             if: made = 0
                 ExecutionRoots\arena_token\release(owner held)

@@ -150,6 +150,11 @@ class Program:
     layout_checks: dict[tuple, int] = field(default_factory=dict, repr=False)
     resolutions: list[tuple[Token, str, Any]] = field(default_factory=list, repr=False)
     resolution_keys: set[tuple[str, int, int, str, int]] = field(default_factory=set, repr=False)
+    # the batch mode (batch.py): the analysis runs once without an entry and `record` keeps what the call-tree rule follows,
+    # so that the methods an entry reaches are a closure over it, not a second analysis; `all_methods` is every block
+    # with the method role, in program order
+    record: Any = field(default=None, repr=False)
+    all_methods: list[Scope] = field(default_factory=list, repr=False)
 
     def expression(self, tokens: list[Token]) -> Expr:
         """The node of a written expression, parsed once."""
@@ -798,9 +803,20 @@ def _formed_references(expr: Expr, scope: Scope, program: Program) -> None:
         _formed_references(argument, scope, program)
 
 
+class BatchUnsupported(Exception):
+    """The program needs a role that depends on the entry: the batch mode does not analyse it once, a single-entry run does."""
+
+
 def mark_method(caller: Scope, target: Scope, token) -> None:
     """Give a named block the method role. A CODE block the entry does not reach may name only methods (rule 9)."""
     program = caller.program
+    if program is not None and program.record is not None:
+        # recorded, not marked: every block that holds CODE is a method already, and a mark that would give the role to another
+        # block is one that only the entries reaching the caller would make
+        program.record.edge(caller, target)
+        if not target.is_method:
+            raise BatchUnsupported("a block without CODE is given the method role by its caller: " + "\\".join(target.path))
+        return
     if program is not None and caller in program.code_only and not target.is_method:
         raise BootstrapError("an unreached CODE block names a block that is not a method: " + "\\".join(target.path),
                              token)
@@ -1010,8 +1026,9 @@ def expand_const(statements: list[Statement]) -> list[Statement]:
 
 
 def analyze(sources: list[tuple[str, str]], *, abi: NumericABI, entry: str | None = None,
-            target_os: str | None = None) -> Program:
+            target_os: str | None = None, record: Any = None) -> Program:
     program = Program(abi)
+    program.record = record
     roots_by_name: dict[str, Scope] = {}
     for path, text in sources:
         path = str(path)
@@ -1179,6 +1196,7 @@ def analyze(sources: list[tuple[str, str]], *, abi: NumericABI, entry: str | Non
                 raise BootstrapError("a method body cannot declare nested methods or signatures in the bootstrap subset", _token(scope))
             # A return inside CODE is executable, never this body's result contract.
             scope.result = None
+            program.all_methods.append(scope)
             if scope not in program.code_only:
                 program.methods.append(scope)
     for signature in program.signatures.values():

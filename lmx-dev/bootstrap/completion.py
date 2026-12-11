@@ -81,7 +81,7 @@ class CompletionTyping:
 
 def prepare_roles(program, entry: str | None) -> None:
     from ctables import FOREIGN_TYPES
-    from model import (CONTROL, Field, Scope, Type, _expr_path, _mark_calls,
+    from model import (BatchUnsupported, CONTROL, Field, Scope, Type, _expr_path, _mark_calls,
                        SizeError, _reject_receiver, _top_index, declaration, match_actuals, mark_method, member_owner,
                        parse_type, resolve)
 
@@ -409,6 +409,40 @@ def prepare_roles(program, entry: str | None) -> None:
         for scope in list(program.scopes):
             if scope in program.code_only and scope in program.scopes:
                 code(scope.statements, scope)
+
+    def record_reach():
+        """The batch mode: what the call-tree rule above follows, for each block, recorded once. A method names the targets it marks
+        (the edges mark_method recorded) and the DATA it consumes; a DATA block that is consumed marks the targets of its
+        initializers. The methods an entry reaches are the closure of these (batch.reached), the same set the loop above
+        marks for that entry."""
+        record = program.record
+        for scope in list(program.scopes):
+            if scope in program.c_registry_scopes:
+                continue
+            if scope.is_method:
+                consumed.clear()
+                consume_named(scope)
+                consume_owners(scope)
+                record.consumes[scope] = list(consumed)
+                continue
+            try:
+                for stmt in scope.statements:
+                    if id(stmt) in program.by_node or _top_index(stmt.tokens, "::") is not None:
+                        continue
+                    colon = head_colon(stmt.tokens)
+                    if (colon == 1 and stmt.tokens[0].text in CONTROL) or end_frame(stmt):
+                        continue
+                    try:
+                        item = declaration(stmt, scope, program)
+                    except BootstrapError:
+                        continue
+                    note_initializer(item, scope)
+            except (BootstrapError, BatchUnsupported) as error:
+                record.data_errors[scope] = error
+        consumed.clear()
+
+    if program.record is not None:
+        record_reach()
 
     def named_ends(statements):
         previous = None

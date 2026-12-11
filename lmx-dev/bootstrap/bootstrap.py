@@ -104,8 +104,13 @@ def peak_rss() -> tuple[int | None, str | None]:
 def main(argv=None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("inputs", nargs="+", type=Path, help="LM2 sources or source directories")
-    parser.add_argument("--entry", required=True, help=r"selected body, e.g. Check\run")
-    parser.add_argument("-o", "--output", required=True, type=Path, help="generated standalone C99 file")
+    parser.add_argument("--entry", help=r"selected body, e.g. Check\run")
+    parser.add_argument("-o", "--output", type=Path, help="generated standalone C99 file")
+    parser.add_argument("--batch", type=Path, metavar="FILE",
+                        help="instead of --entry/-o/--manifest: a JSON list of {case, entry, output, manifest}; the sources are "
+                             "analysed once and each entry is translated in turn (batch.py), one JSON line per event on stdout")
+    parser.add_argument("--verify-single", type=int, default=0, metavar="N",
+                        help="with --batch: translate the first N items again the single-entry way and require equal C and manifest")
     parser.add_argument("--observe", action="append", default=[], metavar="PATH",
                         help="print a ready scalar graph field after entry, for bootstrap checks")
     parser.add_argument("--manifest", type=Path, help="write deterministic source/closure information as JSON")
@@ -116,6 +121,13 @@ def main(argv=None) -> int:
     parser.add_argument("--target-os", choices=("linux", "win"),
                         help="target platform for os: branches, always explicit; the translator host never decides it")
     args = parser.parse_args(argv)
+    if args.batch is not None:
+        if args.entry or args.output or args.manifest or args.catalogue_output or args.timings or args.observe:
+            parser.error("--batch takes the entries, outputs and manifests from its file")
+        from batch import run_batch
+        return run_batch(args, input_files, publish, Phases, peak_rss)
+    if args.entry is None or args.output is None:
+        parser.error("--entry and -o/--output are required without --batch")
     try:
         phases = Phases()
         files = input_files(args.inputs)

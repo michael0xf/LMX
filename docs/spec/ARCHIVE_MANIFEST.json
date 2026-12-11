@@ -72,13 +72,13 @@
     },
     {
       "path": "BRACKET_SUBPARSER.en.md",
-      "bytes": 19561,
-      "sha256": "ee7ff7faa3373707612076efc1b29e77cc89d9fdd7fd75100aae10acda750e43"
+      "bytes": 21472,
+      "sha256": "5db4104d7511447852258a3bcbc27fef6a7e7f3fbb090aaeed15e773fc40c603"
     },
     {
       "path": "BRACKET_SUBPARSER.ru.md",
-      "bytes": 32158,
-      "sha256": "24f27381d26ddc78189d68877a152bacd582d7f08ee1646edd8aa1ee16dfe059"
+      "bytes": 35195,
+      "sha256": "5cf5fff6002cd5bce85662e1508f048d8e4058e8bf49bc366c87dcc77389da71"
     },
     {
       "path": "CORE.md",
@@ -107,8 +107,8 @@
     },
     {
       "path": "EXPRESSION_ALGORITHM.md",
-      "bytes": 36756,
-      "sha256": "a350e0f74f8766fdc99b3da7b4e01dfe99f4d81955ad80f652719d37aad3d73b"
+      "bytes": 38129,
+      "sha256": "706a493a27c1d2485b02dd38f56ce7d49e63026f45cf7bb7dd619ad6e7e5bfae"
     },
     {
       "path": "EXPRESSION_GROUPING.md",
@@ -182,13 +182,13 @@
     },
     {
       "path": "LMX_grammar.en.md",
-      "bytes": 118453,
-      "sha256": "08a4045ab5c34a253410ea8fa1b7abcbc14542f16738bb8e8dcf4493ed58cb4d"
+      "bytes": 119482,
+      "sha256": "2d439d8ec56f96d5d905f7e235c419d5a5ba5b08890f3cb6f8c3371945e02a1d"
     },
     {
       "path": "LMX_grammar.ru.md",
-      "bytes": 189349,
-      "sha256": "18a97d26cea6d88b87a5b13218ffaec308ec85b683be6fcd8dbdafdf099c033d"
+      "bytes": 190964,
+      "sha256": "9c879b472c184723c2d7e10bb3b0d940273effcdc51b0c30307e6c7e138db40d"
     },
     {
       "path": "LMX_semantics.en.md",

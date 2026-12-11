@@ -1090,6 +1090,8 @@ A group before the colon can itself be the head: `(Model): p`. It remains whole 
 
 A path selects successive fields using backslashes. A square region refines the selection, and its position shows what is indexed. `товар\[i]цена` selects occurrence `i` among fields named `цена`. If one field holds an array, `товар\цена[i]` selects its element. An expression such as `getIndex()` can replace `i`.
 
+When a square is selected as ordinary indexing, its opening `[` is immediately adjacent to the complete expression on its left: `a[i]`, `makeArray()[i]` and `a[i][j]`. In the indexing role, `a [i]`, `makeArray() [i]` and `a[i] [j]` diagnose missing glue and are not reinterpreted as Arrays. A standalone Array actual `f(a, [i])`, the form `method(@(@A, @B) @(@A, @B) [@A, @B])` and the operation `A [*] B` keep their roles. For same-name occurrence selection, `struct\ [i]field` is allowed: the name must immediately follow `]`, while `[` need not touch `\`. The clean graph and its printed round-trip preserve this logical attachment; the exact P0 representation remains open.
+
 For the same reason, `type[5]` and `struct\[5]type` have different roles: the former contains a target index, the latter a field occurrence number for `type`. The form `[5]type` in a type position describes an array of size 5. In `type[5]: args`, the selected target is used as a Frame head; `type[5] := value` writes to the selected place.
 
 The meaning of `@type` also depends on position. In a type description it is a pointer type for `type`; in a value position it obtains the address of `type`. Compact declarations `@(name)` and `[](name)` follow the contracts of `@: name` and `[]: name`. The use context assigns these roles to the form already parsed.
@@ -1336,7 +1338,7 @@ The forms `[f(x)]` and `[f: x]` produce the same Frame. Their meaning depends on
 
 ### Lexical boundary details
 
-A bracket attached to a word belongs to the head: `a[i]` produces a structure named `a[`. The form `a [i]` retains the atom `a` and a separate square structure `[`. After `)` or `]`, the next square region is also headed by `[`. Its index role is determined when the form is processed; a space between the target and region does not itself forbid that role.
+A bracket attached to a word belongs to the head: `a[i]` produces a structure named `a[`. The form `a [i]` retains the atom `a` and a separate square structure `[`. After `)` or `]`, the next square region is also headed by `[`. The parser preserves the written structure; when processing selects ordinary indexing, `[` must directly follow the complete expression on its left, including after `)` or `]`. In that role `a [i]`, `makeArray() [i]` and `a[i] [j]` diagnose missing glue rather than falling back to Array. An Array value in a separate actual position and a square operation keep their roles. The clean graph and printed round-trip preserve logical attachment; the P0 representation remains open.
 
 The use position must suit the operation. For example, `A [*: 1:0] B` describes an operation between values, while `[*: 1:0]int: a` incorrectly uses it in a type position. [Square-region diagnostics](BRACKET_SUBPARSER.en.md#square-rejections) covers these cases.
 

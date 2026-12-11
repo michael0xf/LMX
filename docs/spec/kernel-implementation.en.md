@@ -384,13 +384,12 @@ not an invented global store.
 | `length` | `size_t: length` | Structure field count or Array element count |
 | `storage` | `@: storage` | Address of element storage |
 
-There is no embedded VoidArray, native-implementation reference, or capacity in the header. A reference points to the
-header start, preceded by the record's TypeRef. Structure storage holds `void *`
-addresses of arena-record values; Array<@> stores raw void pointers. Equal width
-does not establish bidirectional type compatibility. Numeric Array<T> stores T
-directly; a block of pointer slots cannot be reinterpreted as numeric storage
-merely by casting it. An `lmx` link separately stores the address of its existing target
-Structure, without allocating or copying its header.
+No VoidArray, native reference or capacity is embedded in the header. A reference
+points to the header start, preceded by its record TypeRef. Structure storage
+holds `void *` addresses of typed arena values; Array<@> stores raw pointers.
+Equal width does not imply bidirectional type compatibility. Numeric Array<T>
+holds T directly; pointer slots cannot be cast into numeric storage. An lmx link
+stores the target Structure's address without allocating or copying its header.
 
 An L2 slot/element address is `void **`/`T *` and remains valid only while its backing storage is
 not relocated. Native L2 indexing emits its offset without automatic bounds checks; interpreted L2 uses the checked wrappers. Negative Array indexing is not a valid from-end access. Relative negative offsets belong to pointer arithmetic under its allocation/lifetime contract. L3 reduces
@@ -413,10 +412,11 @@ ints directly. Dense elements have no individual `{type value}` prefix.
 Structure storage holds addresses of the value parts of typed arena records.
 Its name table maps names to **slot addresses**, not the addresses held there.
 
-The default conversion is directed: `lmx` can be admitted to `[]@`, but an
-arbitrary `[]@` does not implicitly narrow to `lmx`. The graph-address contract
-must be validated. An Array pointer can use ordinary Array access without an
-extra header allocation; indexability alone does not enable `lmx` expansion.
+`lmx` → `[]@` exposes target storage. `lmx: entries myArray` links the same
+Array; `[]@: entries` copies its elements into destination storage. Raw `[]@`
+slots remain pointers; reading one as `lmx` checks its arena address and target
+type. A typed Array pointer yields its target in Array context and its value/TYPE
+in pointer context. Indexability alone does not validate a graph record.
 Named Array writes copy admitted elements into existing storage; ordinary pointer writes
 use pointer/address admission or target-write behavior from the obtained RHS type,
 including numeric-address conversion under `satisfies`. Raw `[]@` element
@@ -1134,12 +1134,18 @@ transfers have no role. Keep common references, typed storage, and GC for indepe
 do not replace invalidation with dirty journals, version tracking, endturn hashing, or hidden
 compilation. An arbitrarily broken graph has no automatic repair guarantee.
 
-On the ahead-of-time (AOT) path, `sys\compile(@S)` explicitly checks/builds the clean graph (from sources only when they are given; an already built runtime or clean graph is used as it is), translates through L1 and C, performs its required build/test phase in interpretation mode on the graph being accepted, and only after the tests pass compiles and links and registers successful variants in the existing call tables. The run-time path of the SLJIT module is described below. The check phase can execute checkers and their candidate
-calls through ordinary receiving contracts, without launching S's application entry or scanning
-all nested DATA for tests. Failure installs no new entry. `sys\translate(@S)` returns L1 text and
-diagnostics, not LMX or installed native; it and `sys\check`/`sys\checkL3` do not execute application
-code or `test`. Reuse common working builder components for the requested operation; no second
-infrastructure is required to maintain hypothetical future execution.
+On the ahead-of-time (AOT) path, `sys\compile([@S])` passes one entrypoint address to the
+receiver's single Array formal. It checks/builds the clean graph (from sources only when they are
+given; an already built runtime or clean graph is used as it is), translates through L1 and C,
+performs its required build/test phase in interpretation mode on the graph being accepted, and
+only after the tests pass compiles, links and registers successful variants in the existing call
+tables. The run-time path of the SLJIT module is described below. The check phase can execute
+checkers and their candidate calls through ordinary receiving contracts, without launching S's
+application entry or scanning all nested DATA for tests. Failure installs no new entry.
+`sys\translate([@S])` uses the same one-Array formal and returns L1 text and diagnostics, not LMX
+or installed native; it and `sys\check`/`sys\checkL3` do not execute application code or `test`.
+Reuse common working builder components for the requested operation; no second infrastructure is
+required to maintain hypothetical future execution.
 
 <a id="endturn-receiver"></a>
 `sys\endturn()` exits through registered finally cleanups in reverse order to the ordinary turn
@@ -1155,7 +1161,14 @@ Acceptance boundary: general semantics (the author's clarifications of 23 Novemb
 Tests and copying. A `test` is interpreted by the general rules on the graph being accepted. Copying parts of the graph is a basic operation of the language: when a test needs separate mutable graph state, the programmer constructs it explicitly, including through deep merge. Shallow copy alone retains shared targets. The system makes no mandatory candidate copy, snapshot, transaction, rollback or forced isolation. A failed test leaves machine compilation undone and installs no new native entry; it does not undo the effects of the code already executed, and it adds no new tracking or automatic retry.
 
 <a id="runtime-backend"></a>
-AOT and run-time paths. The chain above (clean graph, L1/C, interpreted tests, machine compilation) is the ahead-of-time (AOT) path. At run time the planned runtime backend is the separate SLJIT module, not the translator (a plan: the module is not built yet). It takes the graph being accepted through the common graph and its own lowering in this order: clean graph, preparation of the backend, interpreted tests, machine compilation and registration, acceptance of the changes at `endturn`. This path requires neither C text nor an external C compiler, so the AOT chain is not the only path to a native entry. L1/C paths appear in the native descriptor only if the path produces such artifacts, and `sys\translate(@S)` keeps its explicit contract.
+AOT and run-time paths. The chain above (clean graph, L1/C, interpreted tests, machine
+compilation) is the ahead-of-time (AOT) path. At run time the planned runtime backend is the
+separate SLJIT module, not the translator (a plan: the module is not built yet). It takes the
+graph being accepted through the common graph and its own lowering in this order: clean graph,
+preparation of the backend, interpreted tests, machine compilation and registration, acceptance
+of the changes at `endturn`. This path requires neither C text nor an external C compiler, so the
+AOT chain is not the only path to a native entry. L1/C paths appear in the native descriptor only
+if the path produces such artifacts, and `sys\translate([@S])` keeps its explicit contract.
 
 Platforms and gates. The AOT targets are C99 (Windows, Ubuntu, macOS) and, from the generated C99, MIR, WASM linear memory and the RISC-V ISA. The backends JVM classfile, .NET CIL, WASM GC and Lua 5.4 are cancelled and are not requirements. The libraries of `third_party/` are the dependency list of the kernel build; the list is an inventory of dependencies and does not by itself prove that each library is integrated and working. L2 and L3 share a direct gate to Python. The common P0 delimits the `py.*` target as it does `c.*`. The selected Python session resolves names and attributes. Ordinary LMX receivers `installPython` and `openPython` manage installation and session creation. The `c.*` doors and the `include` abilities of L2 remain as its low-level interface and part of the C99 build; they are not another language, and L3 differs from L2 only by the absence of `c.*`.
 

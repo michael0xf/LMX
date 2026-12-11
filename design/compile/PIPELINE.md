@@ -1,4 +1,4 @@
-# `sys\compile(@S)`: один путь компиляции для транслятора и SLJIT
+# `sys\compile([@S])`: один путь компиляции для транслятора и SLJIT
 
 Дизайн Opus, 8 декабря 2026 года. Исходные данные — [INPUT](../../lmx-dev/redesign/haiku/compile/INPUT.md) (Haiku,
 `39f65b1c0`).
@@ -10,7 +10,7 @@
   потом шли по одному пути»; и раньше в тот же день: «Компиляция происходит только по явно у вызову … то есть
   конкретное дерево вызовов компилируется а не "все исходники"»
   ([журнал](../../LMX_blog/2026-12-08-fromlmx-and-compile.md)).
-- Семантика, таблица операций `sys\` и #explicit-compilation: `sys\compile(@S)` — «construction/checking, L1/C
+- Семантика, таблица операций `sys\` и #explicit-compilation: `sys\compile([@S])` — «construction/checking, L1/C
   generation, build-test, machine-compilation, and registration chain»; «Semantic checking follows the calls being
   compiled and their data requirements. Other graph records remain data».
 - Договор ядра, :1138 и [#runtime-backend](../../docs/spec/kernel-implementation.en.md#runtime-backend): путь AOT —
@@ -19,8 +19,7 @@
 
 ## Оператор
 
-`sys\compile(@S)` получает ссылку на вызываемую Structure `S` в уже построенном чистом графе (`sys\fromLmx` строит
-его из текста; компиляция текста не разбирает). Результат — отчёт: принято или отказ с диагностиками; при успехе
+`sys\compile` принимает один Array адресов точек входа. Для одной вызываемой Structure `S` передаётся `[@S]` в уже построенном чистом графе (`sys\fromLmx` строит его из текста; компиляция текста не разбирает). Результат — отчёт: принято или отказ с диагностиками; при успехе
 зарегистрированы нативные входы, которые вступают в силу на `endturn`.
 
 ## Общая часть: одинакова для любого исполнителя

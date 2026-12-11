@@ -7,7 +7,7 @@ SystemReceivers:
         []char: target "sys\\check"
         []char: signature "check(S)"
         []char: source "docs/spec/LMX_semantics.en.md"
-        int: sourceLine 202
+        int: sourceLine 189
         []char: status "NORMATIVE_SYSTEM_CONTRACT; IMPLEMENTATION_NOT_VERIFIED"
         []char: cSymbol ""
         int: executed 0
@@ -17,7 +17,7 @@ SystemReceivers:
         []char: target "sys\\checkL3"
         []char: signature "checkL3(S)"
         []char: source "docs/spec/LMX_semantics.en.md"
-        int: sourceLine 203
+        int: sourceLine 193
         []char: status "NORMATIVE_SYSTEM_CONTRACT; IMPLEMENTATION_NOT_VERIFIED"
         []char: cSymbol ""
         int: executed 0
@@ -27,37 +27,39 @@ SystemReceivers:
         []char: target "sys\\translate"
         []char: signature "translate(S)"
         []char: source "docs/spec/LMX_semantics.en.md"
-        int: sourceLine 203
+        int: sourceLine 194
         []char: status "NORMATIVE_SYSTEM_CONTRACT; IMPLEMENTATION_NOT_VERIFIED"
         []char: cSymbol ""
         int: executed 0
+        []char: description "S is one Array of entrypoint addresses"
     entry0004:
         []char: name "compile"
         []char: package "sys"
         []char: target "sys\\compile"
         []char: signature "compile(S)"
         []char: source "docs/spec/LMX_semantics.en.md"
-        int: sourceLine 204
+        int: sourceLine 194
         []char: status "NORMATIVE_SYSTEM_CONTRACT; IMPLEMENTATION_NOT_VERIFIED"
         []char: cSymbol ""
         int: executed 0
+        []char: description "S is one Array of entrypoint addresses"
     entry0005:
-        []char: name "endturn"
-        []char: package "sys"
-        []char: target "sys\\endturn"
-        []char: signature "endturn()"
-        []char: source "docs/spec/LMX_semantics.en.md"
-        int: sourceLine 204
-        []char: status "NORMATIVE_SYSTEM_CONTRACT; IMPLEMENTATION_NOT_VERIFIED"
-        []char: cSymbol ""
-        int: executed 0
-    entry0006:
         []char: name "native"
         []char: package "sys"
         []char: target "sys\\native"
         []char: signature "native(S=current DATA)"
         []char: source "docs/spec/LMX_semantics.en.md"
-        int: sourceLine 204
+        int: sourceLine 194
+        []char: status "NORMATIVE_SYSTEM_CONTRACT; IMPLEMENTATION_NOT_VERIFIED"
+        []char: cSymbol ""
+        int: executed 0
+    entry0006:
+        []char: name "endturn"
+        []char: package "sys"
+        []char: target "sys\\endturn"
+        []char: signature "endturn()"
+        []char: source "docs/spec/LMX_semantics.en.md"
+        int: sourceLine 194
         []char: status "NORMATIVE_SYSTEM_CONTRACT; IMPLEMENTATION_NOT_VERIFIED"
         []char: cSymbol ""
         int: executed 0
@@ -67,7 +69,7 @@ SystemReceivers:
         []char: target "sys\\storage"
         []char: signature "storage(S=current DATA)"
         []char: source "docs/spec/LMX_semantics.en.md"
-        int: sourceLine 204
+        int: sourceLine 195
         []char: status "NORMATIVE_SYSTEM_CONTRACT; IMPLEMENTATION_NOT_VERIFIED"
         []char: cSymbol ""
         int: executed 0
@@ -77,127 +79,127 @@ SystemReceivers:
         []char: target "sys\\descriptor"
         []char: signature "descriptor(S=current DATA)"
         []char: source "docs/spec/LMX_semantics.en.md"
-        int: sourceLine 204
+        int: sourceLine 195
         []char: status "NORMATIVE_SYSTEM_CONTRACT; IMPLEMENTATION_NOT_VERIFIED"
         []char: cSymbol ""
         int: executed 0
     entry0009:
-        []char: name "capacity"
-        []char: package "sys"
-        []char: target "sys\\capacity"
-        []char: signature "capacity(S=current DATA)"
-        []char: source "docs/spec/LMX_semantics.en.md"
-        int: sourceLine 205
-        []char: status "NORMATIVE_SYSTEM_CONTRACT; IMPLEMENTATION_NOT_VERIFIED"
-        []char: cSymbol ""
-        int: executed 0
-    entry0010:
-        []char: name "resize"
-        []char: package "sys"
-        []char: target "sys\\resize"
-        []char: signature "resize(S length)"
-        []char: source "docs/spec/LMX_semantics.en.md"
-        int: sourceLine 205
-        []char: status "NORMATIVE_SYSTEM_CONTRACT; IMPLEMENTATION_NOT_VERIFIED"
-        []char: cSymbol ""
-        int: executed 0
-    entry0011:
-        []char: name "reserve"
-        []char: package "sys"
-        []char: target "sys\\reserve"
-        []char: signature "reserve(S capacity)"
-        []char: source "docs/spec/LMX_semantics.en.md"
-        int: sourceLine 205
-        []char: status "NORMATIVE_SYSTEM_CONTRACT; IMPLEMENTATION_NOT_VERIFIED"
-        []char: cSymbol ""
-        int: executed 0
-    entry0012:
         []char: name "typeof"
         []char: package "sys"
         []char: target "sys\\typeof"
         []char: signature "typeof(value)"
         []char: source "docs/spec/LMX_semantics.en.md"
-        int: sourceLine 205
+        int: sourceLine 195
         []char: status "NORMATIVE_SYSTEM_CONTRACT; IMPLEMENTATION_NOT_VERIFIED"
         []char: cSymbol ""
         int: executed 0
-    entry0013:
-        []char: name "toLmx"
-        []char: package "sys"
-        []char: target "sys\\toLmx"
-        []char: signature "toLmx(S)"
-        []char: source "docs/spec/LMX_semantics.en.md"
-        int: sourceLine 205
-        []char: status "NORMATIVE_SYSTEM_CONTRACT; IMPLEMENTATION_NOT_VERIFIED"
-        []char: cSymbol ""
-        int: executed 0
-    entry0014:
-        []char: name "fromLmx"
-        []char: package "sys"
-        []char: target "sys\\fromLmx"
-        []char: signature "fromLmx(text)"
-        []char: source "docs/spec/LMX_semantics.en.md"
-        int: sourceLine 205
-        []char: status "NORMATIVE_SYSTEM_CONTRACT; IMPLEMENTATION_NOT_VERIFIED"
-        []char: cSymbol ""
-        int: executed 0
-    entry0015:
-        []char: name "assert"
-        []char: package "sys"
-        []char: target "sys\\assert"
-        []char: signature "assert(condition)"
-        []char: source "docs/spec/LMX_semantics.en.md"
-        int: sourceLine 205
-        []char: status "NORMATIVE_SYSTEM_CONTRACT; IMPLEMENTATION_NOT_VERIFIED"
-        []char: cSymbol ""
-        int: executed 0
-    entry0016:
+    entry0010:
         []char: name "indexof"
         []char: package "sys"
         []char: target "sys\\indexof"
         []char: signature "indexof(field parent) / indexof(field occurrence parent)"
         []char: source "docs/spec/LMX_semantics.en.md"
-        int: sourceLine 206
+        int: sourceLine 195
         []char: status "NORMATIVE_SYSTEM_CONTRACT; IMPLEMENTATION_NOT_VERIFIED"
         []char: cSymbol ""
         int: executed 0
-    entry0017:
+    entry0011:
         []char: name "changeParent"
         []char: package "sys"
         []char: target "sys\\changeParent"
         []char: signature "see governing source"
         []char: source "docs/spec/LMX_semantics.en.md"
-        int: sourceLine 206
+        int: sourceLine 195
         []char: status "NORMATIVE_SYSTEM_CONTRACT; IMPLEMENTATION_NOT_VERIFIED"
         []char: cSymbol ""
         int: executed 0
-    entry0018:
+    entry0012:
+        []char: name "capacity"
+        []char: package "sys"
+        []char: target "sys\\capacity"
+        []char: signature "capacity(S=current DATA)"
+        []char: source "docs/spec/LMX_semantics.en.md"
+        int: sourceLine 196
+        []char: status "NORMATIVE_SYSTEM_CONTRACT; IMPLEMENTATION_NOT_VERIFIED"
+        []char: cSymbol ""
+        int: executed 0
+    entry0013:
+        []char: name "resize"
+        []char: package "sys"
+        []char: target "sys\\resize"
+        []char: signature "resize(S length)"
+        []char: source "docs/spec/LMX_semantics.en.md"
+        int: sourceLine 196
+        []char: status "NORMATIVE_SYSTEM_CONTRACT; IMPLEMENTATION_NOT_VERIFIED"
+        []char: cSymbol ""
+        int: executed 0
+    entry0014:
+        []char: name "reserve"
+        []char: package "sys"
+        []char: target "sys\\reserve"
+        []char: signature "reserve(S capacity)"
+        []char: source "docs/spec/LMX_semantics.en.md"
+        int: sourceLine 196
+        []char: status "NORMATIVE_SYSTEM_CONTRACT; IMPLEMENTATION_NOT_VERIFIED"
+        []char: cSymbol ""
+        int: executed 0
+    entry0015:
+        []char: name "toLmx"
+        []char: package "sys"
+        []char: target "sys\\toLmx"
+        []char: signature "toLmx(S)"
+        []char: source "docs/spec/LMX_semantics.en.md"
+        int: sourceLine 197
+        []char: status "NORMATIVE_SYSTEM_CONTRACT; IMPLEMENTATION_NOT_VERIFIED"
+        []char: cSymbol ""
+        int: executed 0
+    entry0016:
+        []char: name "fromLmx"
+        []char: package "sys"
+        []char: target "sys\\fromLmx"
+        []char: signature "fromLmx(text)"
+        []char: source "docs/spec/LMX_semantics.en.md"
+        int: sourceLine 197
+        []char: status "NORMATIVE_SYSTEM_CONTRACT; IMPLEMENTATION_NOT_VERIFIED"
+        []char: cSymbol ""
+        int: executed 0
+    entry0017:
         []char: name "name"
         []char: package "sys"
         []char: target "sys\\name"
         []char: signature "name(NAME)"
         []char: source "docs/spec/LMX_semantics.en.md"
-        int: sourceLine 206
+        int: sourceLine 198
         []char: status "NORMATIVE_SYSTEM_CONTRACT; IMPLEMENTATION_NOT_VERIFIED"
         []char: cSymbol ""
         int: executed 0
-    entry0019:
+    entry0018:
         []char: name "priority"
         []char: package "sys"
         []char: target "sys\\priority"
         []char: signature "priority(nameText)"
         []char: source "docs/spec/LMX_semantics.en.md"
-        int: sourceLine 206
+        int: sourceLine 198
         []char: status "NORMATIVE_SYSTEM_CONTRACT; IMPLEMENTATION_NOT_VERIFIED"
         []char: cSymbol ""
         int: executed 0
-    entry0020:
+    entry0019:
         []char: name "eval"
         []char: package "sys"
         []char: target "sys\\eval"
         []char: signature "eval(rawOccurrence)"
         []char: source "docs/spec/LMX_semantics.en.md"
-        int: sourceLine 206
+        int: sourceLine 198
+        []char: status "NORMATIVE_SYSTEM_CONTRACT; IMPLEMENTATION_NOT_VERIFIED"
+        []char: cSymbol ""
+        int: executed 0
+    entry0020:
+        []char: name "assert"
+        []char: package "sys"
+        []char: target "sys\\assert"
+        []char: signature "assert(condition)"
+        []char: source "docs/spec/LMX_semantics.en.md"
+        int: sourceLine 198
         []char: status "NORMATIVE_SYSTEM_CONTRACT; IMPLEMENTATION_NOT_VERIFIED"
         []char: cSymbol ""
         int: executed 0
@@ -207,7 +209,7 @@ SystemReceivers:
         []char: target "parent"
         []char: signature "parent(S=current DATA)"
         []char: source "docs/spec/LMX_semantics.en.md"
-        int: sourceLine 252
+        int: sourceLine 232
         []char: status "EXISTING_LANGUAGE_RECEIVER; RETAIN_CURRENT_ROLE"
         []char: cSymbol ""
         int: executed 0
@@ -217,7 +219,7 @@ SystemReceivers:
         []char: target "length"
         []char: signature "length(S=current DATA)"
         []char: source "docs/spec/LMX_semantics.en.md"
-        int: sourceLine 252
+        int: sourceLine 232
         []char: status "EXISTING_LANGUAGE_RECEIVER; RETAIN_CURRENT_ROLE"
         []char: cSymbol ""
         int: executed 0
@@ -227,7 +229,7 @@ SystemReceivers:
         []char: target "moveField"
         []char: signature "see governing source"
         []char: source "docs/spec/LMX_semantics.en.md"
-        int: sourceLine 247
+        int: sourceLine 227
         []char: status "EXISTING_LANGUAGE_RECEIVER; RETAIN_CURRENT_ROLE"
         []char: cSymbol ""
         int: executed 0
@@ -237,7 +239,7 @@ SystemReceivers:
         []char: target "copy"
         []char: signature "copy(source)"
         []char: source "docs/spec/LMX_semantics.en.md"
-        int: sourceLine 2608
+        int: sourceLine 2930
         []char: status "EXISTING_LANGUAGE_RECEIVER; RETAIN_CURRENT_ROLE"
         []char: cSymbol ""
         int: executed 0
@@ -247,7 +249,7 @@ SystemReceivers:
         []char: target "merge"
         []char: signature "merge(first second ...)"
         []char: source "docs/spec/LMX_semantics.en.md"
-        int: sourceLine 2608
+        int: sourceLine 2930
         []char: status "EXISTING_LANGUAGE_RECEIVER; RETAIN_CURRENT_ROLE"
         []char: cSymbol ""
         int: executed 0
@@ -257,7 +259,7 @@ SystemReceivers:
         []char: target "import"
         []char: signature "import(source ...)"
         []char: source "docs/spec/LMX_semantics.en.md"
-        int: sourceLine 2734
+        int: sourceLine 3060
         []char: status "EXISTING_LANGUAGE_RECEIVER; RETAIN_CURRENT_ROLE"
         []char: cSymbol ""
         int: executed 0
@@ -267,7 +269,7 @@ SystemReceivers:
         []char: target "call"
         []char: signature "call(code) / call(args code)"
         []char: source "docs/spec/LMX_semantics.en.md"
-        int: sourceLine 1285
+        int: sourceLine 1365
         []char: status "EXISTING_LANGUAGE_RECEIVER; RETAIN_CURRENT_ROLE"
         []char: cSymbol ""
         int: executed 0
@@ -277,7 +279,7 @@ SystemReceivers:
         []char: target "satisfies"
         []char: signature "satisfies(candidate, requirement, consumer?)"
         []char: source "docs/spec/LMX_semantics.en.md"
-        int: sourceLine 458
+        int: sourceLine 480
         []char: status "EXISTING_LANGUAGE_RECEIVER; RETAIN_CURRENT_ROLE"
         []char: cSymbol ""
         int: executed 0
@@ -287,7 +289,7 @@ SystemReceivers:
         []char: target "post"
         []char: signature "post(exchangeDescription)"
         []char: source "docs/spec/LMX_semantics.en.md"
-        int: sourceLine 2837
+        int: sourceLine 3235
         []char: status "EXISTING_LANGUAGE_RECEIVER; RETAIN_CURRENT_ROLE"
         []char: cSymbol ""
         int: executed 0
@@ -297,7 +299,7 @@ SystemReceivers:
         []char: target "send"
         []char: signature "send(public transport form)"
         []char: source "docs/spec/LMX_semantics.en.md"
-        int: sourceLine 2837
+        int: sourceLine 3235
         []char: status "EXISTING_LANGUAGE_RECEIVER; RETAIN_CURRENT_ROLE"
         []char: cSymbol ""
         int: executed 0
@@ -307,7 +309,7 @@ SystemReceivers:
         []char: target "receive"
         []char: signature "receive(public transport form)"
         []char: source "docs/spec/LMX_semantics.en.md"
-        int: sourceLine 2837
+        int: sourceLine 3235
         []char: status "EXISTING_LANGUAGE_RECEIVER; RETAIN_CURRENT_ROLE"
         []char: cSymbol ""
         int: executed 0
@@ -317,7 +319,7 @@ SystemReceivers:
         []char: target "synchronized"
         []char: signature "synchronized(protected expression)"
         []char: source "docs/spec/L2_spec_en.md"
-        int: sourceLine 1172
+        int: sourceLine 1100
         []char: status "EXISTING_LANGUAGE_RECEIVER; RETAIN_CURRENT_ROLE"
         []char: cSymbol ""
         int: executed 0

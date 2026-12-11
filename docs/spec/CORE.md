@@ -392,7 +392,7 @@ header fields have no storage or must be recomputed from source text on every ac
 Native descriptors are found through the arena table `{Structure address → native implementation descriptor}`,
 built like the name table; these are the call tables, and the compiler adds nothing to the compiled
 Structure. Only dynamic Array instances have capacity; their reserve uses an optional arena association when it exceeds length. At equality no extra reserve descriptor is needed. Fixed Arrays have no capacity. Rank and written extents belong to the canonical type description,
-without refinement from initializer rows or reserve. No header field is added. An lmx link admits the wider `[]@` requirement; an arbitrary `[]@` does not implicitly become lmx. This shared address-array view does not remove the lmx arena-record invariant. A numeric `Array<T>` holds actual T elements.
+without refinement from initializer rows or reserve. No header field is added. An lmx link admits the wider `[]@` requirement. A raw `[]@` address is not by itself an lmx link; reading it as one requires the ordinary arena-address and target-type checks. This shared address-array view does not remove the lmx arena-record invariant. A numeric `Array<T>` holds actual T elements.
 
 Fixed and dynamic Arrays use the same primary descriptor layout, not separate Array/List kinds. Fully specified extents allocate fixed storage immediately without capacity. Incomplete extents select dynamic allocation and reserve. Only explicit dynamic reserve/resize may move backing; ordinary Array assignment preserves both the descriptor and its backing address.
 
@@ -724,11 +724,11 @@ or implicit compilation on a failed native lookup. The current
 [call-frame contract](../../html/LMX_semantics.en.md#call-frame-20261115) and
 [editing API](../../html/LMX_semantics.en.md#edit-api) define the detailed boundary.
 
-`sys\compile(@S)` takes the address of the named Structure `S`. It explicitly checks/prepares the selected graph, translates through L1/C, runs its required
+`sys\compile([@S])` passes the address of Structure `S` as the sole element of its one Array argument. `sys\compile` and `sys\translate` each take one Array of entrypoint addresses. Compile explicitly checks/prepares the selected graph, translates through L1/C, runs its required
 build/test phase in interpretation mode on the graph being accepted, and only after the tests pass invokes the host toolchain and installs
 successful native descriptors in the call tables. That check phase may execute
 checkers and their candidate calls; compile does not launch the selected graph's
-application entry. `sys\translate` produces L1 text and diagnostics, and
+application entry. `sys\translate([@S])` produces L1 text and diagnostics, and
 `sys\check`/`sys\checkL3` return diagnostics; these check/translate operations
 do not execute application code or `test` merely to obtain a source representation.
 

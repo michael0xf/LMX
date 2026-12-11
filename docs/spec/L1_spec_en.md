@@ -303,8 +303,8 @@ hidden arguments. Arranging this call needs no graph, call-table lookup, univers
 or trampoline. Dynamic calls select variants in call tables; their internal ABI is not mandatory
 packaging for all static calls.
 
-sys\compile(@S) explicitly performs clean-graph construction/checking → L1 → C → the required build/test phase (interpreted) → machine compilation,
-only if the tests passed, and entry registration; sys\translate returns only L1 and diagnostics. Graph writes are not tracked
+`sys\compile([@S])` supplies one entrypoint address to the receiver's single Array formal and explicitly performs clean-graph construction/checking → L1 → C → the required build/test phase (interpreted) → machine compilation,
+only if the tests passed, and entry registration; `sys\translate([@S])` returns only L1 and diagnostics through the same one-Array formal. Graph writes are not tracked
 for native: no automatic reset, reverse invalidation, or rebuild. For a direct A→B chain, updating A
 requires compiling the unit with A and the needed B, not merely replacing B's table record.
 The maintained compiler source remains L2/L3; L1/C are generated artifacts.

@@ -104,7 +104,7 @@ def emit_records(path, owner, rows, field_order=None):
                     value = json.dumps(value, ensure_ascii=False, separators=(',', ':'))
                 out.append(f'        []char: {key} {quote(value)}')
         out.append('    ---')
-    path.write_text(normalize_text('\n'.join(out) + '\n')[0])
+    path.write_text(normalize_text('\n'.join(out) + '\n')[0], encoding='utf-8', newline='\n')
 
 
 def project_records(path):
@@ -162,7 +162,7 @@ def system_rows(project):
     lines = (project/rel).read_text().splitlines()
     # Stable section anchors survive editorial heading changes (methods/receivers).
     start = next(i for i, line in enumerate(lines) if line == '<a id="system-receivers"></a>')
-    end = next(i for i in range(start + 1, len(lines)) if lines[i].startswith('`length` stays'))
+    end = next(i for i in range(start + 1, len(lines)) if lines[i] == '<a id="system-indexof"></a>')
     text = '\n'.join(lines[start:end])
     names = list(dict.fromkeys(re.findall(r'sys\\([A-Za-z][A-Za-z0-9]*)', text)))
     rows = []
@@ -178,9 +178,12 @@ def system_rows(project):
     }
     for name in names:
         first = next(i for i,line in enumerate(lines, 1) if 'sys\\'+name in line)
-        rows.append(dict(name=name, package='sys', target='sys\\'+name,
-                         signature=signatures.get(name,'see governing source'), source=str(rel), sourceLine=first,
-                         status='NORMATIVE_SYSTEM_CONTRACT; IMPLEMENTATION_NOT_VERIFIED', cSymbol='', executed=False))
+        row = dict(name=name, package='sys', target='sys\\'+name,
+                   signature=signatures.get(name,'see governing source'), source=rel.as_posix(), sourceLine=first,
+                   status='NORMATIVE_SYSTEM_CONTRACT; IMPLEMENTATION_NOT_VERIFIED', cSymbol='', executed=False)
+        if name in {'translate', 'compile'}:
+            row['description'] = 'S is one Array of entrypoint addresses'
+        rows.append(row)
     for name, sig, anchor, package in [
         ('parent','parent(S=current DATA)', '<a id="parent-receiver"></a>', 'graph'),
         ('length','length(S=current DATA)', '<a id="parent-receiver"></a>', 'graph'),
@@ -196,7 +199,7 @@ def system_rows(project):
         ('synchronized','synchronized(protected expression)', '## 1. Language scope', 'message'),
     ]:
         first = next(i for i,line in enumerate(lines, 1) if line.startswith(anchor))
-        src = str(rel)
+        src = rel.as_posix()
         if name == 'synchronized':
             src='docs/spec/L2_spec_en.md'
             first=next(i for i,line in enumerate((project/src).read_text().splitlines(),1) if line.startswith('## 22. synchronized'))

@@ -713,7 +713,7 @@ An explicit handler call returns to its own call site. Grouping the handlers doe
 <a id="explicit-compilation"></a>
 ### 11.1. Explicit compilation and direct native calls
 
-`sys\compile(@S)` prepares machine execution for the selected graph. If sources are supplied, it first builds a clean graph; an existing graph is used as it is. Checking and L1/C generation are followed by required build tests, then, on success, machine compilation and registration in the call tables.
+`sys\compile([@S])` passes one entrypoint address to the receiver's single Array formal and prepares machine execution for the selected graph. If sources are supplied, it first builds a clean graph; an existing graph is used as it is. Checking and L1/C generation are followed by required build tests, then, on success, machine compilation and registration in the call tables.
 
 Construction and checking execute neither application code, initializers, nor tests. Testing is a separate phase interpreted on the graph being accepted, using ordinary call dispatch. It executes checks reached under the build and receiver contracts. It does not launch S's application entry.
 

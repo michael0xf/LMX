@@ -92,10 +92,13 @@ ints directly. Dense elements have no individual `{type value}` prefix.
 Structure storage holds addresses of the value parts of typed arena records.
 Its name table maps names to **slot addresses**, not the addresses held there.
 
-The default conversion is directed: `lmx` can be admitted to `[]@`, but an
-arbitrary `[]@` does not implicitly narrow to `lmx`. The graph-address contract
-must be validated. An Array pointer can use ordinary Array access without an
-extra header allocation; indexability alone does not enable `lmx` expansion.
+The directed `lmx`-to-`[]@` admission exposes the target storage. An
+`lmx: entries myArray` field points to that same Array, while `[]@: entries`
+copies its elements into separate destination storage. Raw `[]@` elements keep
+their pointer type; reading one as an `lmx` link requires the ordinary
+arena-address and target-type checks. A typed pointer to Array supplies its
+target in an Array context, while a pointer context receives the pointer value
+with its TYPE. Indexability alone does not validate a graph record.
 Named Array writes copy admitted elements into existing storage; ordinary pointer writes
 use pointer/address admission or target-write behavior from the obtained RHS type,
 including numeric-address conversion under `satisfies`. Raw `[]@` element

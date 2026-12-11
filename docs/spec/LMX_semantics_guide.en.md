@@ -11,13 +11,13 @@ Finished primitive declarations retain a compact type-and-value representation. 
 
 ## lmx links, pointers and arrays
 
-An **`lmx` link** refers to the Array representing an LMX Structure. In `lmx: link @Model`, link refers to the existing target Model without copying its contents. When a link participates in an expression or is passed as an argument, its target retains its own group.
+An **`lmx` link** is a typed pointer to the Array representing an LMX Structure. In `lmx: entries myArray`, `entries` points to that same Array without copying its storage. The form `lmx: link @Model` checks the target type and refers to the existing Model. When a link participates in an expression or is passed as an argument, its target retains its own group.
 
-`@link` obtains an ordinary pointer to that target. The address is the same, but the type and subsequent processing differ. For an ordinary pointer variable p, `@p` addresses the cell p itself. Thus `p := @link` passes link's target to a pointer. Arrays `[]lmx`, `[]@` and `[]int` store links, void pointers and integers respectively; admission between representations does not identify their types. [lmx link contract](LMX_semantics.en.md#lmx-link).
+`@link` obtains an ordinary pointer to that target. The address is the same, but the type and subsequent processing differ. For an ordinary pointer variable p, `@p` addresses the cell p itself. Thus `p := @link` passes link's target to a pointer. A typed pointer to an Array supplies its target in an Array context; a pointer context receives the pointer value with its TYPE. Arrays `[]lmx`, `[]@` and `[]int` store typed links, void-pointer values and integers respectively. [lmx link contract](LMX_semantics.en.md#lmx-link).
 
 Operations through a pointer use its target, while assignment to the pointer itself changes its stored address. The right side is evaluated once and checked against the pointer requirement using `satisfies` and the conversion table. For example, with `@int: p`, `p := 16384` proposes address 16384; it does not write integer 16384 at that address. Null address 0 follows ordinary admission.
 
-To write a scalar target, select its dereferenced place. For an Array target, array assignment copies elements into its existing storage. A failed address check does not redirect assignment to the target contents. [Full pointer contract](LMX_semantics.en.md#pointer-assignment).
+To write a scalar target, select its dereferenced place. Array assignment copies elements from source storage into existing destination storage; for example, `[]@: entries` receives its own copy of the elements. A field declared `lmx: entries myArray` keeps a link to the same Array. A failed address check does not redirect assignment to target contents. [Full pointer contract](LMX_semantics.en.md#pointer-assignment).
 
 Structures, sequences and callable values can be combined with common methods. These are developed further under [types, sequences, patterns and adapters](CORE_SEQUENCES_REGEX.en.md).
 
@@ -265,7 +265,7 @@ These resolved methods retain their contracts in DATA and CODE; merely storing o
 For example, the path `D\length` (`D` is the data Structure) selects a user field while `length()` reads the length
 of the call's data. The parameters of `call` are named `args` and `code`; node keeps its existing meaning.
 
-An lmx-link refers to a Structure and can supply its wider raw `[]@` storage view, without equating link and pointer TYPEs. The reverse is not an implicit narrowing. Ordinary `[]T` stores T directly, and `[]@` permits raw pointer addresses without promising arena records. Shared length/capacity machinery does not make their types interchangeable. An ordinary Array's canonical TypeRef follows its complete declared requirement, including rank and explicit extents. `[]int` with length two and three has the same type; `[][]int` equals `[](2)int`, while `[2][3]int` differs from `[3][2]int`. An lmx variable never receives a fresh copy of the target's header on assignment.
+An `lmx` value points to the Array representing its Structure. The form `lmx: entries myArray` keeps the address of that same Array and preserves its element types. Array assignment copies elements from source storage into existing destination storage; it does not copy the Array header or rebind a pointer. A typed pointer to Array supplies its target in an Array context, while a pointer context keeps the pointer value and its TYPE. A raw `[]@` element remains an address; reading it as an `lmx` link requires the ordinary address and target-type checks. Ordinary `[]T` stores T directly. An ordinary Array's canonical TypeRef follows its complete declared requirement, including rank and explicit extents. `[]int` with length two and three has the same type; `[][]int` equals `[](2)int`, while `[2][3]int` differs from `[3][2]int`.
 
 Resizing is explicit: `sys\resize(S,n)` changes dynamic length within the original type and axis constraints, while `sys\reserve(S,n)` changes only spare storage. Fully specified axis extents, including zero, create a fixed Array without capacity. Any unspecified extent selects dynamic storage.
 
@@ -939,7 +939,7 @@ copy and merge retain permitted reusable native implementation references under 
 not implicitly compile a new implementation or register a call-table binding; explicit compilation or restoration
 establishes the binding. A common implementation address does not replace the selected occurrence's lexical links.
 
-`sys\compile(@S)` builds/checks the clean graph, translates to L1/C, runs the required build/test phase in interpretation mode on the graph
+`sys\compile([@S])` passes one entrypoint address to the receiver's single Array formal, builds/checks the clean graph, translates to L1/C, runs the required build/test phase in interpretation mode on the graph
 being accepted, and only after the tests pass compiles/links machine code, registers a successful result, and returns diagnostics. That test phase may
 execute checkers and their candidate calls; it does not launch S's application entry or scan all nested DATA for
 tests. `sys\check`, `sys\checkL3`, and `sys\translate` execute neither application code nor `test`.
@@ -985,7 +985,7 @@ Initially each pair of corresponding slots holds the same address. `destinationS
 <a id="stream-grouping"></a>
 ### Groups and sources
 
-The source graph retains every written group boundary. `f((a b))` has one group, while `f(a b)` has two occurrences. A data lmx link, including a computed result, retains one grouped occurrence. When evaluating an Expression, the runtime removes single-element wrappers: `(((1)))` → `1`, `(((1 2 3)))` → `(1 2 3)`. The graph retains all Structures as written; nothing is unwrapped in it. A multi-field group remains one outer argument. Use `@Destination` to pass the existing Structure as one pointer. A raw `[]@` is not implicitly narrowed to lmx.
+The source graph retains every written group boundary. `f((a b))` has one group, while `f(a b)` has two occurrences. A data lmx link, including a computed result, retains one grouped occurrence. When evaluating an Expression, the runtime removes single-element wrappers: `(((1)))` → `1`, `(((1 2 3)))` → `(1 2 3)`. The graph retains all Structures as written; nothing is unwrapped in it. A multi-field group remains one outer argument. Use `@Destination` when passing an existing Structure where a pointer is expected. A raw `[]@` address is not by itself an lmx link; reading it as one requires the ordinary address and target-type checks.
 
 <a id="import-selection"></a>
 ### Names and import

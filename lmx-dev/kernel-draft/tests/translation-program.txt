@@ -1,0 +1,20 @@
+Program:
+    return: int
+    keep:
+        return: Library\value() + Library\value()
+    first:
+        return: Left\value()
+    second:
+        return: Right\value()
+    platform:
+        os:
+            win:
+                return: Left\value()
+            linux:
+                return: Right\value()
+Unused:
+    int: repeated 1
+    int: repeated 2
+    return: int
+    read:
+        return: repeated

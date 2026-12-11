@@ -109,51 +109,63 @@ LowerCaseCheck:
                 at := stop
                 if: path[at] = '\\'
                     at := at + 1U
-            @BindingWork: work (cast: (@BindingWork) Memory\count_size\allocate(1U sizeof(BindingWork)))
-            @BindingRefusal: refusal (cast: (@BindingRefusal) Memory\count_size\allocate(1U sizeof(BindingRefusal)))
             # the target the C is written for: the name the manifest gives in LMX_LOWER_TARGET (win or linux), win where it gives none
             @char: target_word Platform\name\environment("LMX_LOWER_TARGET")
             if: target_word = 0
                 target_word := "win"
             @lmx: win Names\arena_bytes_count\intern(built_arena target_word Memory\text\measure(target_word))
-            @LowerUnit: unit LowerPlan\to_ref_unit\new(roots win)
-            if: work = 0 || refusal = 0 || unit = 0 || win = 0
+            if: win = 0
                 return: 2
-            if: Binding\work_method\add(work entry) < 0
+            @TranslationJob: job Translation\arena_roots_target_entries_count_to_ref_job\open(built_arena roots win (cast: (@@) @entry) 1U)
+            if: job = 0
                 return: 2
+            @LowerUnit: unit job\unit
+            @BindingWork: work job\work
+            @BindingRefusal: refusal job\refusal
             # the call tree below the entry, each method lowered into the unit as it is reached
             @@: rules (cast: (@@) Memory\count_size\allocate(256U sizeof(@)))
             @size_t: counts (cast: (@size_t) Memory\count_size\allocate(256U sizeof(size_t)))
             size_t: rule_count 0U
             if: rules = 0 || counts = 0
+                Memory\address\free(rules)
+                Memory\address\free(counts)
+                Translation\job\release(job)
                 return: 2
             size_t: refused 0U
-            size_t: next 0U
-            while: next < work\count
-                int: outcome Translation\arena_unit_work_cursor_refusal_to_int\calls(built_arena unit work @next refusal)
+            while: job\cursor < work\count
+                int: outcome Translation\job_to_int\calls(job)
                 if: outcome = 2
+                    Memory\address\free(rules)
+                    Memory\address\free(counts)
+                    Translation\job\release(job)
                     return: 2
                 if: outcome != 0
-                    @lmx: method (cast: (@lmx) work\items[next - 1U])
+                    @lmx: method (cast: (@lmx) work\items[job\cursor - 1U])
                     LowerDraftCheck\census_row\count(built_arena rules counts @rule_count refusal method modules roots)
                     refused := refused + 1U
-            size_t: lowered next - refused
+            Memory\address\free(rules)
+            Memory\address\free(counts)
+            size_t: lowered job\cursor - refused
             Platform\text_code\line("milliseconds, lowered:" (cast: (int) (Clock\size_t\now() - began)))
             Platform\text_code\line("methods lowered:" (cast: (int) lowered))
             if: refused != 0U
                 Platform\text_code\line("methods refused:" (cast: (int) refused))
+                Translation\job\release(job)
                 return: 3
-            if: LowerPlan\unit_arena_to_int\finish(unit built_arena) != 0 || LowerPlan\unit_arena_lmx_char_to_int\entry(unit built_arena entry "main" 1) != 0
+            if: Translation\job_to_int\finish(job) != 0 || LowerPlan\unit_arena_lmx_char_to_int\entry(unit built_arena entry "main" 1) != 0
+                Translation\job\release(job)
                 return: 2
             Platform\text_code\line("declarations bytes:" (cast: (int) unit\declarations\used))
             Platform\text_code\line("methods bytes:" (cast: (int) unit\methods_text\used))
             # with no file named the case is lowered and counted, and not printed
             if: written = 0
                 Platform\text\line("kernel lower_case: lowered, not printed")
+                Translation\job\release(job)
                 return: 0
             # the two texts of L1 are kept next to the C, for whoever reads a refusal of the printers: the declarations, a line of three dashes, the methods
             @char: kept (cast: (@char) Memory\count_size\allocate(Memory\text\measure(written) + 4U 1U))
             if: kept = 0
+                Translation\job\release(job)
                 return: 2
             Memory\destination_source_count\copy(kept written Memory\text\measure(written))
             Memory\destination_source_count\copy(kept + Memory\text\measure(written) ".l1" 3U)
@@ -165,6 +177,7 @@ LowerCaseCheck:
                 Platform\stream\close(kept_stream)
             Memory\address\free(kept)
             @char: printed LowerCaseCheck\arena_texts_to_ref_char\printed(arena unit\declarations unit\methods_text path)
+            Translation\job\release(job)
             Platform\text_code\line("milliseconds, printed:" (cast: (int) (Clock\size_t\now() - began)))
             if: printed = 0
                 return: 5

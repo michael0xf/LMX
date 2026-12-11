@@ -311,10 +311,10 @@ FIXTURES = {
     r"PrinterCheck\run": ("parser-set-reference.txt", "parser-stream-reference.txt", "printer-sources.txt"),
     r"ParserStreamCheck\run": ("parser-stream-reference.txt", "parser-stream-long.txt"),
     r"ParserOutputCheck\run": ("parser-output-reference.txt",),
-    r"LowerCheck\run": ("lower-reference.txt", "translation-entries.txt"),
+    r"LowerCheck\run": ("lower-reference.txt", "translation-entries.txt", "translation-program.txt", "translation-library.txt"),
     r"LowerRunCheck\run": ("lower-run-reference.txt",),
     r"L1EmitHeaderCheck\run": ("header-p0-input.txt", "header-p0-expected.txt"),
-    r"TranslationCheck\run": ("translation-entries.txt",),
+    r"TranslationCheck\run": ("translation-entries.txt", "translation-program.txt", "translation-library.txt"),
 }
 PARSER_SET_HEADER = re.compile(rb"== (?:[0-9]+ )([0-9]+) ([0-9]+)(?: [0-9]+){6}\n")
 

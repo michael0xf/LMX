@@ -21,6 +21,8 @@ TranslationCheck:
                         result := TranslationCheck\arena_root_to_int\entries(arena document\root)
                     Parser\document\close(document)
                 Memory\address\free(source)
+            if: result = 0
+                result := TranslationCheck\arena_path_to_int\modules(arena root)
         Arena\arena\release(arena)
         return: result
     ---
@@ -69,33 +71,156 @@ TranslationCheck:
         int: refusing
         return: int
         check:
-            @LowerUnit: unit LowerPlan\to_ref_unit\new(roots 0)
-            @BindingWork: work (cast: (@BindingWork) Memory\count_size\allocate(1U sizeof(BindingWork)))
-            @BindingRefusal: refusal (cast: (@BindingRefusal) Memory\count_size\allocate(1U sizeof(BindingRefusal)))
+            @TranslationJob: job Translation\arena_roots_target_entries_count_to_ref_job\open(arena roots 0 (cast: (@@) @entry) 1U)
+            if: job = 0
+                return: 1
+            @LowerUnit: unit job\unit
+            @BindingWork: work job\work
+            @BindingRefusal: refusal job\refusal
             int: result 1
-            if: unit != 0 && work != 0 && refusal != 0 && Binding\work_method\add(work entry) = 1
-                size_t: next 0U
-                int: outcome Translation\arena_unit_work_cursor_refusal_to_int\calls(arena unit work @next refusal)
-                if: next = 2U && (cast: (@lmx) work\items[1]) = callee
+            if: work\count = 1U
+                int: outcome Translation\job_to_int\calls(job)
+                if: job\cursor = 2U && (cast: (@lmx) work\items[1]) = callee
                     if: refusing = 0
-                        if: outcome = 0 && work\count = 2U && unit\method_count = 2U && LowerPlan\unit_arena_to_int\finish(unit arena) = 0 && unit\methods_text\used != 0U
+                        if: outcome = 0 && work\count = 2U && unit\method_count = 2U && Translation\job_to_int\finish(job) = 0 && unit\methods_text\used != 0U
                             result := 0
                     else:
                         if: outcome = 1 && refusal\slot != 0 && refusal\rule != 0 && LowerCheck\text_bytes_expected_to_int\same(refusal\rule 2U "B4") != 0
                             # A census can still inspect the method queued after the refusal.
-                            if: work\count = 3U && Translation\arena_unit_work_cursor_refusal_to_int\calls(arena unit work @next refusal) = 0 && next = 3U && unit\method_count = 2U && unit\methods_text\used = 0U
+                            if: work\count = 3U && Translation\job_to_int\calls(job) = 0 && job\cursor = 3U && unit\method_count = 2U && Translation\job_to_int\finish(job) != 0 && unit\methods_text\used = 0U
                                 result := 0
                 if: result != 0
                     Platform\text_code\line("selected method outcome:" outcome)
                     Platform\text_code\line("methods reached:" (cast: (int) work\count))
                     if: refusal\rule != 0
                         Platform\text\line(refusal\rule)
-            if: work != 0
-                Memory\address\free(work\items)
-            if: refusal != 0
-                Memory\address\free(refusal\path)
-            Memory\address\free(work)
-            Memory\address\free(refusal)
-            LowerPlan\unit_to_int\release(unit)
+            Translation\job\release(job)
             return: result
+    ---
+    arena_path_to_int:
+        @KernelArena: arena
+        @char: path
+        return: int
+        modules:
+            @lmx: program TranslationCheck\arena_root_path_to_lmx\read(arena path "lmx-dev/kernel-draft/tests/translation-program.txt")
+            @lmx: library TranslationCheck\arena_root_path_to_lmx\read(arena path "lmx-dev/kernel-draft/tests/translation-library.txt")
+            @lmx: shadow TranslationCheck\arena_source_to_lmx\parse(arena "Library:\n    return: int\n    value:\n        return: 99\n")
+            @lmx: roots Graph\arena_parent_count\create(arena 0 2U)
+            @lmx: entries Graph\arena_parent_count\create(arena 0 4U)
+            if: program = 0 || library = 0 || shadow = 0 || roots = 0 || entries = 0
+                return: 1
+            @@: documents (cast: (@@) roots\storage)
+            documents[0] := (cast: (@) program)
+            documents[1] := (cast: (@) library)
+            @lmx: group TranslationCheck\arena_owner_word\field(arena program "Program")
+            @lmx: keep TranslationCheck\arena_owner_word\field(arena group "keep")
+            @lmx: first TranslationCheck\arena_owner_word\field(arena group "first")
+            @lmx: second TranslationCheck\arena_owner_word\field(arena group "second")
+            @lmx: platform TranslationCheck\arena_owner_word\field(arena group "platform")
+            @lmx: shared TranslationCheck\arena_owner_word\field(arena library "Library")
+            @lmx: left TranslationCheck\arena_owner_word\field(arena library "Left")
+            @lmx: right TranslationCheck\arena_owner_word\field(arena library "Right")
+            @lmx: value TranslationCheck\arena_owner_word\field(arena shared "value")
+            @lmx: left_value TranslationCheck\arena_owner_word\field(arena left "value")
+            @lmx: right_value TranslationCheck\arena_owner_word\field(arena right "value")
+            if: keep = 0 || first = 0 || second = 0 || platform = 0 || value = 0 || left_value = 0 || right_value = 0
+                return: 1
+            @@: addresses (cast: (@@) entries\storage)
+            addresses[0] := (cast: (@) keep)
+            addresses[1] := (cast: (@) first)
+            addresses[2] := (cast: (@) second)
+            addresses[3] := (cast: (@) first)
+            @TranslationJob: job Translation\arena_roots_target_entries_count_to_ref_job\open(arena roots 0 addresses 4U)
+            if: job = 0
+                return: 1
+            int: result 1
+            if: job\work\count = 3U && TranslationCheck\job_count_to_int\completed(job 6U) = 0
+                @@: reached job\work\items
+                if: reached[0] = (cast: (@) keep) && reached[1] = (cast: (@) first) && reached[2] = (cast: (@) second) && reached[3] = (cast: (@) value) && reached[4] = (cast: (@) left_value) && reached[5] = (cast: (@) right_value)
+                    result := 0
+            Translation\job\release(job)
+            if: result != 0
+                return: result
+            @lmx: missing Graph\arena_parent_count\create(arena 0 1U)
+            if: missing = 0
+                return: 1
+            @@: single (cast: (@@) missing\storage)
+            single[0] := (cast: (@) program)
+            job := Translation\arena_roots_target_entries_count_to_ref_job\open(arena missing 0 addresses 1U)
+            if: job = 0
+                return: 1
+            result := 1
+            if: Translation\job_to_int\calls(job) = 1 && job\refusal\rule != 0 && job\refusal\slot != 0 && Translation\job_to_int\finish(job) != 0 && job\unit\methods_text\used = 0U
+                result := 0
+            Translation\job\release(job)
+            if: result != 0
+                return: result
+            addresses[0] := (cast: (@) platform)
+            @lmx: target Names\arena_bytes_count\intern(arena "win" 3U)
+            if: target = 0 || TranslationCheck\arena_roots_target_entries_callee_to_int\platform(arena roots target addresses left_value) != 0
+                return: 1
+            target := Names\arena_bytes_count\intern(arena "linux" 5U)
+            if: target = 0 || TranslationCheck\arena_roots_target_entries_callee_to_int\platform(arena roots target addresses right_value) != 0
+                return: 1
+            if: keep\parent != group || first\parent != group || second\parent != group || group\parent != program || shared\parent != library
+                return: 1
+            return: 0
+    ---
+    arena_roots_target_entries_callee_to_int:
+        @KernelArena: arena
+        @lmx: roots
+        @lmx: target
+        @@: entries
+        @lmx: callee
+        return: int
+        platform:
+            @TranslationJob: job Translation\arena_roots_target_entries_count_to_ref_job\open(arena roots target entries 1U)
+            if: job = 0
+                return: 1
+            int: result 1
+            if: TranslationCheck\job_count_to_int\completed(job 2U) = 0 && job\work\items[1] = (cast: (@) callee) && job\unit\target = target && job\unit\roots = roots
+                result := 0
+            Translation\job\release(job)
+            return: result
+    ---
+    job_count_to_int:
+        @TranslationJob: job
+        size_t: count
+        return: int
+        completed:
+            if: Translation\job_to_int\finish(job) = 0 || Translation\job_to_int\calls(job) != 0 || job\work\count != count || job\cursor != count || job\unit\method_count != count || Translation\job_to_int\finish(job) != 0 || job\unit\methods_text\used = 0U
+                return: 1
+            size_t: methods job\unit\methods_text\used
+            size_t: declarations job\unit\declarations\used
+            if: Translation\job_to_int\finish(job) != 0 || job\unit\methods_text\used != methods || job\unit\declarations\used != declarations
+                return: 1
+            return: 0
+    ---
+    arena_root_path_to_lmx:
+        @KernelArena: arena
+        @char: root
+        @char: path
+        return: @lmx
+        read:
+            size_t: count 0U
+            @char: source TestFile\root_path_out_count\read(root path @count)
+            if: source = 0
+                return: 0
+            @lmx: made TranslationCheck\arena_source_to_lmx\parse(arena source)
+            Memory\address\free(source)
+            return: made
+    ---
+    arena_source_to_lmx:
+        @KernelArena: arena
+        @char: source
+        return: @lmx
+        parse:
+            @P0Document: document Parser\arena_source_count\parse(arena source Memory\text\measure(source))
+            if: document = 0
+                return: 0
+            @lmx: made 0
+            if: document\code = 0 && Builder\arena_root\graph(arena document\root) = 0
+                made := document\root
+            Parser\document\close(document)
+            return: made
     ---

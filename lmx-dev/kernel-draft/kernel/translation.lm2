@@ -3,6 +3,71 @@ include: "<stddef.h>"
 # Lower the methods selected by address. The caller seeds work and owns the unit and refusal.
 # Binding and lowering append reached methods to the same queue, which deduplicates by address.
 Translation:
+    arena_roots_target_entries_count_to_ref_job:
+        @KernelArena: arena
+        @lmx: roots
+        @lmx: target
+        @@: entries
+        size_t: count
+        return: @TranslationJob
+        open:
+            if: count != 0U && entries = 0
+                return: 0
+            @TranslationJob: job (cast: (@TranslationJob) Memory\count_size\allocate(1U sizeof(TranslationJob)))
+            if: job = 0
+                return: 0
+            job\arena := arena
+            job\unit := LowerPlan\to_ref_unit\new(roots target)
+            job\work := (cast: (@BindingWork) Memory\count_size\allocate(1U sizeof(BindingWork)))
+            job\refusal := (cast: (@BindingRefusal) Memory\count_size\allocate(1U sizeof(BindingRefusal)))
+            if: job\unit = 0 || job\work = 0 || job\refusal = 0
+                Translation\job\release(job)
+                return: 0
+            size_t: at 0U
+            while: at < count
+                @lmx: entry (cast: (@lmx) entries[at])
+                if: entry = 0 || Binding\work_method\add(job\work entry) < 0
+                    Translation\job\release(job)
+                    return: 0
+                at := at + 1U
+            return: job
+    ---
+    job:
+        @TranslationJob: job
+        release:
+            if: job = 0
+                return
+            if: job\work != 0
+                Memory\address\free(job\work\items)
+            if: job\refusal != 0
+                Memory\address\free(job\refusal\path)
+            Memory\address\free(job\work)
+            Memory\address\free(job\refusal)
+            LowerPlan\unit_to_int\release(job\unit)
+            Memory\address\free(job)
+    ---
+    job_to_int:
+        @TranslationJob: job
+        return: int
+        calls:
+            if: job\finished != 0
+                return: 0
+            int: outcome Translation\arena_unit_work_cursor_refusal_to_int\calls(job\arena job\unit job\work @job\cursor job\refusal)
+            if: outcome != 0
+                job\failed := 1
+            return: outcome
+        finish:
+            if: job\failed != 0 || job\cursor != job\work\count
+                return: 1
+            if: job\finished != 0
+                return: 0
+            int: outcome LowerPlan\unit_arena_to_int\finish(job\unit job\arena)
+            if: outcome != 0
+                job\failed := 1
+            else:
+                job\finished := 1
+            return: outcome
+    ---
     arena_unit_work_cursor_refusal_to_int:
         @KernelArena: arena
         @LowerUnit: unit

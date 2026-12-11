@@ -980,6 +980,14 @@ layout:
         @LowerText: synthetic
         int: natives
         int: callback_release
+    TranslationJob:
+        @KernelArena: arena
+        @LowerUnit: unit
+        @BindingWork: work
+        @BindingRefusal: refusal
+        size_t: cursor
+        int: failed
+        int: finished
     # one lowering of a method (P5, kernel/lower.lm2, lower_call.lm2): the unit it is part of, the grouping it reads, the text of its lines
     # and the text of what stands at the top of its function, the stack of what is left to write of the expression being written, the
     # stack of the blocks of statements that are open, the frames whose local records the function declares (and how many), the frames of

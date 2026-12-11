@@ -11,6 +11,13 @@ from threading import Event
 
 def available_memory_mb() -> int | None:
     if os.name != "nt":
+        try:
+            for line in Path("/proc/meminfo").read_text(encoding="ascii").splitlines():
+                fields = line.split()
+                if len(fields) == 3 and fields[0] == "MemAvailable:" and fields[2] == "kB":
+                    return int(fields[1]) // 1024
+        except (OSError, ValueError):
+            return None
         return None
     import ctypes
     class Status(ctypes.Structure):

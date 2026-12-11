@@ -1,5 +1,7 @@
 include: "<stddef.h>"
 
+# Standalone process entry: its OS thread has fresh zero-initialized Counts TLS.
+# Do not invoke this check from an existing Thread or an arbitrary caller.
 ArraySnapshotOOMCheck:
     return: int
     run:

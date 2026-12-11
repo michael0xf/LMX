@@ -383,6 +383,15 @@ ParserSetCheck:
             # a word holds every byte outside the grammar's own: $ and the letters of any script (identifiers)
             if: text_expected\differs("x: ёж$a+1\n" "structure fields=1\n  frame head=\"x\" body=structure fields=3\n    atom \"ёж$a\"\n    atom \"+\"\n    atom \"1\"\n") != 0
                 return: 62
+            @char: mix "structure fields=1\n  frame head=\"x\" body=structure fields=1\n    MIX structure fields=2\n      structure fields=1\n        atom \"p\"\n      structure fields=1\n        atom \"q\"\n"
+            if: text_expected\differs("x: {p; q}\n" mix) != 0
+                return: 65
+            if: text_expected\differs("x: { p; q }\n" mix) != 0
+                return: 66
+            if: text_expected\differs("x: {\tp; q}\n" mix) != 0
+                return: 67
+            if: text_expected\differs("x: \"a { p; q } b\"\n" "structure fields=1\n  frame head=\"x\" body=structure fields=1\n    atom \"\"a { p; q } b\"\"\n      MIX at 3 structure fields=2\n        structure fields=1\n          atom \"p\"\n        structure fields=1\n          atom \"q\"\n") != 0
+                return: 68
             return: 0
         text_expected:
             @char: text

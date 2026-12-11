@@ -21,3 +21,11 @@ Rows of `lmx-dev/redesign/sonnet/parser-port/tests-port-plan-lm2.tsv`: 404 (pref
 - The 29 former `Tail cutter trailer` nodes map to 29 end Frames, as approved.
 - The earlier note that both print this atom alike was wrong and is corrected in row 438 (commit `8292e675f`).
 - Decision (lead, 10 Dec): a parser divergence, not printing. It stays UNEXPLAINED and goes to the parser work after the carrier and the literals.
+
+## Repeat against the draft on 11 December 2026
+
+On Windows LLP64, the draft at `e6b4cdb27` produced a separate empty-string atom followed by `LM_TEST_DEFINE_LATE_NONE` and `17` on the complete old source for row 438. The SHA-256 of `trans_l4_define_source_rows.lm2` is `47d9d513eabdd434d8c2a631c799cd99be7ff3fb0dad64ae088a4ff44538721e`. The previously observed consumption of following lines did not reproduce. Diagnostic output is in `build/parser-diagnostic-9f9e4c79cc534723a7bcf7489c76c5f5/printed-tree.log`.
+
+The current port read one mark in the full source for row 404 and two for row 450. Each mark directly contains the anonymous segment for its `return` and value, formed by the terminating `;`. The diagnostic used the full old fixtures and the current parser. Its output is in `build/parser-diagnostic-a601e25ae7a544ad84211b5bbba8d5bd/printed-tree.log`.
+
+`parser_set` now checks the same Mix root with no space, a space and a tab after `{`, and checks a mark inside a quoted string. In all four cases `p; q` contributes two anonymous segments under the mark. This follows the semicolon rule and the separate-document rule. Windows translation, compilation and execution returned `0/0/0`, `stale=false`, in `verification-20261211-142131-83f6c64a7c08`. [Semicolons](../../../../html/LMX_grammar.en.md#separators) · [Mix](../../../../html/LMX_grammar.en.md#mix)

@@ -217,7 +217,8 @@ def main(argv: list[str] | None = None) -> int:
         output.parent.mkdir(parents=True, exist_ok=True)
         # A failed or interrupted link must preserve a previously built program.
         with tempfile.TemporaryDirectory(prefix=".lmx-c99-", dir=output.parent) as temporary:
-            artifact = Path(temporary) / output.name
+            windows_executable = args.target == "windows-x86_64" or (args.target == "native" and os.name == "nt")
+            artifact = Path(temporary) / ("program.exe" if windows_executable else "program" + output.suffix)
             if args.entry:
                 source = Path(temporary) / "lowered" / "program.c"
                 source.parent.mkdir()

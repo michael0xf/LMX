@@ -36,7 +36,7 @@ import uuid
 
 
 ROOT = Path(__file__).resolve().parents[2]
-sys.path[:0] = [str(ROOT), str(ROOT / "lmx-dev")]
+sys.path[:0] = [str(ROOT), str(ROOT / "lmx-dev"), str(ROOT / "lmx-dev/bootstrap")]
 
 from c99 import Compiler, PROFILES, native_compiler, native_flags
 import atomic_provider

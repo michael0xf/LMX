@@ -2,6 +2,7 @@
 
 from pathlib import Path
 from types import SimpleNamespace
+import subprocess
 import sys
 import tempfile
 import threading
@@ -41,6 +42,13 @@ class AtomicDriverPolicyTest(unittest.TestCase):
                 patch.object(checker.atomic_provider, "inspect_elf", return_value={"needed": []}) as inspect:
             checker.compile_case(work, ctx, threading.Event(), args, self.compiler, ["-std=c99"], {}, False)
         return work, process.call_args.args[0], inspect
+
+    def test_isolated_python_cli_can_import_the_provider_module(self):
+        script = ROOT / "lmx-dev/bootstrap/check_kernel_draft.py"
+        result = subprocess.run([sys.executable, "-I", "-B", str(script), "--help"],
+                                capture_output=True, text=True, timeout=30)
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertIn("--atomic-library", result.stdout)
 
     def test_marked_unit_adds_provider_and_unmarked_unit_does_not(self):
         marked, argv, inspect = self.compile(True, self.provider)

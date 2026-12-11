@@ -41,6 +41,9 @@ ActualAttempt:
         open:
             if: source = 0 || source\retained = 0 || ActualAttempt\arena_to_int\owner(source\owner) = 0
                 return: 0
+            # BODY is the retained source record itself, not a borrowed storage slot or native callback.
+            if: source\body != 0 && source\body != (cast: (@) source\retained)
+                return: 0
             @ActualAttemptState: attempt (cast: (@ActualAttemptState) Memory\count_size\allocate(1U, sizeof(ActualAttemptState)))
             if: attempt = 0
                 return: 0
@@ -98,7 +101,7 @@ ActualAttempt:
             attempt\value_state := state\busy
             @: made 0
             int: answer producer(attempt\context, @made)
-            if: answer = 0 && made = 0
+            if: answer = 0 && (made = 0 || Retention\owner_value\read(attempt\owner, (cast: (@byte) made)) = 0)
                 answer := status\invalid
             if: answer != 0
                 attempt\value_state := state\refused,
@@ -155,7 +158,8 @@ ActualAttempt:
             if: answer != 0
                 \output := 0
                 return: answer
-            if: \output = 0
+            if: \output = 0 || Retention\owner_value\read(attempt\owner, (cast: (@byte) \output)) = 0
+                \output := 0
                 return: status\invalid
             return: status\ok
         ---

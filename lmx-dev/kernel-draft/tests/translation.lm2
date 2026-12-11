@@ -27,6 +27,8 @@ TranslationCheck:
                 result := TranslationMapCheck\run()
             if: result = 0
                 result := TranslationResultCheck\run()
+            if: result = 0
+                result := TranslationResultInvalidCheck\run()
         Arena\arena\release(arena)
         return: result
     ---

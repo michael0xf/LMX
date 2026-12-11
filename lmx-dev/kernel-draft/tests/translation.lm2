@@ -134,6 +134,8 @@ TranslationCheck:
                 return: 1
             if: TranslationWorkerCheck\arena_roots_keep_value_to_int\check(arena roots keep value) != 0 || TranslationWorkerCheck\arena_roots_entry_to_int\refusal(arena roots win_only) != 0
                 return: 1
+            if: TranslationServiceCheck\arena_roots_keep_value_to_int\check(arena roots keep value) != 0
+                return: 1
             @@: addresses (cast: (@@) entries\storage)
             addresses[0] := (cast: (@) keep)
             addresses[1] := (cast: (@) first)

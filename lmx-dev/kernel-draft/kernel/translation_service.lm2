@@ -1,0 +1,121 @@
+include: "<stddef.h>"
+
+TranslationService:
+    request_fields:
+        size_t: number 0U
+        size_t: roots 1U
+        size_t: target 2U
+        size_t: nodes 3U
+        size_t: entries 4U
+        size_t: count 5U
+    reply_fields:
+        size_t: service 0U
+        size_t: number 1U
+        size_t: result 2U
+        size_t: count 3U
+    arena_lexical_result:
+        @KernelArena: arena
+        @lmx: lexical
+        @int: result
+        return: int
+        serve:
+            @lmx: service Thread\ref_lmx\current()
+            while: 1
+                @lmx: letter ThreadMail\item_queue_to_ref_lmx\take(service Post\lane\inbox)
+                if: letter = 0
+                    break
+                TranslationService\arena_service_letter\answer(arena service letter)
+            \result := 0
+            return: 0
+    ---
+    arena_service_letter:
+        @KernelArena: arena
+        @lmx: service
+        @lmx: letter
+        return: int
+        answer:
+            @lmx: asker Deliver\letter\read(letter)
+            if: asker = 0
+                return: 1
+            @MessageFields: message Message\item_to_ref_MessageFields\fields(letter)
+            if: message = 0
+                return: 1
+            @lmx: envelope (cast: (@lmx) \message\graph)
+            @lmx: request (cast: (@lmx) Records\owner_index_to_ref\read(envelope Deliver\envelope_fields\payload))
+            @KernelArena: donor Message\canonical_chunk_size\open(Types\arena_to_ref_KernelArena\canonical(arena) arena\chunk_size)
+            if: donor = 0
+                return: 1
+            @lmx: payload TranslationService\arena_output_service_request\reply(arena donor service request)
+            @lmx: answered 0
+            if: payload != 0
+                answered := Deliver\arena_destination_payload\create(donor asker payload)
+            if: answered = 0 || Deliver\arena_postman_letter_destination_donor\send(arena service answered asker donor) != Deliver\status\ok
+                Ownership\arena\release(donor)
+                return: 1
+            return: 0
+    ---
+    arena_output_service_request:
+        @KernelArena: arena
+        @KernelArena: output
+        @lmx: service
+        @lmx: request
+        return: @lmx
+        reply:
+            if: arena = 0 || output = 0 || service = 0
+                return: 0
+            size_t: number 0U
+            @lmx: translated 0
+            int: valid 0
+            if: request != 0 && Arena\arena_address\held_value(arena (cast: (@byte) request)) != 0 && Retention\owner_value\read(arena (cast: (@byte) request)) = Types\arena_to_ref_lmx\structure(arena) && length(request) > 0U && Arena\arena_address_count\held(arena (cast: (@byte) request\storage) sizeof(@)) != 0
+                @@: asked (cast: (@@) request\storage)
+                @byte: number_record (cast: (@byte) asked[TranslationService\request_fields\number])
+                if: number_record != 0 && Arena\arena_address\held_value(arena number_record) != 0 && Retention\owner_value\read(arena number_record) = Types\arena_to_ref_lmx\size(arena)
+                    number := \(cast: (@size_t) number_record)
+                    if: number != 0U && length(request) = TranslationService\request_fields\count && Arena\arena_address_count\held(arena (cast: (@byte) request\storage) TranslationService\request_fields\count * sizeof(@)) != 0
+                        valid := 1
+                        @lmx: target (cast: (@lmx) asked[TranslationService\request_fields\target])
+                        if: target != 0 && Retention\owner_value\read(arena (cast: (@byte) target)) = Types\arena_to_ref_lmx\absent_pointer(arena)
+                            target := 0
+                        translated := TranslationWorker\arena_result_roots_target_nodes_entries_to_ref_lmx\translate(arena output (cast: (@lmx) asked[TranslationService\request_fields\roots]) target (cast: (@lmx) asked[TranslationService\request_fields\nodes]) (cast: (@lmx) asked[TranslationService\request_fields\entries]))
+            if: valid = 0
+                translated := TranslationWorker\arena_rule_to_ref_lmx\refused(output "request_incomplete")
+            if: translated = 0
+                return: 0
+            @lmx: payload Graph\arena_parent_count\create(output 0 TranslationService\reply_fields\count)
+            if: payload = 0
+                return: 0
+            @@: slots (cast: (@@) payload\storage)
+            slots[TranslationService\reply_fields\service] := Records\arena_description_source\write(output Types\arena_to_ref_lmx\thread_pointer(output) @service)
+            slots[TranslationService\reply_fields\number] := Records\arena_description_source\write(output Types\arena_to_ref_lmx\size(output) @number)
+            slots[TranslationService\reply_fields\result] := translated
+            if: slots[TranslationService\reply_fields\service] = 0 || slots[TranslationService\reply_fields\number] = 0
+                return: 0
+            return: payload
+    ---
+    arena_letter_asker_service_number:
+        @KernelArena: arena
+        @lmx: letter
+        @lmx: asker
+        @lmx: service
+        size_t: number
+        return: @lmx
+        payload:
+            if: arena = 0 || asker = 0 || service = 0 || number = 0U || Deliver\letter\read(letter) != asker
+                return: 0
+            @MessageFields: message Message\item_to_ref_MessageFields\fields(letter)
+            if: message = 0
+                return: 0
+            @lmx: envelope (cast: (@lmx) \message\graph)
+            @lmx: payload (cast: (@lmx) Records\owner_index_to_ref\read(envelope Deliver\envelope_fields\payload))
+            if: payload = 0 || Arena\arena_address\held_value(arena (cast: (@byte) payload)) = 0 || Retention\owner_value\read(arena (cast: (@byte) payload)) != Types\arena_to_ref_lmx\structure(arena) || length(payload) != TranslationService\reply_fields\count
+                return: 0
+            if: Arena\arena_address_count\held(arena (cast: (@byte) payload\storage) length(payload) * sizeof(@)) = 0
+                return: 0
+            @@: slots (cast: (@@) payload\storage)
+            @byte: service_record (cast: (@byte) slots[TranslationService\reply_fields\service])
+            if: service_record = 0 || Arena\arena_address\held_value(arena service_record) = 0 || Retention\owner_value\read(arena service_record) != Types\arena_to_ref_lmx\thread_pointer(arena) || Deliver\record_to_ref_lmx\thread(service_record) != service
+                return: 0
+            @byte: number_record (cast: (@byte) slots[TranslationService\reply_fields\number])
+            if: number_record = 0 || Arena\arena_address\held_value(arena number_record) = 0 || Retention\owner_value\read(arena number_record) != Types\arena_to_ref_lmx\size(arena) || \(cast: (@size_t) number_record) != number
+                return: 0
+            return: payload

@@ -1,0 +1,99 @@
+include: "<stddef.h>"
+
+TranslationServiceCheck:
+    arena_roots_keep_value_to_int:
+        @KernelArena: arena
+        @lmx: roots
+        @lmx: keep
+        @lmx: value
+        return: int
+        check:
+            @KernelArena: service_arena Message\canonical_chunk_size\open(Types\arena_to_ref_KernelArena\canonical(arena) arena\chunk_size)
+            @KernelArena: asker_arena Message\canonical_chunk_size\open(Types\arena_to_ref_KernelArena\canonical(arena) arena\chunk_size)
+            @KernelArena: output Message\canonical_chunk_size\open(Types\arena_to_ref_KernelArena\canonical(arena) arena\chunk_size)
+            if: service_arena = 0 || asker_arena = 0 || output = 0
+                if: service_arena != 0
+                    Ownership\arena\release(service_arena)
+                if: asker_arena != 0
+                    Ownership\arena\release(asker_arena)
+                if: output != 0
+                    Ownership\arena\release(output)
+                return: 1
+            @lmx: service_graph Graph\arena_parent_count\create(service_arena 0 0U)
+            @lmx: asker_graph Graph\arena_parent_count\create(asker_arena 0 0U)
+            @lmx: service Thread\arena_graph_limit\create(service_arena service_graph 10000U)
+            @lmx: asker Thread\arena_graph_limit\create(asker_arena asker_graph 10000U)
+            int: result 1
+            if: service != 0 && asker != 0
+                result := TranslationServiceCheck\arena_output_roots_keep_value_service_asker_to_int\replies(arena output roots keep value service asker)
+            if: service != 0
+                if: ThreadMail\arena_item\close(service_arena service) != Post\status\ok
+                    result := 1
+            if: asker != 0
+                if: ThreadMail\arena_item\close(asker_arena asker) != Post\status\ok
+                    result := 1
+            if: Ownership\arena\release(output) != 0 || Ownership\arena\release(asker_arena) != 0 || Ownership\arena\release(service_arena) != 0
+                return: 1
+            return: result
+    ---
+    arena_output_roots_keep_value_service_asker_to_int:
+        @KernelArena: arena
+        @KernelArena: output
+        @lmx: roots
+        @lmx: keep
+        @lmx: value
+        @lmx: service
+        @lmx: asker
+        return: int
+        replies:
+            @lmx: request Graph\arena_parent_count\create(arena 0 TranslationService\request_fields\count)
+            @lmx: nodes Graph\arena_parent_count\create(arena 0 2U)
+            @lmx: entries Graph\arena_parent_count\create(arena 0 3U)
+            if: request = 0 || nodes = 0 || entries = 0
+                return: 1
+            @@: represented (cast: (@@) nodes\storage)
+            represented[0] := keep,
+            represented[1] := value
+            size_t: one 1U
+            size_t: two 2U
+            size_t: number 17U
+            @@: ids (cast: (@@) entries\storage)
+            ids[0] := Records\arena_description_source\write(arena Types\arena_to_ref_lmx\size(arena) @one)
+            ids[1] := Records\arena_description_source\write(arena Types\arena_to_ref_lmx\size(arena) @one)
+            ids[2] := Records\arena_description_source\write(arena Types\arena_to_ref_lmx\size(arena) @two)
+            @@: asked (cast: (@@) request\storage)
+            asked[TranslationService\request_fields\number] := Records\arena_description_source\write(arena Types\arena_to_ref_lmx\size(arena) @number),
+            asked[TranslationService\request_fields\roots] := roots,
+            asked[TranslationService\request_fields\nodes] := nodes,
+            asked[TranslationService\request_fields\entries] := entries
+            if: ids[0] = 0 || ids[1] = 0 || ids[2] = 0 || asked[TranslationService\request_fields\number] = 0
+                return: 1
+            @lmx: reply TranslationService\arena_output_service_request\reply(arena output service request)
+            if: reply = 0 || length(reply) != TranslationService\reply_fields\count
+                return: 1
+            @@: slots (cast: (@@) reply\storage)
+            if: \(cast: (@size_t) slots[TranslationService\reply_fields\number]) != number || TranslationWorkerCheck\arena_result_rule_to_int\matches(output (cast: (@lmx) slots[TranslationService\reply_fields\result]) 0) = 0
+                return: 1
+            @lmx: letter Deliver\arena_destination_payload\create(output asker reply)
+            if: letter = 0 || TranslationService\arena_letter_asker_service_number\payload(output letter asker service number) != reply || TranslationService\arena_letter_asker_service_number\payload(output letter asker service number + 1U) != 0 || TranslationService\arena_letter_asker_service_number\payload(output letter asker asker number) != 0
+                return: 1
+            size_t: unknown 3U
+            ids[0] := Records\arena_description_source\write(arena Types\arena_to_ref_lmx\size(arena) @unknown)
+            reply := TranslationService\arena_output_service_request\reply(arena output service request)
+            if: reply = 0
+                return: 1
+            slots := (cast: (@@) reply\storage)
+            if: \(cast: (@size_t) slots[TranslationService\reply_fields\number]) != number || TranslationWorkerCheck\arena_result_rule_to_int\matches(output (cast: (@lmx) slots[TranslationService\reply_fields\result]) "entry_unknown") = 0
+                return: 1
+            @lmx: incomplete Graph\arena_parent_count\create(arena 0 1U)
+            if: incomplete = 0
+                return: 1
+            @@: incomplete_slots (cast: (@@) incomplete\storage)
+            incomplete_slots[0] := asked[TranslationService\request_fields\number]
+            reply := TranslationService\arena_output_service_request\reply(arena output service incomplete)
+            if: reply = 0
+                return: 1
+            slots := (cast: (@@) reply\storage)
+            if: \(cast: (@size_t) slots[TranslationService\reply_fields\number]) != number || TranslationWorkerCheck\arena_result_rule_to_int\matches(output (cast: (@lmx) slots[TranslationService\reply_fields\result]) "request_incomplete") = 0
+                return: 1
+            return: 0

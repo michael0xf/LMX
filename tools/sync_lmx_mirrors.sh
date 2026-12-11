@@ -207,12 +207,17 @@ done
 printf '%s → %s/lmx/\n' "$bitbucket" "$public_repo"
 # Сборщик берёт документы и адреса сайта из зеркала Bitbucket.
 python3 "$bitbucket/tools/build_site_index.py" --publish-to "$work/site"
+# stage_site writes .nojekyll for GitHub Actions Pages; Bitbucket Pages publish
+# allowlist is site-only and rejects that host marker.
+rm -f "$work/site/.nojekyll"
 # Только файлы сайта; --delete убирает прежний полный слепок проекта.
 rsync -rltpc --delete --delay-updates -- "$work/site/" "$public_repo/lmx/"
 
 printf '%s/lmx/ → %s\n' "$public_repo" "$bitbucket"
 # Опубликованный сайт перекрывает те же пути в проектном зеркале Bitbucket.
 rsync -rltpc --delay-updates -- "$public_repo/lmx/" "$bitbucket/"
+# Do not leave the GitHub-only marker on the Bitbucket project mirror either.
+rm -f "$bitbucket/.nojekyll"
 
 (cd "$work/site" && find . \( -type f -o -type l \) -print0) > "$work/site.files"
 

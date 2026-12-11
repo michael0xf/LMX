@@ -160,6 +160,24 @@ SHA-256 исходников по снимкам отчётов: `kernel/transla
 `tests/translation_worker.lm2` —
 `adc590004e2e4bdf97548dfe4106b4f5466b5e39d08d293e3dc501a028798b5f`.
 
+<a id="child-thread-owned-replies-20261211"></a>
+## Дочерний Thread и ответы владельца в штатном lower, 11 декабря 2026 года
+
+На `f8892e768cf385c188bd4c18998c9dce27f58d40` штатный WSL-прогон
+Linux x86_64, LP64, профиль `fast` прошёл на закреплённом TinyCC 0.9.27
+с SHA-256 `fb07d3c3d5d2ee7fbc5821dbe870c7651aea8f41dc38c089c5dcbb266f62ba89`.
+
+| Случай | Перевод, сборка, исполнение | Результат |
+| --- | --- | --- |
+| `lower` | `0/0/0` | `passed`, `stale=false` |
+| `mail` | `0/0/0` | `passed`, `stale=false` |
+
+Путь отчёта — `/opt/apps/LMX/build/kernel-draft/verification-20261211-165528-7159afeb886f/report.json`, его SHA-256 — `13c5f924f0c0223c007379814d1354f01f22ba2390ef76360141cc9fc76f2322`. SHA-256 верхнеуровневого снимка входов — `5b20308f0527eff7760ed6203a3a523c8309bfef5b03d77a969bfeffc82be953`; `inputsBefore` и `inputsAfter` совпали.
+
+Случай `mail` прошёл через дочерний Thread и lane Executor с двумя донорскими запросами. Он проверил L1 для успешного ответа, `entry_unknown` без L1 и штатное закрытие службы. В `lower` также вошли проверки guard, FIFO и отказа attach. В отчёте HEAD до и после совпадает с закреплённым коммитом, tracked diff пуст; `git status` перечисляет untracked файлы `executor-mail-stderr.bin`, `executor-mail-stdout.bin` и `executor-mail-verdict.bin`.
+
+Опубликованный тест `a1430dafc` получил только Python-bootstrap syntax PASS и не входил в этот прогон. Его исполнение ожидает следующего targeted P6. После принятого базового обмена через Thread следующий срез — owner-side packet с `TranslationMap` и representation IDs, затем common actuals и публичные `sys`-приёмники. Публичные приёмники, общий путь actuals, lazy loading и multi-owner в этой проверке не участвовали.
+
 ## Последовательные проверки на WSL, 11 декабря 2026 года
 
 Ubuntu, Linux LP64, GCC, ASan и UBSan, по одному работнику компиляции и

@@ -62,11 +62,11 @@ SHA‑256 входов. Короткая и полная штатные сбор
 измеренный расход полной цепочки укладывается в границу.
 Переход принят с указанным покрытием измерения.
 
-Внутренний вход P6, карта исходных адресов и ответ `l1/errors` прошли
-проверки. Следующий шаг этапа 3 — поток компилятора и публичные
-приёмники с общим приёмом аргументов. Входы перечисляет программист,
-компилятор обходит известные вызовы от каждого. В этапе 2 `parser_set`
-на `d0e7fb4da` прошёл на WSL тем же TinyCC. [Статус P6](#p6-request-20261211)
+P6 вход, карта адресов, `l1/errors` и дочерний Thread приняты.
+Следующий срез — owner-side packet с `TranslationMap`
+и representation IDs, затем common actuals и публичные `sys`-приёмники.
+Тест `a1430dafc` получил только syntax PASS и ожидает targeted P6.
+`parser_set` на `d0e7fb4da` прошёл на WSL тем же TinyCC. [Статус P6](#p6-request-20261211)
 [Квитанции TLS](lmx-dev/kernel-draft/VERIFICATION.md#p2-posix-tls-wsl-20261211) ·
 [Полный повтор TinyCC](lmx-dev/kernel-draft/VERIFICATION.md#wsl-tinycc-full-repeat-20261211) ·
 [Сравнение с контролем](lmx-dev/kernel-draft/VERIFICATION.md#wsl-tinycc-checked-comparison-20261211) ·
@@ -98,12 +98,19 @@ SHA‑256 входов. Короткая и полная штатные сбор
 отказных проверок. На `2765190a7` прошёл перевод результата в обычные
 `l1/errors`, включая чтение после освобождения буферов задания.
 
-Следующий срез — отдельный L3 Thread компилятора с обычными Message,
-идентификаторами запроса и материализованным представлением входов.
-Затем подключаются общий путь раскрытия actuals и публичный `sys`.
-У владельца остаётся соответствие ID исходным записям. Ошибка обращения
-описывает наблюдавшийся физический слот. Дозапрос полей обслуживается
-во время ожидания владельца. [Договор и оставшиеся задачи](design/stage-3-translator/DESIGN.md#selected-call-translation)
+Официальный WSL-прогон на `f8892e768cf385c188bd4c18998c9dce27f58d40`
+принял `lower` и `mail` на TinyCC 0.9.27, `fast`, Linux LP64. Каждый
+случай прошёл перевод, сборку и исполнение с `0/0/0`, `stale=false`.
+`mail` подтвердил дочерний Thread/lane Executor, два донорских запроса,
+L1 для успешного ответа, `entry_unknown` без L1 и штатное закрытие.
+В `lower` также проверены guard, FIFO и отказ attach. Отчёт и точные SHA
+зафиксированы в [квитанции](lmx-dev/kernel-draft/VERIFICATION.md#child-thread-owned-replies-20261211).
+
+Тест `a1430dafc` получил только syntax PASS; его исполнение ожидает
+следующий targeted P6. Базовый обмен через Thread принят. Следующий срез —
+owner-side packet с `TranslationMap` и representation IDs, затем common
+actuals и публичные `sys`-приёмники. Общий путь actuals, lazy loading и
+multi-owner остаются последующими проверками. [Договор и оставшиеся задачи](design/stage-3-translator/DESIGN.md#selected-call-translation)
 
 <a id="c99-memory-and-targets"></a>
 ### Память и целевые программы C99

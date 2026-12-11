@@ -10,9 +10,15 @@ ArrayPointer:
     return: int
     read:
         return: values[0]
+PlainPointer:
+    @int: values
+    return: int
+    read:
+        return: values[0]
 ArrayBinding:
     []int: original
+    int: scalar 3
     return: int
     run:
         int: value ArrayValue\read(original)
-        return: value + ArrayPointer\read(@original)
+        return: value + ArrayPointer\read(@original) + PlainPointer\read(@scalar)

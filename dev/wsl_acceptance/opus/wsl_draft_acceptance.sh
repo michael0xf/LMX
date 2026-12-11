@@ -1,6 +1,5 @@
 #!/bin/bash
 # Short and full WSL acceptance share the installed TinyCC pin.
-# The checker selects the pinned libatomic only for units that use it.
 # Use --toolchain checked for the separate GCC ASan/UBSan control.
 set -u
 toolchain=tinycc

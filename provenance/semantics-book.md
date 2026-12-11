@@ -1161,9 +1161,9 @@ DATA и CODE называют семантические роли, а не но�
 
 Эти правила ролей применяются разрешённым принимающим контрактом. В частности, [метод объявления места, поданный как аргумент CODE](#declaration-arguments), читается как DATA и сохраняет свою форму. Это не превращает обычные `Producer()` или `Producer: tail` в объявление: их голова — обычное вызываемое, и они остаются вызовами CODE.
 
-Import выбирает допущенные корневые константные объявления из явно переданных источников в их порядке, сохраняя идентичности и parent. Два целых именованных источника: `import(@A @B)`. Востребованный производитель выполняется один раз; его lmx-результат проходит общий механизм актуалов. Вложенный import подаёт материал окружающему потребителю, написанная группа сохраняется одной группой. Общий группировщик выделяет отдельные Expression и обрабатывает содержимое каждой группы в её собственной области.
+При построении пространства имён [`import`](#import-receiver) предоставляет корневые константные объявления выбранных источников. Например, `import(@A @B)` подключает объявления A и B, сохраняя их исходных родителей. Условия выбора объявлений и пример использования приведены в разделе самого метода.
 
-Ссылка lmx на данные и вычисленный результат сохраняют своё вхождение; их поля не вставляются в окружающий поток. Внешние одноэлементные оболочки снимаются и вокруг многополевой группы, но сама она остаётся одним вхождением. Целый структурный указатель передаётся как `@Struct`. Цель одна, DATA-места и их порядок известны. Роли аргументов и время эффектов определяет выбранный потребитель; эффекты не повторяются, невостребованные вхождения не исполняются заранее. См. [актуалы](#whole-arguments).
+Источники проходят общую [подготовку аргументов](#whole-arguments). Вычисляемый источник получают один раз, когда он нужен потребителю; невостребованный код заранее не исполняется. Ссылка lmx и результат, содержащий группу, сохраняют её границу. Поэтому подключение источника не превращает все вложенные поля в отдельные аргументы.
 
 <a id="data-root-declaration-execution"></a>
 #### Прямой проход по данным и выполнение метода
@@ -1357,8 +1357,6 @@ F:
 
 Те же типы используются в сигнатуре. `@Struct: var` объявляет место для адреса Struct, а `f :: @Struct -> @Struct` объявляет имя f с входом и результатом типа «адрес Struct».
 
-Компилятор проверяет объявления на каждом уровне DATA и CODE вызова. Одна исходная запись может исполняться повторно. [Уровни объявлений](#shadowing-levels).
-
 Явные [copy и merge](#composition) поставляют поля результата по договору окружающего потребителя. `copy(@A)` принимает один источник и переносит хранимые адреса в отдельные принимающие слоты, сохраняя исходные записи и parent. `merge(@A @C)` принимает не менее двух источников и глубоко копирует используемый граф через одну карту, сохраняя внутреннюю общность целей и соответствующие скопированные связи parent. Назначение не является неявным источником/моделью. Безымянная группа результата — LMX-структура и массив; сама группа не выполняет ещё одно копирование. Вычисленный lmx после получения сохраняет собственную группу при дальнейшей обработке.
 
 Ссылка на данные в источниках сохраняет границу целевой группы. [Аргументы вызова](#whole-arguments)
@@ -1385,8 +1383,6 @@ F:
 Если c — имя Structure, `mytest(@c)` передаёт её целый указатель; голый lmx c, обозначающий данные, сохраняет собственную группу. Если c — переменная-указатель, `mytest(c)` передаёт её сохранённое значение по его типу, а `mytest(@c)` передаёт адрес ячейки c. Уровень указателя не снимается ради формала. Примитивное значение и адрес его ячейки также различны. Передача непримитивов не использует C by-value aggregates.
 
 ### Присваивание и места объявления
-
-Компилятор проверяет объявления на каждом уровне DATA и CODE вызова. Одна исходная запись может исполняться повторно. [Уровни объявлений](#shadowing-levels).
 
 Входы вызываемой Structure — объявленные места её данных — и собственные переменные code — локальные места активации: присваивание им не пишет в исходный граф и не пишет вызывающему — ни явно поданное значение, ни автозаполненное, ни копия прежнего связывания не являются псевдонимом источника ([собственное место](#binding-places), [прежнее связывание](#binding-fallback)).
 
@@ -1804,9 +1800,9 @@ In CODE, a headed form applies its resolved head. `S(args)`, `S: args` and its v
 
 These role rules are applied by the resolved receiving contract. In particular, a [place-declaration method supplied as a CODE argument](#declaration-arguments) is read as DATA and preserves its form. This does not change an ordinary `Producer()` or `Producer: tail` into a declaration: its head is an ordinary callable, so it remains a CODE call.
 
-Import selects the eligible root constant declarations from its admitted explicit sources in their order, preserving their identities and parents. Use `import(@A @B)` for two whole named sources. A demanded producer runs once; if it returns lmx, the same actual-sequence mechanism processes it. Nested import supplies the surrounding consumer, and a written group remains one group. The common grouper identifies separate Expressions and processes each group within its own boundary.
+When building a namespace, [`import`](#import-receiver) supplies root constant declarations from its selected sources. For example, `import(@A @B)` brings in declarations from A and B while retaining their original parents. The method’s own section explains declaration selection and shows its use.
 
-A data lmx link and a computed result retain their occurrence; their fields are not inserted into the surrounding stream. Outer single-element wrappers around a multi-field group are removed too, but the group itself remains one occurrence. Pass a whole structural pointer as `@Struct`. There is one resolved target and one ordered DATA-place mapping. Argument roles and effect timing belong to the selected consumer; no effects are repeated or eagerly performed on unneeded occurrences. See [actuals](#whole-arguments).
+Sources follow ordinary [argument preparation](#whole-arguments). A computed source is obtained once when the consumer needs it; unneeded code is not executed in advance. An lmx link and a result containing a group preserve that boundary. Importing a source therefore does not turn all its nested fields into separate arguments.
 
 <a id="data-root-declaration-execution"></a>
 #### Direct data traversal and method execution
@@ -2014,8 +2010,6 @@ Pointer depth also belongs to TYPE: `@(2)T` is equivalent to `@@T`. Here the par
 
 Signatures use the same types. `@Struct: var` declares a place for a Struct address, while `f :: @Struct -> @Struct` declares f with an input and result of type “address of Struct”.
 
-The compiler checks declarations at each level of the DATA and CODE of a call. One source declaration may execute repeatedly. [Declaration levels](#shadowing-levels).
-
 Explicit [copy and merge](#composition) produce result fields under the surrounding consumer contract. `copy(@A)` accepts one source and copies held addresses into distinct receiving slots, retaining original records and parents. `merge(@A @C)` accepts at least two sources and deeply copies the used graph through one map, preserving internal sharing and the corresponding copied parent relationships. The destination is not an implicit source/model. An anonymous result group is an LMX Structure and Array; the group itself performs no additional copy. A computed lmx retains its own group in subsequent processing.
 
 A data link used as a source preserves its target group. [Call arguments](#whole-arguments)
@@ -2042,8 +2036,6 @@ Neither is permission to execute a template's formal initializers. Input places 
 If c names a Structure, `mytest(@c)` passes its whole pointer; a bare data lmx c retains its own group. If c is a pointer variable, `mytest(c)` passes its stored value under that value's type, while `mytest(@c)` passes the address of c's cell. No pointer level is removed just to fit a formal. Primitive values and addresses of primitive cells are likewise distinct. Nonprimitive transport does not use C by-value aggregates.
 
 ### Assignment and declaration sites
-
-The compiler checks declarations at each level of the DATA and CODE of a call. One source declaration may execute repeatedly. [Declaration levels](#shadowing-levels).
 
 The inputs of a called Structure -- the declared places of its data -- and code's own variables are activation-local places: assignment to them writes neither into the source graph nor to the caller -- neither an explicitly supplied value, nor an autofilled one, nor a copy under the former binding is an alias of the source ([own place](#binding-places), [former binding](#binding-fallback)).
 
@@ -2519,8 +2511,6 @@ Ordinary and immutable values use the same arena-record mechanism. An immutable 
 
 Только объявления вводят имена в namespace, включая объявления именованных Structure при обходе DATA. В `const: int: x 7` имя `x` вводит объявление `int: x 7`, к которому применяется `const`. Объявление DATA видно с объявления в своей лексической области DATA и подчинённых областях DATA. Достигнутое локальное объявление CODE видно в этой активации и её вложенных блоках управления; оно не объявляет захватываемое окружение для другого вызова ([кадры DATA](#retained-data-frame)). Обходчик использует только уже пройденные объявления. Правило охватывает переменные, `const`, именованные Structure и callable.
 
-Компилятор проверяет объявления на каждом уровне DATA и CODE вызова. Одна исходная запись может исполняться повторно. [Уровни объявлений](#shadowing-levels).
-
 Если `A: B` встречается до объявления `B` в той же DATA, раннее `B` может обозначать уже видимое внешнее имя. Если потребителю требуется ссылка, а видимого имени нет, разрешение отказывает. Атом, сохраняемый как слово, сам по себе не связывается с последующим объявлением. В CODE `K()` и `K: ...` вызывают видимую `K`. Имя локального места появляется при достижении объявляющего метода. Скобки и структурные границы сохраняют тот же порядок.
 
 Чистый граф строится один раз. Взаимные ссылки между Structure при его построении задаются только прямыми переходами по полям или слотам уже доступной базы. От уже доступной Structure `S` путь `S[i]` выбирает физический слот, а `S\[i]field` — вхождение поля `field`. Первый сегмент пути, если он задан именем, сам должен быть виден. Путь обращается к записанному полю и сохраняет его идентичность. Чтение по пути не исполняет вычисляемую правую часть.
@@ -2557,8 +2547,6 @@ Callable — просто Structure: метод запуска не выбира
 
 Структурная запись в исполняемом code, включая name:... end: name, вызывает свою голову; это не объявление или присваивание исходных данных ([роли](#data-code-roles)). Поэтому блок data: в исполняемом code тоже запускает свою голову с собственным хвостом на месте аргументов; особого смысла у имени `data` нет ([что снято](#removed-builtins)). Данные и код описывают структурно: код записывают вложенной Structure внутри её данных, и вызов выбирает это вхождение; именованное определение само своего содержимого не исполняет.
 
-Компилятор проверяет объявления на каждом уровне DATA и CODE вызова. Одна исходная запись может исполняться повторно. [Уровни объявлений](#shadowing-levels).
-
 Явный `call` подчиняется той же модели отдельной активации CODE и [общего активного кадра DATA](#retained-data-frame). Корневые объявления данных `D = parent(C)` дают входные места, корневые объявления `C` — остальные местные места. Подготовка использует [общие контракты namespace и явных потоков](#data-root-declaration-execution); она не меняет `D` и `C` и не исполняет вычисляемые объявления мест заранее. Явные пути от `D` и путь `code\` сохраняют исходные `D` и `C`.
 
 Ни вход в вызов, ни запись в граф не обнуляют native. Локальная запись меняет только namespace, явная запись — исходный граф. Обновление машинного исполнения требует [явной компиляции](#explicit-compilation); один endturn его не выполняет.
@@ -2574,8 +2562,6 @@ Callable — просто Structure: метод запуска не выбира
 Лексический `node` сохраняет лексическую операцию выбранного вхождения и не перепривязывается путём, которым найден C, адресом общей C-функции или получателем потока. Разные вхождения code могут разделять совместимую нативную реализацию, сохраняя собственные данные и связи. Копирование графа сохраняет эти связи или перенаправляет их через своё отображение. Описанный в DATA метод не захватывает локали CODE в скрытом окружении; его активные внешние владельцы DATA сохраняются по [правилу удержанных кадров](#retained-data-frame).
 
 Вход создаёт отдельное локальное состояние CODE и создаёт либо повторно использует применимые места DATA без обратной публикации. Обязательная копия исполняемого code отменена: для правок кода до endturn момент применения не гарантируется, а обновление native требует явной компиляции. Остальные правила исполнения общие для native и обходчика. Связывание передаётся скрытыми аргументами без копии лексического окружения — значением для собственного места, адресом ячейки для места вызывающего ([исполнители](#binding-executors)); [граница](#explicit-compilation).
-
-Компилятор проверяет объявления на каждом уровне DATA и CODE вызова. Одна исходная запись может исполняться повторно. [Уровни объявлений](#shadowing-levels).
 
 Именованная Structure может получать явные фактические аргументы через объявления входов своего фактического родителя, а прочие значения, используемые её телом, по-прежнему требуют разрешения. Её явно построенные поля остаются в самой Structure; `call` не создаёт в ней дополнительных полей по упоминаниям внешних имён. Корневые места данных доступны коду как входы вызова; подготовка не отменяет последовательной видимости переменных и const в исполняемом лексическом дереве. Объявление методом в code, которому нет соответствия в данных, задаёт локальное место вызова, а не требование дополнить исходные данные.
 
@@ -3136,8 +3122,6 @@ Visibility is checked when the relevant use is reached, not by executing a metho
 
 Only declarations introduce names into the namespace, including named Structure declarations encountered in DATA. In `const: int: x 7` the declaration `int: x 7` introduces `x` and `const` qualifies it. A DATA declaration is visible from its declaration onward in its lexical DATA scope and subordinate DATA scopes. A reached CODE-local declaration is visible in that activation and its nested control blocks; it does not declare a captured environment for another call ([DATA frames](#retained-data-frame)). The walker uses only declarations already encountered. This applies to variables, `const`, named Structures, and callables.
 
-The compiler checks declarations at each level of the DATA and CODE of a call. One source declaration may execute repeatedly. [Declaration levels](#shadowing-levels).
-
 If `A: B` occurs before the declaration of `B` in the same DATA, the earlier `B` can denote an already visible outer name. If the consumer requires a reference and there is no visible name, lookup fails. An atom stored as a word does not acquire a link to a later declaration. In CODE `K()` and `K: ...` call the visible `K`. A local place becomes visible when execution reaches its declaring method. Parentheses and structural boundaries preserve this order.
 
 The clean graph is built once. Mutual references between Structures at construction are expressed only by direct paths through the fields or slots of an already available base. From an already available Structure `S`, `S[i]` selects a physical slot and `S\[i]field` selects an occurrence of the field `field`. A named first path segment must itself already be visible. The path addresses the stored field and preserves its identity. Reading it through the path does not execute a computed RHS.
@@ -3174,8 +3158,6 @@ A callable is just a Structure: the launch method does not select a part inside 
 
 A structural form in executable code, including name:... end: name, calls its head; it neither declares nor assigns source data ([roles](#data-code-roles)). A data: block in executing code therefore also launches its head with its own tail in the place of the arguments; the name `data` has no special meaning ([what is withdrawn](#removed-builtins)). Data and code are described structurally: the code is written as a nested Structure inside its data, and the call selects that occurrence; a named definition does not itself execute its contents.
 
-The compiler checks declarations at each level of the DATA and CODE of a call. One source declaration may execute repeatedly. [Declaration levels](#shadowing-levels).
-
 An explicit `call` uses the same separate CODE activation and [shared active DATA-frame model](#retained-data-frame). The root declarations of the data `D = parent(C)` provide inputs; the root declarations of `C` provide the remaining locals. Preparation uses [the common namespace and explicit stream contracts](#data-root-declaration-execution); it neither changes `D` or `C` nor executes computed place declarations early. Explicit paths from `D` and the path `code\` retain the original `D` and `C`.
 
 Neither call entry nor a graph write clears native. A local write changes only the namespace; an explicit write changes the source graph. Updating machine execution requires [explicit compilation](#explicit-compilation); endturn alone does not perform it.
@@ -3191,8 +3173,6 @@ A callable occurrence retains its own structural identity, physical parent and e
 Different code occurrences may share a compatible native implementation while retaining their own data and links. Copy retains original stored pointers and parent links. Merge constructs distinct used graph records and remaps their parent links through its shared map; neither operation mutates the original parent merely by collecting output. A method described in DATA does not capture CODE locals in a hidden environment; its active outer DATA owners follow [the retained-frame rule](#retained-data-frame).
 
 Entry creates separate CODE-local state and creates or reuses the applicable DATA places without write-back. A mandatory executable-code copy is cancelled: edit-application timing before endturn is unspecified, while native updates require explicit compilation. Other execution rules remain shared by native and the walker. Bindings use hidden arguments without a lexical-environment copy -- a value for an own place, the address of a cell for the caller's place ([executors](#binding-executors)); see the [boundary](#explicit-compilation).
-
-The compiler checks declarations at each level of the DATA and CODE of a call. One source declaration may execute repeatedly. [Declaration levels](#shadowing-levels).
 
 A named Structure can receive explicit actuals through the input declarations of its actual parent, and its body's other used values still need resolution. Its explicitly constructed fields remain in the Structure itself; `call` does not create further fields from mentions of external names. Root data places are available to code as call inputs; preparation does not cancel sequential variable/const visibility in the executable lexical tree. A method declaration in code with no corresponding place in the data defines a call-local place, without extending source data. The DATA description supplies inputs under its explicit stream contracts.
 
@@ -4108,8 +4088,6 @@ G:
 <a id="computed-field-address"></a>
 Взятие адреса локального места также получает вычисляемое значение: для входного `int: x next()` обращение `@x` выполняет next() и даёт адрес обычной локальной int-ячейки. `@D\int`, где в данных `D` записано `int: field getValue()`, адресует запись объявления — Structure `int`, — а не результат getValue(): найденная запись не исполняется (решение автора 2026-11-17, [явный путь](#path-reads-no-execution); прежнее правило от 2026-11-15, по которому адресовался результат, им снято). Готовое место адресуется непосредственно; время жизни места остаётся обычным. `@f()` было исследовательским примером, не отдельной задачей реализации или запрета по аналогии с C. Уточнения автора.
 
-Компилятор проверяет объявления на каждом уровне DATA и CODE вызова. Одна исходная запись может исполняться повторно. [Уровни объявлений](#shadowing-levels).
-
 Обновление машинной реализации изменённого code подчиняется [явной компиляции и границе endturn](#explicit-compilation); чтение, правка и интерпретация графа её не требуют. Обязательный снимок code при входе отменён; неизменность выбранных локальных значений/описаний namespace этим не отменяется. Фазы исполнения инициализаторов на входе по-прежнему нет.
 
 C-сигнатуры выводятся из реальных вызовов. Разные наборы поданных аргументов дают разные сигнатуры; полное описание данных само по себе не становится списком параметров каждого C-входа. [Именованная сигнатура](#fn-signature) описывает контракт вызова, а не исполняемую реализацию. Обычная Structure и метод используют общий механизм компиляции тела и кадра; данные вызова — `parent` исполняемой Structure ([структурный вызов](#call-receivers)), а у корневого входа R0 данных нет ([R0](#root-entry)).
@@ -4561,8 +4539,6 @@ When a reached bare-name access requires the value of a computed local place, th
 <a id="computed-field-address"></a>
 Taking the address of a local place also obtains a computed value: for input `int: x next()`, `@x` runs next() and gives the ordinary local int cell's address. `@D\int`, where `int: field getValue()` is written in the data `D`, addresses the record of the declaration, the Structure `int`, not the result of getValue(): the selected record is not executed (the author's decision of 2026-11-17, [explicit path](#path-reads-no-execution); it withdraws the former rule of 2026-11-15 under which the result was addressed). A ready place is addressed directly; place lifetime remains ordinary. `@f()` was a research example, not a separate implementation task or a request for a C-like prohibition. The author's clarifications.
 
-The compiler checks declarations at each level of the DATA and CODE of a call. One source declaration may execute repeatedly. [Declaration levels](#shadowing-levels).
-
 Updating the machine implementation of changed code follows [explicit compilation and the endturn boundary](#explicit-compilation); reading, editing and interpreting the graph do not require it. A mandatory code snapshot at entry is cancelled; selected local namespace values/descriptions remain independent. There is still no initializer-execution phase at entry.
 
 C signatures are derived from actual calls. Different supplied argument sets yield different signatures; the full description of the data does not itself become every C entry's parameter list. The [named signature](#fn-signature) describes a call contract, not an executable implementation. Ordinary Structures and methods share body and frame compilation; the data of a call are the `parent` of the executed Structure ([structural call](#call-receivers)), and the root entry R0 has no data ([R0](#root-entry)).
@@ -4930,7 +4906,7 @@ Producer inputs are fixed when its activation begins. A later `next` caller does
 
 @@ arrays | Массивы и хранилище | Arrays and backing | 6.1–6.5.5; 12–13; 19.29.3
 [RU]
-Структура адресуется значением lmx-link; обычные массивы хранят непосредственно значения объявленного типа элементов. `[]@` хранит сырые void-адреса без обещания целей в арене. Направленный допуск lmx в `[]@` разрешён; произвольный `[]@` не превращается неявно в lmx. Заголовок `parent/length/storage` принадлежит целевой структуре, копирование допущенного значения lmx-link сохраняет адрес цели, не копируя её заголовок. Обычный указатель на эту цель записывается `@link`. Общий механизм длины/резерва не означает взаимозаменяемость типов. Прямоугольные оси Array и индексы графовых путей различаются. См. [хранение](ARRAY_STORAGE.ru.md).
+Обычный массив хранит значения объявленного типа элементов. Например, `[]int` хранит целые числа, а `[]@` — машинные адреса. Структура доступна через ссылку lmx на представляющий её массив; совместимость ссылок и указателей определяет [общее описание типа](#get-type-descriptor). Устройство дескриптора и хранилища подробно разобрано в [отдельной главе](ARRAY_STORAGE.ru.md).
 
 Объявление Array всегда создаёт собственный дескриптор экземпляра в value при построении/исполнении этого объявления. Неинициализированного Array не бывает. `[]int: arr` уже создаёт пустой dynamic-массив int; `[3]int: arr` сразу создаёт fixed-массив и storage для трёх элементов. Примитивные значения элементов могут оставаться неинициализированными: существование дескриптора не означает заполнения нулями.
 
@@ -5251,7 +5227,7 @@ N — обычное целочисленное выражение, а не дл
 
 [Массивный договор](ARRAY_EXPRESSIONS.ru.md) задаёт обычное поэлементное `a * b + e`, сравнение `=`, присваивание `:=` и самостоятельное присваивание срезу с бродкастингом (broadcasting) `.:`. Матричное умножение записывается явно как `a [*] b`; общие квадратные методы и правила осей заданы в [TENSOR_EXPRESSIONS](TENSOR_EXPRESSIONS.md). [Условная форма и срезы](TERNARY_AND_SLICES.ru.md) задают ленивое `a ? b : c` и `source[start:stop:step]`, включая `[::-1]`. [fuse](FUSION.ru.md) потребляет RAW и первоначально гарантирует только поддержанные Scalar/Map-планы с новым результатом; другие классы требуют заявленной поддержки. Всё использует тот же живой граф и обычные роли потребления.
 [EN]
-A Structure is reached by an lmx-link to its representing Array, while ordinary Arrays store values of their declared element type directly. `[]@` stores raw void-pointer addresses and does not imply arena-record targets. The directed admission lmx to `[]@` is permitted; arbitrary `[]@` to lmx is not implicit. The target Structure owns its `parent/length/storage` header; copying an admitted lmx-link value preserves its target address without copying the target header. An ordinary pointer to that target is written `@link`. Shared length/capacity machinery does not make these types interchangeable. Rectangular Array axes and graph-path indices remain distinct. See [storage](ARRAY_STORAGE.en.md).
+An ordinary Array stores values of its declared element type. For example, `[]int` stores integers and `[]@` stores machine addresses. A Structure is reached through an lmx link to its representing Array; the [common type description](#get-type-descriptor) defines link and pointer compatibility. The [storage chapter](ARRAY_STORAGE.en.md) explains descriptors and element storage in detail.
 
 An Array declaration always creates its own instance descriptor in the value when that declaration is constructed/executed. There is no uninitialized Array value. `[]int: arr` already creates an empty dynamic int Array; `[3]int: arr` immediately creates a fixed Array and storage for three elements. The elements may still contain uninitialized primitive values: a ready descriptor does not imply zero-fill.
 
@@ -5572,7 +5548,7 @@ The [array contract](ARRAY_EXPRESSIONS.en.md) defines ordinary elementwise `a * 
 
 @@ array-operations | Операции над массивами | Array operations | 6.5.6–6.5.15
 [RU]
-Структура адресуется значением lmx-link; обычные массивы хранят непосредственно значения объявленного типа элементов. `[]@` хранит сырые void-адреса без обещания целей в арене. Направленный допуск lmx в `[]@` разрешён; произвольный `[]@` не превращается неявно в lmx. Заголовок `parent/length/storage` принадлежит целевой структуре, копирование допущенного значения lmx-link сохраняет адрес цели, не копируя её заголовок. Обычный указатель на эту цель записывается `@link`. Общий механизм длины/резерва не означает взаимозаменяемость типов. Прямоугольные оси Array и индексы графовых путей различаются. См. [хранение](ARRAY_STORAGE.ru.md).
+Операции этого раздела используют тип элементов и форму массива, описанные в [предыдущей главе](#arrays). Оси прямоугольного массива задают его форму; индексы пути выбирают объекты графа. Это разные способы доступа, поэтому их правила рассматриваются отдельно в [главе о хранении](ARRAY_STORAGE.ru.md).
 
 `A [*] B` выполняет объявленное матричное произведение, `A [*: ()] B` — внешнее произведение. Бинарное индексное `i:j` сочетает парный kernel и reducer; только `*` имеет суммирование по умолчанию. `[+: axis:]` суммирует, `[*: axis:]` перемножает. Целостные `[/]`/`[\]` решают свои уравнения; явное индексное деление имеет отдельный объявленный профиль. Форма берётся из существующего TYPE/описания доступа, не угадывается по глубине указателя, общей длине или вложенным строкам. `:=` поэлементен, `.:` присваивает срезу с бродкастингом к фиксированной форме назначения. Общая точечная семья `.op` не сохраняется.
 
@@ -5584,7 +5560,7 @@ The [array contract](ARRAY_EXPRESSIONS.en.md) defines ordinary elementwise `a * 
 
 Нового вида контейнера, неявного spread и `toArray` не требуется. [Полные контракты и правила мутации](CORE_SEQUENCES_REGEX.ru.md#sequences), [тела на LMX](patterns/LMX_Fn_Receivers/SEQUENCES_IMPLEMENTATION.md) и [корневая спецификация последовательностей](CORE_SEQUENCES_REGEX.ru.md#sequences-details) определяют результаты, алиасы, границы и ошибки. Квалифицированные ссылки разрешают подлинные коллизии имён; они не сводят дело к источникам только из записей.
 [EN]
-A Structure is reached by an lmx-link to its representing Array, while ordinary Arrays store values of their declared element type directly. `[]@` stores raw void-pointer addresses and does not imply arena-record targets. The directed admission lmx to `[]@` is permitted; arbitrary `[]@` to lmx is not implicit. The target Structure owns its `parent/length/storage` header; copying an admitted lmx-link value preserves its target address without copying the target header. An ordinary pointer to that target is written `@link`. Shared length/capacity machinery does not make these types interchangeable. Rectangular Array axes and graph-path indices remain distinct. See [storage](ARRAY_STORAGE.en.md).
+The operations in this section use the element type and Array shape described in the [previous chapter](#arrays). Rectangular Array axes define its shape, while path indices select graph objects. These are different forms of access; the [storage chapter](ARRAY_STORAGE.en.md) explains their respective rules.
 
 `A [*] B` performs the declared matrix product; `A [*: ()] B` forms an outer product. Binary indexed `i:j` combines a pair kernel with a reducer; only `*` defaults to addition. `[+: axis:]` sums and `[*: axis:]` multiplies. Whole `[/]`/`[\]` solve their declared equations; explicit indexed division is a separate declared method profile. Shape comes from the existing type/access description, not pointer depth, total length alone or nested-row probing. `:=` is elementwise assignment and `.:` assigns to a slice with broadcasting to its fixed destination shape. No generic dotted `.op` family is retained.
 
@@ -5909,9 +5885,9 @@ Use:
 
 Типизированная голова в `@PrioritySignature: selected @Priorities\lookup` задаёт требование, а её аргументы — имя ссылки и фактический callable. Её не переписывают как `@: selected PrioritySignature` с утверждением, будто инициализатор универсальной ссылки уже выбрал реализацию: в `@: p Model` голова `@` объявляет void-указатель `p`, а `Model` в позиции значения задаёт его цель. Прежняя трёхаргументная форма «требование и кандидат» снята.
 
-Import выбирает допущенные корневые константные объявления из явно переданных источников в их порядке, сохраняя идентичности и parent. Два целых именованных источника: `import(@A @B)`. Востребованный производитель выполняется один раз; его lmx-результат проходит общий механизм актуалов. Вложенный import подаёт материал окружающему потребителю, написанная группа сохраняется одной группой. Общий группировщик выделяет отдельные Expression и обрабатывает содержимое каждой группы в её собственной области.
+Если источников несколько, `import` обрабатывает их в написанном порядке. Источник может быть готовой структурой, например в `import(@A @B)`, или результатом вычисления. Востребованный производитель выполняется один раз, после чего его результат подаётся методу по общим [правилам аргументов](#whole-arguments).
 
-Ссылка lmx на данные и вычисленный результат сохраняют своё вхождение; их поля не вставляются в окружающий поток. Внешние одноэлементные оболочки снимаются и вокруг многополевой группы, но сама она остаётся одним вхождением. Целый структурный указатель передаётся как `@Struct`. Цель одна, DATA-места и их порядок известны. Роли аргументов и время эффектов определяет выбранный потребитель; эффекты не повторяются, невостребованные вхождения не исполняются заранее. См. [актуалы](#whole-arguments).
+Вложенный `import` предоставляет объявления окружающему потребителю. Написанная группа и группа, полученная через lmx, сохраняются как одно вхождение. Группировщик разбирает каждую такую группу внутри её собственной границы; только выбранный потребитель определяет, какие её поля нужно читать и вычислять.
 
 Повторяющиеся вхождения сохраняются в чистом графе. При компиляции и исполнении вызова два разных объявления переменной с одним именем на одном лексическом уровне запрещены. Import не имеет отдельной политики победы последнего источника и не вводит наложения model-элементов при merge. Содержимое источника и связи с родителем сохраняются независимо от того, является ли импортируемое имя пользовательской Structure, константным примитивом/ссылкой или именованной сигнатурой.
 [EN]
@@ -5974,9 +5950,9 @@ In the namespace of `Use` three root constant names are added: `PrioritiesTempla
 
 The typed head in `@PrioritySignature: selected @Priorities\lookup` supplies the requirement, and its arguments supply the reference name and actual callable. It is not rewritten as `@: selected PrioritySignature` as if a universal-reference initializer had chosen an implementation: in `@: p Model`, the `@` head declares the void pointer `p` and `Model` in value position supplies its target. The old three-argument requirement/candidate form is withdrawn.
 
-Import selects the eligible root constant declarations from its admitted explicit sources in their order, preserving their identities and parents. Use `import(@A @B)` for two whole named sources. A demanded producer runs once; if it returns lmx, the same actual-sequence mechanism processes it. Nested import supplies the surrounding consumer, and a written group remains one group. The common grouper identifies separate Expressions and processes each group within its own boundary.
+When several sources are supplied, `import` processes them in written order. A source can be an existing Structure, as in `import(@A @B)`, or a computed result. A demanded producer runs once; its result then reaches the method under the ordinary [argument rules](#whole-arguments).
 
-A data lmx link and a computed result retain their occurrence; their fields are not inserted into the surrounding stream. Outer single-element wrappers around a multi-field group are removed too, but the group itself remains one occurrence. Pass a whole structural pointer as `@Struct`. There is one resolved target and one ordered DATA-place mapping. Argument roles and effect timing belong to the selected consumer; no effects are repeated or eagerly performed on unneeded occurrences. See [actuals](#whole-arguments).
+A nested `import` supplies declarations to the surrounding consumer. A written group and a group obtained through lmx both remain one occurrence. The grouper processes each group within its own boundary; only the selected consumer determines which fields to read and evaluate.
 
 Repeated ordinary Structure names remain indexed occurrences; a call checks its DATA and CODE for same-level variable redeclarations. Import has no separate last-source-wins policy and no merge model-slot overlay. Source content and parent links remain intact whether the imported name is a user Structure, a const primitive/reference, or a named signature.
 

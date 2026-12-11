@@ -47,6 +47,38 @@ L-BFGS minimizes a multivariable function using its value and gradient. Supply a
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Limited-memory BFGS](https://en.wikipedia.org/wiki/Limited-memory_BFGS) · [Wikipedia: Mathematical optimization](https://en.wikipedia.org/wiki/Mathematical_optimization) · [Repository: liblbfgs: lbfgs](https://github.com/chokkan/liblbfgs/blob/5ad02fbefefdeff339ab03635e673571055a0644/include/lbfgs.h#L477)
 
+  <a id="scenario-more_science_quadratic_minimum"></a>
+  **Minimizing a quadratic function**
+
+  Minimize (x−3)²+(y+2)² from (0,0). The callback returns the objective and its gradient, the rate of change along each coordinate.
+
+  ```lm3
+  include: "../bindings/standard.lm2"
+  include: "../bindings/extensions/knowledge_extra_liblbfgs.lm2"
+
+  QuadraticMinimum:
+      return: int
+      run:
+          @math\optimize\liblbfgs\lbfgsfloatval_t: x math\optimize\lbfgs_malloc(2)
+          math\optimize\liblbfgs\lbfgsfloatval_t: value
+          Standard\assert(x != 0)
+          x[0] := 0
+          x[1] := 0
+          math\optimize\liblbfgs\lbfgs_parameter_t: parameters
+          math\optimize\lbfgs_parameter_init(@parameters)
+          int: status math\optimize\lbfgs(2 x @value LbfgsNative\quadraticObjective() 0 0 @parameters)
+          Standard\assert(status = LbfgsNative\success())
+          Standard\assert(math\fabs(x[0] - 3) < 1e-6 && math\fabs(x[1] + 2) < 1e-6)
+          Standard\assert(value < 1e-12)
+          math\optimize\lbfgs_free(x)
+          Standard\puts("minimum = (3, -2); objective < 1e-12")
+          return: 0
+  ```
+
+  L-BFGS finds (3,−2) within 10⁻⁶, with objective below 10⁻¹². Free the vector allocated by the library.
+
+  [C99 prototype](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_science_quadratic_minimum.c&lang=en&ref=main#line-1) · [LMX source](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_science_quadratic_minimum.lm3&lang=en&ref=main#line-1)
+
 - [`math\optimize\lbfgs_free`](../../docs/core_catalog/bindings/math.lm2#L37775)
 
   Free an array of variables.
@@ -172,3 +204,7 @@ AtMinimum:
 Code 2 means the initial point is already a minimum. The sum is zero. Release the vector with `lbfgs_free`.
 
 [`lbfgs`](../../docs/core_catalog/bindings/help/knowledge_extra_liblbfgs.md#method-capi_3269b6dba5e31cab) · [Reference inputs](../../docs/core_catalog/bindings/knowledge_extra_liblbfgs.help.lm2#L77) · [Call check](../../docs/core_catalog/bindings/knowledge_extra_liblbfgs.help.lm2#L102)
+
+**Practical examples**
+
+- [Minimizing a quadratic function](../../docs/core_catalog/bindings/help/knowledge_extra_liblbfgs.md#scenario-more_science_quadratic_minimum)

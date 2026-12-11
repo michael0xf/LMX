@@ -66,6 +66,38 @@ Expat and yxml parse XML, MD4C parses Markdown, and Gumbo parses HTML. Streaming
 
   **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Expat (software)](https://en.wikipedia.org/wiki/Expat_%28software%29) · [Repository: expat](https://github.com/libexpat/libexpat)
 
+  <a id="scenario-more_data_expat_events"></a>
+  **Read XML through Expat events**
+
+  Feed an XML document in two chunks. Callbacks count open elements and collect text while preserving their state between XML_Parse calls.
+
+  ```lm3
+  include: "../bindings/document.lm2"
+  include: "../bindings/standard.lm2"
+  include: "../bindings/extensions/xlsxio_expat.lm2"
+
+  ExpatEvents:
+      return: int
+      run:
+          document\markup\expat\XML_Parser: parser document\markup\XML_ParserCreate(0)
+          ExpatNative\Events: events
+          Standard\memset(@events, 0, sizeof(events))
+          Standard\assert(parser != 0)
+          document\markup\XML_SetUserData(parser, @events)
+          document\markup\XML_SetElementHandler(parser, ExpatNative\startCallback(), ExpatNative\endCallback())
+          document\markup\XML_SetCharacterDataHandler(parser, ExpatNative\textCallback())
+          Standard\assert(document\markup\XML_Parse(parser, "<root><value>4", 14, ExpatNative\XML_FALSE()) = ExpatNative\XML_STATUS_OK())
+          Standard\assert(document\markup\XML_Parse(parser, "2</value></root>", 16, ExpatNative\XML_TRUE()) = ExpatNative\XML_STATUS_OK())
+          Standard\assert(events\starts = 2 && events\depth = 0 && Standard\strcmp(@events\text[0], "42") = 0)
+          document\markup\XML_ParserFree(parser)
+          Standard\puts("Expat: 2 elements, text 42")
+          return: 0
+  ```
+
+  After the final chunk, two elements have been read, depth returns to zero and text equals 42. The final-chunk flag makes the parser verify that the XML is complete.
+
+  [C99 prototype](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_data_expat_events.c&lang=en&ref=main#line-1) · [LMX source](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_data_expat_events.lm3&lang=en&ref=main#line-1)
+
 - [`document\markup\XML_Parse64`](../../docs/core_catalog/bindings/document.lm2#L67605)
 
   **Call shape [`XML_Parse64`](../../docs/core_catalog/bindings/document.lm2#L67605):**
@@ -480,6 +512,37 @@ Expat and yxml parse XML, MD4C parses Markdown, and Gumbo parses HTML. Streaming
 
   **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Repository: gumbo: gumbo_parse](https://github.com/google/gumbo-parser/blob/3973c58d759574f2899528d2b3379e17d66dbcad/src/gumbo.h#L655)
 
+  <a id="scenario-more_data_gumbo_html"></a>
+  **Read an attribute from a repaired HTML tree**
+
+  Parse HTML without explicit html or body elements. Gumbo inserts those elements according to HTML rules and exposes the resulting tree’s attributes.
+
+  ```lm3
+  include: "../bindings/document.lm2"
+  include: "../bindings/standard.lm2"
+  include: "../bindings/extensions/documents_gumbo.lm2"
+
+  GumboHtml:
+      return: int
+      run:
+          @document\markup\gumbo\GumboOutput: output document\markup\gumbo_parse("<p id='notice'>A&amp;B</p>")
+          Standard\assert(output != 0 && output\root\v\element\tag = GumboNative\GUMBO_TAG_HTML())
+          @GumboNative\Node: body (cast: (@GumboNative\Node) output\root\v\element\children\data[1])
+          @GumboNative\Node: paragraph (cast: (@GumboNative\Node) body\v\element\children\data[0])
+          @GumboNative\Node: text (cast: (@GumboNative\Node) paragraph\v\element\children\data[0])
+          Standard\assert(body\v\element\tag = GumboNative\GUMBO_TAG_BODY() && paragraph\v\element\tag = GumboNative\GUMBO_TAG_P())
+          @document\markup\gumbo\GumboAttribute: id document\markup\gumbo_get_attribute(@paragraph\v\element\attributes, "id")
+          Standard\assert(id != 0 && Standard\strcmp(id\value, "notice") = 0)
+          Standard\assert(text\type = GumboNative\GUMBO_NODE_TEXT() && Standard\strcmp(text\v\text\text, "A&B") = 0)
+          document\markup\gumbo_destroy_output(GumboNative\defaultOptions(), output)
+          Standard\puts("paragraph notice: A&B")
+          return: 0
+  ```
+
+  Find the paragraph and check id=notice and the text A&B after expanding &amp;. Release the output tree and all strings it owns together.
+
+  [C99 prototype](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_data_gumbo_html.c&lang=en&ref=main#line-1) · [LMX source](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_data_gumbo_html.lm3&lang=en&ref=main#line-1)
+
 - [`document\markup\gumbo_parse_with_options`](../../docs/core_catalog/bindings/document.lm2#L68562)
 
   Extended version of gumbo_parse that takes an explicit options structure, buffer, and length.
@@ -569,9 +632,10 @@ Expat and yxml parse XML, MD4C parses Markdown, and Gumbo parses HTML. Streaming
 
   Feed XML one byte at a time and count opening and closing events. Check completion after the last byte, then reuse the parser to detect a mismatched closing tag.
 
-  ```lm2
+  ```lm3
+  include: "../bindings/standard.lm2"
   include: "../bindings/document.lm2"
-  include: "<assert.h>" "<stdio.h>" "<stdlib.h>"
+  include: "../bindings/extensions/yxml.lm2"
 
   YxmlStream:
       return: int
@@ -580,25 +644,25 @@ Expat and yxml parse XML, MD4C parses Markdown, and Gumbo parses HTML. Streaming
           const_char_ptr: input @inputBytes[0]
           []char: invalidBytes "<a></b>\0"
           const_char_ptr: invalid @invalidBytes[0]
-          @char: stack c.malloc(512)
+          @char: stack Standard\malloc(512)
           document\markup\yxml\yxml_t: parser
           document\markup\yxml\yxml_ret_t: event
           int: starts 0
           int: ends 0
           int: rejected 0
           size_t: i 0
-          c.assert(stack != 0)
+          Standard\assert(stack != 0)
           document\markup\yxml_init(@parser, stack, 512)
           while: input[i] != 0
               event := document\markup\yxml_parse(@parser, input[i])
-              c.assert(event >= 0)
-              if: event = c.YXML_ELEMSTART
+              Standard\assert(event >= 0)
+              if: event = YxmlNative\YXML_ELEMSTART()
                   starts := starts + 1
-              if: event = c.YXML_ELEMEND
+              if: event = YxmlNative\YXML_ELEMEND()
                   ends := ends + 1
               i := i + 1
-          c.assert(document\markup\yxml_eof(@parser) = c.YXML_OK)
-          c.assert(starts = 3 && ends = 3)
+          Standard\assert(document\markup\yxml_eof(@parser) = YxmlNative\YXML_OK())
+          Standard\assert(starts = 3 && ends = 3)
           document\markup\yxml_init(@parser, stack, 512)
           i := 0
           while: invalid[i] != 0
@@ -607,15 +671,15 @@ Expat and yxml parse XML, MD4C parses Markdown, and Gumbo parses HTML. Streaming
                   rejected := 1
                   break
               i := i + 1
-          c.assert(rejected)
-          c.free(stack)
-          c.puts("elements: 3, malformed XML rejected")
+          Standard\assert(rejected)
+          Standard\free(stack)
+          Standard\puts("elements: 3, malformed XML rejected")
           return: 0
   ```
 
   A shelf with two empty book elements produces three starts and three ends. The input `<a></b>` is rejected; release the parser stack after both parses.
 
-  [C99 prototype](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fdata_yxml_stream.c&lang=en&ref=main#line-1) · [LMX source](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fdata_yxml_stream.lm2&lang=en&ref=main#line-1)
+  [C99 prototype](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fdata_yxml_stream.c&lang=en&ref=main#line-1) · [LMX source](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fdata_yxml_stream.lm3&lang=en&ref=main#line-1)
 
 <a id="example-capi_30bf1b1fd3228f1f"></a>
 ### LMX example · `md_parse`
@@ -636,6 +700,10 @@ ReadHeading:
 Result 0 means success. Five events open the document and heading, deliver H and close the two structures.
 
 [`md_parse`](../../docs/core_catalog/bindings/help/documents_md4c.md#method-capi_30bf1b1fd3228f1f) · [Reference inputs](../../docs/core_catalog/bindings/documents_md4c.help.lm2#L69) · [Call check](../../docs/core_catalog/bindings/documents_md4c.help.lm2#L109)
+
+**Practical examples**
+
+- [Convert Markdown to HTML](../../docs/core_catalog/bindings/help/documents_md4c.md#scenario-more_data_md4c_html)
 
 <a id="purpose-nodes"></a>
 ## Nodes and traversal
@@ -702,9 +770,9 @@ An ezXML tree supports finding or adding child elements. Expat reports attribute
 
   Create a note element with an attribute and a title child. Serialization escapes the text ampersand as `&amp;`; parsing and writing it again should preserve the document.
 
-  ```lm2
+  ```lm3
+  include: "../bindings/standard.lm2"
   include: "../bindings/document.lm2"
-  include: "<assert.h>" "<stdio.h>" "<stdlib.h>" "<string.h>"
 
   EzxmlRoundtrip:
       return: int
@@ -717,31 +785,31 @@ An ezXML tree supports finding or adding child elements. Expat reports attribute
           []char: expectedBytes "<note id=\"7\"><title>A &amp; B</title></note>\0"
           const_char_ptr: expected @expectedBytes[0]
           document\markup\ezxml\ezxml_t: root document\markup\ezxml_new(@rootName[0])
-          c.assert(root != 0)
-          c.assert(document\markup\ezxml_set_attr(root, @idKey[0], @idValue[0]) = root)
+          Standard\assert(root != 0)
+          Standard\assert(document\markup\ezxml_set_attr(root, @idKey[0], @idValue[0]) = root)
           document\markup\ezxml\ezxml_t: title document\markup\ezxml_add_child(root, @titleName[0], 0)
-          c.assert(title != 0)
-          c.assert(document\markup\ezxml_set_txt(title, @titleText[0]) = title)
+          Standard\assert(title != 0)
+          Standard\assert(document\markup\ezxml_set_txt(title, @titleText[0]) = title)
           @char: encoded document\markup\ezxml_toxml(root)
-          c.assert(encoded != 0 && c.strcmp(encoded, expected) = 0)
-          document\markup\ezxml\ezxml_t: restored document\markup\ezxml_parse_str(encoded, c.strlen(encoded))
-          c.assert(restored != 0)
+          Standard\assert(encoded != 0 && Standard\strcmp(encoded, expected) = 0)
+          document\markup\ezxml\ezxml_t: restored document\markup\ezxml_parse_str(encoded, Standard\strlen(encoded))
+          Standard\assert(restored != 0)
           const_char_ptr: error document\markup\ezxml_error(restored)
-          c.assert(error[0] = 0)
-          c.assert(c.strcmp(document\markup\ezxml_attr(restored, @idKey[0]), "7") = 0)
+          Standard\assert(error[0] = 0)
+          Standard\assert(Standard\strcmp(document\markup\ezxml_attr(restored, @idKey[0]), "7") = 0)
           @char: again document\markup\ezxml_toxml(restored)
-          c.assert(again != 0 && c.strcmp(again, expected) = 0)
-          c.puts(again)
-          c.free(again)
+          Standard\assert(again != 0 && Standard\strcmp(again, expected) = 0)
+          Standard\puts(again)
+          Standard\free(again)
           document\markup\ezxml_free(restored)
-          c.free(encoded)
+          Standard\free(encoded)
           document\markup\ezxml_free(root)
           return: 0
   ```
 
   The restored id is 7 and the reserialized document exactly matches the expected XML. Free the buffer parsed in place only after destroying its tree.
 
-  [C99 prototype](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fdata_ezxml_roundtrip.c&lang=en&ref=main#line-1) · [LMX source](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fdata_ezxml_roundtrip.lm2&lang=en&ref=main#line-1)
+  [C99 prototype](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fdata_ezxml_roundtrip.c&lang=en&ref=main#line-1) · [LMX source](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fdata_ezxml_roundtrip.lm3&lang=en&ref=main#line-1)
 
 - [`document\markup\ezxml_child`](../../docs/core_catalog/bindings/document.lm2#L68244)
 
@@ -1832,6 +1900,10 @@ Line numbering starts at one. The current line after the closing tag is 3.
 
 [`XML_GetCurrentLineNumber64`](../../docs/core_catalog/bindings/help/xlsxio_expat.md#method-capi_34b7ef32abb4b031) · [Reference inputs](../../docs/core_catalog/bindings/xlsxio_expat.help.lm2#L48) · [Call check](../../docs/core_catalog/bindings/xlsxio_expat.help.lm2#L61)
 
+**Practical examples**
+
+- [Read XML through Expat events](../../docs/core_catalog/bindings/help/xlsxio_expat.md#scenario-more_data_expat_events)
+
 ### Parser buffers and data
 
 | Arguments | Meaning and use |
@@ -2453,6 +2525,32 @@ Line numbering starts at one. The current line after the closing tag is 3.
 
   **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Markdown](https://en.wikipedia.org/wiki/Markdown) · [Repository: md4c: md_html](https://github.com/mity/md4c/blob/7fc1815a5eeba2af7d6120a76202bf59f3b6e6e4/src/md4c-html.h#L59)
 
+  <a id="scenario-more_data_md4c_html"></a>
+  **Convert Markdown to HTML**
+
+  Convert a paragraph containing emphasis and an ampersand. The output callback collects HTML chunks in a bounded buffer and checks space before each copy.
+
+  ```lm3
+  include: "../bindings/document.lm2"
+  include: "../bindings/standard.lm2"
+  include: "../bindings/extensions/documents_md4c.lm2"
+
+  Md4CHtml:
+      return: int
+      run:
+          []char: markdown "Hello **world** & friends.\n\0"
+          Md4cNative\OutputBuffer: output
+          Standard\memset(@output, 0, sizeof(output))
+          Standard\assert(document\markup\md_html(@markdown[0], (cast: (document\markup\md4c\MD_SIZE) Standard\strlen(@markdown[0])), Md4cNative\outputCallback(), @output, 0, 0) = 0)
+          Standard\assert(Standard\strcmp(@output\text[0], "<p>Hello <strong>world</strong> &amp; friends.</p>\n") = 0)
+          Standard\puts("<p>Hello <strong>world</strong> &amp; friends.</p>")
+          return: 0
+  ```
+
+  The result contains strong for emphasis and &amp; for the ampersand. Comparing the complete string also checks its trailing newline.
+
+  [C99 prototype](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_data_md4c_html.c&lang=en&ref=main#line-1) · [LMX source](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_data_md4c_html.lm3&lang=en&ref=main#line-1)
+
 - [`document\markup\yxml_eof`](../../docs/core_catalog/bindings/document.lm2#L68797)
 
   May be called after the last character has been given to yxml_parse(). Returns YXML_OK if the XML document is valid, YXML_EEOF otherwise. Using this function isn't really necessary, but can be used to detect documents that don't end correctly. In particular, an error is returned when the XML document did not contain a (complete) root element, or when the document ended while in a comment or processing instruction.
@@ -2791,3 +2889,7 @@ SameText:
 The comparison returns true because the lengths and contents match.
 
 [`gumbo_string_equals`](../../docs/core_catalog/bindings/help/documents_gumbo.md#method-capi_cafcbfab56552dae) · [Reference inputs](../../docs/core_catalog/bindings/documents_gumbo.help.lm2#L50) · [Call check](../../docs/core_catalog/bindings/documents_gumbo.help.lm2#L64)
+
+**Practical examples**
+
+- [Read an attribute from a repaired HTML tree](../../docs/core_catalog/bindings/help/documents_gumbo.md#scenario-more_data_gumbo_html)

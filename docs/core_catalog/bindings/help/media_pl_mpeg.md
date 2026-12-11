@@ -20,6 +20,10 @@ All four bytes remain. The length check permits a read, while the bytes themselv
 
 [`plm_buffer_get_remaining`](#method-capi_c159a44fbad96ea6)
 
+## Practical examples
+
+- [Convert luma and chroma planes into RGB](#scenario-more_systems_plmpeg_yuv_rgb)
+
 ## Function examples
 
 [`plm_get_width`](#worked-capi_8f743c3fad5bb492)
@@ -1564,6 +1568,54 @@ video\pl_mpeg\plm_frame_to_rgb(input_frame input_dest input_stride)
 Source: [pl_mpeg.h:740](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece7ef4f64230b4fb8e1fb9eb6023/pl_mpeg.h#L740) · [pl_mpeg.h:747](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece7ef4f64230b4fb8e1fb9eb6023/pl_mpeg.h#L747)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: MPEG-1](https://en.wikipedia.org/wiki/MPEG-1) · [Repository: pl_mpeg: plm_frame_to_rgb](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece7ef4f64230b4fb8e1fb9eb6023/pl_mpeg.h#L747)
+
+<a id="scenario-more_systems_plmpeg_yuv_rgb"></a>
+**Convert luma and chroma planes into RGB**
+
+A YCbCr frame stores luma separately from colour differences. Create four neutral pixels with luma levels 16 and 235 and chroma components of 128.
+
+```lm3
+include: "../bindings/video.lm2"
+include: "../bindings/standard.lm2"
+
+MoreSystemsPlmpegYuvRgb:
+    return: int
+    run:
+        []uchar: luma [16 235 16 235]
+        []uchar: cb [128]
+        []uchar: cr [128]
+        [12]uchar: rgb
+        video\pl_mpeg\plm_frame_t: frame
+        Standard\memset(@frame 0 sizeof(frame))
+        frame\width := 2
+        frame\height := 2
+        frame\y\width := 2
+        frame\y\height := 2
+        frame\y\data := @luma[0]
+        frame\cb\width := 1
+        frame\cb\height := 1
+        frame\cb\data := @cb[0]
+        frame\cr\width := 1
+        frame\cr\height := 1
+        frame\cr\data := @cr[0]
+        video\pl_mpeg\plm_frame_to_rgb(@frame @rgb[0] 6)
+        int: i 0
+        while: i < 4
+            int: expected 0
+            if: i % 2 != 0
+                expected := 254
+            int: channel 0
+            while: channel < 3
+                Standard\assert(rgb[3 * i + channel] = expected)
+                channel += 1
+            i += 1
+        Standard\puts("YCbCr -> RGB: black 0, white 254")
+        return: 0
+```
+
+Conversion produces black (0, 0, 0) and white (254, 254, 254). The value 254 reflects integer rounding in the conversion.
+
+[C99 prototype](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_plmpeg_yuv_rgb.c&lang=en&ref=main#line-1) · [LMX source](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_plmpeg_yuv_rgb.lm3&lang=en&ref=main#line-1)
 
 
 <a id="method-capi_1da46370362eaf4c"></a>

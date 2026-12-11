@@ -86,39 +86,39 @@ QR можно построить из текста, бинарных данны�
 
   Подготовим 40 двоичных байтов, включая нулевой. Сначала ограничим код версией 1, затем разрешим версии до 4.
 
-  ```lm2
+  ```lm3
+  include: "../bindings/standard.lm2"
   include: "../bindings/image.lm2"
-  include: "<stdio.h>"
-  include: "<qrcodegen.h>"
+  include: "../bindings/extensions/qrcodegen.lm2"
 
   QrBinaryCapacity:
       return: int
       run:
-          [c.qrcodegen_BUFFER_LEN_MAX]uint8_t: data
-          [c.qrcodegen_BUFFER_LEN_MAX]uint8_t: code
+          [QrcodeNative\qrcodegen_BUFFER_LEN_MAX()]uint8_t: data
+          [QrcodeNative\qrcodegen_BUFFER_LEN_MAX()]uint8_t: code
           int: i 0
           while: i < 40
               data[i] := (i * 7) & 255
               i += 1
-          if: image\code\qrcodegen_encodeBinary(@data[0] 40 @code[0] c.qrcodegen_Ecc_MEDIUM 1 1 c.qrcodegen_Mask_1 0) != 0
+          if: image\code\qrcodegen_encodeBinary(@data[0] 40 @code[0] QrcodeNative\qrcodegen_Ecc_MEDIUM() 1 1 QrcodeNative\qrcodegen_Mask_1() 0) != 0
               return: 1
           i := 0
           while: i < 40
               data[i] := (i * 7) & 255
               i += 1
-          if: image\code\qrcodegen_encodeBinary(@data[0] 40 @code[0] c.qrcodegen_Ecc_MEDIUM 1 4 c.qrcodegen_Mask_1 0) = 0
+          if: image\code\qrcodegen_encodeBinary(@data[0] 40 @code[0] QrcodeNative\qrcodegen_Ecc_MEDIUM() 1 4 QrcodeNative\qrcodegen_Mask_1() 0) = 0
               return: 1
           if: image\code\qrcodegen_getSize(@code[0]) != 29
               return: 1
           if: image\code\qrcodegen_getModule(@code[0] 28 0) = 0 || image\code\qrcodegen_getModule(@code[0] 27 1) != 0
               return: 1
-          c.puts("qr-binary-capacity: ok")
+          Standard\puts("qr-binary-capacity: ok")
           return: 0
   ```
 
   В первую попытку данные не помещаются. Во вторую выбирается версия 3 с сеткой 29×29; первый нулевой байт не завершает двоичное сообщение.
 
-  [Прототип C99](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fqr-binary-capacity.c&lang=ru&ref=main#line-1) · [Пример LMX](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fqr-binary-capacity.lm2&lang=ru&ref=main#line-1)
+  [Прототип C99](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fqr-binary-capacity.c&lang=ru&ref=main#line-1) · [Пример LMX](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fqr-binary-capacity.lm3&lang=ru&ref=main#line-1)
 
 - [`image\code\qrcodegen_encodeSegments`](../../docs/core_catalog/bindings/image.lm2#L1979)
 
@@ -302,18 +302,18 @@ QR можно построить из текста, бинарных данны�
 
   Закодируем HELLO WORLD в QR версии 1 со средним уровнем коррекции ошибок и фиксированной маской. Затем прочитаем модули сетки через qrcodegen_getModule.
 
-  ```lm2
+  ```lm3
+  include: "../bindings/standard.lm2"
   include: "../bindings/image.lm2"
-  include: "<stdio.h>"
-  include: "<qrcodegen.h>"
+  include: "../bindings/extensions/qrcodegen.lm2"
 
   QrTextGrid:
       return: int
       run:
           []char: payload "HELLO WORLD\0"
-          [c.qrcodegen_BUFFER_LEN_MAX]uint8_t: work
-          [c.qrcodegen_BUFFER_LEN_MAX]uint8_t: code
-          if: image\code\qrcodegen_encodeText(@payload[0] @work[0] @code[0] c.qrcodegen_Ecc_MEDIUM 1 1 c.qrcodegen_Mask_0 0) = 0
+          [QrcodeNative\qrcodegen_BUFFER_LEN_MAX()]uint8_t: work
+          [QrcodeNative\qrcodegen_BUFFER_LEN_MAX()]uint8_t: code
+          if: image\code\qrcodegen_encodeText(@payload[0] @work[0] @code[0] QrcodeNative\qrcodegen_Ecc_MEDIUM() 1 1 QrcodeNative\qrcodegen_Mask_0() 0) = 0
               return: 1
           int: size image\code\qrcodegen_getSize(@code[0])
           if: size != 21 || image\code\qrcodegen_getModule(@code[0] 0 0) = 0
@@ -330,13 +330,13 @@ QR можно построить из текста, бинарных данны�
               y += 1
           if: dark <= 0 || dark >= size * size
               return: 1
-          c.puts("qr-text-grid: ok")
+          Standard\puts("qr-text-grid: ok")
           return: 0
   ```
 
   Размер сетки равен 21×21. Проверяются тёмная внешняя рамка, светлый промежуток и тёмный центр углового поискового узора.
 
-  [Прототип C99](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fqr-text-grid.c&lang=ru&ref=main#line-1) · [Пример LMX](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fqr-text-grid.lm2&lang=ru&ref=main#line-1)
+  [Прототип C99](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fqr-text-grid.c&lang=ru&ref=main#line-1) · [Пример LMX](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fqr-text-grid.lm3&lang=ru&ref=main#line-1)
 
 - [`image\code\qrcodegen_makeAlphanumeric`](../../docs/core_catalog/bindings/image.lm2#L1905)
 
@@ -918,6 +918,63 @@ QR можно построить из текста, бинарных данны�
 
   **По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: QR-код](https://ru.wikipedia.org/wiki/QR-%D0%BA%D0%BE%D0%B4) · [Репозиторий: quirc: quirc_new](https://github.com/dlbeer/quirc/blob/542848dd6b9b0eaa9587bbf25b9bc67bd8a71fca/lib/quirc.h#L34)
 
+  <a id="scenario-more_systems_quirc_read_code"></a>
+  **Прочитать QR-код из изображения в памяти**
+
+  Построим QR-код строки «LMX» и нарисуем его чёрными квадратами с белой рамкой. quirc получает обычное серое изображение, по одному байту на пиксель.
+
+  ```lm3
+  include: "../bindings/image.lm2"
+  include: "../bindings/standard.lm2"
+  include: "../bindings/extensions/extras_quirc.lm2"
+  include: "../bindings/extensions/qrcodegen.lm2"
+
+  MoreSystemsQuircReadCode:
+      return: int
+      run:
+          @image\code\quirc\struct_quirc: reader image\code\quirc\quirc_new()
+          Standard\assert(reader != 0)
+          [QrcodeNative\qrcodegen_BUFFER_LEN_MAX()]uchar: temporary
+          [QrcodeNative\qrcodegen_BUFFER_LEN_MAX()]uchar: qr
+          Standard\assert(image\code\qrcodegen\qrcodegen_encodeText("LMX" @temporary[0] @qr[0] QrcodeNative\qrcodegen_Ecc_LOW() 1 1 QrcodeNative\qrcodegen_Mask_0() 0))
+          int: modules image\code\qrcodegen\qrcodegen_getSize(@qr[0])
+          int: side (modules + 8) * 4
+          Standard\assert(image\code\quirc\quirc_resize(reader side side) = 0)
+          int: width 0
+          int: height 0
+          @uchar: pixels image\code\quirc\quirc_begin(reader @width @height)
+          Standard\assert(pixels != 0 && width = side && height = side)
+          Standard\memset(pixels 255 side * side)
+          int: y 0
+          while: y < modules
+              int: x 0
+              while: x < modules
+                  if: image\code\qrcodegen\qrcodegen_getModule(@qr[0] x y)
+                      int: dy 0
+                      while: dy < 4
+                          int: dx 0
+                          while: dx < 4
+                              pixels[((y + 4) * 4 + dy) * side + (x + 4) * 4 + dx] := 0
+                              dx += 1
+                          dy += 1
+                  x += 1
+              y += 1
+          image\code\quirc\quirc_end(reader)
+          Standard\assert(image\code\quirc\quirc_count(reader) = 1)
+          image\code\quirc\struct_quirc_code: code
+          image\code\quirc\struct_quirc_data: data
+          image\code\quirc\quirc_extract(reader 0 @code)
+          Standard\assert(image\code\quirc\quirc_decode(@code @data) = QuircNative\QUIRC_SUCCESS())
+          Standard\assert(data\payload_len = 3 && Standard\memcmp(data\payload "LMX" 3) = 0)
+          image\code\quirc\quirc_destroy(reader)
+          Standard\puts("QR decoded text = LMX")
+          return: 0
+  ```
+
+  Детектор находит один QR-код; декодирование возвращает три исходных байта LMX. Масштаб 4 × 4 делает каждый модуль хорошо различимым.
+
+  [Прототип C99](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_quirc_read_code.c&lang=ru&ref=main#line-1) · [Пример LMX](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_quirc_read_code.lm3&lang=ru&ref=main#line-1)
+
 - [`image\code\quirc_strerror`](../../docs/core_catalog/bindings/image.lm2#L2223)
 
   Возвращает строковое сообщение об ошибке для error code.
@@ -1005,3 +1062,7 @@ FoundQr:
 На белом фоне библиотека находит 0 кодов. Извлекать элемент с индексом 0 в этом случае нельзя.
 
 [`quirc_count`](../../docs/core_catalog/bindings/help/extras_quirc.ru.md#method-capi_ec93b02db9ed6c17) · [Исходные данные](../../docs/core_catalog/bindings/extras_quirc.help.lm2#L47) · [Проверка вызова](../../docs/core_catalog/bindings/extras_quirc.help.lm2#L60)
+
+**Практические примеры**
+
+- [Прочитать QR-код из изображения в памяти](../../docs/core_catalog/bindings/help/extras_quirc.ru.md#scenario-more_systems_quirc_read_code)

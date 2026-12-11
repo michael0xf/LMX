@@ -19,6 +19,10 @@ The absolute value is 17. A point at 17 has the same distance.
 
 [`lmx_ea_abs`](#method-capi_611d815c6d5a9e84)
 
+## Practical examples
+
+- [Remove a prefix using overlapping memory ranges](#scenario-more_systems_ea_overlap_move)
+
 ## Function examples
 
 [`lmx_ea_iswalnum`](#worked-capi_6eeefe0602ba068d)
@@ -1853,6 +1857,33 @@ text\ea_libc\lmx_ea_strcspn(input_s input_reject)
 Source: [lmx_ea_libc.h:52](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/extensions/bundles_extra/include/lmx_ea_libc.h#L52)
 
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: String (computer science)](https://en.wikipedia.org/wiki/String_%28computer_science%29) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: ea_libc](https://github.com/embeddedartistry/libc)
+
+<a id="scenario-more_systems_ea_overlap_move"></a>
+**Remove a prefix using overlapping memory ranges**
+
+Find the colon in “prefix:value” and move the value to the beginning. memmove handles overlapping source and destination ranges.
+
+```lm3
+include: "../bindings/os.lm2"
+include: "../bindings/text.lm2"
+include: "../bindings/standard.lm2"
+
+MoreSystemsEaOverlapMove:
+    return: int
+    run:
+        []char: buffer "prefix:value"
+        size_t: prefix text\ea_libc\lmx_ea_strcspn(@buffer[0] ":")
+        Standard\assert(prefix = 6)
+        size_t: remaining text\ea_libc\lmx_ea_strlen(@buffer[0]) - prefix
+        Standard\assert(os\memory\ea_libc\lmx_ea_memmove(@buffer[0] @buffer[prefix + 1] remaining) = @buffer[0])
+        Standard\assert(text\ea_libc\lmx_ea_strlen(@buffer[0]) = 5 && Standard\strcmp(@buffer[0] "value") = 0)
+        Standard\puts("overlapping move: prefix:value -> value")
+        return: 0
+```
+
+The result is “value”, five bytes long. Move the terminating zero byte together with the content.
+
+[C99 prototype](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_ea_overlap_move.c&lang=en&ref=main#line-1) · [LMX source](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_ea_overlap_move.lm3&lang=en&ref=main#line-1)
 
 
 <a id="method-capi_4c096699a7ad0c90"></a>

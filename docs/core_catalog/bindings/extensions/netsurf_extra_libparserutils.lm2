@@ -1,0 +1,18 @@
+include: "../text.lm2"
+include: "<assert.h>" "<stdio.h>" "<stdint.h>" "<string.h>" "<parserutils/charset/utf8.h>"
+
+ParserutilsNative:
+    PARSERUTILS_NEEDDATACall:
+        return: text\unicode\libparserutils\parserutils_error
+        run:
+            return: c.PARSERUTILS_NEEDDATA
+    ---
+    PARSERUTILS_NEEDDATACallSignature :: PARSERUTILS_NEEDDATACall
+    @PARSERUTILS_NEEDDATACallSignature: PARSERUTILS_NEEDDATA PARSERUTILS_NEEDDATACall\run
+    PARSERUTILS_OKCall:
+        return: text\unicode\libparserutils\parserutils_error
+        run:
+            return: c.PARSERUTILS_OK
+    ---
+    PARSERUTILS_OKCallSignature :: PARSERUTILS_OKCall
+    @PARSERUTILS_OKCallSignature: PARSERUTILS_OK PARSERUTILS_OKCall\run

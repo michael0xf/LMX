@@ -1,0 +1,24 @@
+  include: "../bindings/image.lm2"
+  include: "../bindings/standard.lm2"
+  include: "../bindings/extensions/graphics_qoi.lm2"
+
+  MoreSystemsQoiPixels:
+      return: int
+      run:
+          []uchar: pixels [255 0 0 255 0 255 0 128 0 0 255 0]
+          image\qoi\qoi_desc: format
+          image\qoi\qoi_desc: restored
+          format\width := 3
+          format\height := 1
+          format\channels := 4
+          format\colorspace := QoiNative\QOI_SRGB()
+          int: size 0
+          @: encoded image\qoi\qoi_encode(@pixels[0] @format @size)
+          Standard\assert(encoded != 0 && size > 0)
+          @: decoded image\qoi\qoi_decode(encoded size @restored 4)
+          Standard\assert(decoded != 0 && restored\width = 3 && restored\height = 1 && restored\channels = 4)
+          Standard\assert(Standard\memcmp(decoded @pixels[0] 12) = 0)
+          Standard\free(decoded)
+          Standard\free(encoded)
+          Standard\puts("QOI: 3 RGBA pixels preserved")
+          return: 0

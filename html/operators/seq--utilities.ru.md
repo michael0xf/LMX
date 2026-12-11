@@ -1768,3 +1768,7 @@ UpperHalf:
 Значение `erfc(0)` равно 1. После деления на два получаем вероятность 0,5.
 
 [`kf_erfc`](../../docs/core_catalog/bindings/help/base_klib.ru.md#method-capi_1d8797c65cb29796) · [Исходные данные](../../docs/core_catalog/bindings/base_klib.help.lm2#L42) · [Проверка вызова](../../docs/core_catalog/bindings/base_klib.help.lm2#L54)
+
+**Практические примеры**
+
+- [Собрать строку с числом и передать буфер](../../docs/core_catalog/bindings/help/base_klib.ru.md#scenario-more_data_klib_string)

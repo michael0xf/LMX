@@ -1175,6 +1175,48 @@ A decimal value stores a coefficient and a power of ten. Its context specifies p
 
   **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Rounding](https://en.wikipedia.org/wiki/Rounding) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: mpdecimal](https://www.bytereef.org/mpdecimal/download.html)
 
+  <a id="scenario-more_science_round_money_to_cents"></a>
+  **Rounding a monetary amount to cents**
+
+  Round decimal 1.005 to two places. HALF_EVEN rounds an exact midpoint to the nearest value whose final digit is even.
+
+  ```lm3
+  include: "../bindings/standard.lm2"
+  include: "../bindings/extensions/base_mpdecimal.lm2"
+
+  RoundMoneyToCents:
+      return: int
+      run:
+          number\decimal\mpdecimal\mpd_context_t: context
+          uint32_t: status 0
+          number\decimal\defaultcontext(@context)
+          context\prec := 28
+          context\round := MpDecimalNative\roundHalfEven()
+          context\traps := 0
+          @number\decimal\mpdecimal\mpd_t: amount number\decimal\qnew()
+          @number\decimal\mpdecimal\mpd_t: quantum number\decimal\qnew()
+          @number\decimal\mpdecimal\mpd_t: rounded number\decimal\qnew()
+          Standard\assert(amount != 0 && quantum != 0 && rounded != 0)
+          number\decimal\qset_string(amount "1.005" @context @status)
+          number\decimal\qset_string(quantum "0.01" @context @status)
+          Standard\assert(status = 0)
+          number\decimal\qquantize(rounded amount quantum @context @status)
+          Standard\assert(status = (MpDecimalNative\roundedFlag() | MpDecimalNative\inexactFlag()))
+          @char: text number\decimal\to_sci(rounded 1)
+          Standard\assert(text != 0)
+          Standard\assert(Standard\strcmp(text "1.00") = 0)
+          MpDecimalNative\freeText(text)
+          number\decimal\del(rounded)
+          number\decimal\del(quantum)
+          number\decimal\del(amount)
+          Standard\puts("HALF_EVEN: 1.005 -> 1.00; Rounded + Inexact")
+          return: 0
+  ```
+
+  The result is 1.00. Rounded and Inexact flags show that rounding occurred and changed the value; free the string and decimal objects.
+
+  [C99 prototype](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_science_round_money_to_cents.c&lang=en&ref=main#line-1) · [LMX source](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_science_round_money_to_cents.lm3&lang=en&ref=main#line-1)
+
 - [`number\decimal\qreduce`](../../docs/core_catalog/bindings/number.lm2#L8720)
 
   **Call shape [`mpd_qreduce`](../../docs/core_catalog/bindings/number.lm2#L8720):**

@@ -669,6 +669,10 @@ Utf8ByteCount:
 
 [`xmlStrlen`](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_de52a96810e94fae) · [Исходные данные](../../docs/core_catalog/bindings/scientific_formats_libxml2.help.lm2#L47) · [Проверка вызова](../../docs/core_catalog/bindings/scientific_formats_libxml2.help.lm2#L60)
 
+**Практические примеры**
+
+- [Прочитать атрибут XML из памяти](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#scenario-more_data_libxml_attribute)
+
 ### Кодировки и преобразование
 
 | Аргументы | Назначение и использование |

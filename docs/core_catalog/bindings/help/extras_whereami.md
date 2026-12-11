@@ -24,6 +24,10 @@ Add one byte to the positive length for a terminator the caller can write. Prese
 
 [`wai_getExecutablePath`](#method-capi_5f8b741ff264264e)
 
+## Practical examples
+
+- [Locate the running program’s directory](#scenario-more_systems_executable_directory)
+
 ## Reading the reference
 
 In a call shape, a name starting with `input_` stands for a value in the argument table. Prepare objects and buffers before calling and keep them alive while the library uses them.
@@ -92,6 +96,39 @@ os\path\whereami\wai_getExecutablePath(input_out input_capacity input_dirname_le
 Source: [whereami.h:41](https://github.com/gpakosz/whereami/blob/dcb52a058dc14530ba9ae05e4339bd3ddfae0e0e/src/whereami.h#L41) · [library.c:16](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/whereami/example/library.c#L16)
 
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Path (computing)](https://en.wikipedia.org/wiki/Path_%28computing%29) · [Wikipedia: Executable](https://en.wikipedia.org/wiki/Executable) · [Repository: whereami: wai_getExecutablePath](https://github.com/gpakosz/whereami/blob/dcb52a058dc14530ba9ae05e4339bd3ddfae0e0e/src/whereami.h#L41)
+
+<a id="scenario-more_systems_executable_directory"></a>
+**Locate the running program’s directory**
+
+Query the executable path length, then allocate a buffer with one extra byte for the terminating zero.
+
+```lm3
+include: "../bindings/os.lm2"
+include: "../bindings/standard.lm2"
+
+MoreSystemsExecutableDirectory:
+    return: int
+    run:
+        int: length os\path\whereami\wai_getExecutablePath(0 0 0)
+        int: directoryEnd 0
+        Standard\assert(length > 0)
+        @char: path Standard\malloc(length + 1)
+        Standard\assert(path != 0)
+        Standard\assert(os\path\whereami\wai_getExecutablePath(path length @directoryEnd) = length)
+        path[length] := 0
+        Standard\assert(path[0] = 47 && directoryEnd > 0 && directoryEnd < length)
+        Standard\assert(path[directoryEnd] = 47)
+        @Standard\File: file Standard\fopen(path "rb")
+        Standard\assert(file != 0)
+        Standard\assert(Standard\fclose(file) = 0)
+        Standard\free(path)
+        Standard\puts("executable path and directory boundary found")
+        return: 0
+```
+
+The second query returns an absolute path and the directory boundary. Check the separator and the file’s existence without assuming a temporary directory name.
+
+[C99 prototype](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_executable_directory.c&lang=en&ref=main#line-1) · [LMX source](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_executable_directory.lm3&lang=en&ref=main#line-1)
 
 
 <a id="method-capi_41dbd56714810e95"></a>

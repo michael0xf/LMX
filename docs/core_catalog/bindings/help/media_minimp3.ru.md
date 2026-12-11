@@ -20,6 +20,10 @@ DetectMp3:
 
 [`mp3dec_detect_buf`](#method-capi_7e39e65659d399ff)
 
+## Практические примеры
+
+- [Декодировать бесшумный кадр MP3](#scenario-more_systems_mp3_silent_frame)
+
 ## Как читать справку
 
 В форме вызова `input_` обозначает значение из таблицы аргументов. До вызова подготовьте объекты и буферы. Сохраняйте их, пока библиотека ими пользуется.
@@ -502,6 +506,42 @@ audio\minimp3\mp3dec_init(input_dec)
 Источник: [minimp3.h:29](https://github.com/lieff/minimp3/blob/48e3a085f0e1a99446b34614e1e7f17f09dc2e82/minimp3.h#L29)
 
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: MP3](https://ru.wikipedia.org/wiki/MP3) · [Репозиторий: minimp3: mp3dec_init](https://github.com/lieff/minimp3/blob/48e3a085f0e1a99446b34614e1e7f17f09dc2e82/minimp3.h#L29)
+
+<a id="scenario-more_systems_mp3_silent_frame"></a>
+**Декодировать бесшумный кадр MP3**
+
+Составим кадр MPEG-1 Layer III с частотой 44,1 кГц и нулевыми аудиоданными. Декодер получает один целый кадр из 417 байтов.
+
+```lm3
+include: "../bindings/audio.lm2"
+include: "../bindings/standard.lm2"
+
+MoreSystemsMp3SilentFrame:
+    return: int
+    run:
+        [417]uchar: frame
+        Standard\memset(@frame[0] 0 417)
+        frame[0] := 0xff
+        frame[1] := 0xfb
+        frame[2] := 0x90
+        audio\minimp3\mp3dec_t: decoder
+        audio\minimp3\mp3dec_frame_info_t: info
+        [2304]short: pcm
+        audio\minimp3\mp3dec_init(@decoder)
+        int: samples audio\minimp3\mp3dec_decode_frame(@decoder @frame[0] 417 @pcm[0] @info)
+        Standard\assert(samples = 1152 && info\channels = 2 && info\hz = 44100)
+        Standard\assert(info\frame_bytes = 417)
+        int: i 0
+        while: i < samples * info\channels
+            Standard\assert(pcm[i] = 0)
+            i += 1
+        Standard\puts("MP3: 1152 silent stereo samples at 44100 Hz")
+        return: 0
+```
+
+Результат — 1152 стереоотсчёта на канал, все значения PCM равны нулю. Метаданные показывают два канала и частоту 44100 Гц.
+
+[Прототип C99](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_mp3_silent_frame.c&lang=ru&ref=main#line-1) · [Пример LMX](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_mp3_silent_frame.lm3&lang=ru&ref=main#line-1)
 
 
 <a id="method-capi_48960870eab676e3"></a>

@@ -1,0 +1,15 @@
+  include: "../bindings/seq.lm2"
+  include: "../bindings/standard.lm2"
+
+  StcStringView:
+      return: int
+      run:
+          []char: input "  color=blue  \0"
+          seq\stc\csview: text seq\csview_trim(seq\csview_from(@input[0]))
+          seq\stc\isize: split seq\csview_find(text, "=")
+          Standard\assert(split = 5)
+          seq\stc\csview: value seq\csview_subview(text, split + 1, text\size - split - 1)
+          Standard\assert(value\size = 4 && seq\csview_equals(value, "blue"))
+          Standard\assert(Standard\strcmp(@input[0], "  color=blue  ") = 0)
+          Standard\puts("color: blue")
+          return: 0

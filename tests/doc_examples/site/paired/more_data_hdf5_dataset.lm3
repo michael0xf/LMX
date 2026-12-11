@@ -1,0 +1,27 @@
+include: "../bindings/document.lm2"
+include: "../bindings/standard.lm2"
+include: "../bindings/extensions/scientific_formats_hdf5.lm2"
+
+Hdf5Dataset:
+    return: int
+    run:
+        [1]document\hdf5\hdf5\hsize_t: dimensions [3]
+        [3]int: input [2, 4, 8]
+        [3]int: output
+        document\hdf5\hdf5\hid_t: file document\hdf5\H5Fcreate("samples.h5", Hdf5Native\H5F_ACC_TRUNC(), Hdf5Native\H5P_DEFAULT(), Hdf5Native\H5P_DEFAULT())
+        Standard\assert(file >= 0)
+        document\hdf5\hdf5\hid_t: space document\hdf5\H5Screate_simple(1, @dimensions[0], 0)
+        Standard\assert(space >= 0)
+        document\hdf5\hdf5\hid_t: dataset document\hdf5\H5Dcreate2(file, "samples", Hdf5Native\H5T_STD_I32LE(), space, Hdf5Native\H5P_DEFAULT(), Hdf5Native\H5P_DEFAULT(), Hdf5Native\H5P_DEFAULT())
+        Standard\assert(dataset >= 0)
+        Standard\assert(document\hdf5\H5Dwrite(dataset, Hdf5Native\H5T_NATIVE_INT(), Hdf5Native\H5S_ALL(), Hdf5Native\H5S_ALL(), Hdf5Native\H5P_DEFAULT(), @input[0]) >= 0)
+        Standard\assert(document\hdf5\H5Dclose(dataset) >= 0 && document\hdf5\H5Sclose(space) >= 0 && document\hdf5\H5Fclose(file) >= 0)
+        file := document\hdf5\H5Fopen("samples.h5", Hdf5Native\H5F_ACC_RDONLY(), Hdf5Native\H5P_DEFAULT())
+        Standard\assert(file >= 0)
+        dataset := document\hdf5\H5Dopen2(file, "samples", Hdf5Native\H5P_DEFAULT())
+        Standard\assert(dataset >= 0)
+        Standard\assert(document\hdf5\H5Dread(dataset, Hdf5Native\H5T_NATIVE_INT(), Hdf5Native\H5S_ALL(), Hdf5Native\H5S_ALL(), Hdf5Native\H5P_DEFAULT(), @output[0]) >= 0)
+        Standard\assert(Standard\memcmp(@input[0], @output[0], 3 * sizeof(input[0])) = 0)
+        Standard\assert(document\hdf5\H5Dclose(dataset) >= 0 && document\hdf5\H5Fclose(file) >= 0 && Standard\remove("samples.h5") = 0)
+        Standard\puts("HDF5 samples: 2, 4, 8")
+        return: 0

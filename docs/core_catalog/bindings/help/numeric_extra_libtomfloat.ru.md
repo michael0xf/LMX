@@ -20,6 +20,10 @@ ComparePrecise:
 
 [`mpf_cmp`](#method-capi_48095c3c0ba9665c)
 
+## Практические примеры
+
+- [Приращение в расширенной точности](#scenario-more_science_extended_precision_increment)
+
 ## Примеры вызовов
 
 [`mpf_abs`](#worked-capi_87cafad4034d4a0a) · [`mpf_const_0`](#worked-capi_f730f5dac6fc7c4d) · [`mpf_cos`](#worked-capi_d5aa6643b3cc0f87) · [`mpf_ln`](#worked-capi_69c7250e3bd01b34)
@@ -189,6 +193,42 @@ LibTomFloat — это библиотека, которая обеспечива
 Источник: [mpf_add.c:1](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/mpf_add.c#L1) · [tomfloat.h:69](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/tomfloat.h#L69)
 
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Длинная арифметика](https://ru.wikipedia.org/wiki/%D0%94%D0%BB%D0%B8%D0%BD%D0%BD%D0%B0%D1%8F_%D0%B0%D1%80%D0%B8%D1%84%D0%BC%D0%B5%D1%82%D0%B8%D0%BA%D0%B0) · [Репозиторий: libtomfloat: mpf_add](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/tomfloat.h#L69)
+
+<a id="scenario-more_science_extended_precision_increment"></a>
+**Приращение в расширенной точности**
+
+В LibTomFloat зададим 256 бит мантиссы и представим 2⁻¹⁰⁰ уменьшением двоичного показателя единицы. Прибавим это число к 1, затем вычтем 1.
+
+```lm3
+include: "../bindings/standard.lm2"
+include: "../bindings/extensions/numeric_extra_libtomfloat.lm2"
+
+ExtendedPrecisionIncrement:
+    return: int
+    run:
+        number\real\libtomfloat\mp_float: one
+        number\real\libtomfloat\mp_float: epsilon
+        number\real\libtomfloat\mp_float: sum
+        number\real\libtomfloat\mp_float: difference
+        Standard\assert(number\real\mpf_init(@one 256) = LibTomFloatNative\okay() && number\real\mpf_init(@epsilon 256) = LibTomFloatNative\okay())
+        Standard\assert(number\real\mpf_init(@sum 256) = LibTomFloatNative\okay() && number\real\mpf_init(@difference 256) = LibTomFloatNative\okay())
+        Standard\assert(number\real\mpf_const_d(@one 1) = LibTomFloatNative\okay() && number\real\mpf_const_d(@epsilon 1) = LibTomFloatNative\okay())
+        epsilon\exp := epsilon\exp - 100
+        Standard\assert(number\real\mpf_add(@one @epsilon @sum) = LibTomFloatNative\okay())
+        Standard\assert(number\real\mpf_sub(@sum @one @difference) = LibTomFloatNative\okay())
+        Standard\assert(number\real\mpf_cmp(@difference @epsilon) = LibTomFloatNative\equal())
+        Standard\assert(LibTomFloatNative\isZero(@difference) = LibTomFloatNative\no())
+        number\real\mpf_clear(@difference)
+        number\real\mpf_clear(@sum)
+        number\real\mpf_clear(@epsilon)
+        number\real\mpf_clear(@one)
+        Standard\puts("LibTomFloat: 2^-100 survives addition to and subtraction from 1")
+        return: 0
+```
+
+Восстановленное приращение точно совпадает с исходным ненулевым числом. Такой опыт проверяет сохранение разрядов, которые потерялись бы при binary64; все четыре числа освобождаются.
+
+[Прототип C99](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_science_extended_precision_increment.c&lang=ru&ref=main#line-1) · [Пример LMX](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_science_extended_precision_increment.lm3&lang=ru&ref=main#line-1)
 
 
 <a id="method-capi_f44fa6912feb2c9e"></a>

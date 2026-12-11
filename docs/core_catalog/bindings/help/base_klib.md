@@ -20,6 +20,10 @@ The value of `erfc(0)` is 1. Dividing by two gives a probability of 0.5.
 
 [`kf_erfc`](#method-capi_1d8797c65cb29796)
 
+## Practical examples
+
+- [Build a string with a number and transfer its buffer](#scenario-more_data_klib_string)
+
 ## Function examples
 
 [`bgzf_is_bgzf`](#worked-capi_95c28d4ddeed065c) · [`kbi_popcount64`](#worked-capi_b4d0dbe3a1b44fd8) · [`kf_gammap`](#worked-capi_488079c8de741d53) · [`kf_lgamma`](#worked-capi_f822c21eb8a00132)
@@ -3321,6 +3325,36 @@ seq\klib\kputs(input_p input_s)
 Source: [kstring.h:149](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b9e5da8994f4671021fec036f19/kstring.h#L149)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Data structure](https://en.wikipedia.org/wiki/Data_structure) · [Repository: klib: kputs](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b9e5da8994f4671021fec036f19/kstring.h#L149)
+
+<a id="scenario-more_data_klib_string"></a>
+**Build a string with a number and transfer its buffer**
+
+A kstring grows its buffer as text is appended. Build a sensor name and number, then detach the finished buffer from the string structure.
+
+```lm3
+include: "../bindings/seq.lm2"
+include: "../bindings/standard.lm2"
+
+KlibString:
+    return: int
+    run:
+        seq\klib\kstring_t: text
+        text\l := 0
+        text\m := 0
+        text\s := 0
+        Standard\assert(seq\kputs("sensor-", @text) >= 0)
+        Standard\assert(seq\kputw(42, @text) >= 0)
+        Standard\assert(seq\ks_len(@text) = 9 && Standard\strcmp(seq\ks_str(@text), "sensor-42") = 0)
+        @char: owned seq\ks_release(@text)
+        Standard\assert(owned != 0 && text\s = 0 && text\l = 0)
+        Standard\puts(owned)
+        Standard\free(owned)
+        return: 0
+```
+
+Verify sensor-42 and length 9. After ks_release the structure is empty and the caller releases the detached buffer.
+
+[C99 prototype](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_data_klib_string.c&lang=en&ref=main#line-1) · [LMX source](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_data_klib_string.lm3&lang=en&ref=main#line-1)
 
 
 <a id="method-capi_e625cb1e50973be8"></a>

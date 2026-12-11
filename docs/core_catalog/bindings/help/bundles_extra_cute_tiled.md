@@ -19,6 +19,10 @@ Clearing the flags gives 7. Keep the original code to recover the flip when draw
 
 [`cute_tiled_unset_flags`](#method-capi_1ff8f679298e1845)
 
+## Practical examples
+
+- [Read a tile layer from a Tiled map](#scenario-more_systems_tiled_map)
+
 ## Function examples
 
 [`cute_tiled_free_map`](#worked-capi_b46b2bb3d9a209b6)
@@ -287,6 +291,33 @@ document\map\cute_tiled\cute_tiled_load_map_from_memory(input_memory input_size_
 Source: [cute_tiled.h:152](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_tiled.h#L152) · [cute_tiled.h:155](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_tiled.h#L155)
 
 **Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: Tile-based video game](https://en.wikipedia.org/wiki/Tile-based_video_game) · [Wikipedia: Video game](https://en.wikipedia.org/wiki/Video_game) · [Repository: cute_tiled](https://github.com/RandyGaul/cute_headers)
+
+<a id="scenario-more_systems_tiled_map"></a>
+**Read a tile layer from a Tiled map**
+
+Parse a Tiled JSON map two cells wide and one cell high. Its layer stores tile identifiers: images placed in map cells.
+
+```lm3
+include: "../bindings/document.lm2"
+include: "../bindings/standard.lm2"
+
+MoreSystemsTiledMap:
+    return: int
+    run:
+        []char: json "{\"height\":1,\"width\":2,\"infinite\":false,\"orientation\":\"orthogonal\",\"tileheight\":16,\"tilewidth\":16,\"type\":\"map\",\"layers\":[{\"data\":[1,2],\"height\":1,\"width\":2,\"name\":\"ground\",\"opacity\":1,\"type\":\"tilelayer\",\"visible\":true,\"x\":0,\"y\":0}],\"tilesets\":[]}"
+        @document\map\cute_tiled\cute_tiled_map_t: map document\map\cute_tiled\cute_tiled_load_map_from_memory(@json[0] Standard\strlen(@json[0]) 0)
+        Standard\assert(map != 0 && map\width = 2 && map\height = 1)
+        Standard\assert(map\tilewidth = 16 && map\tileheight = 16)
+        Standard\assert(map\layers != 0 && map\layers\data_count = 2)
+        Standard\assert(map\layers\data[0] = 1 && map\layers\data[1] = 2)
+        document\map\cute_tiled\cute_tiled_free_map(map)
+        Standard\puts("Tiled: 2x1 cells, tile IDs 1 and 2")
+        return: 0
+```
+
+The result has dimensions 2 × 1, 16 × 16 tiles and identifiers 1 and 2. One call releases the parsed map.
+
+[C99 prototype](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_tiled_map.c&lang=en&ref=main#line-1) · [LMX source](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_tiled_map.lm3&lang=en&ref=main#line-1)
 
 
 <a id="method-capi_62d9235ce830da8d"></a>

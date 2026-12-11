@@ -1,0 +1,32 @@
+include: "../audio.lm2"
+include: "miniaudio.h"
+
+MiniaudioNative:
+    ma_format_s16Call:
+        return: audio\miniaudio\ma_format
+        run:
+            return: c.ma_format_s16
+    ---
+    ma_format_s16CallSignature :: ma_format_s16Call
+    @ma_format_s16CallSignature: ma_format_s16 ma_format_s16Call\run
+    MA_SUCCESSCall:
+        return: int
+        run:
+            return: c.MA_SUCCESS
+    ---
+    MA_SUCCESSCallSignature :: MA_SUCCESSCall
+    @MA_SUCCESSCallSignature: MA_SUCCESS MA_SUCCESSCall\run
+    MA_TRUECall:
+        return: audio\miniaudio\ma_bool32
+        run:
+            return: c.MA_TRUE
+    ---
+    MA_TRUECallSignature :: MA_TRUECall
+    @MA_TRUECallSignature: MA_TRUE MA_TRUECall\run
+    MA_FALSECall:
+        return: audio\miniaudio\ma_bool32
+        run:
+            return: c.MA_FALSE
+    ---
+    MA_FALSECallSignature :: MA_FALSECall
+    @MA_FALSECallSignature: MA_FALSE MA_FALSECall\run

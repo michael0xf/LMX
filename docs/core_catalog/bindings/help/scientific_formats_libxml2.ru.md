@@ -19,6 +19,10 @@ Utf8ByteCount:
 
 [`xmlStrlen`](#method-capi_de52a96810e94fae)
 
+## Практические примеры
+
+- [Прочитать атрибут XML из памяти](#scenario-more_data_libxml_attribute)
+
 ## Примеры вызовов
 
 [`htmlEntityValueLookup`](#worked-capi_2e79d9d41fda12bb) · [`htmlGetMetaEncoding`](#worked-capi_988e44ca2edb0836) · [`htmlParseFile`](#worked-capi_63fb2f2c9da20a24) · [`htmlSaveFile`](#worked-capi_ed6778065df8e8b0)
@@ -28457,6 +28461,36 @@ document\xml\libxml2\xmlReadMemory(input_buffer input_size input_URL input_encod
 Источник: [parser.c:13475](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/parser.c#L13475) · [parser.h:1993](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/parser.h#L1993)
 
 **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Libxml2](https://ru.wikipedia.org/wiki/Libxml2) · [Репозиторий: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
+
+<a id="scenario-more_data_libxml_attribute"></a>
+**Прочитать атрибут XML из памяти**
+
+Разберём небольшой XML из ограниченного диапазона памяти и получим атрибут rate корневого sensor. XML_PARSE_NONET запрещает сетевую загрузку внешних ресурсов при разборе.
+
+```lm3
+include: "../bindings/document.lm2"
+include: "../bindings/standard.lm2"
+include: "../bindings/extensions/scientific_formats_libxml2.lm2"
+
+LibxmlAttribute:
+    return: int
+    run:
+        []char: input "<sensor rate='42'/>\0"
+        @document\xml\libxml2\xmlDoc: xmlDocument document\xml\xmlReadMemory(@input[0], (cast: (int) Standard\strlen(@input[0])), "sensor.xml", 0, LibxmlNative\XML_PARSE_NONET())
+        Standard\assert(xmlDocument != 0)
+        @document\xml\libxml2\xmlNode: root document\xml\xmlDocGetRootElement(xmlDocument)
+        Standard\assert(root != 0 && document\xml\xmlStrEqual(root\name, (cast: (@document\xml\libxml2\const_xmlChar) "sensor")))
+        @document\xml\libxml2\xmlChar: rate document\xml\xmlGetProp(root, (cast: (@document\xml\libxml2\const_xmlChar) "rate"))
+        Standard\assert(rate != 0 && document\xml\xmlStrEqual(rate, (cast: (@document\xml\libxml2\const_xmlChar) "42")))
+        LibxmlNative\freeString(rate)
+        document\xml\xmlFreeDoc(xmlDocument)
+        Standard\puts("XML sensor rate: 42")
+        return: 0
+```
+
+Проверим имя корня и значение 42. xmlGetProp возвращает отдельную выделенную строку: освободим её, затем дерево документа.
+
+[Прототип C99](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_data_libxml_attribute.c&lang=ru&ref=main#line-1) · [Пример LMX](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_data_libxml_attribute.lm3&lang=ru&ref=main#line-1)
 
 
 <a id="method-capi_e1edad4c3f53f728"></a>

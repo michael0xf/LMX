@@ -1,0 +1,12 @@
+include: "../video.lm2"
+include: "h264bsd_util.h"
+include: "h264bsd_vlc.h"
+
+H264bsdNative:
+    HANTRO_OKCall:
+        return: int
+        run:
+            return: c.HANTRO_OK
+    ---
+    HANTRO_OKCallSignature :: HANTRO_OKCall
+    @HANTRO_OKCallSignature: HANTRO_OK HANTRO_OKCall\run

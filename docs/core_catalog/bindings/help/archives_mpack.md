@@ -6961,9 +6961,10 @@ Source: [mpack-node.h:1374](https://github.com/ludocode/mpack/blob/79d3fcd3e0433
 
 Encode a name and retry count as a MessagePack map. Finish writing, parse the binary buffer into a tree and retrieve the values by their string keys.
 
-```lm2
+```lm3
+include: "../bindings/standard.lm2"
 include: "../bindings/document.lm2"
-include: "<assert.h>" "<stdio.h>" "<stdlib.h>" "<string.h>"
+include: "../bindings/extensions/mpack.lm2"
 
 MpackRecord:
     return: int
@@ -6982,25 +6983,25 @@ MpackRecord:
         document\binary\mpack_write_cstr(@writer, @retriesKey[0])
         document\binary\mpack_write_u32(@writer, 4)
         document\binary\mpack_finish_map(@writer)
-        c.assert(document\binary\mpack_writer_destroy(@writer) = c.mpack_ok)
-        c.assert(data != 0 && bytes > 0)
+        Standard\assert(document\binary\mpack_writer_destroy(@writer) = MpackNative\mpack_ok())
+        Standard\assert(data != 0 && bytes > 0)
         document\binary\mpack_tree_init_data(@tree, data, bytes)
         document\binary\mpack_tree_parse(@tree)
-        c.assert(document\binary\mpack_tree_error(@tree) = c.mpack_ok)
+        Standard\assert(document\binary\mpack_tree_error(@tree) = MpackNative\mpack_ok())
         document\binary\mpack\mpack_node_t: root document\binary\mpack_tree_root(@tree)
         document\binary\mpack\mpack_node_t: name document\binary\mpack_node_map_cstr(root, @nameKey[0])
-        c.assert(document\binary\mpack_node_strlen(name) = 3)
-        c.assert(c.memcmp(document\binary\mpack_node_str(name), "Ada", 3) = 0)
-        c.assert(document\binary\mpack_node_u32(document\binary\mpack_node_map_cstr(root, @retriesKey[0])) = 4)
-        c.assert(document\binary\mpack_tree_destroy(@tree) = c.mpack_ok)
-        c.free(data)
-        c.puts("record: Ada, retries: 4")
+        Standard\assert(document\binary\mpack_node_strlen(name) = 3)
+        Standard\assert(Standard\memcmp(document\binary\mpack_node_str(name), "Ada", 3) = 0)
+        Standard\assert(document\binary\mpack_node_u32(document\binary\mpack_node_map_cstr(root, @retriesKey[0])) = 4)
+        Standard\assert(document\binary\mpack_tree_destroy(@tree) = MpackNative\mpack_ok())
+        Standard\free(data)
+        Standard\puts("record: Ada, retries: 4")
         return: 0
 ```
 
 The decoded record contains Ada and a retry count of 4. Destroy the tree before freeing the binary buffer it reads from.
 
-[C99 prototype](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fdata_mpack_record.c&lang=en&ref=main#line-1) · [LMX source](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fdata_mpack_record.lm2&lang=en&ref=main#line-1)
+[C99 prototype](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fdata_mpack_record.c&lang=en&ref=main#line-1) · [LMX source](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fdata_mpack_record.lm3&lang=en&ref=main#line-1)
 
 
 <a id="method-capi_5dbf72629ba11efd"></a>
@@ -13967,9 +13968,10 @@ Source: [mpack-writer.h:930](https://github.com/ludocode/mpack/blob/79d3fcd3e043
 
 A MessagePack binary value carries an explicit length. It therefore preserves all of A, zero, B, ! even though a C string function would stop at the second byte.
 
-```lm2
+```lm3
+include: "../bindings/standard.lm2"
 include: "../bindings/document.lm2"
-include: "<assert.h>" "<stdio.h>" "<stdlib.h>" "<string.h>"
+include: "../bindings/extensions/mpack.lm2"
 
 MpackBinary:
     return: int
@@ -13982,22 +13984,22 @@ MpackBinary:
         size_t: bytes 0
         document\binary\mpack_writer_init_growable(@writer, @data, @bytes)
         document\binary\mpack_write_bin(@writer, payload, 4)
-        c.assert(document\binary\mpack_writer_destroy(@writer) = c.mpack_ok)
+        Standard\assert(document\binary\mpack_writer_destroy(@writer) = MpackNative\mpack_ok())
         document\binary\mpack_tree_init_data(@tree, data, bytes)
         document\binary\mpack_tree_parse(@tree)
-        c.assert(document\binary\mpack_tree_error(@tree) = c.mpack_ok)
+        Standard\assert(document\binary\mpack_tree_error(@tree) = MpackNative\mpack_ok())
         document\binary\mpack\mpack_node_t: value document\binary\mpack_tree_root(@tree)
-        c.assert(document\binary\mpack_node_bin_size(value) = 4)
-        c.assert(c.memcmp(document\binary\mpack_node_bin_data(value), payload, 4) = 0)
-        c.assert(document\binary\mpack_tree_destroy(@tree) = c.mpack_ok)
-        c.free(data)
-        c.puts("binary bytes: 4, zero preserved")
+        Standard\assert(document\binary\mpack_node_bin_size(value) = 4)
+        Standard\assert(Standard\memcmp(document\binary\mpack_node_bin_data(value), payload, 4) = 0)
+        Standard\assert(document\binary\mpack_tree_destroy(@tree) = MpackNative\mpack_ok())
+        Standard\free(data)
+        Standard\puts("binary bytes: 4, zero preserved")
         return: 0
 ```
 
 The decoded size is four and a bytewise comparison confirms the entire sequence. Destroy the reader tree before releasing the encoded data.
 
-[C99 prototype](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fdata_mpack_binary.c&lang=en&ref=main#line-1) · [LMX source](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fdata_mpack_binary.lm2&lang=en&ref=main#line-1)
+[C99 prototype](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fdata_mpack_binary.c&lang=en&ref=main#line-1) · [LMX source](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fdata_mpack_binary.lm3&lang=en&ref=main#line-1)
 
 
 <a id="method-capi_835683f852b2a7d8"></a>

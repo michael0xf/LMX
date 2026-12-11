@@ -346,6 +346,10 @@ A gap of 1 separates the cubes along the first axis. The intersection test retur
 
 [`ccdGJKIntersect`](../../docs/core_catalog/bindings/help/text_hash_extra_libccd.md#method-capi_6bc0a889cada71cd) · [Reference inputs](../../docs/core_catalog/bindings/text_hash_extra_libccd.help.lm2#L57) · [Call check](../../docs/core_catalog/bindings/text_hash_extra_libccd.help.lm2#L72)
 
+**Practical examples**
+
+- [Clearance from a point to a segment](../../docs/core_catalog/bindings/help/text_hash_extra_libccd.md#scenario-more_science_point_segment_clearance)
+
 <a id="purpose-shapes"></a>
 ## Shapes and bounds
 
@@ -614,6 +618,41 @@ A gap of 1 separates the cubes along the first axis. The intersection test retur
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Collision detection](https://en.wikipedia.org/wiki/Collision_detection) · [Repository: cute_c2](https://github.com/RandyGaul/cute_headers)
 
+  <a id="scenario-more_systems_circle_contact"></a>
+  **Find the penetration depth of two circles**
+
+  Place two unit circles 1.5 units apart. Test overlap and obtain a contact: its normal gives the separation direction and its depth measures penetration.
+
+  ```lm3
+  include: "../bindings/geo.lm2"
+  include: "../bindings/standard.lm2"
+
+  MoreSystemsCircleContact:
+      return: int
+      run:
+          geo\collision\cute_c2\c2Circle: a
+          geo\collision\cute_c2\c2Circle: b
+          geo\collision\cute_c2\c2Manifold: contact
+          a\p\x := 0
+          a\p\y := 0
+          a\r := 1
+          b\p\x := 1.5
+          b\p\y := 0
+          b\r := 1
+          Standard\assert(geo\collision\cute_c2\c2CircletoCircle(a b))
+          geo\collision\cute_c2\c2CircletoCircleManifold(a b @contact)
+          Standard\assert(contact\count = 1 && contact\depths[0] > 0.49999 && contact\depths[0] < 0.50001)
+          Standard\assert(contact\n\x > 0.99999 && contact\n\x < 1.00001 && contact\n\y = 0)
+          b\p\x := 3
+          Standard\assert(geo\collision\cute_c2\c2CircletoCircle(a b) = 0)
+          Standard\puts("circle penetration = 0.5; moved circles are disjoint")
+          return: 0
+  ```
+
+  The penetration depth is 0.5. Moving the second centre to (3, 0) makes the circles disjoint.
+
+  [C99 prototype](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_circle_contact.c&lang=en&ref=main#line-1) · [LMX source](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_circle_contact.lm3&lang=en&ref=main#line-1)
+
 - [`geo\collision\c2CircletoCircleManifold`](../../docs/core_catalog/bindings/geo.lm2#L617)
 
   manifold generation These functions are (generally) slower than the boolean versions, but will compute one or two points that represent the plane of contact. This information is usually needed to resolve and prevent shapes from colliding. If no collision occured the count member of the manifold struct is set to 0.
@@ -818,6 +857,10 @@ The centres are one unit apart and the radii sum to two. The result 1 confirms o
 
 [`c2CircletoCircle`](../../docs/core_catalog/bindings/help/bundles_extra_cute_c2.md#method-capi_c7c06695b6a0cf60) · [Reference inputs](../../docs/core_catalog/bindings/bundles_extra_cute_c2.help.lm2#L50) · [Call check](../../docs/core_catalog/bindings/bundles_extra_cute_c2.help.lm2#L64)
 
+**Practical examples**
+
+- [Find the penetration depth of two circles](../../docs/core_catalog/bindings/help/bundles_extra_cute_c2.md#scenario-more_systems_circle_contact)
+
 <a id="purpose-measures"></a>
 ## Distances, areas and orientation
 
@@ -926,6 +969,38 @@ A distance query finds closest points; a raycast finds a ray–shape intersectio
   [Full method reference](../../docs/core_catalog/bindings/help/text_hash_extra_libccd.md#method-capi_3a8687f038a297c4).
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Collision detection](https://en.wikipedia.org/wiki/Collision_detection) · [Repository: libccd: ccdVec3PointSegmentDist2](https://github.com/danfis/libccd/blob/7931e764a19ef6b21b443376c699bbc9c6d4fba8/src/ccd/vec3.h#L188)
+
+  <a id="scenario-more_science_point_segment_clearance"></a>
+  **Clearance from a point to a segment**
+
+  Find the closest point on the segment from (0,0,0) to (4,0,0) for point (2,3,0). The function returns both squared distance and the closest point.
+
+  ```lm3
+  include: "../bindings/standard.lm2"
+  include: "../bindings/geo.lm2"
+  include: "../bindings/math.lm2"
+
+  PointSegmentClearance:
+      return: int
+      run:
+          geo\collision\libccd\ccd_vec3_t: a
+          geo\collision\libccd\ccd_vec3_t: b
+          geo\collision\libccd\ccd_vec3_t: point
+          geo\collision\libccd\ccd_vec3_t: nearest
+          geo\collision\ccdVec3Set(@a 0 0 0)
+          geo\collision\ccdVec3Set(@b 4 0 0)
+          geo\collision\ccdVec3Set(@point 2 3 0)
+          double: squared geo\collision\ccdVec3PointSegmentDist2(@point @a @b @nearest)
+          Standard\assert(math\fabs(squared - 9) < 1e-12)
+          Standard\assert(math\fabs(geo\collision\ccdVec3X(@nearest) - 2) < 1e-12)
+          Standard\assert(geo\collision\ccdVec3Y(@nearest) = 0 && geo\collision\ccdVec3Z(@nearest) = 0)
+          Standard\puts("nearest point = (2, 0, 0); squared clearance = 9")
+          return: 0
+  ```
+
+  The closest point is (2,0,0), and squared distance is 9, corresponding to clearance 3. Check the geometric result without an unnecessary square root.
+
+  [C99 prototype](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_science_point_segment_clearance.c&lang=en&ref=main#line-1) · [LMX source](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_science_point_segment_clearance.lm3&lang=en&ref=main#line-1)
 
 - [`geo\collision\ccdVec3PointTriDist2`](../../docs/core_catalog/bindings/geo.lm2#L1689)
 

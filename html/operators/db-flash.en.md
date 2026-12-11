@@ -262,6 +262,54 @@ Keys are updated with values or blobs. Log records have a separate status that c
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Key–value database](https://en.wikipedia.org/wiki/Key%E2%80%93value_database) · [Repository: flashdb: fdb_kv_set](https://github.com/armink/FlashDB/blob/6c722f169f27f99f96670ee00c27b2f59b1505e2/inc/flashdb.h#L49)
 
+  <a id="scenario-more_data_flashdb_key"></a>
+  **Keep a FlashDB setting across reopenings**
+
+  Enable FlashDB’s file mode with four 4096-byte sectors. Store mode=auto and close the database so that reopening checks persisted data.
+
+  ```lm3
+  include: "../bindings/db.lm2"
+  include: "../bindings/standard.lm2"
+  include: "../bindings/extensions/storage_extra_flashdb.lm2"
+
+  FlashdbKey:
+      return: int
+      run:
+          FlashdbNative\Database: database
+          db\flash\flashdb\struct_fdb_default_kv: defaults
+          Standard\memset(@database, 0, sizeof(database))
+          Standard\memset(@defaults, 0, sizeof(defaults))
+          uint32_t: sectorSize 4096
+          uint32_t: maximumSize 16384
+          native_bool: fileMode true
+          db\flash\fdb_kvdb_control(@database, FlashdbNative\FDB_KVDB_CTRL_SET_SEC_SIZE(), @sectorSize)
+          db\flash\fdb_kvdb_control(@database, FlashdbNative\FDB_KVDB_CTRL_SET_MAX_SIZE(), @maximumSize)
+          db\flash\fdb_kvdb_control(@database, FlashdbNative\FDB_KVDB_CTRL_SET_FILE_MODE(), @fileMode)
+          Standard\assert(db\flash\fdb_kvdb_init(@database, "example", ".", @defaults, 0) = FlashdbNative\FDB_NO_ERR())
+          Standard\assert(db\flash\fdb_kv_set(@database, "mode", "auto") = FlashdbNative\FDB_NO_ERR())
+          Standard\assert(db\flash\fdb_kvdb_deinit(@database) = FlashdbNative\FDB_NO_ERR())
+          Standard\memset(@database, 0, sizeof(database))
+          db\flash\fdb_kvdb_control(@database, FlashdbNative\FDB_KVDB_CTRL_SET_SEC_SIZE(), @sectorSize)
+          db\flash\fdb_kvdb_control(@database, FlashdbNative\FDB_KVDB_CTRL_SET_MAX_SIZE(), @maximumSize)
+          db\flash\fdb_kvdb_control(@database, FlashdbNative\FDB_KVDB_CTRL_SET_FILE_MODE(), @fileMode)
+          Standard\assert(db\flash\fdb_kvdb_init(@database, "example", ".", @defaults, 0) = FlashdbNative\FDB_NO_ERR())
+          const_char_ptr: value db\flash\fdb_kv_get(@database, "mode")
+          Standard\assert(value != 0 && Standard\strcmp(value, "auto") = 0)
+          Standard\assert(db\flash\fdb_kvdb_check(@database) = FlashdbNative\FDB_NO_ERR() && db\flash\fdb_kvdb_deinit(@database) = FlashdbNative\FDB_NO_ERR())
+          [32]char: path
+          int: i 0
+          while: i < 4
+              Standard\assert(FlashdbNative\storageFileName(@path[0], 32, i) > 0)
+              Standard\remove(@path[0])
+              i := i + 1
+          Standard\puts("FlashDB after reopen: mode=auto")
+          return: 0
+  ```
+
+  After reopening, mode is still auto and the database integrity check succeeds. The returned string belongs to the database; read it before closing and remove the example’s files.
+
+  [C99 prototype](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_data_flashdb_key.c&lang=en&ref=main#line-1) · [LMX source](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_data_flashdb_key.lm3&lang=en&ref=main#line-1)
+
 - [`db\flash\fdb_kv_set_blob`](../../docs/core_catalog/bindings/db.lm2#L16260)
 
   Set a blob KV. If it blob value is NULL, delete it. If not find it in flash, then create it.
@@ -779,3 +827,7 @@ RecordChecksum:
 The result is `0xCBF43926`. Use the same nine bytes when comparing the record after a read.
 
 [`fdb_calc_crc32`](../../docs/core_catalog/bindings/help/storage_extra_flashdb.md#method-capi_53cb14645e095a52) · [Reference inputs](../../docs/core_catalog/bindings/storage_extra_flashdb.help.lm2#L57) · [Call check](../../docs/core_catalog/bindings/storage_extra_flashdb.help.lm2#L72)
+
+**Practical examples**
+
+- [Keep a FlashDB setting across reopenings](../../docs/core_catalog/bindings/help/storage_extra_flashdb.md#scenario-more_data_flashdb_key)

@@ -19,6 +19,10 @@ NodeElements:
 
 [`kad_len`](#method-capi_7ad113e4ebee4519)
 
+## Практические примеры
+
+- [Производная вычислительного графа](#scenario-more_science_square_gradient)
+
 ## Примеры вызовов
 
 [`kad_concat_array`](#worked-capi_4f0228f3ef56b3f1) · [`kad_matmul`](#worked-capi_16dff0fed62da5a2) · [`kad_max`](#worked-capi_817b4b6b9a439cb7) · [`kad_size_var`](#worked-capi_227a6b14a1d4413d)
@@ -942,6 +946,41 @@ ml\kann\kad_grad(input_n input_a input_from)
 Источник: [kautodiff.h:118](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kautodiff.h#L118) · [kautodiff.h:125](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kautodiff.h#L125)
 
 **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Метод обратного распространения ошибки](https://ru.wikipedia.org/wiki/%D0%9C%D0%B5%D1%82%D0%BE%D0%B4_%D0%BE%D0%B1%D1%80%D0%B0%D1%82%D0%BD%D0%BE%D0%B3%D0%BE_%D1%80%D0%B0%D1%81%D0%BF%D1%80%D0%BE%D1%81%D1%82%D1%80%D0%B0%D0%BD%D0%B5%D0%BD%D0%B8%D1%8F_%D0%BE%D1%88%D0%B8%D0%B1%D0%BA%D0%B8) · [Википедия: Нейронная сеть](https://ru.wikipedia.org/wiki/%D0%9D%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Репозиторий: kann: kad_grad](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kautodiff.h#L125)
+
+<a id="scenario-more_science_square_gradient"></a>
+**Производная вычислительного графа**
+
+Создадим переменную x=3 и граф y=x·x. Прямой проход вычисляет значение, обратный проход накапливает производную по входной переменной.
+
+```lm3
+include: "../bindings/standard.lm2"
+include: "../bindings/extensions/kann_kann.lm2"
+
+SquareGradient:
+    return: int
+    run:
+        @ml\kann\kad_node_t: x ml\kann_new_scalar(KannNative\variableFlag() 3)
+        Standard\assert(x != 0)
+        float: gradient 0
+        x\g := @gradient
+        @ml\kann\kad_node_t: y ml\kad_mul(x x)
+        [1]@ml\kann\kad_node_t: roots [y]
+        int: count
+        @@ml\kann\kad_node_t: graph ml\kad_compile_array(@count 1 @roots[0])
+        Standard\assert(graph != 0)
+        const_float_ptr: value ml\kad_eval_at(count graph count - 1)
+        Standard\assert(value[0] = 9)
+        ml\kad_grad(count graph count - 1)
+        Standard\assert(x\g[0] = 6)
+        Standard\free(x\x)
+        ml\kad_delete(count graph)
+        Standard\puts("y = 9; dy/dx = 6")
+        return: 0
+```
+
+Получаем y=9 и dy/dx=6. Значение внешнего узла освобождается отдельно; его градиент хранится в локальной переменной до удаления графа.
+
+[Прототип C99](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_science_square_gradient.c&lang=ru&ref=main#line-1) · [Пример LMX](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_science_square_gradient.lm3&lang=ru&ref=main#line-1)
 
 
 <a id="method-capi_7ad113e4ebee4519"></a>

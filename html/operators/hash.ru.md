@@ -3709,9 +3709,9 @@
 
   Возьмём четыре байта: a, b, 0 и c. Передадим XXH32 явную длину, чтобы нулевой байт не обрезал сообщение как строковый терминатор.
 
-  ```lm2
+  ```lm3
+  include: "../bindings/standard.lm2"
   include: "../bindings/hash.lm2"
-  include: "<stdio.h>"
 
   XxhashBinaryLength:
       return: int
@@ -3724,13 +3724,13 @@
               return: 1
           if: hash\XXH32(@bytes[0] 4 42) = whole
               return: 1
-          c.puts("xxhash-binary-length: ok")
+          Standard\puts("xxhash-binary-length: ok")
           return: 0
   ```
 
   Хеш четырёх байтов отличается от хеша первых двух. Дополнительный известный вектор «abc» даёт 0x32D153FF при seed=0.
 
-  [Прототип C99](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fxxhash-binary-length.c&lang=ru&ref=main#line-1) · [Пример LMX](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fxxhash-binary-length.lm2&lang=ru&ref=main#line-1)
+  [Прототип C99](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fxxhash-binary-length.c&lang=ru&ref=main#line-1) · [Пример LMX](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fxxhash-binary-length.lm3&lang=ru&ref=main#line-1)
 
 - [`hash\XXH32_consumeLong`](../../docs/core_catalog/bindings/hash.lm2#L2578)
 
@@ -3973,9 +3973,9 @@ TextHash:
 
   Подадим в XXH64 сначала «first-», снимем промежуточный хеш и добавим «second». Состояние создаётся один раз, seed равен 42.
 
-  ```lm2
+  ```lm3
+  include: "../bindings/standard.lm2"
   include: "../bindings/hash.lm2"
-  include: "<stdio.h>"
 
   XxhashStreamSnapshot:
       return: int
@@ -3997,13 +3997,13 @@ TextHash:
               failed := hash\XXH64_digest(state) != hash\XXH64(@whole[0] 12 42)
           if: hash\XXH64_freeState(state) != 0 || failed != 0
               return: 1
-          c.puts("xxhash-stream-snapshot: ok")
+          Standard\puts("xxhash-stream-snapshot: ok")
           return: 0
   ```
 
   Промежуточный хеш соответствует префиксу, а окончательный — всему сообщению. Операция digest не сбрасывает накопленное состояние.
 
-  [Прототип C99](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fxxhash-stream-snapshot.c&lang=ru&ref=main#line-1) · [Пример LMX](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fxxhash-stream-snapshot.lm2&lang=ru&ref=main#line-1)
+  [Прототип C99](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fxxhash-stream-snapshot.c&lang=ru&ref=main#line-1) · [Пример LMX](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fxxhash-stream-snapshot.lm3&lang=ru&ref=main#line-1)
 
 - [`hash\XXH64_endian_align`](../../docs/core_catalog/bindings/hash.lm2#L2326)
 
@@ -4086,16 +4086,17 @@ TextHash:
 
   Вычислим XXH3 для имени asset/texture.png и преобразуем 128-битный результат в канонические 16 байтов.
 
-  ```lm2
+  ```lm3
+  include: "../bindings/standard.lm2"
   include: "../bindings/hash.lm2"
-  include: "<stdio.h>"
+  include: "../bindings/extensions/xxhash_modern.lm2"
 
   XxhashCanonical128:
       return: int
       run:
           []char: name "asset/texture.png"
           hash\xxhash_modern\XXH128_hash_t: value hash\XXH3_128bits(@name[0] 17)
-          hash\xxhash_modern\XXH128_canonical_t: bytes
+          XxhashNative\Canonical128: bytes
           hash\XXH128_canonicalFromHash(@bytes value)
           hash\xxhash_modern\XXH128_hash_t: restored hash\XXH128_hashFromCanonical(@bytes)
           if: restored\low64 != value\low64 || restored\high64 != value\high64
@@ -4104,13 +4105,13 @@ TextHash:
               return: 1
           if: bytes\digest[15] != (value\low64 & 255)
               return: 1
-          c.puts("xxhash-canonical-128: ok")
+          Standard\puts("xxhash-canonical-128: ok")
           return: 0
   ```
 
   Обратное преобразование восстанавливает обе 64-битные половины. Первым записан старший байт старшей половины, поэтому сохранённое представление не зависит от порядка байтов процессора.
 
-  [Прототип C99](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fxxhash-canonical-128.c&lang=ru&ref=main#line-1) · [Пример LMX](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fxxhash-canonical-128.lm2&lang=ru&ref=main#line-1)
+  [Прототип C99](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fxxhash-canonical-128.c&lang=ru&ref=main#line-1) · [Пример LMX](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fxxhash-canonical-128.lm3&lang=ru&ref=main#line-1)
 
 - [`hash\XXH128_cmp`](../../docs/core_catalog/bindings/hash.lm2#L2856)
 

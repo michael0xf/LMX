@@ -21,6 +21,10 @@ RecordChecksum:
 
 [`fdb_calc_crc32`](#method-capi_53cb14645e095a52)
 
+## Практические примеры
+
+- [Сохранить настройку FlashDB между открытиями](#scenario-more_data_flashdb_key)
+
 ## Примеры вызовов
 
 [`fdb_kv_iterate`](#worked-capi_2ad149b4b16779bc) · [`fdb_kv_set_default`](#worked-capi_628fca2eb651acab) · [`fdb_tsl_max_blob_count`](#worked-capi_f546146fef060058)
@@ -440,6 +444,54 @@ db\flash\flashdb\fdb_kv_set(input_db input_key input_value)
 Источник: [fdb_kvdb.c:1421](https://github.com/armink/FlashDB/blob/6c722f169f27f99f96670ee00c27b2f59b1505e2/src/fdb_kvdb.c#L1421) · [flashdb.h:48](https://github.com/armink/FlashDB/blob/6c722f169f27f99f96670ee00c27b2f59b1505e2/inc/flashdb.h#L48) · [flashdb.h:49](https://github.com/armink/FlashDB/blob/6c722f169f27f99f96670ee00c27b2f59b1505e2/inc/flashdb.h#L49)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: База данных «ключ — значение»](https://ru.wikipedia.org/wiki/%D0%91%D0%B0%D0%B7%D0%B0_%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D1%85_%C2%AB%D0%BA%D0%BB%D1%8E%D1%87_%E2%80%94_%D0%B7%D0%BD%D0%B0%D1%87%D0%B5%D0%BD%D0%B8%D0%B5%C2%BB) · [Репозиторий: flashdb: fdb_kv_set](https://github.com/armink/FlashDB/blob/6c722f169f27f99f96670ee00c27b2f59b1505e2/inc/flashdb.h#L49)
+
+<a id="scenario-more_data_flashdb_key"></a>
+**Сохранить настройку FlashDB между открытиями**
+
+Включим файловый режим FlashDB с четырьмя секторами по 4096 байтов. Запишем строковую настройку mode=auto и закроем базу, чтобы повторное чтение проверило сохранённые данные.
+
+```lm3
+include: "../bindings/db.lm2"
+include: "../bindings/standard.lm2"
+include: "../bindings/extensions/storage_extra_flashdb.lm2"
+
+FlashdbKey:
+    return: int
+    run:
+        FlashdbNative\Database: database
+        db\flash\flashdb\struct_fdb_default_kv: defaults
+        Standard\memset(@database, 0, sizeof(database))
+        Standard\memset(@defaults, 0, sizeof(defaults))
+        uint32_t: sectorSize 4096
+        uint32_t: maximumSize 16384
+        native_bool: fileMode true
+        db\flash\fdb_kvdb_control(@database, FlashdbNative\FDB_KVDB_CTRL_SET_SEC_SIZE(), @sectorSize)
+        db\flash\fdb_kvdb_control(@database, FlashdbNative\FDB_KVDB_CTRL_SET_MAX_SIZE(), @maximumSize)
+        db\flash\fdb_kvdb_control(@database, FlashdbNative\FDB_KVDB_CTRL_SET_FILE_MODE(), @fileMode)
+        Standard\assert(db\flash\fdb_kvdb_init(@database, "example", ".", @defaults, 0) = FlashdbNative\FDB_NO_ERR())
+        Standard\assert(db\flash\fdb_kv_set(@database, "mode", "auto") = FlashdbNative\FDB_NO_ERR())
+        Standard\assert(db\flash\fdb_kvdb_deinit(@database) = FlashdbNative\FDB_NO_ERR())
+        Standard\memset(@database, 0, sizeof(database))
+        db\flash\fdb_kvdb_control(@database, FlashdbNative\FDB_KVDB_CTRL_SET_SEC_SIZE(), @sectorSize)
+        db\flash\fdb_kvdb_control(@database, FlashdbNative\FDB_KVDB_CTRL_SET_MAX_SIZE(), @maximumSize)
+        db\flash\fdb_kvdb_control(@database, FlashdbNative\FDB_KVDB_CTRL_SET_FILE_MODE(), @fileMode)
+        Standard\assert(db\flash\fdb_kvdb_init(@database, "example", ".", @defaults, 0) = FlashdbNative\FDB_NO_ERR())
+        const_char_ptr: value db\flash\fdb_kv_get(@database, "mode")
+        Standard\assert(value != 0 && Standard\strcmp(value, "auto") = 0)
+        Standard\assert(db\flash\fdb_kvdb_check(@database) = FlashdbNative\FDB_NO_ERR() && db\flash\fdb_kvdb_deinit(@database) = FlashdbNative\FDB_NO_ERR())
+        [32]char: path
+        int: i 0
+        while: i < 4
+            Standard\assert(FlashdbNative\storageFileName(@path[0], 32, i) > 0)
+            Standard\remove(@path[0])
+            i := i + 1
+        Standard\puts("FlashDB after reopen: mode=auto")
+        return: 0
+```
+
+После нового открытия mode по-прежнему равен auto, а проверка базы проходит. Полученная строка принадлежит базе; читаем её до закрытия и удаляем файлы учебного примера.
+
+[Прототип C99](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_data_flashdb_key.c&lang=ru&ref=main#line-1) · [Пример LMX](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_data_flashdb_key.lm3&lang=ru&ref=main#line-1)
 
 
 <a id="method-capi_70bb472b684b63b9"></a>

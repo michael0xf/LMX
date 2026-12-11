@@ -21,6 +21,10 @@ PixelStorage:
 
 [`spng_decoded_image_size`](#method-capi_990f3d70ee3bd816)
 
+## Практические примеры
+
+- [Рассчитать буфер и декодировать PNG через libspng](#scenario-more_systems_spng_decode)
+
 ## Примеры вызовов
 
 [`spng_get_bkgd`](#worked-capi_6fb9848c8f91d4d8) · [`spng_strerror`](#worked-capi_62a2bb3ea6e3219e)
@@ -129,6 +133,38 @@ image\libspng\spng_ctx_new(input_flags)
 Источник: [spng.h:442](https://github.com/randy408/libspng/blob/fb768002d4288590083a476af628e51c3f1d47cd/spng/spng.h#L442) · [example.c:14](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/libspng/examples/example.c#L14) · [spng.h:442](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libspng/spng/spng.h#L442)
 
 **По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: PNG](https://ru.wikipedia.org/wiki/PNG) · [Репозиторий: libspng: spng_ctx_new](https://github.com/randy408/libspng/blob/fb768002d4288590083a476af628e51c3f1d47cd/spng/spng.h#L442)
+
+<a id="scenario-more_systems_spng_decode"></a>
+**Рассчитать буфер и декодировать PNG через libspng**
+
+Привяжем к контексту PNG из двух пикселей и запросим размер результата в RGBA8. Число 8 в RGBA8 означает восемь бит на канал.
+
+```lm3
+include: "../bindings/image.lm2"
+include: "../bindings/standard.lm2"
+include: "../bindings/extensions/graphics_libspng.lm2"
+include: "fixtures/more_systems_media.lm3"
+
+MoreSystemsSpngDecode:
+    return: int
+    run:
+        @image\libspng\spng_ctx: context image\libspng\spng_ctx_new(0)
+        Standard\assert(context != 0)
+        Standard\assert(image\libspng\spng_set_png_buffer(context @SystemsFixtures\png[0] length(SystemsFixtures\png)) = 0)
+        size_t: size 0
+        Standard\assert(image\libspng\spng_decoded_image_size(context SpngNative\SPNG_FMT_RGBA8() @size) = 0 && size = 8)
+        [8]uchar: pixels
+        []uchar: expected [255 0 0 255 0 255 0 128]
+        Standard\assert(image\libspng\spng_decode_image(context @pixels[0] 8 SpngNative\SPNG_FMT_RGBA8() 0) = 0)
+        Standard\assert(Standard\memcmp(@pixels[0] @expected[0] 8) = 0)
+        image\libspng\spng_ctx_free(context)
+        Standard\puts("libspng: 8 RGBA bytes decoded")
+        return: 0
+```
+
+Нужно восемь байтов. Декодирование сохраняет прозрачность зелёного пикселя и все остальные каналы; контекст освобождается отдельно от буфера приложения.
+
+[Прототип C99](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_spng_decode.c&lang=ru&ref=main#line-1) · [Пример LMX](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_spng_decode.lm3&lang=ru&ref=main#line-1)
 
 
 <a id="method-capi_88061e21f91406c0"></a>

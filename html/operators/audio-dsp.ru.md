@@ -2898,3 +2898,7 @@ LiquidMajorVersion:
 Сдвиг на 16 разрядов оставляет старший номер 1. Так можно сравнивать выпуски 1.x, независимо от двух младших номеров.
 
 [`liquid_libversion_number`](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_39a0f53f6dcd0327) · [Исходные данные](../../docs/core_catalog/bindings/acoustic_liquid_dsp.help.lm2#L41) · [Проверка вызова](../../docs/core_catalog/bindings/acoustic_liquid_dsp.help.lm2#L53)
+
+**Практические примеры**
+
+- [Сглаживание тремя коэффициентами](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#scenario-more_science_three_tap_smoothing)

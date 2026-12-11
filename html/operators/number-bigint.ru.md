@@ -2077,6 +2077,10 @@ PositiveInteger:
 
 [`mp_int_compare_zero`](../../docs/core_catalog/bindings/help/numeric_extra_imath.ru.md#method-capi_c005a5e48cc4df6e) · [Исходные данные](../../docs/core_catalog/bindings/numeric_extra_imath.help.lm2#L47) · [Проверка вызова](../../docs/core_catalog/bindings/numeric_extra_imath.help.lm2#L60)
 
+**Практические примеры**
+
+- [Сумма точных дробей](../../docs/core_catalog/bindings/help/numeric_extra_imath.ru.md#scenario-more_science_exact_fraction_sum)
+
 <a id="purpose-arithmetic"></a>
 ## Арифметика
 
@@ -3017,6 +3021,39 @@ PositiveInteger:
 
   **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Длинная арифметика](https://ru.wikipedia.org/wiki/%D0%94%D0%BB%D0%B8%D0%BD%D0%BD%D0%B0%D1%8F_%D0%B0%D1%80%D0%B8%D1%84%D0%BC%D0%B5%D1%82%D0%B8%D0%BA%D0%B0) · [Репозиторий: imath: mp_rat_add](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imrat.h#L139)
 
+  <a id="scenario-more_science_exact_fraction_sum"></a>
+  **Сумма точных дробей**
+
+  Сложим рациональные числа 1/6 и 1/3. Imath хранит числитель и знаменатель как целые числа произвольной точности и сокращает дробь.
+
+  ```lm3
+  include: "../bindings/standard.lm2"
+  include: "../bindings/extensions/numeric_extra_imath.lm2"
+
+  ExactFractionSum:
+      return: int
+      run:
+          number\bigint\imath\mp_rat: a number\bigint\mp_rat_alloc()
+          number\bigint\imath\mp_rat: b number\bigint\mp_rat_alloc()
+          number\bigint\imath\mp_rat: sum number\bigint\mp_rat_alloc()
+          Standard\assert(a != 0 && b != 0 && sum != 0)
+          [32]char: text
+          Standard\assert(number\bigint\mp_rat_set_value(a 1 6) = ImathNative\okay())
+          Standard\assert(number\bigint\mp_rat_set_value(b 1 3) = ImathNative\okay())
+          Standard\assert(number\bigint\mp_rat_add(a b sum) = ImathNative\okay())
+          Standard\assert(number\bigint\mp_rat_to_string(sum 10 @text[0] 32) = ImathNative\okay())
+          Standard\assert(Standard\strcmp(@text[0] "1/2") = 0)
+          number\bigint\mp_rat_free(sum)
+          number\bigint\mp_rat_free(b)
+          number\bigint\mp_rat_free(a)
+          Standard\puts("1/6 + 1/3 = 1/2")
+          return: 0
+  ```
+
+  Строковое представление результата равно 1/2. Все три рациональных числа освобождаются после проверки.
+
+  [Прототип C99](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_science_exact_fraction_sum.c&lang=ru&ref=main#line-1) · [Пример LMX](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_science_exact_fraction_sum.lm3&lang=ru&ref=main#line-1)
+
 - [`number\bigint\mp_rat_add_int`](../../docs/core_catalog/bindings/number.lm2#L436)
 
   Устанавливает `c` в сумму `a` и integer `b`.
@@ -3536,6 +3573,33 @@ PositiveInteger:
   [Полная справка](../../docs/core_catalog/bindings/help/base_libtommath.ru.md#method-capi_7bf0305c58d102b4).
 
   **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Длинная арифметика](https://ru.wikipedia.org/wiki/%D0%94%D0%BB%D0%B8%D0%BD%D0%BD%D0%B0%D1%8F_%D0%B0%D1%80%D0%B8%D1%84%D0%BC%D0%B5%D1%82%D0%B8%D0%BA%D0%B0) · [Репозиторий: libtommath](https://github.com/libtom/libtommath)
+
+  <a id="scenario-more_science_hundred_bit_integer"></a>
+  **Целое число шириной более 64 бит**
+
+  Вычислим 2¹⁰⁰ в целом числе произвольной точности. Преобразуем значение в десятичную строку, выделив достаточно места для 31 цифры и завершающего нуля.
+
+  ```lm3
+  include: "../bindings/standard.lm2"
+  include: "../bindings/extensions/base_libtommath.lm2"
+
+  HundredBitInteger:
+      return: int
+      run:
+          number\bigint\libtommath\mp_int: value
+          [32]char: text
+          Standard\assert(number\bigint\init(@value) = LibTomMathNative\okay())
+          Standard\assert(number\bigint\op_2expt(@value 100) = LibTomMathNative\okay())
+          Standard\assert(number\bigint\to_radix(@value @text[0] 32 0 10) = LibTomMathNative\okay())
+          Standard\assert(Standard\strcmp(@text[0] "1267650600228229401496703205376") = 0)
+          number\bigint\clear(@value)
+          Standard\puts("2^100 = 1267650600228229401496703205376")
+          return: 0
+  ```
+
+  Точный результат — 1267650600228229401496703205376. Сверим всю строку и освободим внутренние разряды большого числа.
+
+  [Прототип C99](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_science_hundred_bit_integer.c&lang=ru&ref=main#line-1) · [Пример LMX](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_science_hundred_bit_integer.lm3&lang=ru&ref=main#line-1)
 
 - [`number\bigint\expt_d`](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_e51991dbf753d87d)
 
@@ -4935,6 +4999,10 @@ PrimalityRounds:
 Результат 6 задаёт число раундов. Само число на простоту проверяет отдельная операция.
 
 [`mp_prime_rabin_miller_trials`](../../docs/core_catalog/bindings/help/base_libtommath.ru.md#method-capi_b86a2b9115a978ef) · [Исходные данные](../../docs/core_catalog/bindings/base_libtommath.help.lm2#L46) · [Проверка вызова](../../docs/core_catalog/bindings/base_libtommath.help.lm2#L58)
+
+**Практические примеры**
+
+- [Целое число шириной более 64 бит](../../docs/core_catalog/bindings/help/base_libtommath.ru.md#scenario-more_science_hundred_bit_integer)
 
 <a id="family-rational-3"></a>
 ### Рациональные числа

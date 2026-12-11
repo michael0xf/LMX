@@ -20,6 +20,10 @@ ResidualLength:
 
 [`enorm`](#method-capi_a3b86c2a6774e584)
 
+## Практические примеры
+
+- [Корень нелинейного уравнения](#scenario-more_science_nonlinear_square_root)
+
 ## Примеры вызовов
 
 [`dpmpar`](#worked-capi_aa549ecdc1e6355d) · [`hybrd1`](#worked-capi_2ba09feffb6cabc4)
@@ -420,6 +424,33 @@ int: matches observed = expected
 Источник: [cminpack.h:215](https://github.com/devernay/cminpack/blob/49a7ea4e6edf5c7cd4850a163d8530c3f7d8638c/include/cminpack.h#L215)
 
 **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Алгоритм Левенберга — Марквардта](https://ru.wikipedia.org/wiki/%D0%90%D0%BB%D0%B3%D0%BE%D1%80%D0%B8%D1%82%D0%BC_%D0%9B%D0%B5%D0%B2%D0%B5%D0%BD%D0%B1%D0%B5%D1%80%D0%B3%D0%B0_%E2%80%94_%D0%9C%D0%B0%D1%80%D0%BA%D0%B2%D0%B0%D1%80%D0%B4%D1%82%D0%B0) · [Репозиторий: cminpack: hybrd1](https://github.com/devernay/cminpack/blob/49a7ea4e6edf5c7cd4850a163d8530c3f7d8638c/include/cminpack.h#L215)
+
+<a id="scenario-more_science_nonlinear_square_root"></a>
+**Корень нелинейного уравнения**
+
+Найдём положительный корень x²−2=0 гибридным методом MINPACK. Начальное приближение 1 задаёт нужную ветвь; массив рабочей памяти для одной переменной содержит восемь элементов.
+
+```lm3
+include: "../bindings/standard.lm2"
+include: "../bindings/extensions/numeric_extra_cminpack.lm2"
+
+NonlinearSquareRoot:
+    return: int
+    run:
+        [1]double: x [1]
+        [1]double: residual
+        [8]double: work
+        int: status math\fit\hybrd1(CminpackNative\squareRootResidual() 0 1 @x[0] @residual[0] 1e-10 @work[0] 8)
+        Standard\assert(status = 1)
+        Standard\assert(math\fabs(x[0] - math\sqrt(2.0)) < 1e-10)
+        Standard\assert(math\fabs(residual[0]) < 1e-12)
+        Standard\puts("root of x^2 - 2 = sqrt(2); residual < 1e-12")
+        return: 0
+```
+
+Получаем √2 с абсолютной ошибкой меньше 10⁻¹⁰. Проверим статус сходимости и невязку меньше 10⁻¹².
+
+[Прототип C99](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_science_nonlinear_square_root.c&lang=ru&ref=main#line-1) · [Пример LMX](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_science_nonlinear_square_root.lm3&lang=ru&ref=main#line-1)
 
 
 <a id="method-capi_8171e2837f370054"></a>

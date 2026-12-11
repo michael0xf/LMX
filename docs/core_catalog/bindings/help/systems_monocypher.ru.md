@@ -238,10 +238,9 @@ crypto\monocypher\crypto_aead_unlock(input_plain_text input_mac input_key input_
 
 Зашифруем сообщение «launch at dawn», связав его с четырьмя открытыми байтами заголовка. Ключ и nonce заданы явно для воспроизводимости этого примера.
 
-```lm2
+```lm3
+include: "../bindings/standard.lm2"
 include: "../bindings/crypto.lm2"
-include: "<stdio.h>"
-include: "<string.h>"
 
 MonocypherAuthenticatedMessage:
     return: int
@@ -264,7 +263,7 @@ MonocypherAuthenticatedMessage:
         crypto\crypto_aead_lock(@ciphertext[0] @tag[0] @key[0] @nonce[0] @header[0] 4 @message[0] 14)
         int: ok crypto\crypto_aead_unlock(@restored[0] @tag[0] @key[0] @nonce[0] @header[0] 4 @ciphertext[0] 14) = 0
         if: ok != 0
-            ok := c.memcmp(@restored[0] @message[0] 14) = 0
+            ok := Standard\memcmp(@restored[0] @message[0] 14) = 0
         ciphertext[0] ^= 1
         if: crypto\crypto_aead_unlock(@restored[0] @tag[0] @key[0] @nonce[0] @header[0] 4 @ciphertext[0] 14) = 0
             ok := 0
@@ -276,13 +275,13 @@ MonocypherAuthenticatedMessage:
         crypto\crypto_wipe(@restored[0] 14)
         if: ok = 0
             return: 1
-        c.puts("monocypher-authenticated-message: ok")
+        Standard\puts("monocypher-authenticated-message: ok")
         return: 0
 ```
 
 Исходное сообщение проходит проверку и восстанавливается. Изменение одного байта шифртекста или заголовка вызывает отказ проверки подлинности.
 
-[Прототип C99](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmonocypher-authenticated-message.c&lang=ru&ref=main#line-1) · [Пример LMX](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmonocypher-authenticated-message.lm2&lang=ru&ref=main#line-1)
+[Прототип C99](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmonocypher-authenticated-message.c&lang=ru&ref=main#line-1) · [Пример LMX](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmonocypher-authenticated-message.lm3&lang=ru&ref=main#line-1)
 
 
 <a id="method-capi_8a83be9eb1a02676"></a>
@@ -387,9 +386,9 @@ crypto\monocypher\crypto_blake2b(input_hash input_hash_size input_message input_
 
 Вычислим 32-байтный BLAKE2b сообщения «abc» одним вызовом и двумя обновлениями: сначала «a», затем «bc».
 
-```lm2
+```lm3
+include: "../bindings/standard.lm2"
 include: "../bindings/crypto.lm2"
-include: "<stdio.h>"
 
 MonocypherBlake2bStream:
     return: int
@@ -408,13 +407,13 @@ MonocypherBlake2bStream:
             return: 1
         if: crypto\crypto_verify32(@streamed[0] @expected[0]) != 0
             return: 1
-        c.puts("monocypher-blake2b-stream: ok")
+        Standard\puts("monocypher-blake2b-stream: ok")
         return: 0
 ```
 
 Оба способа дают один известный хеш, начинающийся с BDDD813C. Размер результата задаётся при инициализации, а final завершает состояние потока.
 
-[Прототип C99](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmonocypher-blake2b-stream.c&lang=ru&ref=main#line-1) · [Пример LMX](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmonocypher-blake2b-stream.lm2&lang=ru&ref=main#line-1)
+[Прототип C99](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmonocypher-blake2b-stream.c&lang=ru&ref=main#line-1) · [Пример LMX](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmonocypher-blake2b-stream.lm3&lang=ru&ref=main#line-1)
 
 
 <a id="method-capi_c2e3c77fe7175bf2"></a>
@@ -935,9 +934,9 @@ crypto\monocypher\crypto_eddsa_check(input_signature input_public_key input_mess
 
 Из заданного seed получим пару ключей Monocypher EdDSA и подпишем четыре байта «pay:». Проверка использует только открытый ключ.
 
-```lm2
+```lm3
+include: "../bindings/standard.lm2"
 include: "../bindings/crypto.lm2"
-include: "<stdio.h>"
 
 MonocypherSignedMessage:
     return: int
@@ -965,13 +964,13 @@ MonocypherSignedMessage:
         crypto\crypto_wipe(@seed[0] 32)
         if: ok = 0
             return: 1
-        c.puts("monocypher-signed-message: ok")
+        Standard\puts("monocypher-signed-message: ok")
         return: 0
 ```
 
 Исходное сообщение принимается, а изменение сообщения или подписи отвергается. Секретный ключ удаляется из временного буфера после работы.
 
-[Прототип C99](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmonocypher-signed-message.c&lang=ru&ref=main#line-1) · [Пример LMX](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmonocypher-signed-message.lm2&lang=ru&ref=main#line-1)
+[Прототип C99](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmonocypher-signed-message.c&lang=ru&ref=main#line-1) · [Пример LMX](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmonocypher-signed-message.lm3&lang=ru&ref=main#line-1)
 
 
 <a id="method-capi_dae24583143a317a"></a>
@@ -1907,9 +1906,9 @@ crypto\monocypher\crypto_x25519(input_raw_shared_secret input_your_secret_key in
 
 Для двух заданных секретных ключей получим открытые ключи X25519. Каждый участник выполнит обмен со своим секретным и чужим открытым ключом.
 
-```lm2
+```lm3
+include: "../bindings/standard.lm2"
 include: "../bindings/crypto.lm2"
-include: "<stdio.h>"
 
 MonocypherSharedSecret:
     return: int
@@ -1946,13 +1945,13 @@ MonocypherSharedSecret:
         crypto\crypto_wipe(@rightKey[0] 32)
         if: ok = 0 || crypto\crypto_verify32(@alice[0] @zero[0]) != 0
             return: 1
-        c.puts("monocypher-shared-secret: ok")
+        Standard\puts("monocypher-shared-secret: ok")
         return: 0
 ```
 
 Обе стороны получают один ненулевой общий секрет, затем одинаковый 32-байтный результат BLAKE2b. Временные секретные данные стираются после сравнения.
 
-[Прототип C99](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmonocypher-shared-secret.c&lang=ru&ref=main#line-1) · [Пример LMX](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmonocypher-shared-secret.lm2&lang=ru&ref=main#line-1)
+[Прототип C99](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmonocypher-shared-secret.c&lang=ru&ref=main#line-1) · [Пример LMX](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmonocypher-shared-secret.lm3&lang=ru&ref=main#line-1)
 
 
 <a id="method-capi_1016e58fc612ff24"></a>

@@ -1,0 +1,11 @@
+# Native additions for geospatial:shapelib.
+include: "../geo.lm2"
+
+ShapelibNative:
+    DoubleFieldCall:
+        return: geo\shapelib\DBFFieldType
+        run:
+            return: c.FTDouble
+    ---
+    DoubleFieldCallSignature :: DoubleFieldCall
+    @DoubleFieldCallSignature: doubleField DoubleFieldCall\run

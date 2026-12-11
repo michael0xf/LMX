@@ -1,0 +1,20 @@
+include: "../image.lm2"
+include: "../../examples/more_systems_sprite_callbacks.h"
+
+SpritebatchNative:
+    Counters:
+        []char: lmxType "Counters"
+        []char: cType "more_systems_sprite_state"
+        []char: cRole "any"
+        []char: header "../../examples/more_systems_sprite_callbacks.h"
+        []char: binding "native_alias"
+    configureCallbacksCall:
+        @image\sprite\cute_spritebatch\spritebatch_config_t: config
+        run:
+            config\batch_callback := c.more_systems_sprite_submit
+            config\get_pixels_callback := c.more_systems_sprite_pixels
+            config\generate_texture_callback := c.more_systems_sprite_create
+            config\delete_texture_callback := c.more_systems_sprite_delete
+    ---
+    configureCallbacksCallSignature :: configureCallbacksCall
+    @configureCallbacksCallSignature: configureCallbacks configureCallbacksCall\run

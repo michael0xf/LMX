@@ -20,6 +20,10 @@ MonoSource:
 
 [`cs_get_channel_count`](#method-capi_148441c4effa8003)
 
+## Практические примеры
+
+- [Загрузить WAV-источник без звукового устройства](#scenario-more_systems_cute_sound_wav)
+
 ## Примеры вызовов
 
 [`cs_free_audio_source`](#worked-capi_03bdf989d069450c) · [`cs_init`](#worked-capi_4f9d26ab9acf7975) · [`cs_load_ogg`](#worked-capi_4ad2585d388c7fbc) · [`cs_set_global_pan`](#worked-capi_b76b4c8473298edc)
@@ -932,6 +936,36 @@ audio\cute_sound\cs_read_mem_wav(input_memory input_size input_err)
 Источник: [cute_sound.h:240](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_sound.h#L240)
 
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Digital audio (англ.)](https://en.wikipedia.org/wiki/Digital_audio) · [Википедия: Цифровая звукозапись](https://ru.wikipedia.org/wiki/%D0%A6%D0%B8%D1%84%D1%80%D0%BE%D0%B2%D0%B0%D1%8F_%D0%B7%D0%B2%D1%83%D0%BA%D0%BE%D0%B7%D0%B0%D0%BF%D0%B8%D1%81%D1%8C) · [Репозиторий: cute_sound](https://github.com/RandyGaul/cute_headers)
+
+<a id="scenario-more_systems_cute_sound_wav"></a>
+**Загрузить WAV-источник без звукового устройства**
+
+Прочитаем из памяти WAV с четырьмя монофоническими отсчётами. Загрузка источника отдельно от воспроизведения позволяет подготовить звук заранее.
+
+```lm3
+include: "../bindings/audio.lm2"
+include: "../bindings/standard.lm2"
+include: "../bindings/extensions/bundles_extra_cute_sound.lm2"
+include: "fixtures/more_systems_media.lm3"
+
+MoreSystemsCuteSoundWav:
+    return: int
+    run:
+        audio\cute_sound\cs_error_t: error
+        @audio\cute_sound\cs_audio_source_t: source audio\cute_sound\cs_read_mem_wav(@SystemsFixtures\wav[0] length(SystemsFixtures\wav) @error)
+        Standard\assert(source != 0 && error = CuteSoundNative\CUTE_SOUND_ERROR_NONE())
+        Standard\assert(audio\cute_sound\cs_get_sample_rate(source) = 8000 && audio\cute_sound\cs_get_channel_count(source) = 1)
+        Standard\assert(audio\cute_sound\cs_get_sample_count(source) = 4)
+        audio\cute_sound\cs_free_audio_source(source)
+        Standard\assert(audio\cute_sound\cs_read_mem_wav(@SystemsFixtures\wav[0] 8 @error) = 0)
+        Standard\assert(error = CuteSoundNative\CUTE_SOUND_ERROR_THE_FILE_IS_NOT_A_WAV_FILE())
+        Standard\puts("cute_sound source: 8000 Hz, mono, 4 samples")
+        return: 0
+```
+
+Источник сообщает частоту 8000 Гц, один канал и четыре отсчёта. Обрезанный заголовок отвергается; успешный источник освобождается без запуска устройства.
+
+[Прототип C99](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_cute_sound_wav.c&lang=ru&ref=main#line-1) · [Пример LMX](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_cute_sound_wav.lm3&lang=ru&ref=main#line-1)
 
 
 <a id="method-capi_a6eb0537847c77f5"></a>

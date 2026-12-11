@@ -1,0 +1,10 @@
+include: "../image.lm2"
+include: "sokol_args.h"
+
+SokolNative:
+    Arguments:
+        []char: lmxType "Arguments"
+        []char: cType "sargs_desc"
+        []char: cRole "any"
+        []char: header "sokol_args.h"
+        []char: binding "native_alias"

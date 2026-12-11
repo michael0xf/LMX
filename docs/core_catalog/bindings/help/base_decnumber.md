@@ -20,6 +20,10 @@ The result is 1 because that flag is set. Mask 4 would check the other set bit.
 
 [`decContextTestSavedStatus`](#method-capi_29b390a260c00729)
 
+## Practical examples
+
+- [An exact sum of decimal prices](#scenario-more_science_decimal_invoice)
+
 ## Function examples
 
 [`decContextTestEndian`](#worked-capi_ccd6f7c45cce979e) · [`decContextTestStatus`](#worked-capi_fe75137035c1e9cb) · [`decDoubleCanonical`](#worked-capi_2eca16938b6c5ecc) · [`decDoubleClass`](#worked-capi_ac31d07fe619328e)
@@ -625,6 +629,38 @@ number\decimal\decnumber\decDoubleAdd(input_arg1 input_arg2 input_arg3 input_arg
 Source: [decDouble.h:84](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decDouble.h#L84) · [decBasic.c:1102](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L1102) · [decDouble.c:72](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decDouble.c#L72) · [decNumberLocal.h:1](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumberLocal.h#L1)
 
 **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal](https://en.wikipedia.org/wiki/Decimal) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: decnumber](https://speleotrove.com/decimal/decnumber.html)
+
+<a id="scenario-more_science_decimal_invoice"></a>
+**An exact sum of decimal prices**
+
+Add prices 0.10 and 0.20 in the decDouble decimal format. The context supplies precision and rounding rules.
+
+```lm3
+include: "../bindings/standard.lm2"
+include: "../bindings/extensions/base_decnumber.lm2"
+
+DecimalInvoice:
+    return: int
+    run:
+        number\decimal\decnumber\decContext: ctx
+        number\decimal\decnumber\decDouble: a
+        number\decimal\decnumber\decDouble: b
+        number\decimal\decnumber\decDouble: total
+        [25]char: text
+        number\decimal\decContextDefault(@ctx DecNumberNative\decimal64Context())
+        number\decimal\decDoubleFromString(@a "0.10" @ctx)
+        number\decimal\decDoubleFromString(@b "0.20" @ctx)
+        number\decimal\decDoubleAdd(@total @a @b @ctx)
+        number\decimal\decDoubleToString(@total @text[0])
+        Standard\assert(Standard\strcmp(@text[0] "0.30") = 0)
+        Standard\assert(ctx\status = 0)
+        Standard\puts("decimal total = 0.30")
+        return: 0
+```
+
+The result is the string 0.30, without binary representation error for tenths; the context flags confirm an exact calculation.
+
+[C99 prototype](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_science_decimal_invoice.c&lang=en&ref=main#line-1) · [LMX source](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_science_decimal_invoice.lm3&lang=en&ref=main#line-1)
 
 
 <a id="method-capi_357b00c9585bd4e7"></a>

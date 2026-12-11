@@ -1,0 +1,19 @@
+# Native additions for numeric_extra:libbf.
+include: "../number.lm2"
+include: "../../examples/more_science_real_allocator.h"
+
+LibBfNative:
+    RoundToNearestCall:
+        return: number\real\libbf\bf_flags_t
+        run:
+            return: c.BF_RNDN
+    ---
+    RoundToNearestCallSignature :: RoundToNearestCall
+    @RoundToNearestCallSignature: roundToNearest RoundToNearestCall\run
+    ReallocatorCall:
+        return: number\real\libbf\bf_realloc_func_t
+        run:
+            return: c.more_science_real_allocator
+    ---
+    ReallocatorCallSignature :: ReallocatorCall
+    @ReallocatorCallSignature: reallocator ReallocatorCall\run

@@ -21,6 +21,10 @@ ModbusChecksum:
 
 [`nmbs_crc_calc`](#method-capi_bce7824b23c58671)
 
+## Практические примеры
+
+- [Проверить контрольную сумму запроса Modbus](#scenario-more_systems_modbus_crc)
+
 ## Примеры вызовов
 
 [`nmbs_receive_raw_pdu_response`](#worked-capi_c6ee27c00e06ebbe) · [`nmbs_strerror`](#worked-capi_3ba89788dff69a56) · [`nmbs_write_single_coil`](#worked-capi_429f92611ca5076b)
@@ -126,6 +130,31 @@ net\modbus\nanomodbus\nmbs_crc_calc(input_data input_length input_arg)
 Источник: [nanomodbus.h:541](https://github.com/debevv/nanoMODBUS/blob/91d6782930ee263bc760f27b0cbc5b82773c5f0d/nanomodbus.h#L541) · [nanomodbus.h:546](https://github.com/debevv/nanoMODBUS/blob/91d6782930ee263bc760f27b0cbc5b82773c5f0d/nanomodbus.h#L546)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Modbus](https://ru.wikipedia.org/wiki/Modbus) · [Репозиторий: nanomodbus: nmbs_crc_calc](https://github.com/debevv/nanoMODBUS/blob/91d6782930ee263bc760f27b0cbc5b82773c5f0d/nanomodbus.h#L546)
+
+<a id="scenario-more_systems_modbus_crc"></a>
+**Проверить контрольную сумму запроса Modbus**
+
+Возьмём RTU-запрос чтения десяти регистров у устройства 1: байты 01 03 00 00 00 0A. CRC обнаруживает изменение байтов при передаче.
+
+```lm3
+include: "../bindings/net.lm2"
+include: "../bindings/standard.lm2"
+
+MoreSystemsModbusCrc:
+    return: int
+    run:
+        []uchar: request [1 3 0 0 0 10]
+        ushort: crc net\modbus\nanomodbus\nmbs_crc_calc(@request[0] 6 0)
+        Standard\assert(crc = 0xc5cd)
+        request[5] := 11
+        Standard\assert(net\modbus\nanomodbus\nmbs_crc_calc(@request[0] 6 0) != crc)
+        Standard\puts("Modbus request CRC = C5 CD")
+        return: 0
+```
+
+Для исходного запроса nanomodbus возвращает 0xC5CD: старший байт результата отправляется первым. Изменение количества регистров меняет сумму.
+
+[Прототип C99](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_modbus_crc.c&lang=ru&ref=main#line-1) · [Пример LMX](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_modbus_crc.lm3&lang=ru&ref=main#line-1)
 
 
 <a id="method-capi_148e00fd8ed9464d"></a>

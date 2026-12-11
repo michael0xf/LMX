@@ -20,6 +20,10 @@ The function gives three coordinates per vertex, so the triangle requires nine n
 
 [`cgltf_num_components`](#method-capi_0e4d6da9bdb099c2)
 
+## Practical examples
+
+- [Read a glTF node transform](#scenario-more_data_cgltf_transform)
+
 ## Function examples
 
 [`cgltf_component_size`](#worked-capi_02de531a783504ac) · [`cgltf_mesh_index`](#worked-capi_6fd247c65a86bf2c)
@@ -1027,6 +1031,38 @@ image\scene\cgltf\cgltf_parse(input_options input_data input_size input_out_data
 Source: [cgltf.h:843](https://github.com/jkuhlmann/cgltf/blob/360db1a95480fe102ae9c69b27c5d101167ff5ba/cgltf.h#L843)
 
 **Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: GlTF](https://en.wikipedia.org/wiki/GlTF) · [Wikipedia: 3D computer graphics](https://en.wikipedia.org/wiki/3D_computer_graphics) · [Repository: cgltf: cgltf_parse](https://github.com/jkuhlmann/cgltf/blob/360db1a95480fe102ae9c69b27c5d101167ff5ba/cgltf.h#L843)
+
+<a id="scenario-more_data_cgltf_transform"></a>
+**Read a glTF node transform**
+
+Parse a glTF scene containing one node translated by 2, 3 and 4 along the three axes. A world matrix combines a node’s local transform with its ancestors’ transforms.
+
+```lm3
+include: "../bindings/image.lm2"
+include: "../bindings/standard.lm2"
+include: "../bindings/extensions/documents_cgltf.lm2"
+
+CgltfTransform:
+    return: int
+    run:
+        []char: json "{\"asset\":{\"version\":\"2.0\"},\"nodes\":[{\"translation\":[2,3,4]}],\"scenes\":[{\"nodes\":[0]}],\"scene\":0}\0"
+        CgltfNative\Options: options
+        Standard\memset(@options, 0, sizeof(options))
+        @image\scene\cgltf\cgltf_data: data 0
+        [16]float: matrix
+        Standard\assert(image\scene\cgltf_parse(@options, @json[0], Standard\strlen(@json[0]), @data) = CgltfNative\cgltf_result_success())
+        Standard\assert(image\scene\cgltf_validate(data) = CgltfNative\cgltf_result_success() && data\nodes_count = 1)
+        image\scene\cgltf_node_transform_world(@data\nodes[0], @matrix[0])
+        Standard\assert(matrix[0] = 1 && matrix[5] = 1 && matrix[10] = 1 && matrix[15] = 1)
+        Standard\assert(matrix[12] = 2 && matrix[13] = 3 && matrix[14] = 4)
+        image\scene\cgltf_free(data)
+        Standard\puts("world translation: 2, 3, 4")
+        return: 0
+```
+
+Validate the scene and inspect its matrix: diagonal entries are one and translation is (2, 3, 4). One cgltf_free releases the parsed document.
+
+[C99 prototype](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_data_cgltf_transform.c&lang=en&ref=main#line-1) · [LMX source](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_data_cgltf_transform.lm3&lang=en&ref=main#line-1)
 
 
 <a id="method-capi_0e31ea90af83e755"></a>

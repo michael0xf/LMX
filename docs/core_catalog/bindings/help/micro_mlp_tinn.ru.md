@@ -22,6 +22,10 @@ FixedPrediction:
 
 [`xttrain`](#method-capi_4fb2d4d5251fa733)
 
+## Практические примеры
+
+- [Два последовательных сигмоидных нейрона](#scenario-more_science_two_stage_sigmoid)
+
 ## Как читать справку
 
 В форме вызова `input_` обозначает значение из таблицы аргументов. До вызова подготовьте объекты и буферы. Сохраняйте их, пока библиотека ими пользуется.
@@ -149,6 +153,40 @@ ml\tinn\xtpredict(input_arg1 input_in)
 Источник: [Tinn.h:28](https://github.com/glouw/tinn/blob/815225a8f11c7aff2f3d008cb19980f40dc60de6/Tinn.h#L28)
 
 **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Нейронная сеть](https://ru.wikipedia.org/wiki/%D0%9D%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Репозиторий: tinn: xtpredict](https://github.com/glouw/tinn/blob/815225a8f11c7aff2f3d008cb19980f40dc60de6/Tinn.h#L28)
+
+<a id="scenario-more_science_two_stage_sigmoid"></a>
+**Два последовательных сигмоидных нейрона**
+
+У сети Tinn один вход, один скрытый нейрон и один выход. Зададим веса 0.5 и 2, смещения 0 и −1; каждый нейрон применяет сигмоиду 1/(1+exp(−x)).
+
+```lm3
+include: "../bindings/standard.lm2"
+include: "../bindings/ml.lm2"
+include: "../bindings/math.lm2"
+
+TwoStageSigmoid:
+    return: int
+    run:
+        ml\tinn\Tinn: net ml\xtbuild(1 1 1)
+        Standard\assert(net\w != 0 && net\b != 0 && net\h != 0 && net\o != 0)
+        net\w[0] := 0.5
+        net\x[0] := 2
+        net\b[0] := 0
+        net\b[1] := -1
+        [1]float: input [2]
+        const_float_ptr: out ml\xtpredict(net @input[0])
+        double: hidden 1 / (1 + math\exp(-1.0))
+        double: expected 1 / (1 + math\exp(-(2 * hidden - 1)))
+        Standard\assert(math\fabs(net\h[0] - hidden) < 1e-6)
+        Standard\assert(math\fabs(out[0] - expected) < 1e-6)
+        ml\xtfree(net)
+        Standard\puts("hidden = 0.731059; output = 0.613516")
+        return: 0
+```
+
+Для входа 2 скрытый ответ равен приблизительно 0.731059, выход — 0.613516. Независимая формула проверяет оба значения с допуском 10⁻⁶.
+
+[Прототип C99](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_science_two_stage_sigmoid.c&lang=ru&ref=main#line-1) · [Пример LMX](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_science_two_stage_sigmoid.lm3&lang=ru&ref=main#line-1)
 
 
 <a id="method-capi_6e5e534ece637e10"></a>

@@ -21,6 +21,10 @@ ParallelLookup:
 
 [`ncmpi_inq_varid`](#method-capi_8896a1fa5c62cfff)
 
+## Практические примеры
+
+- [Выполнить коллективный ввод-вывод PnetCDF](#scenario-more_data_pnetcdf_collective)
+
 ## Примеры вызовов
 
 [`ncmpi_get_vard`](#worked-capi_f2348fdc9e63b128) · [`ncmpi_iget_vars_int`](#worked-capi_c2c26d62b9aad4e5) · [`ncmpi_inq_buffer_size`](#worked-capi_3567e85cd8e1f8b2) · [`ncmpi_inq_malloc_size`](#worked-capi_16d20a5122f15260)
@@ -26123,6 +26127,45 @@ document\netcdf\pnetcdf\ncmpi_put_var_int_all(input_ncid input_varid input_op)
 Источник: [pnetcdf.h.in:1286](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/src/include/pnetcdf.h.in#L1286) · [pnetcdf.m4:1099](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/man/pnetcdf.m4#L1099) · [pnetcdf.m4:891](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/man/pnetcdf.m4#L891) · [pnetcdf.m4:1157](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/man/pnetcdf.m4#L1157)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Array (data type) (англ.)](https://en.wikipedia.org/wiki/Array_%28data_type%29) · [Википедия: NetCDF](https://ru.wikipedia.org/wiki/NetCDF) · [Википедия: Массив (тип данных)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%81%D1%81%D0%B8%D0%B2_%28%D1%82%D0%B8%D0%BF_%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D1%85%29) · [Репозиторий: pnetcdf](https://github.com/Parallel-NetCDF/PnetCDF)
+
+<a id="scenario-more_data_pnetcdf_collective"></a>
+**Выполнить коллективный ввод-вывод PnetCDF**
+
+Откроем PnetCDF на коммуникаторе MPI_COMM_SELF, содержащем один процесс. Коллективные операции участвуют в общем вызове всех процессов коммуникатора; здесь это позволяет проверить файловый цикл автономно.
+
+```lm3
+include: "../bindings/document.lm2"
+include: "../bindings/standard.lm2"
+include: "../bindings/extensions/scientific_formats_pnetcdf.lm2"
+
+PnetcdfCollective:
+    return: int
+    run:
+        int: file
+        int: dimension
+        int: variable
+        [3]int: input [3, 6, 9]
+        [3]int: output
+        Standard\assert(PnetcdfNative\initialize() = PnetcdfNative\MPI_SUCCESS())
+        Standard\assert(document\netcdf\ncmpi_create(PnetcdfNative\MPI_COMM_SELF(), "parallel.nc", PnetcdfNative\NC_CLOBBER(), PnetcdfNative\MPI_INFO_NULL(), @file) = PnetcdfNative\NC_NOERR())
+        Standard\assert(document\netcdf\ncmpi_def_dim(file, "sample", 3, @dimension) = PnetcdfNative\NC_NOERR())
+        Standard\assert(document\netcdf\ncmpi_def_var(file, "readings", PnetcdfNative\NC_INT(), 1, @dimension, @variable) = PnetcdfNative\NC_NOERR())
+        Standard\assert(document\netcdf\ncmpi_enddef(file) = PnetcdfNative\NC_NOERR())
+        Standard\assert(document\netcdf\ncmpi_put_var_int_all(file, variable, @input[0]) = PnetcdfNative\NC_NOERR())
+        Standard\assert(document\netcdf\ncmpi_close(file) = PnetcdfNative\NC_NOERR())
+        Standard\assert(document\netcdf\ncmpi_open(PnetcdfNative\MPI_COMM_SELF(), "parallel.nc", PnetcdfNative\NC_NOWRITE(), PnetcdfNative\MPI_INFO_NULL(), @file) = PnetcdfNative\NC_NOERR())
+        Standard\assert(document\netcdf\ncmpi_inq_varid(file, "readings", @variable) = PnetcdfNative\NC_NOERR())
+        Standard\assert(document\netcdf\ncmpi_get_var_int_all(file, variable, @output[0]) = PnetcdfNative\NC_NOERR())
+        Standard\assert(Standard\memcmp(@input[0], @output[0], 3 * sizeof(input[0])) = 0)
+        Standard\assert(document\netcdf\ncmpi_close(file) = PnetcdfNative\NC_NOERR() && Standard\remove("parallel.nc") = 0)
+        Standard\assert(PnetcdfNative\finalize() = PnetcdfNative\MPI_SUCCESS())
+        Standard\puts("PnetCDF collective values: 3, 6, 9")
+        return: 0
+```
+
+Запись и чтение возвращают целые 3, 6, 9. После закрытия файла удалим его и завершим MPI; тот же порядок операций нужен при расширении на несколько процессов.
+
+[Прототип C99](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_data_pnetcdf_collective.c&lang=ru&ref=main#line-1) · [Пример LMX](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_data_pnetcdf_collective.lm3&lang=ru&ref=main#line-1)
 
 
 <a id="method-capi_f61376aaa41f16dc"></a>

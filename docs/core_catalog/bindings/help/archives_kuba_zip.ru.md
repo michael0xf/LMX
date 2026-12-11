@@ -20,6 +20,10 @@ EntryFitsBuffer:
 
 [`zip_entry_size`](#method-capi_f65ca532064869ff)
 
+## Практические примеры
+
+- [Сохранить именованный файл в ZIP](#scenario-more_data_kuba_zip_entry)
+
 ## Примеры вызовов
 
 [`zip_entries_delete`](#worked-capi_58c22a1bf46c20dd) · [`zip_entry_close`](#worked-capi_a9d9a36d16d6e7df) · [`zip_entry_comp_size`](#worked-capi_00c60ebb8e58b467)
@@ -1340,6 +1344,41 @@ archive\kuba_zip\zip_entry_write(input_zip input_buf input_bufsize)
 Источник: [zip.h:392](https://github.com/kuba--/zip/blob/5f68005531b1505129baa27de2dfbf26c0d4172a/src/zip.h#L392) · [zip.h:401](https://github.com/kuba--/zip/blob/5f68005531b1505129baa27de2dfbf26c0d4172a/src/zip.h#L401)
 
 **По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: ZIP](https://ru.wikipedia.org/wiki/ZIP) · [Репозиторий: kuba_zip: zip_entry_write](https://github.com/kuba--/zip/blob/5f68005531b1505129baa27de2dfbf26c0d4172a/src/zip.h#L401)
+
+<a id="scenario-more_data_kuba_zip_entry"></a>
+**Сохранить именованный файл в ZIP**
+
+Создадим ZIP с одной записью notes.txt, затем откроем архив для чтения. Имя записи позволяет найти содержимое без распаковки остальных файлов.
+
+```lm3
+include: "../bindings/archive.lm2"
+include: "../bindings/standard.lm2"
+
+KubaZipEntry:
+    return: int
+    run:
+        @archive\kuba_zip\struct_zip_t: zipArchive archive\zip_open("notes.zip", 6, 'w')
+        [6]char: text
+        Standard\memset(@text[0], 0, 6)
+        Standard\assert(zipArchive != 0)
+        Standard\assert(archive\zip_entry_open(zipArchive, "notes.txt") = 0)
+        Standard\assert(archive\zip_entry_write(zipArchive, "hello", 5) = 0)
+        Standard\assert(archive\zip_entry_close(zipArchive) = 0)
+        archive\zip_close(zipArchive)
+        zipArchive := archive\zip_open("notes.zip", 0, 'r')
+        Standard\assert(zipArchive != 0 && archive\zip_entry_open(zipArchive, "notes.txt") = 0)
+        Standard\assert(archive\zip_entry_size(zipArchive) = 5)
+        Standard\assert(archive\zip_entry_noallocread(zipArchive, @text[0], 5) = 5 && Standard\strcmp(@text[0], "hello") = 0)
+        Standard\assert(archive\zip_entry_close(zipArchive) = 0)
+        archive\zip_close(zipArchive)
+        Standard\assert(Standard\remove("notes.zip") = 0)
+        Standard\puts("ZIP notes.txt: hello")
+        return: 0
+```
+
+Размер записи равен пяти байтам, прочитанный текст — hello. Закроем запись перед архивом и удалим временный ZIP после проверки.
+
+[Прототип C99](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_data_kuba_zip_entry.c&lang=ru&ref=main#line-1) · [Пример LMX](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_data_kuba_zip_entry.lm3&lang=ru&ref=main#line-1)
 
 
 <a id="method-capi_d77a201e748c0329"></a>

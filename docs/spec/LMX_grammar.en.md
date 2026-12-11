@@ -198,15 +198,15 @@ A dot inside a word remains part of its name. The character `@` also belongs to 
 
 Ordinary variable and structure names **without backticks** in the tree of compiled methods use the portable form `[A-Za-z_][A-Za-z0-9_]*`: a Latin letter or underscore first, then digits are also allowed. The compiler checks this restriction.
 
-**Backtick-quoted names may contain any characters except the zero byte (NUL), including in executable code.** Spaces, operation signs and line breaks inside the backticks belong to the name. The exact spelling rules follow below. The digit `0` is an ordinary allowed character; only the character with code 0 is excluded.
-
 Access to a data field uses its written name. [Paths](#paths) explains field selection; [doors to other languages](#foreign) covers `c.*` and `py.*` names.
 
 ### Exact names
 
-Backticks delimit an **exact identifier** when a name contains spaces, operation signs or other characters that ordinary syntax would separate. The entire spelling of this token, including its outer backticks, belongs to the name. Thus `x` and `` `x` `` are different names; `` `@name` `` and `` `++counter` `` also remain whole.
+**Backtick-quoted names may contain any characters except the zero byte (NUL), including in executable code.** Spaces, operation signs and line breaks inside the backticks belong to the name. The digit `0` is allowed: it differs from the character with code 0.
 
-Within an exact name, spaces, newlines, punctuation and backslashes remain as written. A backslash does not introduce escaping. A doubled inner backtick retains both characters. The closing backtick is required, and a zero byte is forbidden. Two backticks with no content form a two-character name.
+Such an **exact identifier** retains its entire spelling, including the outer backticks. Thus `x` and `` `x` `` are different names; `` `@name` `` and `` `++counter` `` also remain whole.
+
+A backslash inside the name is an ordinary character; it does not introduce escaping. A doubled inner backtick retains both characters. The closing backtick is required. Two backticks with no content form a two-character name.
 
 Names are compared exactly, preserving case and the original Unicode form. Bare `node` has a [contextual meaning](LMX_semantics.en.md#fields); exact `` `node` `` is a separate name resolved by the ordinary rules.
 

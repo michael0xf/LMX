@@ -1,0 +1,27 @@
+  include: "../bindings/standard.lm2"
+  include: "../bindings/extensions/science_extra_liblsoda.lm2"
+
+  ExponentialDecay:
+      return: int
+      run:
+          math\ode\liblsoda\struct_lsoda_context_t: context
+          math\ode\liblsoda\struct_lsoda_opt_t: options
+          Standard\memset(@context 0 sizeof(context))
+          Standard\memset(@options 0 sizeof(options))
+          [1]double: rtol [1e-9]
+          [1]double: atol [1e-11]
+          [1]double: state [1]
+          double: time 0
+          context\function := LsodaNative\decayDerivative()
+          context\neq := 1
+          context\state := 1
+          options\itask := 1
+          options\rtol := @rtol[0]
+          options\atol := @atol[0]
+          Standard\assert(math\ode\lsoda_prepare(@context @options))
+          Standard\assert(math\ode\lsoda(@context @state[0] @time 2) = 2)
+          Standard\assert(context\state = 2 && time = 2)
+          Standard\assert(math\fabs(state[0] - math\exp(-2.0)) < 2e-9)
+          math\ode\lsoda_free(@context)
+          Standard\puts("y(2) = exp(-2) within 2e-9")
+          return: 0

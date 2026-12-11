@@ -2729,6 +2729,35 @@ Nk_str_len returns the code-point count; nk_str_len_char returns the byte count.
 
   **Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: Immediate mode (computer graphics)](https://en.wikipedia.org/wiki/Immediate_mode_%28computer_graphics%29) · [Wikipedia: Graphical user interface](https://en.wikipedia.org/wiki/Graphical_user_interface) · [Repository: nuklear: nk_str_init_fixed](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L4491)
 
+  <a id="scenario-more_systems_nuklear_utf8_edit"></a>
+  **Delete a UTF-8 character from an editing buffer**
+
+  Put “AéB” in a Nuklear string buffer. It contains three characters but four UTF-8 bytes because é occupies two bytes.
+
+  ```lm3
+  include: "../bindings/ui.lm2"
+  include: "../bindings/standard.lm2"
+
+  MoreSystemsNuklearUtf8Edit:
+      return: int
+      run:
+          [32]char: memory
+          ui\nuklear\struct_nk_str: text
+          ui\nuklear\nk_str_init_fixed(@text @memory[0] 32)
+          Standard\assert(ui\nuklear\nk_str_append_text_utf8(@text "AéB" 3) = 3)
+          Standard\assert(ui\nuklear\nk_str_len(@text) = 3 && ui\nuklear\nk_str_len_char(@text) = 4)
+          ui\nuklear\nk_str_delete_runes(@text 1 1)
+          Standard\assert(ui\nuklear\nk_str_len(@text) = 2 && ui\nuklear\nk_str_len_char(@text) = 2)
+          Standard\assert(Standard\memcmp(ui\nuklear\nk_str_get_const(@text) "AB" 2) = 0)
+          ui\nuklear\nk_str_free(@text)
+          Standard\puts("Nuklear UTF-8 edit: A\u00e9B -> AB")
+          return: 0
+  ```
+
+  Deleting character 1 leaves “AB”. Both the character count and byte count then equal two.
+
+  [C99 prototype](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_nuklear_utf8_edit.c&lang=en&ref=main#line-1) · [LMX source](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_nuklear_utf8_edit.lm3&lang=en&ref=main#line-1)
+
 - [`ui\nk_str_insert_at_char`](../../docs/core_catalog/bindings/ui.lm2#L7879)
 
   **Call shape [`nk_str_insert_at_char`](../../docs/core_catalog/bindings/ui.lm2#L7879):**
@@ -3002,6 +3031,10 @@ CaptionStorage:
 The text occupies 3 bytes. Including the terminator brings the total to 4.
 
 [`nk_strlen`](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_de420af4d5515780) · [Reference inputs](../../docs/core_catalog/bindings/graphics_nuklear.help.lm2#L46) · [Call check](../../docs/core_catalog/bindings/graphics_nuklear.help.lm2#L59)
+
+**Practical examples**
+
+- [Delete a UTF-8 character from an editing buffer](../../docs/core_catalog/bindings/help/graphics_nuklear.md#scenario-more_systems_nuklear_utf8_edit)
 
 ### UTF-8 and characters
 

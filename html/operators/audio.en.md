@@ -193,6 +193,48 @@ An encoder accepts PCM in the agreed format and writes a stream or container. Cl
 
   **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: WAV](https://en.wikipedia.org/wiki/WAV) · [Repository: dr_wav: drwav_init_memory_write](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1290)
 
+  <a id="scenario-more_systems_wav_memory"></a>
+  **Write and read four WAV samples**
+
+  Create a mono WAV in memory at 8000 samples per second with 16-bit samples. Closing the writer completes the container header.
+
+  ```lm3
+  include: "../bindings/audio.lm2"
+  include: "../bindings/standard.lm2"
+  include: "../bindings/extensions/media_dr_wav.lm2"
+
+  MoreSystemsWavMemory:
+      return: int
+      run:
+          audio\dr_wav\drwav: writer
+          audio\dr_wav\drwav: reader
+          DrWavNative\Format: format
+          format\container := DrWavNative\drwav_container_riff()
+          format\format := DrWavNative\DR_WAVE_FORMAT_PCM()
+          format\channels := 1
+          format\sampleRate := 8000
+          format\bitsPerSample := 16
+          []short: samples [-1000 0 1000 2000]
+          [4]short: restored
+          @: bytes 0
+          size_t: size 0
+          Standard\assert(audio\dr_wav\drwav_init_memory_write(@writer @bytes @size @format 0))
+          Standard\assert(audio\dr_wav\drwav_write_pcm_frames(@writer 4 @samples[0]) = 4)
+          Standard\assert(audio\dr_wav\drwav_uninit(@writer) = DrWavNative\DRWAV_SUCCESS())
+          Standard\assert(audio\dr_wav\drwav_init_memory(@reader bytes size 0))
+          Standard\assert(reader\channels = 1 && reader\sampleRate = 8000 && reader\totalPCMFrameCount = 4)
+          Standard\assert(audio\dr_wav\drwav_read_pcm_frames_s16(@reader 4 @restored[0]) = 4)
+          Standard\assert(Standard\memcmp(@samples[0] @restored[0] 8) = 0)
+          Standard\assert(audio\dr_wav\drwav_uninit(@reader) = DrWavNative\DRWAV_SUCCESS())
+          audio\dr_wav\drwav_free(bytes 0)
+          Standard\puts("WAV: 8000 Hz mono, 4 samples preserved")
+          return: 0
+  ```
+
+  The reader sees one channel and four samples; −1000, 0, 1000 and 2000 are preserved exactly. Release the reader and its backing buffer separately.
+
+  [C99 prototype](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_wav_memory.c&lang=en&ref=main#line-1) · [LMX source](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_wav_memory.lm3&lang=en&ref=main#line-1)
+
 - [`audio\drwav_init_memory_write_sequential`](../../docs/core_catalog/bindings/audio.lm2#L4193)
 
   **Call shape [`drwav_init_memory_write_sequential`](../../docs/core_catalog/bindings/audio.lm2#L4193):**
@@ -480,6 +522,42 @@ An encoder accepts PCM in the agreed format and writes a stream or container. Cl
 
   **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: MPEG-1 Audio Layer I](https://en.wikipedia.org/wiki/MPEG-1_Audio_Layer_I) · [Author's source: jo_mp1](https://www.jonolick.com/code.html)
 
+  <a id="scenario-more_systems_mp1_silent_frame"></a>
+  **Decode a silent MPEG Layer I frame**
+
+  Supply a short MPEG-1 Layer I frame with zero bit allocations across frequency bands. It decodes to silence in two channels.
+
+  ```lm3
+  include: "../bindings/audio.lm2"
+  include: "../bindings/standard.lm2"
+
+  MoreSystemsMp1SilentFrame:
+      return: int
+      run:
+          [136]uchar: frame
+          Standard\memset(@frame[0] 0 136)
+          frame[0] := 0xff
+          frame[1] := 0xff
+          frame[2] := 0x40
+          @short: pcm 0
+          int: count 0
+          int: rate 0
+          int: channels 0
+          Standard\assert(audio\jo_mp1\jo_read_mp1(@frame[0] 136 @pcm @count @rate @channels))
+          Standard\assert(pcm != 0 && count = 768 && rate = 44100 && channels = 2)
+          int: i 0
+          while: i < count
+              Standard\assert(pcm[i] = 0)
+              i += 1
+          Standard\free(pcm)
+          Standard\puts("MPEG Layer I: 384 silent stereo samples at 44100 Hz")
+          return: 0
+  ```
+
+  The result contains 768 PCM values: 384 per channel at 44100 Hz. Every value is zero, and the application frees the returned buffer.
+
+  [C99 prototype](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_mp1_silent_frame.c&lang=en&ref=main#line-1) · [LMX source](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_mp1_silent_frame.lm3&lang=en&ref=main#line-1)
+
 - [`audio\ma_encoder_config_init`](../../docs/core_catalog/bindings/audio.lm2#L43364)
 
   **Upstream usage excerpt:**
@@ -739,6 +817,10 @@ CheckAudioHeader:
 The decoder rejects the Layer I header and clears the sample count. The first two bytes alone cannot identify a frame.
 
 [`jo_read_mp1`](../../docs/core_catalog/bindings/help/media_jo_mp1.md#method-capi_dd7db9a5c2d6654c) · [Reference inputs](../../docs/core_catalog/bindings/media_jo_mp1.help.lm2#L72) · [Call check](../../docs/core_catalog/bindings/media_jo_mp1.help.lm2#L96)
+
+**Practical examples**
+
+- [Decode a silent MPEG Layer I frame](../../docs/core_catalog/bindings/help/media_jo_mp1.md#scenario-more_systems_mp1_silent_frame)
 
 <a id="purpose-resampling"></a>
 ## Resampling
@@ -2076,3 +2158,7 @@ UnchangedSample:
 The multiplier is 1, so the sample remains 0.25 and the level stays unchanged.
 
 [`ma_volume_db_to_linear`](../../docs/core_catalog/bindings/help/media_miniaudio.md#method-capi_9a2f8cee60c4d8f0) · [Reference inputs](../../docs/core_catalog/bindings/media_miniaudio.help.lm2#L51) · [Call check](../../docs/core_catalog/bindings/media_miniaudio.help.lm2#L64)
+
+**Practical examples**
+
+- [Read an audio buffer with looping](../../docs/core_catalog/bindings/help/media_miniaudio.md#scenario-more_systems_audio_buffer_loop)

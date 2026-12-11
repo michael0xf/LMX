@@ -14,7 +14,7 @@
       "id": 58,
       "name": "Thread Pool",
       "slug": "thread_pool",
-      "summary_ru": "Ограниченный набор исполнителей переиспользуется для последовательности заданий.",
+      "summary_ru": "Пул рабочих потоков принимает задания через общую очередь. Освободившийся поток берёт следующее задание.",
       "summary_en": "A bounded set of workers is reused for a sequence of jobs.",
       "scenario_ru": "Два worker обрабатывают четыре задания 1,2,3,4, вычисляя квадрат.",
       "scenario_en": "Two workers process four jobs 1,2,3,4, computing their squares.",
@@ -86,7 +86,7 @@
       "id": 59,
       "name": "Producer-Consumer",
       "slug": "producer_consumer",
-      "summary_ru": "Производитель и потребитель связываются очередью, сохраняя порядок одного отправителя.",
+      "summary_ru": "Производитель передаёт данные потребителю через буфер. Его вместимость ограничивает число элементов, ожидающих обработки.",
       "summary_en": "A producer and consumer communicate through a queue while preserving one sender order.",
       "scenario_ru": "Один producer отправляет 1,2,3, затем finish. Consumer суммирует значения.",
       "scenario_en": "One producer sends 1,2,3 and then finish. The consumer sums the values.",
@@ -158,7 +158,7 @@
       "id": 60,
       "name": "Actor Model",
       "slug": "actor_model",
-      "summary_ru": "Владелец изолированного состояния принимает целые операции через сообщения.",
+      "summary_ru": "Актор хранит собственное состояние и обрабатывает адресованные ему сообщения по очереди.",
       "summary_en": "An isolated state owner receives complete operations through messages.",
       "scenario_ru": "Два клиента отправляют add(2) и add(5) в один счётчик из состояния 0.",
       "scenario_en": "Two clients send add(2) and add(5) to one counter initially at zero.",
@@ -232,7 +232,7 @@
       "id": 61,
       "name": "Active Object",
       "slug": "active_object",
-      "summary_ru": "Вызов ставит операцию в очередь владельца и отделён от её исполнения.",
+      "summary_ru": "Активный объект принимает запрос сейчас, а выполняет его позже. Вызвавшая сторона может в это время заниматься другой работой.",
       "summary_en": "Invocation queues an operation for its owner and is separated from execution.",
       "scenario_ru": "Клиент отправляет compute(6); отдельный исполнитель вычисляет удвоение и доставляет 12.",
       "scenario_en": "The client submits compute(6); a separate executor doubles it and delivers 12.",
@@ -304,7 +304,7 @@
       "id": 62,
       "name": "Reactor",
       "slug": "reactor",
-      "summary_ru": "Готовность дескриптора запускает обработчик, который сам выполняет неблокирующее чтение.",
+      "summary_ru": "О готовности источника данных сообщает событие. Получив его, обработчик сам выполняет операцию ввода или вывода.",
       "summary_en": "Descriptor readiness triggers a handler that performs a nonblocking read itself.",
       "scenario_ru": "Провайдер сообщает ready(fd=3); ReadReady(3) возвращает 2 байта, затем would-block=0.",
       "scenario_en": "A provider reports ready(fd=3); ReadReady(3) returns 2 bytes, then would-block=0.",
@@ -370,7 +370,7 @@
       "id": 63,
       "name": "Proactor",
       "slug": "proactor",
-      "summary_ru": "Операция чтения запускается заранее; обработчик получает уже завершённый результат.",
+      "summary_ru": "Сначала программа поручает службе операцию ввода или вывода. Затем обработчик получает уведомление о её завершении вместе с результатом.",
       "summary_en": "Reading is initiated in advance; the handler receives an already completed result.",
       "scenario_ru": "SubmitRead(fd=3,token=7) затем completion(7,2). Handler не вызывает дополнительное чтение.",
       "scenario_en": "SubmitRead(fd=3,token=7), then completion(7,2). The handler does not perform another read.",
@@ -436,7 +436,7 @@
       "id": 64,
       "name": "Future / Promise",
       "slug": "future_promise",
-      "summary_ru": "Однократно завершённый результат доступен всем ожидающим и поздним читателям.",
+      "summary_ru": "Обещание позволяет передать результат позже. У того, кто ждёт ответ, заранее есть способ его получить.",
       "summary_en": "A once-completed result is available to current waiters and later readers.",
       "scenario_ru": "Два клиента запрашивают результат до resolve(7), третий — после. Повтор resolve(9) отклоняется.",
       "scenario_en": "Two clients request the result before resolve(7), and a third after it. A second resolve(9) is rejected.",
@@ -510,7 +510,7 @@
       "id": 71,
       "name": "Half-Sync / Half-Async",
       "slug": "half_sync_half_async",
-      "summary_ru": "Асинхронный ввод отделён очередью от синхронной обработки и выдачи результата.",
+      "summary_ru": "Одна часть программы принимает события по мере поступления, другая последовательно обрабатывает задания. Очередь связывает эти два режима.",
       "summary_en": "Asynchronous ingress is separated by a queue from synchronous processing and response delivery.",
       "scenario_ru": "Ввод доставляет frame 3 и 4; worker синхронно вычисляет квадрат; writer получает 9 и 16.",
       "scenario_en": "Ingress delivers frames 3 and 4; a worker computes each square synchronously; the writer receives 9 and 16.",
@@ -576,7 +576,7 @@
       "id": 88,
       "name": "Structured Concurrency",
       "slug": "structured_concurrency",
-      "summary_ru": "Родитель ограничивает время жизни двух дочерних задач своим scope и дожидается обеих даже при ошибке.",
+      "summary_ru": "Родительская задача отвечает за завершение дочерних. При выходе из общей области работы она дожидается их окончания.",
       "summary_en": "A parent bounds two child tasks to its scope and waits for both even after a failure.",
       "scenario_ru": "Дочерние задачи возвращают 2 и 3: итог 5. Если первая отказывает, вторая получает stop request; scope завершается только после обоих stopped notifications.",
       "scenario_en": "Children return 2 and 3: result 5. If one fails, the other receives a stop request; scope finishes only after both stopped notifications.",
@@ -648,7 +648,7 @@
       "id": 89,
       "name": "Supervision Tree",
       "slug": "supervision_tree",
-      "summary_ru": "Родитель наблюдает за прямым ребёнком и ограниченно перезапускает его после отказа.",
+      "summary_ru": "Родитель наблюдает за дочерней задачей. Если та завершится с ошибкой, родитель решит, можно ли её перезапустить.",
       "summary_en": "A parent monitors its direct child and restarts it after failure under a bounded policy.",
       "scenario_ru": "Первый запуск ребёнка отказывает, второй успешен. Разрешён один restart; повторный отказ останавливает восстановление.",
       "scenario_en": "The first child launch fails and the second succeeds. Allow one restart; a second failure stops recovery.",
@@ -714,7 +714,7 @@
       "id": 90,
       "name": "MapReduce",
       "slug": "map_reduce",
-      "summary_ru": "Map порождает ключи, shuffle направляет их владельцам, reduce объединяет значения по ключу.",
+      "summary_ru": "Сначала каждый элемент превращают в пару из ключа и значения. Затем одинаковые ключи собирают вместе и сводят их значения к общему результату.",
       "summary_en": "Map emits keys, shuffle routes them to owners, and reduce combines values per key.",
       "scenario_ru": "Две входные части [1,2] и [3,4] группируются по чётности. Map выдаёт (n mod 2,1); reduce считает элементы.",
       "scenario_en": "Two partitions [1,2] and [3,4] are grouped by parity. Map emits (n mod 2,1); reduce counts values.",
@@ -855,7 +855,9 @@
         }
       ],
       "post_scope_note_ru": "Ошибки маршрута, deadline, stale generation и blanket stash относятся к прикладному протоколу. Они не означают deadlock механизма Message. Все handlers завершают текущий turn; результаты приходят штатными сообщениями, без LMX synchronized или ожидания потока.",
-      "post_scope_note_en": "Routing, deadline, stale-generation and blanket-stash mistakes are application protocol errors, not Message scheduling deadlocks. Handlers finish their turns and receive ordinary later messages; no LMX synchronized or thread wait is introduced."
+      "post_scope_note_en": "Routing, deadline, stale-generation and blanket-stash mistakes are application protocol errors, not Message scheduling deadlocks. Handlers finish their turns and receive ordinary later messages; no LMX synchronized or thread wait is introduced.",
+      "catalog_text_ru": "Клиент отправляет запрос и продолжает принимать сообщения. Что произойдёт, если ответ придёт уже после истечения срока ожидания?\n\nУ каждого запроса свой номер `token`. Ответ с номером 1 уже опоздал, а ответ с номером 2 содержит нужное значение **12**. В итоге первый запрос получает один отказ по времени, второй — один результат.",
+      "catalog_text_en": "A client sends a request and continues to handle messages. What happens if the answer arrives after the deadline?\n\nEach request has a unique `token`. A reply with token 1 is late, while the reply with token 2 carries the expected value **12**. The first request times out once and the second returns one result."
     },
     {
       "id": 110,
@@ -928,7 +930,9 @@
         }
       ],
       "post_scope_note_ru": "Ошибки маршрута, deadline, stale generation и blanket stash относятся к прикладному протоколу. Они не означают deadlock механизма Message. Все handlers завершают текущий turn; результаты приходят штатными сообщениями, без LMX synchronized или ожидания потока.",
-      "post_scope_note_en": "Routing, deadline, stale-generation and blanket-stash mistakes are application protocol errors, not Message scheduling deadlocks. Handlers finish their turns and receive ordinary later messages; no LMX synchronized or thread wait is introduced."
+      "post_scope_note_en": "Routing, deadline, stale-generation and blanket-stash mistakes are application protocol errors, not Message scheduling deadlocks. Handlers finish their turns and receive ordinary later messages; no LMX synchronized or thread wait is introduced.",
+      "catalog_text_ru": "При смене режима обработчик может отложить только задания. Команды управления, запросы состояния и ответы должны по-прежнему доходить сразу.\n\nПосле `become(1)` задания дадут **4** и **6** в порядке поступления. Если остановить обработчик раньше, он сразу примет команду `stop`, отклонит остаток заданий и очистит очередь.",
+      "catalog_text_en": "When a handler changes mode, it can defer work while continuing to accept commands, queries and replies.\n\nAfter `become(1)` the jobs produce **4** and **6** in order. If the handler stops earlier, it processes `stop` immediately, rejects the remaining jobs and clears the queue."
     },
     {
       "id": 111,
@@ -1001,7 +1005,9 @@
         }
       ],
       "post_scope_note_ru": "Ошибки маршрута, deadline, stale generation и blanket stash относятся к прикладному протоколу. Они не означают deadlock механизма Message. Все handlers завершают текущий turn; результаты приходят штатными сообщениями, без LMX synchronized или ожидания потока.",
-      "post_scope_note_en": "Routing, deadline, stale-generation and blanket-stash mistakes are application protocol errors, not Message scheduling deadlocks. Handlers finish their turns and receive ordinary later messages; no LMX synchronized or thread wait is introduced."
+      "post_scope_note_en": "Routing, deadline, stale-generation and blanket-stash mistakes are application protocol errors, not Message scheduling deadlocks. Handlers finish their turns and receive ordinary later messages; no LMX synchronized or thread wait is introduced.",
+      "catalog_text_ru": "Родитель завершает работу поэтапно. Ему нужно получить результаты дочерних задач и дождаться их остановки, пока он сам ещё принимает сообщения.\n\nРодитель ждёт оба ответа и просит остановить дочерние задачи. Только после двух уведомлений `stopped` он отправляет **один итоговый результат** и завершает собственную работу.",
+      "catalog_text_en": "A parent shuts down in stages. It must collect the results of its children and observe their termination while it can still process messages.\n\nThe parent waits for both replies and requests shutdown of its children. Only after receiving two `stopped` notifications does it publish **one final result** and stop itself."
     },
     {
       "id": 112,
@@ -1080,7 +1086,9 @@
         }
       ],
       "post_scope_note_ru": "Ошибки маршрута, deadline, stale generation и blanket stash относятся к прикладному протоколу. Они не означают deadlock механизма Message. Все handlers завершают текущий turn; результаты приходят штатными сообщениями, без LMX synchronized или ожидания потока.",
-      "post_scope_note_en": "Routing, deadline, stale-generation and blanket-stash mistakes are application protocol errors, not Message scheduling deadlocks. Handlers finish their turns and receive ordinary later messages; no LMX synchronized or thread wait is introduced."
+      "post_scope_note_en": "Routing, deadline, stale-generation and blanket-stash mistakes are application protocol errors, not Message scheduling deadlocks. Handlers finish their turns and receive ordinary later messages; no LMX synchronized or thread wait is introduced.",
+      "catalog_text_ru": "Если метод внешней библиотеки надолго занимает поток, его можно вызвать в отдельном исполнителе. Тогда основной обработчик продолжит принимать сообщения.\n\nПоле `active` остаётся равным 1 до получения сообщения о завершении. Обработчик принимает **ровно один результат**, освобождает адаптер и закрывается. Сообщение с устаревшим номером ничего не меняет.",
+      "catalog_text_en": "A library call may occupy a thread for a long time. An external worker can make that call while the main handler continues to receive messages.\n\n`active` remains 1 until completion arrives. The handler accepts **exactly one result**, releases the adapter and closes. A message with a stale token has no effect."
     }
   ]
 }

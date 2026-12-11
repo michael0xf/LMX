@@ -133,6 +133,35 @@ AES, BCJ2 и Delta преобразуют блоки своими алгорит
 
   **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: LZMA](https://ru.wikipedia.org/wiki/LZMA) · [Репозиторий: lzma_sdk](https://github.com/ip7z/7zip)
 
+  <a id="scenario-more_data_lzma_delta"></a>
+  **Подготовить отсчёты дельта-фильтром**
+
+  Дельта-фильтр заменяет байты разностями с предыдущими отсчётами; повторяющиеся разности затем легче сжать. Для ряда 10, 13, 16, 19 выберем расстояние один байт.
+
+  ```lm3
+  include: "../bindings/archive.lm2"
+  include: "../bindings/standard.lm2"
+
+  LzmaDelta:
+      return: int
+      run:
+          [256]uint8_t: state
+          [4]uint8_t: samples [10, 13, 16, 19]
+          [4]uint8_t: original [10, 13, 16, 19]
+          archive\Delta_Init(@state[0])
+          archive\Delta_Encode(@state[0], 1, @samples[0], 4)
+          Standard\assert(samples[0] = 10 && samples[1] = 3 && samples[2] = 3 && samples[3] = 3)
+          archive\Delta_Init(@state[0])
+          archive\Delta_Decode(@state[0], 1, @samples[0], 4)
+          Standard\assert(Standard\memcmp(@samples[0], @original[0], 4) = 0)
+          Standard\puts("delta: 10, 3, 3, 3; restored 4 samples")
+          return: 0
+  ```
+
+  Закодированный ряд равен 10, 3, 3, 3. После сброса состояния декодирование точно восстанавливает исходные четыре отсчёта.
+
+  [Прототип C99](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_data_lzma_delta.c&lang=ru&ref=main#line-1) · [Пример LMX](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_data_lzma_delta.lm3&lang=ru&ref=main#line-1)
+
 ### Оценка размеров и параметры
 
 | Аргументы | Назначение и использование |
@@ -2363,6 +2392,61 @@ CompressionMargin:
 
   **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: LZSS](https://ru.wikipedia.org/wiki/LZSS) · [Репозиторий: heatshrink: heatshrink_encoder_sink](https://github.com/atomicobject/heatshrink/blob/7d419e1fa4830d0b919b9b6a91fe2fb786cf3280/heatshrink_encoder.h#L96)
 
+  <a id="scenario-more_data_heatshrink_roundtrip"></a>
+  **Сжать повторяющиеся данные потоком heatshrink**
+
+  Передадим 32 байта повторяющегося текста кодировщику с окном 256 байтов. Завершение ввода и выборка выхода — отдельные операции: опрашиваем кодировщик, пока не забраны все данные.
+
+  ```lm3
+  include: "../bindings/archive.lm2"
+  include: "../bindings/standard.lm2"
+  include: "../bindings/extensions/storage_extra_heatshrink.lm2"
+
+  HeatshrinkRoundtrip:
+      return: int
+      run:
+          []char: input "abababababababababababababababab\0"
+          [64]uint8_t: compressed
+          [64]uint8_t: restored
+          @archive\heatshrink\heatshrink_encoder: encoder archive\heatshrink_encoder_alloc(8, 4)
+          @archive\heatshrink\heatshrink_decoder: decoder archive\heatshrink_decoder_alloc(64, 8, 4)
+          size_t: accepted
+          size_t: produced
+          size_t: encoded 0
+          size_t: decoded 0
+          int: finished 0
+          Standard\assert(encoder != 0 && decoder != 0)
+          Standard\assert(archive\heatshrink_encoder_sink(encoder, (cast: (@uint8_t) @input[0]), 32, @accepted) = HeatshrinkNative\HSER_SINK_OK() && accepted = 32)
+          while: !finished
+              archive\heatshrink\HSE_finish_res: finish archive\heatshrink_encoder_finish(encoder)
+              Standard\assert(finish >= 0)
+              archive\heatshrink\HSE_poll_res: poll HeatshrinkNative\HSER_POLL_MORE()
+              while: poll = HeatshrinkNative\HSER_POLL_MORE()
+                  Standard\assert(encoded < 64)
+                  poll := archive\heatshrink_encoder_poll(encoder, @compressed[encoded], 64 - encoded, @produced)
+                  Standard\assert(poll >= 0)
+                  encoded := encoded + produced
+              finished := finish = HeatshrinkNative\HSER_FINISH_DONE()
+          Standard\assert(encoded < 32)
+          Standard\assert(archive\heatshrink_decoder_sink(decoder, @compressed[0], encoded, @accepted) = HeatshrinkNative\HSDR_SINK_OK() && accepted = encoded)
+          archive\heatshrink\HSD_poll_res: decodePoll HeatshrinkNative\HSDR_POLL_MORE()
+          while: decodePoll = HeatshrinkNative\HSDR_POLL_MORE()
+              Standard\assert(decoded < 64)
+              decodePoll := archive\heatshrink_decoder_poll(decoder, @restored[decoded], 64 - decoded, @produced)
+              Standard\assert(decodePoll >= 0)
+              decoded := decoded + produced
+          Standard\assert(archive\heatshrink_decoder_finish(decoder) = HeatshrinkNative\HSDR_FINISH_DONE())
+          Standard\assert(decoded = 32 && Standard\memcmp(@input[0], @restored[0], 32) = 0)
+          archive\heatshrink_decoder_free(decoder)
+          archive\heatshrink_encoder_free(encoder)
+          Standard\puts("heatshrink: compressed and restored 32 bytes")
+          return: 0
+  ```
+
+  Сжатое представление короче исходного; декодер с теми же параметрами восстанавливает все 32 байта. Каждый вызов проверяет фактическое число принятых или выданных байтов и свободное место буфера.
+
+  [Прототип C99](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_data_heatshrink_roundtrip.c&lang=ru&ref=main#line-1) · [Пример LMX](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_data_heatshrink_roundtrip.lm3&lang=ru&ref=main#line-1)
+
 - [`archive\deflateEnd`](../../docs/core_catalog/bindings/archive.lm2#L9971)
 
   **Форма вызова [`deflateEnd`](../../docs/core_catalog/bindings/archive.lm2#L9971):**
@@ -2596,10 +2680,9 @@ CompressionMargin:
 
   Сформируем блок из 4096 байтов с повтором периода 37 и сожмём его обычным LZ4 и режимом HC, который дольше ищет совпадения.
 
-  ```lm2
+  ```lm3
+  include: "../bindings/standard.lm2"
   include: "../bindings/archive.lm2"
-  include: "<stdio.h>"
-  include: "<string.h>"
 
   Lz4HighCompression:
       return: int
@@ -2618,19 +2701,19 @@ CompressionMargin:
               return: 1
           if: archive\decompress_safe(@dense[0] @restored[0] denseSize 4096) != 4096
               return: 1
-          if: c.memcmp(@input[0] @restored[0] 4096) != 0
+          if: Standard\memcmp(@input[0] @restored[0] 4096) != 0
               return: 1
           if: archive\decompress_safe(@fast[0] @restored[0] fastSize 4096) != 4096
               return: 1
-          if: c.memcmp(@input[0] @restored[0] 4096) != 0
+          if: Standard\memcmp(@input[0] @restored[0] 4096) != 0
               return: 1
-          c.puts("lz4-high-compression: ok")
+          Standard\puts("lz4-high-compression: ok")
           return: 0
   ```
 
   Оба представления распаковываются обычным декодером LZ4 в одинаковые данные. В этом блоке размер HC не превышает размер обычного результата.
 
-  [Прототип C99](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Flz4-high-compression.c&lang=ru&ref=main#line-1) · [Пример LMX](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Flz4-high-compression.lm2&lang=ru&ref=main#line-1)
+  [Прототип C99](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Flz4-high-compression.c&lang=ru&ref=main#line-1) · [Пример LMX](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Flz4-high-compression.lm3&lang=ru&ref=main#line-1)
 
 - [`archive\compress_HC_extStateHC`](../../docs/core_catalog/bindings/archive.lm2#L2396)
 
@@ -2673,10 +2756,9 @@ CompressionMargin:
 
   Сожмём 48 повторяющихся байтов. Получателю передадим длину сжатого блока и ёмкость отдельного буфера для восстановления.
 
-  ```lm2
+  ```lm3
+  include: "../bindings/standard.lm2"
   include: "../bindings/archive.lm2"
-  include: "<stdio.h>"
-  include: "<string.h>"
 
   Lz4BlockRoundtrip:
       return: int
@@ -2691,17 +2773,17 @@ CompressionMargin:
           if: count <= 0
               return: 1
           int: decoded archive\decompress_safe(@compressed[0] @restored[0] count 48)
-          if: decoded != 48 || c.memcmp(@input[0] @restored[0] 48) != 0
+          if: decoded != 48 || Standard\memcmp(@input[0] @restored[0] 48) != 0
               return: 1
           if: archive\decompress_safe(@compressed[0] @tooSmall[0] count 8) >= 0
               return: 1
-          c.puts("lz4-block-roundtrip: ok")
+          Standard\puts("lz4-block-roundtrip: ok")
           return: 0
   ```
 
   Распаковка возвращает 48 и восстанавливает исходные байты. Повтор с недостаточной выходной ёмкостью отвергается.
 
-  [Прототип C99](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Flz4-block-roundtrip.c&lang=ru&ref=main#line-1) · [Пример LMX](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Flz4-block-roundtrip.lm2&lang=ru&ref=main#line-1)
+  [Прототип C99](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Flz4-block-roundtrip.c&lang=ru&ref=main#line-1) · [Пример LMX](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Flz4-block-roundtrip.lm3&lang=ru&ref=main#line-1)
 
 - [`archive\compress_fast`](../../docs/core_catalog/bindings/archive.lm2#L1495)
 
@@ -3055,10 +3137,9 @@ CompressionMargin:
 
   Создадим контекст сжатия один раз и последовательно обработаем сообщения разной длины. Для второго сообщения поменяем уровень сжатия.
 
-  ```lm2
+  ```lm3
+  include: "../bindings/standard.lm2"
   include: "../bindings/archive.lm2"
-  include: "<stdio.h>"
-  include: "<string.h>"
 
   ZstdReuseContext:
       return: int
@@ -3086,19 +3167,19 @@ CompressionMargin:
               if: archive\isError(decoded) != 0 || decoded != messageSize
                   failed := 1
                   break
-              if: c.memcmp(@restored[0] message messageSize) != 0
+              if: Standard\memcmp(@restored[0] message messageSize) != 0
                   failed := 1
                   break
               i += 1
           if: archive\isError(archive\freeCCtx(context)) != 0 || failed != 0
               return: 1
-          c.puts("zstd-reuse-context: ok")
+          Standard\puts("zstd-reuse-context: ok")
           return: 0
   ```
 
   Каждый полученный кадр распаковывается независимо. После двух операций контекст освобождается, а выходные буферы остаются собственностью вызывающего кода.
 
-  [Прототип C99](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fzstd-reuse-context.c&lang=ru&ref=main#line-1) · [Пример LMX](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fzstd-reuse-context.lm2&lang=ru&ref=main#line-1)
+  [Прототип C99](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fzstd-reuse-context.c&lang=ru&ref=main#line-1) · [Пример LMX](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fzstd-reuse-context.lm3&lang=ru&ref=main#line-1)
 
 - [`archive\compressSequences`](../../docs/core_catalog/bindings/archive.lm2#L14909)
 
@@ -3467,10 +3548,9 @@ CompressionMargin:
 
   Сожмём 256 байтов чередующегося узора в сырой поток DEFLATE: без заголовка zlib и без ZIP-каталога.
 
-  ```lm2
+  ```lm3
+  include: "../bindings/standard.lm2"
   include: "../bindings/archive.lm2"
-  include: "<stdio.h>"
-  include: "<string.h>"
 
   MinizRawDeflate:
       return: int
@@ -3489,15 +3569,15 @@ CompressionMargin:
               return: 1
           size_t: decoded archive\tinfl_decompress_mem_to_mem(@restored[0] 256 packed packedSize 0)
           archive\mz_free(packed)
-          if: decoded != 256 || c.memcmp(@input[0] @restored[0] 256) != 0
+          if: decoded != 256 || Standard\memcmp(@input[0] @restored[0] 256) != 0
               return: 1
-          c.puts("miniz-raw-deflate: ok")
+          Standard\puts("miniz-raw-deflate: ok")
           return: 0
   ```
 
   Низкоуровневый декодер восстанавливает ровно 256 исходных байтов. Выделенный кодировщиком буфер освобождается через mz_free.
 
-  [Прототип C99](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fminiz-raw-deflate.c&lang=ru&ref=main#line-1) · [Пример LMX](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fminiz-raw-deflate.lm2&lang=ru&ref=main#line-1)
+  [Прототип C99](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fminiz-raw-deflate.c&lang=ru&ref=main#line-1) · [Пример LMX](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fminiz-raw-deflate.lm3&lang=ru&ref=main#line-1)
 
 - [`archive\tdefl_compress_mem_to_mem`](../../docs/core_catalog/bindings/archive.lm2#L8897)
 
@@ -3756,40 +3836,39 @@ CompressionMargin:
 
   Сожмём строку «red green blue red green blue» в буфер, рассчитанный через compressBound. Затем распакуем её в отдельную область памяти.
 
-  ```lm2
+  ```lm3
+  include: "../bindings/standard.lm2"
   include: "../bindings/archive.lm2"
+
   # Adapter: ../bindings/archive.lm2; reference: ../bindings/help/base_zlib.md.
-  include: "<stdlib.h>"
-  include: "<string.h>"
-  include: "<stdio.h>"
   ZlibMessageRoundtrip:
       return: int
       run:
           []uchar: input [114 101 100 32 103 114 101 101 110 32 98 108 117 101 32 114 101 100 32 103 114 101 101 110 32 98 108 117 101]
           archive\zlib\uLong: inputSize 29
           archive\zlib\uLongf: packedSize archive\zlib\compressBound(inputSize)
-          @archive\zlib\Bytef: packed c.malloc(packedSize)
+          @archive\zlib\Bytef: packed Standard\malloc(packedSize)
           if: packed = 0
               return: 1
           int: result archive\zlib\compress2(packed @packedSize @input[0] inputSize 9)
           if: result != 0
-              c.free(packed)
+              Standard\free(packed)
               return: 1
           [29]uchar: restored
           archive\zlib\uLongf: restoredSize 29
           result := archive\zlib\uncompress(@restored[0] @restoredSize packed packedSize)
-          c.free(packed)
+          Standard\free(packed)
           if: result != 0 || restoredSize != inputSize
               return: 1
-          if: c.memcmp(@input[0] @restored[0] inputSize) != 0
+          if: Standard\memcmp(@input[0] @restored[0] inputSize) != 0
               return: 1
-          c.puts("zlib-message-roundtrip: ok")
+          Standard\puts("zlib-message-roundtrip: ok")
           return: 0
   ```
 
   Длина восстановленного сообщения и все его байты совпадают с оригиналом. Ёмкость выделенного буфера и фактическая длина сжатых данных учитываются раздельно.
 
-  [Прототип C99](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fzlib-message-roundtrip.c&lang=ru&ref=main#line-1) · [Пример LMX](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fzlib-message-roundtrip.lm2&lang=ru&ref=main#line-1)
+  [Прототип C99](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fzlib-message-roundtrip.c&lang=ru&ref=main#line-1) · [Пример LMX](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fzlib-message-roundtrip.lm3&lang=ru&ref=main#line-1)
 
 - [`archive\zlib\deflate`](../../docs/core_catalog/bindings/archive.lm2#L12803)
 

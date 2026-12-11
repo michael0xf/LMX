@@ -19,6 +19,10 @@ PrimalityRounds:
 
 [`mp_prime_rabin_miller_trials`](#method-capi_b86a2b9115a978ef)
 
+## Практические примеры
+
+- [Целое число шириной более 64 бит](#scenario-more_science_hundred_bit_integer)
+
 ## Примеры вызовов
 
 [`mp_decr`](#worked-capi_4f3c05bc6a799252) · [`mp_rand_source`](#worked-capi_12ca1caf1f2a83a0) · [`mp_sbin_size`](#worked-capi_64f7b3ffed7be063)
@@ -71,6 +75,33 @@ number\bigint\libtommath\op_2expt(input_a input_b)
 Источник: [bn_mp_2expt.c:6](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtommath/bn_mp_2expt.c#L6) · [tommath.h:417](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtommath/tommath.h#L417) · [tommath.h:418](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtommath/tommath.h#L418)
 
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Длинная арифметика](https://ru.wikipedia.org/wiki/%D0%94%D0%BB%D0%B8%D0%BD%D0%BD%D0%B0%D1%8F_%D0%B0%D1%80%D0%B8%D1%84%D0%BC%D0%B5%D1%82%D0%B8%D0%BA%D0%B0) · [Репозиторий: libtommath](https://github.com/libtom/libtommath)
+
+<a id="scenario-more_science_hundred_bit_integer"></a>
+**Целое число шириной более 64 бит**
+
+Вычислим 2¹⁰⁰ в целом числе произвольной точности. Преобразуем значение в десятичную строку, выделив достаточно места для 31 цифры и завершающего нуля.
+
+```lm3
+include: "../bindings/standard.lm2"
+include: "../bindings/extensions/base_libtommath.lm2"
+
+HundredBitInteger:
+    return: int
+    run:
+        number\bigint\libtommath\mp_int: value
+        [32]char: text
+        Standard\assert(number\bigint\init(@value) = LibTomMathNative\okay())
+        Standard\assert(number\bigint\op_2expt(@value 100) = LibTomMathNative\okay())
+        Standard\assert(number\bigint\to_radix(@value @text[0] 32 0 10) = LibTomMathNative\okay())
+        Standard\assert(Standard\strcmp(@text[0] "1267650600228229401496703205376") = 0)
+        number\bigint\clear(@value)
+        Standard\puts("2^100 = 1267650600228229401496703205376")
+        return: 0
+```
+
+Точный результат — 1267650600228229401496703205376. Сверим всю строку и освободим внутренние разряды большого числа.
+
+[Прототип C99](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_science_hundred_bit_integer.c&lang=ru&ref=main#line-1) · [Пример LMX](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_science_hundred_bit_integer.lm3&lang=ru&ref=main#line-1)
 
 
 <a id="method-capi_f48f701633b0e71e"></a>

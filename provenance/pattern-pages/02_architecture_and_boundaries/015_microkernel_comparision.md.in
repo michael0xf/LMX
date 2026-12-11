@@ -1,0 +1,47 @@
+# 015. Microkernel / Plug-in
+
+Ядро оставляет часть работы подключаемому модулю. Чтобы заменить модуль, достаточно сохранить согласованный способ вызова.
+
+## Пример
+
+Установить plugin x*2, выполнить 5; затем установить x*3 и повторить без изменения ядра.
+
+**Результат** — 10 + 15 = 25.
+
+Динамическая загрузка DLL/JAR, sandbox, ABI/version negotiation и выгрузка модулей не реализованы. Паттерн microkernel шире показанного in-process ядра.
+
+## LMX
+
+{{listing:LMX}}
+
+Вызов `Kernel\demo()`. Изменяется ссылка extension на уже существующий метод. Это не редактирование исполняемого тела и не скрытая компиляция.
+
+[Отдельный листинг](examples/lmx/015_microkernel.lm3)
+
+## Java
+
+{{listing:Java}}
+
+[Отдельный листинг](examples/java/015_microkernel.java)
+
+## Go
+
+{{listing:Go}}
+
+[Отдельный листинг](examples/go/015_microkernel.go)
+
+## Сопоставление
+
+Сравнивается минимальная extension point; registry множества имён и discovery не нужны для одной точки. Все реализации используют заменяемое поведение.
+
+## Размер исходного кода
+
+{{metrics}}
+
+В таблице указано число непробельных символов, включая комментарии. [Методика подсчёта](../COMPARISON_METHODOLOGY.ru.md).
+
+## Источники
+
+- [Eclipse — Notes on the Plug-in Architecture](https://www.eclipse.org/articles/Article-Plug-in-architecture/plugin_architecture.html) — Практическое устройство ядра и extension points.
+
+[Вызовы и связывание](../../LMX_semantics.ru.md#binding-places) · [Семантика на примерах](../../LMX_semantics_guide.ru.md)

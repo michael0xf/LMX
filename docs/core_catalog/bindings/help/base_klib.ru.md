@@ -20,6 +20,10 @@ UpperHalf:
 
 [`kf_erfc`](#method-capi_1d8797c65cb29796)
 
+## Практические примеры
+
+- [Собрать строку с числом и передать буфер](#scenario-more_data_klib_string)
+
 ## Примеры вызовов
 
 [`bgzf_is_bgzf`](#worked-capi_95c28d4ddeed065c) · [`kbi_popcount64`](#worked-capi_b4d0dbe3a1b44fd8) · [`kf_gammap`](#worked-capi_488079c8de741d53) · [`kf_lgamma`](#worked-capi_f822c21eb8a00132)
@@ -3312,6 +3316,36 @@ seq\klib\kputs(input_p input_s)
 Источник: [kstring.h:149](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b9e5da8994f4671021fec036f19/kstring.h#L149)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Структура данных](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D1%80%D1%83%D0%BA%D1%82%D1%83%D1%80%D0%B0_%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D1%85) · [Репозиторий: klib: kputs](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b9e5da8994f4671021fec036f19/kstring.h#L149)
+
+<a id="scenario-more_data_klib_string"></a>
+**Собрать строку с числом и передать буфер**
+
+Динамическая строка kstring увеличивает буфер по мере добавления текста. Соберём имя датчика и его номер, затем отделим готовый буфер от структуры.
+
+```lm3
+include: "../bindings/seq.lm2"
+include: "../bindings/standard.lm2"
+
+KlibString:
+    return: int
+    run:
+        seq\klib\kstring_t: text
+        text\l := 0
+        text\m := 0
+        text\s := 0
+        Standard\assert(seq\kputs("sensor-", @text) >= 0)
+        Standard\assert(seq\kputw(42, @text) >= 0)
+        Standard\assert(seq\ks_len(@text) = 9 && Standard\strcmp(seq\ks_str(@text), "sensor-42") = 0)
+        @char: owned seq\ks_release(@text)
+        Standard\assert(owned != 0 && text\s = 0 && text\l = 0)
+        Standard\puts(owned)
+        Standard\free(owned)
+        return: 0
+```
+
+Проверим строку sensor-42 и длину 9. После ks_release структура пуста, а полученный буфер освобождает вызывающая сторона.
+
+[Прототип C99](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_data_klib_string.c&lang=ru&ref=main#line-1) · [Пример LMX](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_data_klib_string.lm3&lang=ru&ref=main#line-1)
 
 
 <a id="method-capi_e625cb1e50973be8"></a>

@@ -1257,6 +1257,30 @@
 
   **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Число половинной точности](https://ru.wikipedia.org/wiki/%D0%A7%D0%B8%D1%81%D0%BB%D0%BE_%D0%BF%D0%BE%D0%BB%D0%BE%D0%B2%D0%B8%D0%BD%D0%BD%D0%BE%D0%B9_%D1%82%D0%BE%D1%87%D0%BD%D0%BE%D1%81%D1%82%D0%B8) · [Репозиторий: fp16: fp16_ieee_from_fp32_value](https://github.com/Maratyszcza/FP16/blob/782eea126dc5c755827be751a099eb01826175cf/include/fp16/fp16.h#L256)
 
+  <a id="scenario-more_science_half_precision_storage"></a>
+  **Хранение отсчёта в половинной точности**
+
+  Упакуем отсчёт 1.5 в 16-битный формат IEEE 754 binary16 и восстановим его в float. Это значение представимо точно в обоих форматах.
+
+  ```lm3
+  include: "../bindings/standard.lm2"
+  include: "../bindings/number.lm2"
+
+  HalfPrecisionStorage:
+      return: int
+      run:
+          uint16_t: stored number\float\fp16_ieee_from_fp32_value(1.5)
+          float: restored number\float\fp16_ieee_to_fp32_value(stored)
+          Standard\assert(stored = 0x3E00)
+          Standard\assert(restored = 1.5)
+          Standard\puts("binary16 = 0x3E00; restored = 1.5")
+          return: 0
+  ```
+
+  Код binary16 равен 0x3E00, восстановленный отсчёт — 1.5. Проверки показывают и представление в памяти, и отсутствие потери для выбранного входа.
+
+  [Прототип C99](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_science_half_precision_storage.c&lang=ru&ref=main#line-1) · [Пример LMX](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_science_half_precision_storage.lm3&lang=ru&ref=main#line-1)
+
 - [`number\float\fp16_ieee_to_fp32_bits`](../../docs/core_catalog/bindings/number.lm2#L12853)
 
   Преобразуйте битовое число с плавающей запятой 16 в format половинной точности IEEE в битовом представлении в битовое число с плавающей запятой 32 в format single precision IEEE в битовом представлении.
@@ -1401,6 +1425,10 @@ DecodeHalf:
 Получим 1,5. Вход хранит двоичную запись числа, поэтому обычное преобразование целого в вещественное дало бы другой результат.
 
 [`lmx_fp16_ieee_to_float`](../../docs/core_catalog/bindings/help/numeric_extra_fp16.ru.md#method-capi_e39a35e284e54833) · [Исходные данные](../../docs/core_catalog/bindings/numeric_extra_fp16.help.lm2#L47) · [Проверка вызова](../../docs/core_catalog/bindings/numeric_extra_fp16.help.lm2#L60)
+
+**Практические примеры**
+
+- [Хранение отсчёта в половинной точности](../../docs/core_catalog/bindings/help/numeric_extra_fp16.ru.md#scenario-more_science_half_precision_storage)
 
 <a id="family-f32"></a>
 ### Формат binary32
@@ -3171,6 +3199,10 @@ SignedZeros:
 
 [`f32_eq`](../../docs/core_catalog/bindings/help/numeric_extra_softfloat.ru.md#method-capi_fd52152f1afd7d6e) · [Исходные данные](../../docs/core_catalog/bindings/numeric_extra_softfloat.help.lm2#L51) · [Проверка вызова](../../docs/core_catalog/bindings/numeric_extra_softfloat.help.lm2#L65)
 
+**Практические примеры**
+
+- [Точное сложение и флаг округления IEEE 754](../../docs/core_catalog/bindings/help/numeric_extra_softfloat.ru.md#scenario-more_science_ieee_addition_flags)
+
 <a id="family-f64-2"></a>
 ### Формат binary64
 
@@ -3987,6 +4019,42 @@ SignedZeros:
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_softfloat.ru.md#method-capi_6be15be8fda95332).
 
   **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: IEEE 754](https://ru.wikipedia.org/wiki/IEEE_754) · [Исходники автора: softfloat](https://www.jhauser.us/arithmetic/SoftFloat.html)
+
+  <a id="scenario-more_science_ieee_addition_flags"></a>
+  **Точное сложение и флаг округления IEEE 754**
+
+  Сложим 1.5 и 2.25 в программном формате binary64. Затем сложим 1 и 2⁻⁵³ при округлении к ближайшему чётному: это ровно середина между соседними числами.
+
+  ```lm3
+  include: "../bindings/standard.lm2"
+  include: "../bindings/extensions/numeric_extra_softfloat.lm2"
+
+  IeeeAdditionFlags:
+      return: int
+      run:
+          uint_fast8_t: old_mode SoftFloatNative\roundingMode()
+          uint_fast8_t: old_flags SoftFloatNative\exceptionFlags()
+          SoftFloatNative\setRoundingMode(SoftFloatNative\roundToNearestEven())
+          SoftFloatNative\setExceptionFlags(0)
+          number\float\softfloat\float64_t: a
+          number\float\softfloat\float64_t: b
+          a\v := 0x3ff8000000000000
+          b\v := 0x4002000000000000
+          number\float\softfloat\float64_t: sum number\float\f64_add(a b)
+          Standard\assert(sum\v = 0x400e000000000000 && SoftFloatNative\exceptionFlags() = 0)
+          a\v := 0x3ff0000000000000
+          b\v := 0x3ca0000000000000
+          sum := number\float\f64_add(a b)
+          Standard\assert(sum\v = a\v && SoftFloatNative\exceptionFlags() = SoftFloatNative\inexactFlag())
+          SoftFloatNative\setRoundingMode(old_mode)
+          SoftFloatNative\setExceptionFlags(old_flags)
+          Standard\puts("binary64: 1.5 + 2.25 = 3.75; 1 + 2^-53 rounds to 1 with Inexact")
+          return: 0
+  ```
+
+  Первое сложение даёт 3.75 без исключений. Второе округляется к 1 и устанавливает флаг Inexact; прежние режим и флаги восстанавливаются.
+
+  [Прототип C99](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_science_ieee_addition_flags.c&lang=ru&ref=main#line-1) · [Пример LMX](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_science_ieee_addition_flags.lm3&lang=ru&ref=main#line-1)
 
 - [`number\float\f64_div`](../../docs/core_catalog/bindings/number.lm2#L13529)
 

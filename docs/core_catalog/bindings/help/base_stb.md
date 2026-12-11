@@ -5549,9 +5549,9 @@ Source: [stb_rect_pack.h:89](https://github.com/nothings/stb/blob/6b5799bae8a1fe
 
 Pack two 4-by-4 squares and two 8-by-2 rectangles into an 8-by-8 atlas, providing eight scratch nodes to the packer.
 
-```lm2
+```lm3
+include: "../bindings/standard.lm2"
 include: "../bindings/image.lm2"
-include: "<stdio.h>"
 
 StbPackAtlas:
     return: int
@@ -5582,13 +5582,13 @@ StbPackAtlas:
                     return: 1
                 j += 1
             i += 1
-        c.puts("stb-pack-atlas: ok")
+        Standard\puts("stb-pack-atlas: ok")
         return: 0
 ```
 
 All four items receive coordinates within the atlas. Pairwise checks confirm that their occupied areas do not overlap.
 
-[C99 prototype](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fstb-pack-atlas.c&lang=en&ref=main#line-1) · [LMX source](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fstb-pack-atlas.lm2&lang=en&ref=main#line-1)
+[C99 prototype](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fstb-pack-atlas.c&lang=en&ref=main#line-1) · [LMX source](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fstb-pack-atlas.lm3&lang=en&ref=main#line-1)
 
 
 <a id="method-capi_cc91fb9034ef88a5"></a>

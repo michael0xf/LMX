@@ -17,7 +17,7 @@ The names `transport`, `db`, `store` and `coordinator` identify external interfa
 
 ## Catalog
 
-### 011. [CQRS](011_cqrs_comparision.md)
+### 011. [CQRS](011_cqrs_comparision.en.md)
 
 Separate the command model from the read model.
 
@@ -27,7 +27,7 @@ Separate the command model from the read model.
 
 Every listing contains two serial owners and a delivery port, excluding runtime startup and networking. The example deliberately exposes an eventual-consistency window.
 
-### 012. [Event Sourcing](012_event_sourcing_comparision.md)
+### 012. [Event Sourcing](012_event_sourcing_comparision.en.md)
 
 Rebuild state from a durable ordered event sequence.
 
@@ -37,7 +37,7 @@ Rebuild state from a durable ordered event sequence.
 
 Every version folds the same journal. A serial Message orders its own commands; the version check also protects against other writers.
 
-### 041. [Saga](041_saga_comparision.md)
+### 041. [Saga](041_saga_comparision.en.md)
 
 Coordinate local actions and an explicit compensating action.
 
@@ -47,7 +47,7 @@ Coordinate local actions and an explicit compensating action.
 
 All listings implement the same serial finite-state machine. Compensation is a separate business action, not graph rollback or a distributed transaction.
 
-### 048. [Transactional Outbox](048_transactional_outbox_comparision.md)
+### 048. [Transactional Outbox](048_transactional_outbox_comparision.en.md)
 
 Commit the business change and outgoing event in one local database transaction.
 
@@ -57,7 +57,7 @@ Commit the business change and outgoing event in one local database transaction.
 
 Every version inserts before commit and marks sent only after publication. End-of-turn Message staging is not a durable database outbox.
 
-### 050. [Materialized View](050_materialized_view_comparision.md)
+### 050. [Materialized View](050_materialized_view_comparision.en.md)
 
 Maintain a precomputed projection for cheap reads.
 
@@ -67,7 +67,7 @@ Maintain a precomputed projection for cheap reads.
 
 Each version stores a sum and checkpoint separately from the source stream. Deduplication assumes one contiguous ordered stream.
 
-### 051. [Sharding](051_sharding_comparision.md)
+### 051. [Sharding](051_sharding_comparision.en.md)
 
 Route keys to horizontal storage partitions.
 
@@ -77,7 +77,7 @@ Route keys to horizontal storage partitions.
 
 Every language implements the same routing function and port call. LMX shards are separate Messages/services with isolated state.
 
-### 055. [Leader Election](055_leader_election_comparision.md)
+### 055. [Leader Election](055_leader_election_comparision.en.md)
 
 Acquire confirmed leadership and reject stale-owner resource writes.
 
@@ -87,7 +87,7 @@ Acquire confirmed leadership and reject stale-owner resource writes.
 
 The listings compare a leader client protocol, not Raft/Paxos implementations. Java and Go use the same contracts. etcd Election/Lease is a possible adapter infrastructure, not an implicit LMX dependency.
 
-### 057. [Claim Check](057_claim_check_comparision.md)
+### 057. [Claim Check](057_claim_check_comparision.en.md)
 
 Send a compact claim ticket while retaining the large payload externally.
 
@@ -97,7 +97,7 @@ Send a compact claim ticket while retaining the large payload externally.
 
 All versions persist the blob before publishing the ticket. LMX HTTP also supports cursor/range bodies for this role.
 
-### 086. [Idempotent Consumer / Transactional Inbox](086_idempotent_consumer_inbox_comparision.md)
+### 086. [Idempotent Consumer / Transactional Inbox](086_idempotent_consumer_inbox_comparision.en.md)
 
 Suppress repeated business effects using a durable delivery identity.
 

@@ -175,6 +175,33 @@ Tiled-карта содержит слои, объекты и наборы та�
 
   **По теме:** [DevDocs: Структуры: представление данных в C](https://devdocs.io/c/language/struct) · [Википедия: Tile-based video game (англ.)](https://en.wikipedia.org/wiki/Tile-based_video_game) · [Википедия: Компьютерная игра](https://ru.wikipedia.org/wiki/%D0%9A%D0%BE%D0%BC%D0%BF%D1%8C%D1%8E%D1%82%D0%B5%D1%80%D0%BD%D0%B0%D1%8F_%D0%B8%D0%B3%D1%80%D0%B0) · [Репозиторий: cute_tiled](https://github.com/RandyGaul/cute_headers)
 
+  <a id="scenario-more_systems_tiled_map"></a>
+  **Прочитать клеточный слой карты Tiled**
+
+  Разберём JSON карты Tiled шириной в две клетки и высотой в одну. Слой хранит идентификаторы тайлов — изображений, размещаемых в клетках карты.
+
+  ```lm3
+  include: "../bindings/document.lm2"
+  include: "../bindings/standard.lm2"
+
+  MoreSystemsTiledMap:
+      return: int
+      run:
+          []char: json "{\"height\":1,\"width\":2,\"infinite\":false,\"orientation\":\"orthogonal\",\"tileheight\":16,\"tilewidth\":16,\"type\":\"map\",\"layers\":[{\"data\":[1,2],\"height\":1,\"width\":2,\"name\":\"ground\",\"opacity\":1,\"type\":\"tilelayer\",\"visible\":true,\"x\":0,\"y\":0}],\"tilesets\":[]}"
+          @document\map\cute_tiled\cute_tiled_map_t: map document\map\cute_tiled\cute_tiled_load_map_from_memory(@json[0] Standard\strlen(@json[0]) 0)
+          Standard\assert(map != 0 && map\width = 2 && map\height = 1)
+          Standard\assert(map\tilewidth = 16 && map\tileheight = 16)
+          Standard\assert(map\layers != 0 && map\layers\data_count = 2)
+          Standard\assert(map\layers\data[0] = 1 && map\layers\data[1] = 2)
+          document\map\cute_tiled\cute_tiled_free_map(map)
+          Standard\puts("Tiled: 2x1 cells, tile IDs 1 and 2")
+          return: 0
+  ```
+
+  Получим размеры 2 × 1, размер тайла 16 × 16 и идентификаторы 1 и 2. После чтения карта освобождается одним вызовом.
+
+  [Прототип C99](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_tiled_map.c&lang=ru&ref=main#line-1) · [Пример LMX](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_tiled_map.lm3&lang=ru&ref=main#line-1)
+
 - [`document\map\cute_tiled_reverse_layers`](../../docs/core_catalog/bindings/document.lm2#L66731)
 
   Меняет порядок слоев на обратный, поэтому они отображаются в порядке, обратном тому, который отображается в редакторе плиток.
@@ -235,3 +262,7 @@ TileNumber:
 После удаления флагов получаем 7. Признак отражения можно прочитать из исходного кода перед отрисовкой.
 
 [`cute_tiled_unset_flags`](../../docs/core_catalog/bindings/help/bundles_extra_cute_tiled.ru.md#method-capi_1ff8f679298e1845) · [Исходные данные](../../docs/core_catalog/bindings/bundles_extra_cute_tiled.help.lm2#L42) · [Проверка вызова](../../docs/core_catalog/bindings/bundles_extra_cute_tiled.help.lm2#L54)
+
+**Практические примеры**
+
+- [Прочитать клеточный слой карты Tiled](../../docs/core_catalog/bindings/help/bundles_extra_cute_tiled.ru.md#scenario-more_systems_tiled_map)

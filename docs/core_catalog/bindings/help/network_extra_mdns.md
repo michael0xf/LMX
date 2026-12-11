@@ -19,6 +19,10 @@ The result is `0x1234`, or 4660, ready for arithmetic.
 
 [`mdns_ntohs`](#method-capi_37a84d2fbf02d1ca)
 
+## Practical examples
+
+- [Pack a domain name into mDNS wire format](#scenario-more_systems_mdns_name)
+
 ## Function examples
 
 [`mdns_answer_get_record_count`](#worked-capi_bc5da6d05ca907af) · [`mdns_discovery_send`](#worked-capi_1a17c528ee5ca7a0) · [`mdns_is_string_ref`](#worked-capi_86bb8d8fb1a9f919) · [`mdns_record_parse_a`](#worked-capi_a74f2a5478d19ca2)
@@ -1496,6 +1500,35 @@ net\discovery\mdns\mdns_string_make(input_buffer input_capacity input_data input
 Source: [mdns.h:349](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bfc4d4c19620445782806/mdns.h#L349)
 
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Domain Name System](https://en.wikipedia.org/wiki/Domain_Name_System) · [Wikipedia: Multicast DNS](https://en.wikipedia.org/wiki/Multicast_DNS) · [Repository: mdns: mdns_string_make](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bfc4d4c19620445782806/mdns.h#L349)
+
+<a id="scenario-more_systems_mdns_name"></a>
+**Pack a domain name into mDNS wire format**
+
+The name printer.local. travels as length-prefixed labels rather than an ordinary string. Encode it in a buffer without sending a packet.
+
+```lm3
+include: "../bindings/net.lm2"
+include: "../bindings/standard.lm2"
+
+MoreSystemsMdnsName:
+    return: int
+    run:
+        [64]uchar: wire
+        [64]char: decoded
+        Standard\memset(@wire[0] 0 64)
+        size_t: offset 0
+        @: end net\discovery\mdns\mdns_string_make(@wire[0] 64 @wire[0] "printer.local." 14 0)
+        Standard\assert(end = @wire[15] && wire[0] = 7 && wire[8] = 5 && wire[14] = 0)
+        net\discovery\mdns\mdns_string_t: name net\discovery\mdns\mdns_string_extract(@wire[0] 15 @offset @decoded[0] 64)
+        Standard\assert(name\length = 14 && Standard\memcmp(name\str "printer.local." 14) = 0)
+        Standard\assert(offset = 15)
+        Standard\puts("mDNS name: printer.local.; wire bytes = 15")
+        return: 0
+```
+
+Reading it back restores the original name and advances the offset just past the terminating zero byte.
+
+[C99 prototype](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_mdns_name.c&lang=en&ref=main#line-1) · [LMX source](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_mdns_name.lm3&lang=en&ref=main#line-1)
 
 
 <a id="method-capi_bed42eb848210876"></a>

@@ -2022,6 +2022,40 @@ Tlsf_alloc_overhead и tlsf_pool_overhead без аргументов возвр
 
   **По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: Менеджер памяти](https://ru.wikipedia.org/wiki/%D0%9C%D0%B5%D0%BD%D0%B5%D0%B4%D0%B6%D0%B5%D1%80_%D0%BF%D0%B0%D0%BC%D1%8F%D1%82%D0%B8) · [Репозиторий: tlsf](https://github.com/mattconte/tlsf)
 
+  <a id="scenario-more_systems_tlsf_resize"></a>
+  **Изменить размер блока в собственном пуле**
+
+  Отдадим TLSF область из 8192 байтов и запишем сообщение в небольшой блок. Пул — область памяти, из которой распределитель выдаёт отдельные блоки.
+
+  ```lm3
+  include: "../bindings/os.lm2"
+  include: "../bindings/standard.lm2"
+
+  MoreSystemsTlsfResize:
+      return: int
+      run:
+          @: storage Standard\malloc(8192)
+          Standard\assert(storage != 0)
+          os\memory\tlsf\tlsf_t: pool os\memory\tlsf\tlsf_create_with_pool(storage 8192)
+          Standard\assert(pool != 0)
+          @char: text os\memory\tlsf\tlsf_malloc(pool 16)
+          Standard\assert(text != 0)
+          Standard\memcpy(text "saved message" 14)
+          @char: larger os\memory\tlsf\tlsf_realloc(pool text 128)
+          Standard\assert(larger != 0 && Standard\strcmp(larger "saved message") = 0)
+          Standard\assert(os\memory\tlsf\tlsf_block_size(larger) >= 128)
+          os\memory\tlsf\tlsf_free(pool larger)
+          Standard\assert(os\memory\tlsf\tlsf_check(pool) = 0)
+          os\memory\tlsf\tlsf_destroy(pool)
+          Standard\free(storage)
+          Standard\puts("TLSF: message preserved after growth")
+          return: 0
+  ```
+
+  Увеличение до 128 байтов сохраняет сообщение. После освобождения блока проверка внутренних связей пула завершается без ошибок.
+
+  [Прототип C99](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_tlsf_resize.c&lang=ru&ref=main#line-1) · [Пример LMX](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_tlsf_resize.lm3&lang=ru&ref=main#line-1)
+
 - [`os\memory\tlsf_free`](../../docs/core_catalog/bindings/os.lm2#L5621)
 
   **Форма вызова [`tlsf_free`](../../docs/core_catalog/bindings/os.lm2#L5621):**
@@ -3400,6 +3434,10 @@ PoolAlignment:
 В зависимости от разрядности оно равно 4 или 8 байтам. Начальный адрес должен делиться на полученное число без остатка.
 
 [`tlsf_align_size`](../../docs/core_catalog/bindings/help/core_helpers_tlsf.ru.md#method-capi_3fc7eeb5bb58776d) · [Исходные данные](../../docs/core_catalog/bindings/core_helpers_tlsf.help.lm2#L42) · [Проверка вызова](../../docs/core_catalog/bindings/core_helpers_tlsf.help.lm2#L54)
+
+**Практические примеры**
+
+- [Изменить размер блока в собственном пуле](../../docs/core_catalog/bindings/help/core_helpers_tlsf.ru.md#scenario-more_systems_tlsf_resize)
 
 ### Пулы и распределение блоков
 

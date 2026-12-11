@@ -1,0 +1,18 @@
+include: "../audio.lm2"
+include: "cute_sound.h"
+
+CuteSoundNative:
+    CUTE_SOUND_ERROR_NONECall:
+        return: audio\cute_sound\cs_error_t
+        run:
+            return: c.CUTE_SOUND_ERROR_NONE
+    ---
+    CUTE_SOUND_ERROR_NONECallSignature :: CUTE_SOUND_ERROR_NONECall
+    @CUTE_SOUND_ERROR_NONECallSignature: CUTE_SOUND_ERROR_NONE CUTE_SOUND_ERROR_NONECall\run
+    CUTE_SOUND_ERROR_THE_FILE_IS_NOT_A_WAV_FILECall:
+        return: audio\cute_sound\cs_error_t
+        run:
+            return: c.CUTE_SOUND_ERROR_THE_FILE_IS_NOT_A_WAV_FILE
+    ---
+    CUTE_SOUND_ERROR_THE_FILE_IS_NOT_A_WAV_FILECallSignature :: CUTE_SOUND_ERROR_THE_FILE_IS_NOT_A_WAV_FILECall
+    @CUTE_SOUND_ERROR_THE_FILE_IS_NOT_A_WAV_FILECallSignature: CUTE_SOUND_ERROR_THE_FILE_IS_NOT_A_WAV_FILE CUTE_SOUND_ERROR_THE_FILE_IS_NOT_A_WAV_FILECall\run

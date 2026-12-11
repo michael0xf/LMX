@@ -379,6 +379,41 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Численное интегрирование](https://ru.wikipedia.org/wiki/%D0%A7%D0%B8%D1%81%D0%BB%D0%B5%D0%BD%D0%BD%D0%BE%D0%B5_%D0%B8%D0%BD%D1%82%D0%B5%D0%B3%D1%80%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5) · [Исходники автора: stroud_rule](https://people.sc.fsu.edu/~jburkardt/c_src/stroud_rule/stroud_rule.html)
 
+  <a id="scenario-more_science_square_energy_integral"></a>
+  **Интеграл квадрата расстояния по квадрату**
+
+  Четырёхточечное правило Страуда интегрирует полиномы до третьей степени на квадрате [−1,1]². Вычислим интеграл x²+y², сохраняя порядок координат: сначала обе координаты первого узла, затем следующего.
+
+  ```lm3
+  include: "../bindings/standard.lm2"
+  include: "../bindings/math.lm2"
+
+  SquareEnergyIntegral:
+      return: int
+      run:
+          [8]double: nodes
+          [4]double: weights
+          double: integral 0
+          double: mass 0
+          Standard\assert(math\integrate\lmx_stroud_cn_leg_03_1_size(2) = 4)
+          math\integrate\lmx_stroud_cn_leg_03_1(2 4 @nodes[0] @weights[0])
+          int: i 0
+          while: i < 4
+              double: x nodes[2 * i]
+              double: y nodes[2 * i + 1]
+              integral := integral + weights[i] * (x * x + y * y)
+              mass := mass + weights[i]
+              i := i + 1
+          Standard\assert(math\fabs(mass - 4) < 1e-12)
+          Standard\assert(math\fabs(integral - 8.0 / 3.0) < 1e-12)
+          Standard\puts("square area = 4; integral (x^2+y^2) = 8/3")
+          return: 0
+  ```
+
+  Сумма весов равна площади 4, а интеграл — 8/3 с допуском 10⁻¹². Проверка площади защищает от ошибочной нормировки весов.
+
+  [Прототип C99](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_science_square_energy_integral.c&lang=ru&ref=main#line-1) · [Пример LMX](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_science_square_energy_integral.lm3&lang=ru&ref=main#line-1)
+
 - [`math\integrate\lmx_stroud_cn_leg_03_1_size`](../../docs/core_catalog/bindings/math.lm2#L5162)
 
   **Форма вызова [`lmx_stroud_cn_leg_03_1_size`](../../docs/core_catalog/bindings/math.lm2#L5162):**
@@ -2758,6 +2793,10 @@ BallOfRadiusTwo:
 
 [`lmx_stroud_ball_unit_volume_3d`](../../docs/core_catalog/bindings/help/base_stroud_rule.ru.md#method-capi_2b4c9c5c84be171a) · [Исходные данные](../../docs/core_catalog/bindings/base_stroud_rule.help.lm2#L41) · [Проверка вызова](../../docs/core_catalog/bindings/base_stroud_rule.help.lm2#L53)
 
+**Практические примеры**
+
+- [Интеграл квадрата расстояния по квадрату](../../docs/core_catalog/bindings/help/base_stroud_rule.ru.md#scenario-more_science_square_energy_integral)
+
 <a id="purpose-simplex"></a>
 ## Симплексы, треугольники и тетраэдры
 
@@ -4135,6 +4174,38 @@ BallOfRadiusTwo:
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Sparse grid (англ.)](https://en.wikipedia.org/wiki/Sparse_grid) · [Википедия: Численное интегрирование](https://ru.wikipedia.org/wiki/%D0%A7%D0%B8%D1%81%D0%BB%D0%B5%D0%BD%D0%BD%D0%BE%D0%B5_%D0%B8%D0%BD%D1%82%D0%B5%D0%B3%D1%80%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5) · [Исходники автора: sparse_grid_hw](https://people.sc.fsu.edu/~jburkardt/c_src/sparse_grid_hw/sparse_grid_hw.html)
 
+  <a id="scenario-more_science_gaussian_quadrature"></a>
+  **Интеграл по равномерному распределению**
+
+  Трёхточечное правило Гаусса на [0,1] даёт узлы и веса для интегрирования полинома x⁴. Суммируем значения функции с этими весами.
+
+  ```lm3
+  include: "../bindings/standard.lm2"
+  include: "../bindings/math.lm2"
+
+  GaussianQuadrature:
+      return: int
+      run:
+          [3]double: x
+          [3]double: w
+          double: value 0
+          double: mass 0
+          math\integrate\lmx_sparse_gqu(3 @x[0] @w[0])
+          int: i 0
+          while: i < 3
+              value := value + w[i] * x[i] * x[i] * x[i] * x[i]
+              mass := mass + w[i]
+              i := i + 1
+          Standard\assert(math\fabs(mass - 1.0) < 1e-14)
+          Standard\assert(math\fabs(value - 0.2) < 1e-14)
+          Standard\puts("integral x^4 on [0,1] = 0.2; weight sum = 1")
+          return: 0
+  ```
+
+  Сумма весов равна 1, интеграл равен 1/5 с абсолютной погрешностью меньше 10⁻¹⁴. На этом интервале интеграл также является средним значением функции.
+
+  [Прототип C99](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_science_gaussian_quadrature.c&lang=ru&ref=main#line-1) · [Пример LMX](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_science_gaussian_quadrature.lm3&lang=ru&ref=main#line-1)
+
 - [`math\integrate\lmx_sparse_gqu_order`](../../docs/core_catalog/bindings/math.lm2#L4017)
 
   **Форма вызова [`lmx_sparse_gqu_order`](../../docs/core_catalog/bindings/math.lm2#L4017):**
@@ -4296,6 +4367,10 @@ GridPoints:
 Получаем 5 узлов. Если взять все пары точек на двух осях, полная сетка содержит 25 узлов.
 
 [`lmx_sparse_cce_order`](../../docs/core_catalog/bindings/help/base_sparse_grid_hw.ru.md#method-capi_3f328afa80aba66f) · [Исходные данные](../../docs/core_catalog/bindings/base_sparse_grid_hw.help.lm2#L42) · [Проверка вызова](../../docs/core_catalog/bindings/base_sparse_grid_hw.help.lm2#L54)
+
+**Практические примеры**
+
+- [Интеграл по равномерному распределению](../../docs/core_catalog/bindings/help/base_sparse_grid_hw.ru.md#scenario-more_science_gaussian_quadrature)
 
 <a id="purpose-sparse"></a>
 ## Разреженные сетки
@@ -5156,6 +5231,32 @@ GridPoints:
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: QUADPACK (англ.)](https://en.wikipedia.org/wiki/QUADPACK) · [Википедия: Численное интегрирование](https://ru.wikipedia.org/wiki/%D0%A7%D0%B8%D1%81%D0%BB%D0%B5%D0%BD%D0%BD%D0%BE%D0%B5_%D0%B8%D0%BD%D1%82%D0%B5%D0%B3%D1%80%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5) · [Репозиторий: cquadpack](https://github.com/ESSS/cquadpack)
 
+  <a id="scenario-more_science_infinite_decay_integral"></a>
+  **Интеграл на бесконечном интервале**
+
+  Интегрируем exp(−x) от 0 до +∞. Параметр inf=1 выбирает правый бесконечный интервал, абсолютный и относительный допуски равны 10⁻¹⁰.
+
+  ```lm3
+  include: "../bindings/standard.lm2"
+  include: "../bindings/extensions/base_cquadpack.lm2"
+
+  InfiniteDecayIntegral:
+      return: int
+      run:
+          double: error
+          int: evaluations
+          int: status
+          double: integral math\integrate\lmx_quadpack_dqagi(QuadpackNative\exponentialIntegrand() 0 1 1e-10 1e-10 @error @evaluations @status 0)
+          Standard\assert(status = 0 && evaluations > 0)
+          Standard\assert(math\fabs(integral - 1) < 1e-9 && error < 1e-9)
+          Standard\puts("integral exp(-x) on [0,+infinity) = 1 within 1e-9")
+          return: 0
+  ```
+
+  Точное значение равно 1. Проверим ошибку результата меньше 10⁻⁹, оценку ошибки меньше 10⁻⁹ и успешный статус адаптивного интегратора.
+
+  [Прототип C99](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_science_infinite_decay_integral.c&lang=ru&ref=main#line-1) · [Пример LMX](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_science_infinite_decay_integral.lm3&lang=ru&ref=main#line-1)
+
 - [`math\integrate\lmx_quadpack_dqagp`](../../docs/core_catalog/bindings/math.lm2#L3654)
 
   **Форма вызова [`lmx_quadpack_dqagp`](../../docs/core_catalog/bindings/math.lm2#L3654):**
@@ -5522,6 +5623,10 @@ WeightedValue:
 Вес равен 0,5. Поэтому вклад значения 8 в этой точке равен 4.
 
 [`lmx_quadpack_dqwgtc`](../../docs/core_catalog/bindings/help/base_cquadpack.ru.md#method-capi_1ac1cfcc2ebda39f) · [Исходные данные](../../docs/core_catalog/bindings/base_cquadpack.help.lm2#L47) · [Проверка вызова](../../docs/core_catalog/bindings/base_cquadpack.help.lm2#L59)
+
+**Практические примеры**
+
+- [Интеграл на бесконечном интервале](../../docs/core_catalog/bindings/help/base_cquadpack.ru.md#scenario-more_science_infinite_decay_integral)
 
 <a id="purpose-moments"></a>
 ## Моменты, мономы и точные интегралы

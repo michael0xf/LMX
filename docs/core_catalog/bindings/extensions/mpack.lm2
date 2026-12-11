@@ -1,0 +1,10 @@
+include: "mpack.h"
+
+MpackNative:
+    mpack_okValue:
+        return: int
+        get:
+            return: c.mpack_ok
+    ---
+    mpack_okValueSignature :: mpack_okValue
+    @mpack_okValueSignature: mpack_ok mpack_okValue\get

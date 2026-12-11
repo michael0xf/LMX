@@ -21,6 +21,10 @@ SelectIcon:
 
 [`ico_find`](#method-capi_f7586062245cbde5)
 
+## Практические примеры
+
+- [Декодировать пиксель BMP в RGBA](#scenario-more_data_nsbmp_pixel)
+
 ## Примеры вызовов
 
 [`bmp_analyse`](#worked-capi_8759baff11e227d5)
@@ -174,6 +178,37 @@ image\libnsbmp\bmp_decode(input_bmp)
 Источник: [libnsbmp.c:1275](https://github.com/netsurf-browser/libnsbmp/blob/3406e7e0bfb5a8edc73af1cd4ae39553907514fb/src/libnsbmp.c#L1275) · [libnsbmp.h:192](https://github.com/netsurf-browser/libnsbmp/blob/3406e7e0bfb5a8edc73af1cd4ae39553907514fb/include/libnsbmp.h#L192) · [libnsbmp.h:202](https://github.com/netsurf-browser/libnsbmp/blob/3406e7e0bfb5a8edc73af1cd4ae39553907514fb/include/libnsbmp.h#L202)
 
 **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: BMP](https://ru.wikipedia.org/wiki/BMP) · [Репозиторий: libnsbmp: bmp_decode](https://github.com/netsurf-browser/libnsbmp/blob/3406e7e0bfb5a8edc73af1cd4ae39553907514fb/include/libnsbmp.h#L202)
+
+<a id="scenario-more_data_nsbmp_pixel"></a>
+**Декодировать пиксель BMP в RGBA**
+
+Прочитаем встроенный BMP размером один на один пиксель. Обработчики выделяют буфер изображения; библиотека преобразует файловый порядок цветовых каналов в RGBA.
+
+```lm3
+include: "../bindings/image.lm2"
+include: "../bindings/standard.lm2"
+include: "../bindings/extensions/netsurf_extra_libnsbmp.lm2"
+include: "fixtures/more_data_nsbmp_pixel.lm3"
+
+NsbmpPixel:
+    return: int
+    run:
+        image\libnsbmp\bmp_bitmap_callback_vt: callbacks NsBmpNative\bitmapCallbacks()
+        image\libnsbmp\bmp_image: bitmapImage
+        Standard\assert(image\bmp_create(@bitmapImage, @callbacks) = NsBmpNative\BMP_OK())
+        Standard\assert(image\bmp_analyse(@bitmapImage, 58, @BmpPixelFixture\bytes[0]) = NsBmpNative\BMP_OK())
+        Standard\assert(bitmapImage\width = 1 && bitmapImage\height = 1)
+        Standard\assert(image\bmp_decode(@bitmapImage) = NsBmpNative\BMP_OK())
+        @uint8_t: pixel NsBmpNative\pixelBuffer(bitmapImage\bitmap)
+        Standard\assert(pixel[0] = 255 && pixel[1] = 0 && pixel[2] = 0 && pixel[3] = 255)
+        image\bmp_finalise(@bitmapImage)
+        Standard\puts("BMP 1 x 1: RGBA 255, 0, 0, 255")
+        return: 0
+```
+
+После анализа размеры равны 1×1, а декодированный пиксель — непрозрачный красный: 255, 0, 0, 255. Завершение декодера освобождает созданный буфер через обработчик destroy.
+
+[Прототип C99](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_data_nsbmp_pixel.c&lang=ru&ref=main#line-1) · [Пример LMX](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_data_nsbmp_pixel.lm3&lang=ru&ref=main#line-1)
 
 
 <a id="method-capi_a70ae5a64bd1bfb3"></a>

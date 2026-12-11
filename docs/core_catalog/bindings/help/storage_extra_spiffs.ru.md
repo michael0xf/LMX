@@ -22,6 +22,10 @@ ReadThreeBytes:
 
 [`SPIFFS_read`](#method-capi_5066c634cb8c45e1)
 
+## Практические примеры
+
+- [Сохранить файл SPIFFS в модели флеш-памяти](#scenario-more_data_spiffs_remount)
+
 ## Примеры вызовов
 
 [`SPIFFS_bytes_to_ix_map_entries`](#worked-capi_faad740fc7c28d8f)
@@ -1518,3 +1522,59 @@ fs\spiffs\SPIFFS_write(input_fs input_fh input_buf input_len)
 Источник: [spiffs.h:463](https://github.com/pellepl/spiffs/blob/3a4cf8ba5ed241867fdaeb6291bef17d2960d689/src/spiffs.h#L463) · [spiffs.h:471](https://github.com/pellepl/spiffs/blob/3a4cf8ba5ed241867fdaeb6291bef17d2960d689/src/spiffs.h#L471)
 
 **По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Файл](https://ru.wikipedia.org/wiki/%D0%A4%D0%B0%D0%B9%D0%BB) · [Википедия: Flash file system (англ.)](https://en.wikipedia.org/wiki/Flash_file_system) · [Википедия: Файловая система](https://ru.wikipedia.org/wiki/%D0%A4%D0%B0%D0%B9%D0%BB%D0%BE%D0%B2%D0%B0%D1%8F_%D1%81%D0%B8%D1%81%D1%82%D0%B5%D0%BC%D0%B0) · [Репозиторий: spiffs: SPIFFS_write](https://github.com/pellepl/spiffs/blob/3a4cf8ba5ed241867fdaeb6291bef17d2960d689/src/spiffs.h#L471)
+
+<a id="scenario-more_data_spiffs_remount"></a>
+**Сохранить файл SPIFFS в модели флеш-памяти**
+
+Подключим SPIFFS к массиву памяти через обработчики чтения, программирования и стирания. Первое монтирование сообщает, что пустое устройство ещё не содержит файловой системы; после этого его можно форматировать.
+
+```lm3
+include: "../bindings/fs.lm2"
+include: "../bindings/standard.lm2"
+include: "../bindings/extensions/storage_extra_spiffs.lm2"
+
+SpiffsRemount:
+    return: int
+    run:
+        fs\spiffs\spiffs: filesystem
+        fs\spiffs\spiffs_config: options
+        fs\spiffs\spiffs_file: file
+        [512]uint8_t: work
+        [6]char: output
+        Standard\memset(@output[0], 0, 6)
+        @: descriptors Standard\malloc(4096)
+        @: cache Standard\malloc(4096)
+        Standard\assert(descriptors != 0 && cache != 0)
+        Standard\memset(@filesystem, 0, sizeof(filesystem))
+        Standard\memset(@options, 0, sizeof(options))
+        SpiffsNative\resetMemoryDevice()
+        options\phys_size := SpiffsNative\memoryDeviceSize()
+        options\phys_erase_block := 4096
+        options\log_block_size := 4096
+        options\log_page_size := 256
+        options\hal_read_f := SpiffsNative\readCallback()
+        options\hal_write_f := SpiffsNative\writeCallback()
+        options\hal_erase_f := SpiffsNative\eraseCallback()
+        Standard\assert(fs\SPIFFS_mount(@filesystem, @options, @work[0], descriptors, 4096, cache, 4096, 0) = SpiffsNative\SPIFFS_ERR_NOT_A_FS())
+        Standard\assert(fs\SPIFFS_format(@filesystem) = SpiffsNative\SPIFFS_OK())
+        Standard\assert(fs\SPIFFS_mount(@filesystem, @options, @work[0], descriptors, 4096, cache, 4096, 0) = SpiffsNative\SPIFFS_OK())
+        file := fs\SPIFFS_open(@filesystem, "sample", SpiffsNative\SPIFFS_CREAT() | SpiffsNative\SPIFFS_RDWR(), 0)
+        Standard\assert(file >= 0)
+        Standard\assert(fs\SPIFFS_write(@filesystem, file, "flash", 5) = 5)
+        Standard\assert(fs\SPIFFS_close(@filesystem, file) = SpiffsNative\SPIFFS_OK())
+        fs\SPIFFS_unmount(@filesystem)
+        Standard\assert(fs\SPIFFS_mount(@filesystem, @options, @work[0], descriptors, 4096, cache, 4096, 0) = SpiffsNative\SPIFFS_OK())
+        file := fs\SPIFFS_open(@filesystem, "sample", SpiffsNative\SPIFFS_RDONLY(), 0)
+        Standard\assert(file >= 0)
+        Standard\assert(fs\SPIFFS_read(@filesystem, file, @output[0], 5) = 5 && Standard\strcmp(@output[0], "flash") = 0)
+        Standard\assert(fs\SPIFFS_close(@filesystem, file) = SpiffsNative\SPIFFS_OK())
+        fs\SPIFFS_unmount(@filesystem)
+        Standard\free(cache)
+        Standard\free(descriptors)
+        Standard\puts("SPIFFS after remount: flash")
+        return: 0
+```
+
+Запишем flash, размонтируем устройство и прочитаем то же значение после нового монтирования. Буферы дескрипторов и кэша выделяются с подходящим выравниванием через malloc и освобождаются после размонтирования.
+
+[Прототип C99](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_data_spiffs_remount.c&lang=ru&ref=main#line-1) · [Пример LMX](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_data_spiffs_remount.lm3&lang=ru&ref=main#line-1)

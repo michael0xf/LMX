@@ -19,6 +19,10 @@ WebpMajorVersion:
 
 [`WebPGetDecoderVersion`](#method-capi_b4fa37c89c11a23d)
 
+## Практические примеры
+
+- [Сохранить RGBA без потерь в WebP](#scenario-more_systems_webp_lossless)
+
 ## Примеры вызовов
 
 [`SharpYuvGetConversionMatrix`](#worked-capi_5306b2a0a522c21d) · [`WebPAnimDecoderGetInfo`](#worked-capi_02dde58c9e069586) · [`WebPAnimDecoderHasMoreFrames`](#worked-capi_dfcac8f66bb386c1) · [`WebPAnimEncoderGetError`](#worked-capi_32e7b163ed690ccb)
@@ -2585,6 +2589,37 @@ image\libwebp\WebPEncodeLosslessRGBA(input_rgba input_width input_height input_s
 Источник: [encode.h:77](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/encode.h#L77)
 
 **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: WebP](https://ru.wikipedia.org/wiki/WebP) · [Репозиторий: libwebp](https://github.com/webmproject/libwebp)
+
+<a id="scenario-more_systems_webp_lossless"></a>
+**Сохранить RGBA без потерь в WebP**
+
+Закодируем два RGBA-пикселя через WebPEncodeLosslessRGBA. Передадим шаг строки 8 байтов — расстояние от начала одной строки до следующей.
+
+```lm3
+include: "../bindings/image.lm2"
+include: "../bindings/standard.lm2"
+
+MoreSystemsWebpLossless:
+    return: int
+    run:
+        []uchar: pixels [20 40 60 255 90 120 150 128]
+        @uchar: encoded 0
+        size_t: size image\libwebp\WebPEncodeLosslessRGBA(@pixels[0] 2 1 8 @encoded)
+        Standard\assert(size > 0 && encoded != 0)
+        int: width 0
+        int: height 0
+        @uchar: restored image\libwebp\WebPDecodeRGBA(encoded size @width @height)
+        Standard\assert(restored != 0 && width = 2 && height = 1)
+        Standard\assert(Standard\memcmp(restored @pixels[0] 8) = 0)
+        image\libwebp\WebPFree(restored)
+        image\libwebp\WebPFree(encoded)
+        Standard\puts("WebP lossless: 2 RGBA pixels preserved")
+        return: 0
+```
+
+Декодирование восстанавливает размеры 2 × 1 и все восемь байтов. Оба выделенных буфера освобождаются через WebPFree.
+
+[Прототип C99](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_webp_lossless.c&lang=ru&ref=main#line-1) · [Пример LMX](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_webp_lossless.lm3&lang=ru&ref=main#line-1)
 
 
 <a id="method-capi_4e3a9aecffd47348"></a>

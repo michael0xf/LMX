@@ -1,0 +1,11 @@
+# Native additions for base:libtommath.
+include: "../number.lm2"
+
+LibTomMathNative:
+    OkayCall:
+        return: int
+        run:
+            return: c.MP_OKAY
+    ---
+    OkayCallSignature :: OkayCall
+    @OkayCallSignature: okay OkayCall\run

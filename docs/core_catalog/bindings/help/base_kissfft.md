@@ -174,10 +174,9 @@ Source: [kiss_fft.h:119](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 
 Apply filter [1,−1] to samples [1,2,3]. Their linear convolution has four elements, so pad both inputs with zeros to length 4. Transform them, multiply their complex frequency coefficients, and apply the inverse transform.
 
-```lm2
+```lm3
+include: "../bindings/standard.lm2"
 include: "../bindings/math.lm2"
-include: "<assert.h>" "<stdio.h>" "<math.h>" "<stdlib.h>"
-include: "kiss_fft.h"
 
 KissfftLinearConvolution:
     return: int
@@ -200,8 +199,8 @@ KissfftLinearConvolution:
             i := i + 1
         math\transform\kissfft\kiss_fft_cfg: forward math\transform\kiss_fft_alloc(4 0 0 0)
         math\transform\kissfft\kiss_fft_cfg: inverse math\transform\kiss_fft_alloc(4 1 0 0)
-        c.assert(forward != 0)
-        c.assert(inverse != 0)
+        Standard\assert(forward != 0)
+        Standard\assert(inverse != 0)
         math\transform\kiss_fft(forward @input[0] @a[0])
         math\transform\kiss_fft(forward @filter[0] @b[0])
         i := 0
@@ -212,18 +211,18 @@ KissfftLinearConvolution:
         math\transform\kiss_fft(inverse @product[0] @output[0])
         i := 0
         while: i < 4
-            c.assert(c.fabs(output[i]\r / 4.0 - expected[i]) < 1e-5)
-            c.assert(c.fabs(output[i]\i) < 1e-5)
+            Standard\assert(math\fabs(output[i]\r / 4.0 - expected[i]) < 1e-5)
+            Standard\assert(math\fabs(output[i]\i) < 1e-5)
             i := i + 1
-        c.free(inverse)
-        c.free(forward)
-        c.puts("filtered samples = [1, 1, 1, -3]")
+        Standard\free(inverse)
+        Standard\free(forward)
+        Standard\puts("filtered samples = [1, 1, 1, -3]")
         return: 0
 ```
 
 Dividing the inverse result by 4 gives [1,1,1,−3]. Zero padding preserves the linear convolution, and both transform plans are released.
 
-[C99 prototype](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fkissfft-linear-convolution.c&lang=en&ref=main#line-1) · [LMX source](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fkissfft-linear-convolution.lm2&lang=en&ref=main#line-1)
+[C99 prototype](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fkissfft-linear-convolution.c&lang=en&ref=main#line-1) · [LMX source](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fkissfft-linear-convolution.lm3&lang=en&ref=main#line-1)
 
 
 <a id="method-capi_8318dc5908d4364d"></a>
@@ -395,10 +394,9 @@ Source: [kiss_fft.h:131](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 
 One buffer interleaves left-channel samples [1,0,−1,0] with right-channel samples [2,2,2,2]. A stride of 2 reads every second element directly. Start one element later to select the right channel.
 
-```lm2
+```lm3
+include: "../bindings/standard.lm2"
 include: "../bindings/math.lm2"
-include: "<assert.h>" "<stdio.h>" "<math.h>" "<stdlib.h>"
-include: "kiss_fft.h"
 
 KissfftInterleavedChannels:
     return: int
@@ -413,25 +411,25 @@ KissfftInterleavedChannels:
             interleaved[i]\i := 0.0
             i := i + 1
         math\transform\kissfft\kiss_fft_cfg: plan math\transform\kiss_fft_alloc(4 0 0 0)
-        c.assert(plan != 0)
+        Standard\assert(plan != 0)
         math\transform\kiss_fft_stride(plan @interleaved[0] @left[0] 2)
         math\transform\kiss_fft_stride(plan @interleaved[1] @right[0] 2)
-        c.assert(c.fabs(left[0]\r) < 1e-5)
-        c.assert(c.fabs(left[1]\r - 2.0) < 1e-5)
-        c.assert(c.fabs(right[0]\r - 8.0) < 1e-5)
+        Standard\assert(math\fabs(left[0]\r) < 1e-5)
+        Standard\assert(math\fabs(left[1]\r - 2.0) < 1e-5)
+        Standard\assert(math\fabs(right[0]\r - 8.0) < 1e-5)
         i := 1
         while: i < 4
-            c.assert(c.fabs(right[i]\r) < 1e-5)
-            c.assert(c.fabs(right[i]\i) < 1e-5)
+            Standard\assert(math\fabs(right[i]\r) < 1e-5)
+            Standard\assert(math\fabs(right[i]\i) < 1e-5)
             i := i + 1
-        c.free(plan)
-        c.puts("left bin 1 = 2; right DC = 8")
+        Standard\free(plan)
+        Standard\puts("left bin 1 = 2; right DC = 8")
         return: 0
 ```
 
 The left channel has value 2 at bin 1, and the right channel has DC value 8. The other checked components are zero; neither channel needed a separate input copy.
 
-[C99 prototype](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fkissfft-interleaved-channels.c&lang=en&ref=main#line-1) · [LMX source](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fkissfft-interleaved-channels.lm2&lang=en&ref=main#line-1)
+[C99 prototype](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fkissfft-interleaved-channels.c&lang=en&ref=main#line-1) · [LMX source](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fkissfft-interleaved-channels.lm3&lang=en&ref=main#line-1)
 
 
 <a id="method-capi_c4861bb39d1b570d"></a>
@@ -711,10 +709,9 @@ Source: [kiss_fftr.h:30](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 
 Eight samples [1,0,−1,0,1,0,−1,0] contain two cosine periods. A real fast Fourier transform converts them to five complex frequency coefficients. The inverse transform, divided by eight, restores the samples.
 
-```lm2
+```lm3
+include: "../bindings/standard.lm2"
 include: "../bindings/math.lm2"
-include: "<assert.h>" "<stdio.h>" "<math.h>" "<stdlib.h>"
-include: "kiss_fftr.h"
 
 KissfftRealTone:
     return: int
@@ -724,31 +721,31 @@ KissfftRealTone:
         [5]math\transform\kissfft\kiss_fft_cpx: spectrum
         math\transform\kissfft\kiss_fftr_cfg: forward math\transform\kiss_fftr_alloc(8 0 0 0)
         math\transform\kissfft\kiss_fftr_cfg: inverse math\transform\kiss_fftr_alloc(8 1 0 0)
-        c.assert(forward != 0)
-        c.assert(inverse != 0)
+        Standard\assert(forward != 0)
+        Standard\assert(inverse != 0)
         math\transform\kiss_fftr(forward @input[0] @spectrum[0])
         int: k 0
         while: k < 5
             float: expected 0.0
             if: k = 2
                 expected := 4.0
-            c.assert(c.fabs(spectrum[k]\r - expected) < 1e-5)
-            c.assert(c.fabs(spectrum[k]\i) < 1e-5)
+            Standard\assert(math\fabs(spectrum[k]\r - expected) < 1e-5)
+            Standard\assert(math\fabs(spectrum[k]\i) < 1e-5)
             k := k + 1
         math\transform\kiss_fftri(inverse @spectrum[0] @restored[0])
         int: i 0
         while: i < 8
-            c.assert(c.fabs(restored[i] / 8.0 - input[i]) < 1e-5)
+            Standard\assert(math\fabs(restored[i] / 8.0 - input[i]) < 1e-5)
             i := i + 1
-        c.free(inverse)
-        c.free(forward)
-        c.puts("bin 2 = 4; eight samples restored")
+        Standard\free(inverse)
+        Standard\free(forward)
+        Standard\puts("bin 2 = 4; eight samples restored")
         return: 0
 ```
 
 The only nonzero coefficient in the stored half-spectrum is bin 2 with value 4. Recovered samples match the input; both transform plans are released after use.
 
-[C99 prototype](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fkissfft-real-tone.c&lang=en&ref=main#line-1) · [LMX source](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fkissfft-real-tone.lm2&lang=en&ref=main#line-1)
+[C99 prototype](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fkissfft-real-tone.c&lang=en&ref=main#line-1) · [LMX source](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fkissfft-real-tone.lm3&lang=en&ref=main#line-1)
 
 
 <a id="method-capi_1bd7eeaf6e1b9b01"></a>

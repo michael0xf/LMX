@@ -201,6 +201,39 @@ Decoding obtains a code point from bytes; encoding performs the reverse conversi
 
   **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: UTF-8](https://en.wikipedia.org/wiki/UTF-8) · [Wikipedia: Unicode](https://en.wikipedia.org/wiki/Unicode) · [Repository: libparserutils](https://github.com/netsurf-browser/libparserutils)
 
+  <a id="scenario-more_data_parserutils_utf8"></a>
+  **Convert a UTF-8 code point**
+
+  Decode the two-byte letter λ to Unicode code point U+03BB and encode it back as UTF-8. Its byte length differs from its character count.
+
+  ```lm3
+  include: "../bindings/text.lm2"
+  include: "../bindings/standard.lm2"
+  include: "../bindings/extensions/netsurf_extra_libparserutils.lm2"
+
+  ParserutilsUtf8:
+      return: int
+      run:
+          [2]uint8_t: input [0xce, 0xbb]
+          [4]uint8_t: output
+          uint32_t: codepoint 0
+          size_t: length 0
+          Standard\assert(text\unicode\parserutils_charset_utf8_to_ucs4(@input[0], 2, @codepoint, @length) = ParserutilsNative\PARSERUTILS_OK())
+          Standard\assert(codepoint = 0x03bb && length = 2)
+          @uint8_t: cursor @output[0]
+          length := 4
+          Standard\assert(text\unicode\parserutils_charset_utf8_from_ucs4(codepoint, @cursor, @length) = ParserutilsNative\PARSERUTILS_OK())
+          Standard\assert(cursor = @output[2])
+          Standard\assert(length = 2 && Standard\memcmp(@input[0], @output[0], 2) = 0)
+          Standard\assert(text\unicode\parserutils_charset_utf8_to_ucs4(@input[0], 1, @codepoint, @length) = ParserutilsNative\PARSERUTILS_NEEDDATA())
+          Standard\puts("UTF-8 lambda: U+03BB, 2 bytes; truncation detected")
+          return: 0
+  ```
+
+  Both conversions consume two bytes. A truncated one-byte sequence returns NEEDDATA because the parser needs its remaining byte.
+
+  [C99 prototype](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_data_parserutils_utf8.c&lang=en&ref=main#line-1) · [LMX source](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_data_parserutils_utf8.lm3&lang=en&ref=main#line-1)
+
 - [`text\unicode\parserutils_vector_iterate`](../../docs/core_catalog/bindings/text.lm2#L10326)
 
   Iterate over a vector
@@ -1112,6 +1145,33 @@ Code-point properties and grapheme, word and line boundaries answer different qu
 
   **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Grapheme](https://en.wikipedia.org/wiki/Grapheme) · [Wikipedia: Wrapping (text)](https://en.wikipedia.org/wiki/Wrapping_%28text%29) · [Wikipedia: Unicode](https://en.wikipedia.org/wiki/Unicode) · [Repository: libunibreak](https://github.com/adah1972/libunibreak)
 
+  <a id="scenario-more_data_unibreak_graphemes"></a>
+  **Find user-perceived character boundaries**
+
+  The letter a followed by a combining accent occupies three UTF-8 bytes but forms one user-perceived character, a grapheme cluster. Append b and locate the cluster boundaries.
+
+  ```lm3
+  include: "../bindings/text.lm2"
+  include: "../bindings/standard.lm2"
+  include: "../bindings/extensions/text_hash_extra_libunibreak.lm2"
+
+  UnibreakGraphemes:
+      return: int
+      run:
+          [4]uint8_t: characters ['a', 0xcc, 0x81, 'b']
+          [4]char: marks
+          text\unicode\init_graphemebreak()
+          text\unicode\set_graphemebreaks_utf8(@characters[0], 4, 0, @marks[0])
+          Standard\assert(marks[0] = UnibreakNative\GRAPHEMEBREAK_NOBREAK() && marks[1] = UnibreakNative\GRAPHEMEBREAK_INSIDEACHAR())
+          Standard\assert(marks[2] = UnibreakNative\GRAPHEMEBREAK_BREAK() && marks[3] = UnibreakNative\GRAPHEMEBREAK_BREAK())
+          Standard\puts("4 UTF-8 bytes: 2 grapheme clusters")
+          return: 0
+  ```
+
+  Boundaries occur after the accent and after b; the accent’s first byte is marked as inside a character. The result has two clusters without separating a letter from its accent.
+
+  [C99 prototype](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_data_unibreak_graphemes.c&lang=en&ref=main#line-1) · [LMX source](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_data_unibreak_graphemes.lm3&lang=en&ref=main#line-1)
+
 - [`text\unicode\ub_get_next_char_utf16`](../../docs/core_catalog/bindings/text.lm2#L11034)
 
   Gets the next Unicode character in a UTF-16 sequence. The index will be advanced to the next complete character, unless the end of string is reached in the middle of a UTF-16 surrogate pair.
@@ -1201,6 +1261,10 @@ CharsetNumber:
 The character set registry assigns 106 to UTF-8. Programs can compare identifiers across spelling variants.
 
 [`parserutils_charset_mibenum_from_name`](../../docs/core_catalog/bindings/help/netsurf_extra_libparserutils.md#method-capi_3cad491b1a01facf) · [Reference inputs](../../docs/core_catalog/bindings/netsurf_extra_libparserutils.help.lm2#L51) · [Call check](../../docs/core_catalog/bindings/netsurf_extra_libparserutils.help.lm2#L65)
+
+**Practical examples**
+
+- [Convert a UTF-8 code point](../../docs/core_catalog/bindings/help/netsurf_extra_libparserutils.md#scenario-more_data_parserutils_utf8)
 
 <a id="purpose-strings"></a>
 ## String operations
@@ -3325,3 +3389,7 @@ BetweenLetters:
 Code 2 prohibits the break. Ordinary line layout keeps these letters together.
 
 [`is_line_breakable`](../../docs/core_catalog/bindings/help/text_hash_extra_libunibreak.md#method-capi_2478e5bc67112c89) · [Reference inputs](../../docs/core_catalog/bindings/text_hash_extra_libunibreak.help.lm2#L57) · [Call check](../../docs/core_catalog/bindings/text_hash_extra_libunibreak.help.lm2#L72)
+
+**Practical examples**
+
+- [Find user-perceived character boundaries](../../docs/core_catalog/bindings/help/text_hash_extra_libunibreak.md#scenario-more_data_unibreak_graphemes)

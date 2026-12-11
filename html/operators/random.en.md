@@ -905,6 +905,10 @@ The result is 11520. The call advances the state, so repeating the sequence requ
 
 [`lmx_rng_next`](../../docs/core_catalog/bindings/help/base_xoshiro.md#method-capi_7976a554554eb93e) · [Reference inputs](../../docs/core_catalog/bindings/base_xoshiro.help.lm2#L47) · [Call check](../../docs/core_catalog/bindings/base_xoshiro.help.lm2#L60)
 
+**Practical examples**
+
+- [Repeating random coordinates](../../docs/core_catalog/bindings/help/base_xoshiro.md#scenario-more_science_repeatable_uniform)
+
 <a id="family-pcg-common"></a>
 ### PCG: shared transformations
 
@@ -1852,10 +1856,9 @@ There are no arguments: `pcg32_random` and `pcg64_random` return the next 32- or
 
   Initialize two PCG generators with state 42 and stream number 54. Draw six 32-bit values from each and compare them. Also check the first two values against fixed reference numbers.
 
-  ```lm2
+  ```lm3
+  include: "../bindings/standard.lm2"
   include: "../bindings/random.lm2"
-  include: "<assert.h>" "<stdio.h>" "<math.h>"
-  include: "pcg_variants.h"
 
   PcgRepeatableSequence:
       return: int
@@ -1868,17 +1871,17 @@ There are no arguments: `pcg32_random` and `pcg64_random` return the next 32- or
           int: i 0
           while: i < 6
               sequence[i] := random\pcg_setseq_64_xsh_rr_32_random_r(@first)
-              c.assert(sequence[i] = random\pcg_setseq_64_xsh_rr_32_random_r(@second))
+              Standard\assert(sequence[i] = random\pcg_setseq_64_xsh_rr_32_random_r(@second))
               i := i + 1
-          c.assert(sequence[0] = 2707161783)
-          c.assert(sequence[1] = 2068313097)
-          c.puts("repeatable prefix = 2707161783, 2068313097")
+          Standard\assert(sequence[0] = 2707161783)
+          Standard\assert(sequence[1] = 2068313097)
+          Standard\puts("repeatable prefix = 2707161783, 2068313097")
           return: 0
   ```
 
   Both generators produce the same sequence, starting with 2,707,161,783 and 2,068,313,097. Saving the initialization pair makes a randomized experiment reproducible.
 
-  [C99 prototype](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fpcg-repeatable-sequence.c&lang=en&ref=main#line-1) · [LMX source](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fpcg-repeatable-sequence.lm2&lang=en&ref=main#line-1)
+  [C99 prototype](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fpcg-repeatable-sequence.c&lang=en&ref=main#line-1) · [LMX source](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fpcg-repeatable-sequence.lm3&lang=en&ref=main#line-1)
 
 - [`random\pcg_setseq_64_xsh_rs_32_random_r`](../../docs/core_catalog/bindings/random.lm2#L2397)
 
@@ -2474,6 +2477,40 @@ A bounded generator accepts a bound or distribution parameters. Use that interfa
   [Full method reference](../../docs/core_catalog/bindings/help/base_xoshiro.md#method-capi_134ad63c085e06c4).
 
   **Further reading:** [DevDocs: Pseudo-random numbers (related C reference)](https://devdocs.io/c/numeric/random) · [Wikipedia: Continuous uniform distribution](https://en.wikipedia.org/wiki/Continuous_uniform_distribution) · [Wikipedia: Xorshift](https://en.wikipedia.org/wiki/Xorshift) · [Author's source: xoshiro](https://prng.di.unimi.it/)
+
+  <a id="scenario-more_science_repeatable_uniform"></a>
+  **Repeating random coordinates**
+
+  Seed two xoshiro256** generators with 2026. Compare eight uniform coordinates in the half-open interval [0,1).
+
+  ```lm3
+  include: "../bindings/standard.lm2"
+  include: "../bindings/random.lm2"
+
+  RepeatableUniform:
+      return: int
+      run:
+          random\xoshiro\lmx_rng: a
+          random\xoshiro\lmx_rng: b
+          random\lmx_rng_seed(@a 2026)
+          random\lmx_rng_seed(@b 2026)
+          double: first 0
+          int: i 0
+          while: i < 8
+              double: x random\lmx_rng_uniform(@a)
+              double: y random\lmx_rng_uniform(@b)
+              Standard\assert(x = y && x >= 0 && x < 1)
+              if: i = 0
+                  first := x
+              i := i + 1
+          Standard\assert(first = 0.5737315027932676)
+          Standard\puts("8 uniform coordinates reproduced in [0,1)")
+          return: 0
+  ```
+
+  All eight pairs match and stay within the bounds. The first sample is also checked against 0.5737315027932676; reusing the seed reproduces the whole set.
+
+  [C99 prototype](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_science_repeatable_uniform.c&lang=en&ref=main#line-1) · [LMX source](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_science_repeatable_uniform.lm3&lang=en&ref=main#line-1)
 
 <a id="family-pcg-common-2"></a>
 ### PCG: shared transformations
@@ -3419,10 +3456,9 @@ A bounded generator accepts a bound or distribution parameters. Use that interfa
 
   Simulate six die rolls with PCG initialized to state 42 and stream 54. boundedrand_r selects 0 through 5 by rejecting the excess part of the source range; adding one produces faces 1 through 6.
 
-  ```lm2
+  ```lm3
+  include: "../bindings/standard.lm2"
   include: "../bindings/random.lm2"
-  include: "<assert.h>" "<stdio.h>" "<math.h>"
-  include: "pcg_variants.h"
 
   PcgSixSidedDie:
       return: int
@@ -3433,17 +3469,17 @@ A bounded generator accepts a bound or distribution parameters. Use that interfa
           int: i 0
           while: i < 6
               uint32_t: face 1 + random\pcg_setseq_64_xsh_rr_32_boundedrand_r(@generator 6)
-              c.assert(face >= 1)
-              c.assert(face <= 6)
-              c.assert(face = expected[i])
+              Standard\assert(face >= 1)
+              Standard\assert(face <= 6)
+              Standard\assert(face = expected[i])
               i := i + 1
-          c.puts("die rolls = 4, 4, 3, 2, 2, 5")
+          Standard\puts("die rolls = 4, 4, 3, 2, 2, 5")
           return: 0
   ```
 
   This reproducible experiment yields 4,4,3,2,2,5. The checks verify both the exact sequence and the allowed range.
 
-  [C99 prototype](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fpcg-six-sided-die.c&lang=en&ref=main#line-1) · [LMX source](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fpcg-six-sided-die.lm2&lang=en&ref=main#line-1)
+  [C99 prototype](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fpcg-six-sided-die.c&lang=en&ref=main#line-1) · [LMX source](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fpcg-six-sided-die.lm3&lang=en&ref=main#line-1)
 
 - [`random\pcg_setseq_64_xsh_rs_32_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1611)
 
@@ -4494,6 +4530,35 @@ A Sobol sequence provides low-discrepancy coverage of a multidimensional region.
 
   **Further reading:** [DevDocs: Pseudo-random numbers (related C reference)](https://devdocs.io/c/numeric/random) · [Wikipedia: Sobol sequence](https://en.wikipedia.org/wiki/Sobol_sequence) · [Wikipedia: Low-discrepancy sequence](https://en.wikipedia.org/wiki/Low-discrepancy_sequence) · [Author's source: sobol](https://people.sc.fsu.edu/~jburkardt/cpp_src/sobol/sobol.html)
 
+  <a id="scenario-more_science_sobol_square_samples"></a>
+  **The first Sobol sampling points**
+
+  Generate four two-dimensional Sobol points for reproducible sampling of the unit square. Starting at index 0 includes the origin.
+
+  ```lm3
+  include: "../bindings/standard.lm2"
+  include: "../bindings/random.lm2"
+
+  SobolSquareSamples:
+      return: int
+      run:
+          int: seed 0
+          [2]float: point
+          [8]float: expected [0, 0, 0.5, 0.5, 0.75, 0.25, 0.25, 0.75]
+          int: i 0
+          while: i < 4
+              random\lmx_sobol_i4_sobol(2 @seed @point[0])
+              Standard\assert(point[0] = expected[2 * i] && point[1] = expected[2 * i + 1])
+              i := i + 1
+          Standard\assert(seed = 4)
+          Standard\puts("Sobol points = (0,0), (0.5,0.5), (0.75,0.25), (0.25,0.75)")
+          return: 0
+  ```
+
+  The sequence starts at (0,0), (0.5,0.5), (0.75,0.25), and (0.25,0.75); the next point index is 4.
+
+  [C99 prototype](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_science_sobol_square_samples.c&lang=en&ref=main#line-1) · [LMX source](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_science_sobol_square_samples.lm3&lang=en&ref=main#line-1)
+
 - [`random\lmx_sobol_i4_sobol_generate`](../../docs/core_catalog/bindings/random.lm2#L3281)
 
   **Call shape [`lmx_sobol_i4_sobol_generate`](../../docs/core_catalog/bindings/random.lm2#L3281):**
@@ -4762,6 +4827,10 @@ BitWidth:
 Since 1024 is two to the tenth power, the highest set bit is in position 11. Zero gives 0.
 
 [`lmx_sobol_i4_bit_hi1`](../../docs/core_catalog/bindings/help/base_sobol.md#method-capi_e2f2b23ce8df5e52) · [Reference inputs](../../docs/core_catalog/bindings/base_sobol.help.lm2#L42) · [Call check](../../docs/core_catalog/bindings/base_sobol.help.lm2#L54)
+
+**Practical examples**
+
+- [The first Sobol sampling points](../../docs/core_catalog/bindings/help/base_sobol.md#scenario-more_science_sobol_square_samples)
 
 <a id="purpose-entropy"></a>
 ## Entropy and secure random bytes

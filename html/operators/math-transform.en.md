@@ -159,10 +159,9 @@ Coefficient order and normalization are part of the transform contract. In PFFFT
 
   Apply filter [1,−1] to samples [1,2,3]. Their linear convolution has four elements, so pad both inputs with zeros to length 4. Transform them, multiply their complex frequency coefficients, and apply the inverse transform.
 
-  ```lm2
+  ```lm3
+  include: "../bindings/standard.lm2"
   include: "../bindings/math.lm2"
-  include: "<assert.h>" "<stdio.h>" "<math.h>" "<stdlib.h>"
-  include: "kiss_fft.h"
 
   KissfftLinearConvolution:
       return: int
@@ -185,8 +184,8 @@ Coefficient order and normalization are part of the transform contract. In PFFFT
               i := i + 1
           math\transform\kissfft\kiss_fft_cfg: forward math\transform\kiss_fft_alloc(4 0 0 0)
           math\transform\kissfft\kiss_fft_cfg: inverse math\transform\kiss_fft_alloc(4 1 0 0)
-          c.assert(forward != 0)
-          c.assert(inverse != 0)
+          Standard\assert(forward != 0)
+          Standard\assert(inverse != 0)
           math\transform\kiss_fft(forward @input[0] @a[0])
           math\transform\kiss_fft(forward @filter[0] @b[0])
           i := 0
@@ -197,18 +196,18 @@ Coefficient order and normalization are part of the transform contract. In PFFFT
           math\transform\kiss_fft(inverse @product[0] @output[0])
           i := 0
           while: i < 4
-              c.assert(c.fabs(output[i]\r / 4.0 - expected[i]) < 1e-5)
-              c.assert(c.fabs(output[i]\i) < 1e-5)
+              Standard\assert(math\fabs(output[i]\r / 4.0 - expected[i]) < 1e-5)
+              Standard\assert(math\fabs(output[i]\i) < 1e-5)
               i := i + 1
-          c.free(inverse)
-          c.free(forward)
-          c.puts("filtered samples = [1, 1, 1, -3]")
+          Standard\free(inverse)
+          Standard\free(forward)
+          Standard\puts("filtered samples = [1, 1, 1, -3]")
           return: 0
   ```
 
   Dividing the inverse result by 4 gives [1,1,1,−3]. Zero padding preserves the linear convolution, and both transform plans are released.
 
-  [C99 prototype](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fkissfft-linear-convolution.c&lang=en&ref=main#line-1) · [LMX source](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fkissfft-linear-convolution.lm2&lang=en&ref=main#line-1)
+  [C99 prototype](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fkissfft-linear-convolution.c&lang=en&ref=main#line-1) · [LMX source](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fkissfft-linear-convolution.lm3&lang=en&ref=main#line-1)
 
 - [`math\transform\kiss_fft_alloc`](../../docs/core_catalog/bindings/math.lm2#L40392)
 
@@ -324,10 +323,9 @@ Coefficient order and normalization are part of the transform contract. In PFFFT
 
   One buffer interleaves left-channel samples [1,0,−1,0] with right-channel samples [2,2,2,2]. A stride of 2 reads every second element directly. Start one element later to select the right channel.
 
-  ```lm2
+  ```lm3
+  include: "../bindings/standard.lm2"
   include: "../bindings/math.lm2"
-  include: "<assert.h>" "<stdio.h>" "<math.h>" "<stdlib.h>"
-  include: "kiss_fft.h"
 
   KissfftInterleavedChannels:
       return: int
@@ -342,25 +340,25 @@ Coefficient order and normalization are part of the transform contract. In PFFFT
               interleaved[i]\i := 0.0
               i := i + 1
           math\transform\kissfft\kiss_fft_cfg: plan math\transform\kiss_fft_alloc(4 0 0 0)
-          c.assert(plan != 0)
+          Standard\assert(plan != 0)
           math\transform\kiss_fft_stride(plan @interleaved[0] @left[0] 2)
           math\transform\kiss_fft_stride(plan @interleaved[1] @right[0] 2)
-          c.assert(c.fabs(left[0]\r) < 1e-5)
-          c.assert(c.fabs(left[1]\r - 2.0) < 1e-5)
-          c.assert(c.fabs(right[0]\r - 8.0) < 1e-5)
+          Standard\assert(math\fabs(left[0]\r) < 1e-5)
+          Standard\assert(math\fabs(left[1]\r - 2.0) < 1e-5)
+          Standard\assert(math\fabs(right[0]\r - 8.0) < 1e-5)
           i := 1
           while: i < 4
-              c.assert(c.fabs(right[i]\r) < 1e-5)
-              c.assert(c.fabs(right[i]\i) < 1e-5)
+              Standard\assert(math\fabs(right[i]\r) < 1e-5)
+              Standard\assert(math\fabs(right[i]\i) < 1e-5)
               i := i + 1
-          c.free(plan)
-          c.puts("left bin 1 = 2; right DC = 8")
+          Standard\free(plan)
+          Standard\puts("left bin 1 = 2; right DC = 8")
           return: 0
   ```
 
   The left channel has value 2 at bin 1, and the right channel has DC value 8. The other checked components are zero; neither channel needed a separate input copy.
 
-  [C99 prototype](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fkissfft-interleaved-channels.c&lang=en&ref=main#line-1) · [LMX source](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fkissfft-interleaved-channels.lm2&lang=en&ref=main#line-1)
+  [C99 prototype](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fkissfft-interleaved-channels.c&lang=en&ref=main#line-1) · [LMX source](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fkissfft-interleaved-channels.lm3&lang=en&ref=main#line-1)
 
 - [`math\transform\kiss_fftnd`](../../docs/core_catalog/bindings/math.lm2#L40473)
 
@@ -548,10 +546,9 @@ Coefficient order and normalization are part of the transform contract. In PFFFT
 
   Eight samples [1,0,−1,0,1,0,−1,0] contain two cosine periods. A real fast Fourier transform converts them to five complex frequency coefficients. The inverse transform, divided by eight, restores the samples.
 
-  ```lm2
+  ```lm3
+  include: "../bindings/standard.lm2"
   include: "../bindings/math.lm2"
-  include: "<assert.h>" "<stdio.h>" "<math.h>" "<stdlib.h>"
-  include: "kiss_fftr.h"
 
   KissfftRealTone:
       return: int
@@ -561,31 +558,31 @@ Coefficient order and normalization are part of the transform contract. In PFFFT
           [5]math\transform\kissfft\kiss_fft_cpx: spectrum
           math\transform\kissfft\kiss_fftr_cfg: forward math\transform\kiss_fftr_alloc(8 0 0 0)
           math\transform\kissfft\kiss_fftr_cfg: inverse math\transform\kiss_fftr_alloc(8 1 0 0)
-          c.assert(forward != 0)
-          c.assert(inverse != 0)
+          Standard\assert(forward != 0)
+          Standard\assert(inverse != 0)
           math\transform\kiss_fftr(forward @input[0] @spectrum[0])
           int: k 0
           while: k < 5
               float: expected 0.0
               if: k = 2
                   expected := 4.0
-              c.assert(c.fabs(spectrum[k]\r - expected) < 1e-5)
-              c.assert(c.fabs(spectrum[k]\i) < 1e-5)
+              Standard\assert(math\fabs(spectrum[k]\r - expected) < 1e-5)
+              Standard\assert(math\fabs(spectrum[k]\i) < 1e-5)
               k := k + 1
           math\transform\kiss_fftri(inverse @spectrum[0] @restored[0])
           int: i 0
           while: i < 8
-              c.assert(c.fabs(restored[i] / 8.0 - input[i]) < 1e-5)
+              Standard\assert(math\fabs(restored[i] / 8.0 - input[i]) < 1e-5)
               i := i + 1
-          c.free(inverse)
-          c.free(forward)
-          c.puts("bin 2 = 4; eight samples restored")
+          Standard\free(inverse)
+          Standard\free(forward)
+          Standard\puts("bin 2 = 4; eight samples restored")
           return: 0
   ```
 
   The only nonzero coefficient in the stored half-spectrum is bin 2 with value 4. Recovered samples match the input; both transform plans are released after use.
 
-  [C99 prototype](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fkissfft-real-tone.c&lang=en&ref=main#line-1) · [LMX source](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fkissfft-real-tone.lm2&lang=en&ref=main#line-1)
+  [C99 prototype](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fkissfft-real-tone.c&lang=en&ref=main#line-1) · [LMX source](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fkissfft-real-tone.lm3&lang=en&ref=main#line-1)
 
 - [`math\transform\kiss_fftr_alloc`](../../docs/core_catalog/bindings/math.lm2#L40407)
 
@@ -1050,6 +1047,50 @@ Coefficient order and normalization are part of the transform contract. In PFFFT
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_pffft.md#method-capi_b49ad375cea68ddd).
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Fast Fourier transform](https://en.wikipedia.org/wiki/Fast_Fourier_transform) · [Repository: pffft: pffft_transform_ordered](https://github.com/marton78/pffft/blob/bffd965c3b07acff8c222ce17f573a2343fd4aad/include/pffft/pffft.h#L178)
+
+  <a id="scenario-more_science_real_fft_roundtrip"></a>
+  **A constant signal and inverse FFT**
+
+  Transform 32 real samples, all equal to 1. In PFFFT’s ordered spectrum, the first element stores DC and the second stores the Nyquist component.
+
+  ```lm3
+  include: "../bindings/standard.lm2"
+  include: "../bindings/extensions/numeric_extra_pffft.lm2"
+
+  RealFftRoundtrip:
+      return: int
+      run:
+          @math\transform\pffft\PFFFT_Setup: plan math\transform\pffft_new_setup(32 PffftNative\realTransform())
+          @float: input math\transform\pffft_aligned_malloc(32 * sizeof(float))
+          @float: spectrum math\transform\pffft_aligned_malloc(32 * sizeof(float))
+          @float: output math\transform\pffft_aligned_malloc(32 * sizeof(float))
+          Standard\assert(plan != 0 && input != 0 && spectrum != 0 && output != 0)
+          int: i 0
+          while: i < 32
+              input[i] := 1
+              i := i + 1
+          math\transform\pffft_transform_ordered(plan input spectrum 0 PffftNative\forward())
+          Standard\assert(math\fabsf(spectrum[0] - 32) < 1e-5)
+          i := 1
+          while: i < 32
+              Standard\assert(math\fabsf(spectrum[i]) < 1e-5)
+              i := i + 1
+          math\transform\pffft_transform_ordered(plan spectrum output 0 PffftNative\backward())
+          i := 0
+          while: i < 32
+              Standard\assert(math\fabsf(output[i] / 32 - 1) < 1e-5)
+              i := i + 1
+          math\transform\pffft_aligned_free(output)
+          math\transform\pffft_aligned_free(spectrum)
+          math\transform\pffft_aligned_free(input)
+          math\transform\pffft_destroy_setup(plan)
+          Standard\puts("DC = 32; inverse / 32 restores 32 unit samples")
+          return: 0
+  ```
+
+  DC equals 32 and every other coefficient is zero. Divide the inverse transform by 32 to recover the original ones within 10⁻⁵.
+
+  [C99 prototype](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_science_real_fft_roundtrip.c&lang=en&ref=main#line-1) · [LMX source](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_science_real_fft_roundtrip.lm3&lang=en&ref=main#line-1)
 
 - [`math\transform\pffft_zconvert_zp`](../../docs/core_catalog/bindings/math.lm2#L41034)
 
@@ -1756,6 +1797,10 @@ The next length is 32, so append 15 zeros.
 
 [`pffft_next_power_of_two`](../../docs/core_catalog/bindings/help/numeric_extra_pffft.md#method-capi_59749e9a3e6b7a49) · [Reference inputs](../../docs/core_catalog/bindings/numeric_extra_pffft.help.lm2#L48) · [Call check](../../docs/core_catalog/bindings/numeric_extra_pffft.help.lm2#L61)
 
+**Practical examples**
+
+- [A constant signal and inverse FFT](../../docs/core_catalog/bindings/help/numeric_extra_pffft.md#scenario-more_science_real_fft_roundtrip)
+
 <a id="purpose-wavelets"></a>
 ## Wavelet transforms
 
@@ -1859,6 +1904,40 @@ The next length is 32, so append 15 zeros.
   [Full method reference](../../docs/core_catalog/bindings/help/base_wavelib.md#method-capi_895eada2929b4390).
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Wavelet transform](https://en.wikipedia.org/wiki/Wavelet_transform) · [Repository: wavelib: dwt](https://github.com/rafat/wavelib/blob/7f61bf592f3c470b2a7d8199431fde821d7253ac/header/wavelib.h#L215)
+
+  <a id="scenario-more_science_haar_reconstruction"></a>
+  **Haar decomposition and reconstruction**
+
+  Decompose eight samples [1,…,8] for one level with the Haar wavelet. Its coefficients separate local averages from changes between neighboring samples.
+
+  ```lm3
+  include: "../bindings/standard.lm2"
+  include: "../bindings/math.lm2"
+
+  HaarReconstruction:
+      return: int
+      run:
+          [8]double: input [1, 2, 3, 4, 5, 6, 7, 8]
+          [8]double: output
+          math\transform\wavelib\wave_object: wave math\transform\wave_init("haar")
+          Standard\assert(wave != 0)
+          math\transform\wavelib\wt_object: transform math\transform\wt_init(wave "dwt" 8 1)
+          Standard\assert(transform != 0)
+          math\transform\dwt(transform @input[0])
+          math\transform\idwt(transform @output[0])
+          int: i 0
+          while: i < 8
+              Standard\assert(math\fabs(output[i] - input[i]) < 1e-12)
+              i := i + 1
+          math\transform\wt_free(transform)
+          math\transform\wave_free(wave)
+          Standard\puts("Haar reconstruction = [1, 2, 3, 4, 5, 6, 7, 8]")
+          return: 0
+  ```
+
+  The inverse transform restores all eight values with absolute error below 10⁻¹². Free the transform object, then the wavelet, after checking.
+
+  [C99 prototype](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_science_haar_reconstruction.c&lang=en&ref=main#line-1) · [LMX source](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_science_haar_reconstruction.lm3&lang=en&ref=main#line-1)
 
 - [`math\transform\dwt2`](../../docs/core_catalog/bindings/math.lm2#L41672)
 
@@ -2129,6 +2208,10 @@ ScalePositions:
 The library suggests 4 scales. Eight positions at each scale make 32 grid positions.
 
 [`getCWTScaleLength`](../../docs/core_catalog/bindings/help/base_wavelib.md#method-capi_083f8084ae837c48) · [Reference inputs](../../docs/core_catalog/bindings/base_wavelib.help.lm2#L42) · [Call check](../../docs/core_catalog/bindings/base_wavelib.help.lm2#L54)
+
+**Practical examples**
+
+- [Haar decomposition and reconstruction](../../docs/core_catalog/bindings/help/base_wavelib.md#scenario-more_science_haar_reconstruction)
 
 <a id="purpose-plans"></a>
 ## Plans, sizes and workspace

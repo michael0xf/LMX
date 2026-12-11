@@ -19,6 +19,10 @@ The product 2 × 3 × 4 gives 24 elements. Byte capacity also depends on the siz
 
 [`shape_size`](#method-capi_dc6db9b05e593795)
 
+## Practical examples
+
+- [A quantized dense layer and ReLU](#scenario-more_science_quantized_dense_relu)
+
 ## Function examples
 
 [`Concat`](#worked-capi_cd38bc96115c1273) · [`act_get_dec_bit`](#worked-capi_3a6ee1d1e020d8f3) · [`activation_free`](#worked-capi_b56458dbcd3aa42c) · [`add_s`](#worked-capi_198fe1634901afc1)
@@ -4460,6 +4464,34 @@ ml\nnom\local_fully_connected_q7(input_pV input_pM input_dim_vec input_num_of_ro
 Source: [nnom_local.h:363](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L363) · [nnom_local.h:367](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L367) · [nnom_local.h:365](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L365) · [nnom_local.h:366](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L366) · [nnom_local.h:368](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L368) · [nnom_local.h:364](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L364) · [nnom_local.h:369](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L369) · [nnom_local.h:363](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L363) · [nnom_local.c:1264](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/src/backends/nnom_local.c#L1264) · [nnom_local.c:1138](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/src/backends/nnom_local.c#L1138) · [nnom_local_q15.c:1236](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/src/backends/nnom_local_q15.c#L1236) · [nnom_local_q15.c:1118](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/src/backends/nnom_local_q15.c#L1118)
 
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: nnom: local_fully_connected_q7](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L363)
+
+<a id="scenario-more_science_quantized_dense_relu"></a>
+**A quantized dense layer and ReLU**
+
+For input [2,4], use integer weight rows [3,1] and [−3,−1]. A one-bit output shift divides the accumulated sums by 2; ReLU then replaces negative values with zero.
+
+```lm3
+include: "../bindings/standard.lm2"
+include: "../bindings/ml.lm2"
+
+QuantizedDenseRelu:
+    return: int
+    run:
+        [2]int8_t: input [2, 4]
+        [4]int8_t: weights [3, 1, -3, -1]
+        [2]int8_t: bias [0, 0]
+        [2]int8_t: output
+        ml\local_fully_connected_q7(@input[0] @weights[0] 2 2 0 1 @bias[0] @output[0] 0)
+        Standard\assert(output[0] = 5 && output[1] = -5)
+        ml\local_relu_q7(@output[0] 2)
+        Standard\assert(output[0] = 5 && output[1] = 0)
+        Standard\puts("quantized dense = [5, -5]; ReLU = [5, 0]")
+        return: 0
+```
+
+The dense layer returns [5,−5], and ReLU leaves [5,0]. This example operates on integer codes without loading a model.
+
+[C99 prototype](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_science_quantized_dense_relu.c&lang=en&ref=main#line-1) · [LMX source](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_science_quantized_dense_relu.lm3&lang=en&ref=main#line-1)
 
 
 <a id="method-capi_befe592940661307"></a>

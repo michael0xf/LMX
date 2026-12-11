@@ -232,6 +232,10 @@ Dividing by 65536 gives 1.5, the value returned by the conversion.
 
 [`fix16_to_float`](../../docs/core_catalog/bindings/help/numeric_extra_libfixmath.md#method-capi_1dd2bf772f44f74d) · [Reference inputs](../../docs/core_catalog/bindings/numeric_extra_libfixmath.help.lm2#L48) · [Call check](../../docs/core_catalog/bindings/numeric_extra_libfixmath.help.lm2#L61)
 
+**Practical examples**
+
+- [A vector length in fixed point](../../docs/core_catalog/bindings/help/numeric_extra_libfixmath.md#scenario-more_science_fixed_point_distance)
+
 <a id="purpose-comparison"></a>
 ## Comparison and number classification
 
@@ -1076,6 +1080,31 @@ Ordinary and saturating variants handle overflow differently. Choose according t
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libfixmath.md#method-capi_160cee2b171c190d).
 
   **Further reading:** [DevDocs: sqrt (related C operation)](https://devdocs.io/c/numeric/math/sqrt) · [Wikipedia: Nth root](https://en.wikipedia.org/wiki/Nth_root) · [Wikipedia: Fixed-point arithmetic](https://en.wikipedia.org/wiki/Fixed-point_arithmetic) · [Repository: libfixmath: fix16_sqrt](https://github.com/PetteriAimonen/libfixmath/blob/aa19cbf9142cc41344608bd2dec07fa12e35b55a/libfixmath/fix16.h#L212)
+
+  <a id="scenario-more_science_fixed_point_distance"></a>
+  **A vector length in fixed point**
+
+  Store vector coordinates 3 and 4 in Q16.16 format, with 16 bits each for the integer and fractional parts. Compute the squared length and take its square root.
+
+  ```lm3
+  include: "../bindings/standard.lm2"
+  include: "../bindings/number.lm2"
+
+  FixedPointDistance:
+      return: int
+      run:
+          number\fixed\libfixmath\fix16_t: x number\fixed\fix16_from_int(3)
+          number\fixed\libfixmath\fix16_t: y number\fixed\fix16_from_int(4)
+          number\fixed\libfixmath\fix16_t: squared number\fixed\fix16_add(number\fixed\fix16_mul(x x) number\fixed\fix16_mul(y y))
+          number\fixed\libfixmath\fix16_t: length number\fixed\fix16_sqrt(squared)
+          Standard\assert(number\fixed\fix16_to_float(length) = 5.0)
+          Standard\puts("Q16.16 vector length = 5")
+          return: 0
+  ```
+
+  These inputs produce length 5 exactly. The calculation uses fixed-point operations; conversion to float is used only to check the result.
+
+  [C99 prototype](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_science_fixed_point_distance.c&lang=en&ref=main#line-1) · [LMX source](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_science_fixed_point_distance.lm3&lang=en&ref=main#line-1)
 
 <a id="purpose-context"></a>
 ## Contexts, memory and diagnostics

@@ -333,6 +333,10 @@ IntersectingCubes:
 
 [`ccdGJKIntersect`](../../docs/core_catalog/bindings/help/text_hash_extra_libccd.ru.md#method-capi_6bc0a889cada71cd) · [Исходные данные](../../docs/core_catalog/bindings/text_hash_extra_libccd.help.lm2#L57) · [Проверка вызова](../../docs/core_catalog/bindings/text_hash_extra_libccd.help.lm2#L72)
 
+**Практические примеры**
+
+- [Расстояние от точки до отрезка](../../docs/core_catalog/bindings/help/text_hash_extra_libccd.ru.md#scenario-more_science_point_segment_clearance)
+
 <a id="purpose-shapes"></a>
 ## Фигуры и границы
 
@@ -601,6 +605,41 @@ IntersectingCubes:
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Обнаружение столкновений](https://ru.wikipedia.org/wiki/%D0%9E%D0%B1%D0%BD%D0%B0%D1%80%D1%83%D0%B6%D0%B5%D0%BD%D0%B8%D0%B5_%D1%81%D1%82%D0%BE%D0%BB%D0%BA%D0%BD%D0%BE%D0%B2%D0%B5%D0%BD%D0%B8%D0%B9) · [Репозиторий: cute_c2](https://github.com/RandyGaul/cute_headers)
 
+  <a id="scenario-more_systems_circle_contact"></a>
+  **Найти глубину пересечения двух кругов**
+
+  Два круга радиуса 1 стоят на расстоянии 1,5. Проверим пересечение и получим контакт: нормаль указывает направление раздвижения, глубина — величину наложения.
+
+  ```lm3
+  include: "../bindings/geo.lm2"
+  include: "../bindings/standard.lm2"
+
+  MoreSystemsCircleContact:
+      return: int
+      run:
+          geo\collision\cute_c2\c2Circle: a
+          geo\collision\cute_c2\c2Circle: b
+          geo\collision\cute_c2\c2Manifold: contact
+          a\p\x := 0
+          a\p\y := 0
+          a\r := 1
+          b\p\x := 1.5
+          b\p\y := 0
+          b\r := 1
+          Standard\assert(geo\collision\cute_c2\c2CircletoCircle(a b))
+          geo\collision\cute_c2\c2CircletoCircleManifold(a b @contact)
+          Standard\assert(contact\count = 1 && contact\depths[0] > 0.49999 && contact\depths[0] < 0.50001)
+          Standard\assert(contact\n\x > 0.99999 && contact\n\x < 1.00001 && contact\n\y = 0)
+          b\p\x := 3
+          Standard\assert(geo\collision\cute_c2\c2CircletoCircle(a b) = 0)
+          Standard\puts("circle penetration = 0.5; moved circles are disjoint")
+          return: 0
+  ```
+
+  Глубина равна 0,5. После переноса второго центра в точку (3, 0) круги больше не пересекаются.
+
+  [Прототип C99](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_circle_contact.c&lang=ru&ref=main#line-1) · [Пример LMX](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_circle_contact.lm3&lang=ru&ref=main#line-1)
+
 - [`geo\collision\c2CircletoCircleManifold`](../../docs/core_catalog/bindings/geo.lm2#L617)
 
   создание многообразия. Эти function (обычно) медленнее, чем boolean версии, но вычисляют одну или две точки, представляющие плоскость контакта. Эта информация обычно необходима для разрешения и предотвращения столкновений фигур. Если конфликта не произошло, элемент счетчика структуры коллектора устанавливается на 0.
@@ -805,6 +844,10 @@ OverlappingDiscs:
 
 [`c2CircletoCircle`](../../docs/core_catalog/bindings/help/bundles_extra_cute_c2.ru.md#method-capi_c7c06695b6a0cf60) · [Исходные данные](../../docs/core_catalog/bindings/bundles_extra_cute_c2.help.lm2#L50) · [Проверка вызова](../../docs/core_catalog/bindings/bundles_extra_cute_c2.help.lm2#L64)
 
+**Практические примеры**
+
+- [Найти глубину пересечения двух кругов](../../docs/core_catalog/bindings/help/bundles_extra_cute_c2.ru.md#scenario-more_systems_circle_contact)
+
 <a id="purpose-measures"></a>
 ## Расстояния, площади и ориентация
 
@@ -913,6 +956,38 @@ OverlappingDiscs:
   [Полная справка](../../docs/core_catalog/bindings/help/text_hash_extra_libccd.ru.md#method-capi_3a8687f038a297c4).
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Обнаружение столкновений](https://ru.wikipedia.org/wiki/%D0%9E%D0%B1%D0%BD%D0%B0%D1%80%D1%83%D0%B6%D0%B5%D0%BD%D0%B8%D0%B5_%D1%81%D1%82%D0%BE%D0%BB%D0%BA%D0%BD%D0%BE%D0%B2%D0%B5%D0%BD%D0%B8%D0%B9) · [Репозиторий: libccd: ccdVec3PointSegmentDist2](https://github.com/danfis/libccd/blob/7931e764a19ef6b21b443376c699bbc9c6d4fba8/src/ccd/vec3.h#L188)
+
+  <a id="scenario-more_science_point_segment_clearance"></a>
+  **Расстояние от точки до отрезка**
+
+  Найдём ближайшую точку отрезка от (0,0,0) до (4,0,0) для точки (2,3,0). Функция возвращает квадрат расстояния и саму ближайшую точку.
+
+  ```lm3
+  include: "../bindings/standard.lm2"
+  include: "../bindings/geo.lm2"
+  include: "../bindings/math.lm2"
+
+  PointSegmentClearance:
+      return: int
+      run:
+          geo\collision\libccd\ccd_vec3_t: a
+          geo\collision\libccd\ccd_vec3_t: b
+          geo\collision\libccd\ccd_vec3_t: point
+          geo\collision\libccd\ccd_vec3_t: nearest
+          geo\collision\ccdVec3Set(@a 0 0 0)
+          geo\collision\ccdVec3Set(@b 4 0 0)
+          geo\collision\ccdVec3Set(@point 2 3 0)
+          double: squared geo\collision\ccdVec3PointSegmentDist2(@point @a @b @nearest)
+          Standard\assert(math\fabs(squared - 9) < 1e-12)
+          Standard\assert(math\fabs(geo\collision\ccdVec3X(@nearest) - 2) < 1e-12)
+          Standard\assert(geo\collision\ccdVec3Y(@nearest) = 0 && geo\collision\ccdVec3Z(@nearest) = 0)
+          Standard\puts("nearest point = (2, 0, 0); squared clearance = 9")
+          return: 0
+  ```
+
+  Ближайшая точка равна (2,0,0), квадрат расстояния — 9, то есть зазор равен 3. Проверяем геометрический результат без вычисления лишнего квадратного корня.
+
+  [Прототип C99](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_science_point_segment_clearance.c&lang=ru&ref=main#line-1) · [Пример LMX](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_science_point_segment_clearance.lm3&lang=ru&ref=main#line-1)
 
 - [`geo\collision\ccdVec3PointTriDist2`](../../docs/core_catalog/bindings/geo.lm2#L1689)
 

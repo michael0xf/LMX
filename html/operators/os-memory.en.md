@@ -2061,6 +2061,40 @@ APR initialize/terminate/cleanup_for_exec and gb_heap_allocator take no argument
 
   **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Memory management](https://en.wikipedia.org/wiki/Memory_management) · [Repository: tlsf](https://github.com/mattconte/tlsf)
 
+  <a id="scenario-more_systems_tlsf_resize"></a>
+  **Resize an allocation inside a private pool**
+
+  Give TLSF 8192 bytes and store a message in a small allocation. A pool is a memory region from which the allocator supplies individual blocks.
+
+  ```lm3
+  include: "../bindings/os.lm2"
+  include: "../bindings/standard.lm2"
+
+  MoreSystemsTlsfResize:
+      return: int
+      run:
+          @: storage Standard\malloc(8192)
+          Standard\assert(storage != 0)
+          os\memory\tlsf\tlsf_t: pool os\memory\tlsf\tlsf_create_with_pool(storage 8192)
+          Standard\assert(pool != 0)
+          @char: text os\memory\tlsf\tlsf_malloc(pool 16)
+          Standard\assert(text != 0)
+          Standard\memcpy(text "saved message" 14)
+          @char: larger os\memory\tlsf\tlsf_realloc(pool text 128)
+          Standard\assert(larger != 0 && Standard\strcmp(larger "saved message") = 0)
+          Standard\assert(os\memory\tlsf\tlsf_block_size(larger) >= 128)
+          os\memory\tlsf\tlsf_free(pool larger)
+          Standard\assert(os\memory\tlsf\tlsf_check(pool) = 0)
+          os\memory\tlsf\tlsf_destroy(pool)
+          Standard\free(storage)
+          Standard\puts("TLSF: message preserved after growth")
+          return: 0
+  ```
+
+  Growing the allocation to 128 bytes preserves the message. After freeing it, the pool consistency check reports no errors.
+
+  [C99 prototype](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_tlsf_resize.c&lang=en&ref=main#line-1) · [LMX source](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_tlsf_resize.lm3&lang=en&ref=main#line-1)
+
 - [`os\memory\tlsf_free`](../../docs/core_catalog/bindings/os.lm2#L5621)
 
   **Call shape [`tlsf_free`](../../docs/core_catalog/bindings/os.lm2#L5621):**
@@ -3444,6 +3478,10 @@ PoolAlignment:
 The required alignment is 4 or 8 bytes depending on word size. The starting address must be divisible by that value.
 
 [`tlsf_align_size`](../../docs/core_catalog/bindings/help/core_helpers_tlsf.md#method-capi_3fc7eeb5bb58776d) · [Reference inputs](../../docs/core_catalog/bindings/core_helpers_tlsf.help.lm2#L42) · [Call check](../../docs/core_catalog/bindings/core_helpers_tlsf.help.lm2#L54)
+
+**Practical examples**
+
+- [Resize an allocation inside a private pool](../../docs/core_catalog/bindings/help/core_helpers_tlsf.md#scenario-more_systems_tlsf_resize)
 
 ### Pools and block allocation
 

@@ -111,9 +111,9 @@ text\tiny_regex_c\re_match(input_pattern input_text input_matchlength)
 
 Регулярное выражение задаёт одну или несколько цифр, точку и ровно две цифры после неё. Поиск возвращает начало совпадения и записывает его длину в отдельную переменную.
 
-```lm2
+```lm3
+include: "../bindings/standard.lm2"
 include: "../bindings/text.lm2"
-include: "<assert.h>" "<stdio.h>" "<string.h>"
 
 RegexExtractPrice:
     return: int
@@ -123,15 +123,16 @@ RegexExtractPrice:
         const_char_ptr: input @inputBytes[0]
         int: length 0
         int: offset text\re_match(@pricePattern[0], input, @length)
-        c.assert(offset = 7 && length = 5)
-        c.assert(c.memcmp(input + offset, "12.50", length) = 0)
-        c.printf("price: %.*s\n", length, input + offset)
+        Standard\assert(offset = 7 && length = 5)
+        Standard\assert(Standard\memcmp(@inputBytes[offset], "12.50", length) = 0)
+        Standard\assert(Standard\memcmp(@inputBytes[offset] "12.50" length) = 0)
+        Standard\puts("price: 12.50")
         return: 0
 ```
 
 В строке price: 12.50 EUR совпадение начинается с байта 7 и занимает 5 байт. Печатаем только найденный фрагмент: price: 12.50.
 
-[Прототип C99](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fdata_regex_extract_price.c&lang=ru&ref=main#line-1) · [Пример LMX](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fdata_regex_extract_price.lm2&lang=ru&ref=main#line-1)
+[Прототип C99](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fdata_regex_extract_price.c&lang=ru&ref=main#line-1) · [Пример LMX](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fdata_regex_extract_price.lm3&lang=ru&ref=main#line-1)
 
 
 <a id="method-capi_c96d28a23380a292"></a>
@@ -172,9 +173,9 @@ text\tiny_regex_c\re_matchp(input_pattern input_text input_matchlength)
 
 Один раз подготовим шаблон кода из двух заглавных букв, дефиса и трёх цифр. Начало и конец строки включены в условие, поэтому лишний суффикс тоже считается ошибкой.
 
-```lm2
+```lm3
+include: "../bindings/standard.lm2"
 include: "../bindings/text.lm2"
-include: "<assert.h>" "<stdio.h>"
 
 RegexReusePattern:
     return: int
@@ -186,15 +187,15 @@ RegexReusePattern:
         []char: extendedCode "AB-123x\0"
         text\tiny_regex_c\re_t: pattern text\re_compile(@codePattern[0])
         int: length 0
-        c.assert(pattern != 0)
-        c.assert(text\re_matchp(pattern, @firstCode[0], @length) = 0 && length = 6)
-        c.assert(text\re_matchp(pattern, @secondCode[0], @length) = 0 && length = 6)
-        c.assert(text\re_matchp(pattern, @lowercaseCode[0], @length) = -1)
-        c.assert(text\re_matchp(pattern, @extendedCode[0], @length) = -1)
-        c.puts("codes: 2 accepted, 2 rejected")
+        Standard\assert(pattern != 0)
+        Standard\assert(text\re_matchp(pattern, @firstCode[0], @length) = 0 && length = 6)
+        Standard\assert(text\re_matchp(pattern, @secondCode[0], @length) = 0 && length = 6)
+        Standard\assert(text\re_matchp(pattern, @lowercaseCode[0], @length) = -1)
+        Standard\assert(text\re_matchp(pattern, @extendedCode[0], @length) = -1)
+        Standard\puts("codes: 2 accepted, 2 rejected")
         return: 0
 ```
 
 Коды AB-123 и ZX-009 проходят, ab-123 и AB-123x — нет. Используется один подготовленный шаблон tiny-regex-c; отдельного освобождения он не требует.
 
-[Прототип C99](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fdata_regex_reuse_pattern.c&lang=ru&ref=main#line-1) · [Пример LMX](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fdata_regex_reuse_pattern.lm2&lang=ru&ref=main#line-1)
+[Прототип C99](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fdata_regex_reuse_pattern.c&lang=ru&ref=main#line-1) · [Пример LMX](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fdata_regex_reuse_pattern.lm3&lang=ru&ref=main#line-1)

@@ -20,6 +20,10 @@ SquarePerimeter:
 
 [`SDL_sqrt`](#method-capi_7cd9ed001749fd0e)
 
+## Практические примеры
+
+- [Найти область пересечения прямоугольников](#scenario-more_systems_sdl_rect_intersection)
+
 ## Примеры вызовов
 
 [`SDLTest_AssertSummaryToTestResult`](#worked-capi_032d2e792e125afa) · [`SDLTest_Crc32Done`](#worked-capi_b7e4be03eb413e17) · [`SDLTest_DrawString`](#worked-capi_052cd529e09f7567) · [`SDLTest_RandomAsciiStringOfSize`](#worked-capi_95221ea3ce7337ef)
@@ -26523,6 +26527,42 @@ sa: SDL_HasRectIntersection
 Источник: [SDL_rect.h:229](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_rect.h#L229) · [SDL_rect.h:246](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_rect.h#L246)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_GetRectIntersection](https://wiki.libsdl.org/SDL3/SDL_GetRectIntersection) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
+
+<a id="scenario-more_systems_sdl_rect_intersection"></a>
+**Найти область пересечения прямоугольников**
+
+Два прямоугольника описывают области изображения. Найдём их общую часть средствами SDL без создания окна или инициализации видеосистемы.
+
+```lm3
+include: "../bindings/image.lm2"
+include: "../bindings/standard.lm2"
+
+MoreSystemsSdlRectIntersection:
+    return: int
+    run:
+        image\sdl\SDL_Rect: first
+        image\sdl\SDL_Rect: second
+        image\sdl\SDL_Rect: overlap
+        first\x := 0
+        first\y := 0
+        first\w := 10
+        first\h := 8
+        second\x := 6
+        second\y := 3
+        second\w := 10
+        second\h := 10
+        Standard\assert(image\sdl\GetRectIntersection(@first @second @overlap))
+        Standard\assert(overlap\x = 6 && overlap\y = 3 && overlap\w = 4 && overlap\h = 5)
+        second\x := 20
+        Standard\assert(image\sdl\HasRectIntersection(@first @second) = 0)
+        Standard\assert(image\sdl\GetRectIntersection(@first @second @overlap) = 0)
+        Standard\puts("SDL rectangle intersection = (6,3), 4x5")
+        return: 0
+```
+
+Пересечение начинается в (6, 3) и имеет размер 4 × 5. После переноса второго прямоугольника вправо общей области нет.
+
+[Прототип C99](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_sdl_rect_intersection.c&lang=ru&ref=main#line-1) · [Пример LMX](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_sdl_rect_intersection.lm3&lang=ru&ref=main#line-1)
 
 
 <a id="method-capi_4aa595084225e8f0"></a>

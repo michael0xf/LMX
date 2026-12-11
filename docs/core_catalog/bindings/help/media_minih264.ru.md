@@ -21,6 +21,10 @@ OddFrameWidth:
 
 [`H264E_sizeof`](#method-capi_456860c95259f83f)
 
+## Практические примеры
+
+- [Закодировать ключевой кадр H.264](#scenario-more_systems_h264_key_frame)
+
 ## Примеры вызовов
 
 [`H264E_encode`](#worked-capi_dc0749b163baf200)
@@ -208,3 +212,77 @@ video\minih264\H264E_sizeof(input_param input_sizeof_persist input_sizeof_scratc
 Источник: [minih264e.h:242](https://github.com/lieff/minih264/blob/207dee34b6996cc51570ca3b92f2f98c76176749/minih264e.h#L242) · [minih264e.h:264](https://github.com/lieff/minih264/blob/207dee34b6996cc51570ca3b92f2f98c76176749/minih264e.h#L264) · [minih264e.h:265](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/minih264/minih264e.h#L265) · [minih264e.h:266](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/minih264/minih264e.h#L266) · [minih264e.h:267](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/minih264/minih264e.h#L267)
 
 **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: H.264](https://ru.wikipedia.org/wiki/H.264) · [Репозиторий: minih264: H264E_sizeof](https://github.com/lieff/minih264/blob/207dee34b6996cc51570ca3b92f2f98c76176749/minih264e.h#L264)
+
+<a id="scenario-more_systems_h264_key_frame"></a>
+**Закодировать ключевой кадр H.264**
+
+Подадим серый кадр YUV420 размером 16 × 16. Яркость занимает полную плоскость, две цветовые плоскости имеют половинный размер по каждой оси.
+
+```lm3
+include: "../bindings/video.lm2"
+include: "../bindings/standard.lm2"
+include: "../bindings/extensions/media_minih264.lm2"
+
+MoreSystemsH264KeyFrame:
+    return: int
+    run:
+        Minih264Native\CreateOptions: config
+        Standard\memset(@config 0 sizeof(config))
+        config\width := 16
+        config\height := 16
+        config\gop := 1
+        config\const_input_flag := 1
+        config\num_layers := 1
+        int: persistentSize 0
+        int: scratchSize 0
+        Standard\assert(video\minih264\H264E_sizeof(@config @persistentSize @scratchSize) = Minih264Native\H264E_STATUS_SUCCESS())
+        @video\minih264\H264E_persist_t: encoder Standard\malloc(persistentSize)
+        @video\minih264\H264E_scratch_t: scratch Standard\malloc(scratchSize)
+        @uchar: pixels Standard\malloc(384)
+        Standard\assert(encoder != 0 && scratch != 0 && pixels != 0)
+        Standard\memset(pixels 128 384)
+        Standard\assert(video\minih264\H264E_init(encoder @config) = Minih264Native\H264E_STATUS_SUCCESS())
+        video\minih264\H264E_io_yuv_t: frame
+        frame\yuv[0] := pixels
+        frame\yuv[1] := @pixels[256]
+        frame\yuv[2] := @pixels[320]
+        frame\stride[0] := 16
+        frame\stride[1] := 8
+        frame\stride[2] := 8
+        Minih264Native\RunOptions: options
+        Standard\memset(@options 0 sizeof(options))
+        options\frame_type := Minih264Native\H264E_FRAME_TYPE_KEY()
+        options\encode_speed := Minih264Native\H264E_SPEED_FASTEST()
+        options\desired_frame_bytes := 1000
+        options\qp_min := 10
+        options\qp_max := 20
+        @uchar: encoded 0
+        int: size 0
+        int: sps 0
+        int: pps 0
+        int: idr 0
+        Standard\assert(video\minih264\H264E_encode(encoder scratch @options @frame @encoded @size) = Minih264Native\H264E_STATUS_SUCCESS())
+        Standard\assert(encoded != 0 && size > 8)
+        int: i 0
+        while: i + 3 < size
+            if: encoded[i] = 0 && encoded[i + 1] = 0 && encoded[i + 2] = 1
+                int: kind encoded[i + 3] & 31
+                sps := sps | (kind = 7)
+                pps := pps | (kind = 8)
+                idr := idr | (kind = 5)
+            i += 1
+        Standard\assert(sps && pps && idr)
+        i := 0
+        while: i < 384
+            Standard\assert(pixels[i] = 128)
+            i += 1
+        Standard\free(pixels)
+        Standard\free(scratch)
+        Standard\free(encoder)
+        Standard\puts("H.264 key frame: SPS, PPS and IDR present")
+        return: 0
+```
+
+Кодировщик создаёт параметры последовательности SPS, параметры кадра PPS и ключевой кадр IDR. Исходные пиксели остаются равными 128; выходной буфер принадлежит рабочей памяти кодировщика.
+
+[Прототип C99](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_h264_key_frame.c&lang=ru&ref=main#line-1) · [Пример LMX](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_h264_key_frame.lm3&lang=ru&ref=main#line-1)

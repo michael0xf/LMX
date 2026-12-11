@@ -1,0 +1,24 @@
+include: "../bindings/standard.lm2"
+include: "../bindings/extensions/numeric_extra_libtomfloat.lm2"
+
+ExtendedPrecisionIncrement:
+    return: int
+    run:
+        number\real\libtomfloat\mp_float: one
+        number\real\libtomfloat\mp_float: epsilon
+        number\real\libtomfloat\mp_float: sum
+        number\real\libtomfloat\mp_float: difference
+        Standard\assert(number\real\mpf_init(@one 256) = LibTomFloatNative\okay() && number\real\mpf_init(@epsilon 256) = LibTomFloatNative\okay())
+        Standard\assert(number\real\mpf_init(@sum 256) = LibTomFloatNative\okay() && number\real\mpf_init(@difference 256) = LibTomFloatNative\okay())
+        Standard\assert(number\real\mpf_const_d(@one 1) = LibTomFloatNative\okay() && number\real\mpf_const_d(@epsilon 1) = LibTomFloatNative\okay())
+        epsilon\exp := epsilon\exp - 100
+        Standard\assert(number\real\mpf_add(@one @epsilon @sum) = LibTomFloatNative\okay())
+        Standard\assert(number\real\mpf_sub(@sum @one @difference) = LibTomFloatNative\okay())
+        Standard\assert(number\real\mpf_cmp(@difference @epsilon) = LibTomFloatNative\equal())
+        Standard\assert(LibTomFloatNative\isZero(@difference) = LibTomFloatNative\no())
+        number\real\mpf_clear(@difference)
+        number\real\mpf_clear(@sum)
+        number\real\mpf_clear(@epsilon)
+        number\real\mpf_clear(@one)
+        Standard\puts("LibTomFloat: 2^-100 survives addition to and subtraction from 1")
+        return: 0

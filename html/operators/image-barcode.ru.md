@@ -138,6 +138,42 @@
 
   **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Data Matrix](https://ru.wikipedia.org/wiki/Data_Matrix) · [Репозиторий: libdmtx: dmtxEncodeDataMatrix](https://github.com/dmtx/libdmtx/blob/55720382c55ebe0f6d5a2dacb31ab0faa94c1acc/dmtx.h#L564)
 
+  <a id="scenario-more_data_dmtx_roundtrip"></a>
+  **Восстановить данные из штрихкода Data Matrix**
+
+  Закодируем строку box-42 в двумерный штрихкод Data Matrix, затем найдём его область в созданном изображении. Поиск получает ограничение времени две секунды.
+
+  ```lm3
+  include: "../bindings/image.lm2"
+  include: "../bindings/standard.lm2"
+  include: "../bindings/extensions/knowledge_extra_libdmtx.lm2"
+
+  DmtxRoundtrip:
+      return: int
+      run:
+          []char: input "box-42\0"
+          @image\barcode\libdmtx\DmtxEncode: encoder image\barcode\dmtxEncodeCreate()
+          Standard\assert(encoder != 0)
+          Standard\assert(image\barcode\dmtxEncodeDataMatrix(encoder, 6, (cast: (@uchar) @input[0]), DmtxNative\DmtxFalse()) = DmtxNative\DmtxPass())
+          @image\barcode\libdmtx\DmtxDecode: decoder image\barcode\dmtxDecodeCreate(encoder\image, 1)
+          Standard\assert(decoder != 0)
+          image\barcode\libdmtx\DmtxTime: limit image\barcode\dmtxTimeAdd(image\barcode\dmtxTimeNow(), 2000)
+          @image\barcode\libdmtx\DmtxRegion: region image\barcode\dmtxRegionFindNext(decoder, @limit)
+          Standard\assert(region != 0)
+          @image\barcode\libdmtx\DmtxMessage: message image\barcode\dmtxDecodeMatrixRegion(decoder, region, DmtxNative\DmtxUndefined())
+          Standard\assert(message != 0 && message\outputIdx = 6 && Standard\memcmp(message\output, @input[0], 6) = 0)
+          Standard\assert(image\barcode\dmtxMessageDestroy(@message) = DmtxNative\DmtxPass())
+          Standard\assert(image\barcode\dmtxRegionDestroy(@region) = DmtxNative\DmtxPass())
+          Standard\assert(image\barcode\dmtxDecodeDestroy(@decoder) = DmtxNative\DmtxPass())
+          Standard\assert(image\barcode\dmtxEncodeDestroy(@encoder) = DmtxNative\DmtxPass())
+          Standard\puts("Data Matrix: box-42")
+          return: 0
+  ```
+
+  Декодирование возвращает ровно шесть исходных байтов. Сообщение, область и декодер освобождаем до кодировщика, которому принадлежит изображение.
+
+  [Прототип C99](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_data_dmtx_roundtrip.c&lang=ru&ref=main#line-1) · [Пример LMX](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_data_dmtx_roundtrip.lm3&lang=ru&ref=main#line-1)
+
 - [`image\barcode\dmtxEncodeDataMosaic`](../../docs/core_catalog/bindings/image.lm2#L750)
 
   Преобразование сообщения в изображение мозаики данных
@@ -896,6 +932,10 @@ EdgeLength:
 Длина ребра равна 5 пикселям. При таком измерении учитываются оба направления смещения.
 
 [`dmtxVector2Mag`](../../docs/core_catalog/bindings/help/knowledge_extra_libdmtx.ru.md#method-capi_8ce0865f63ab68ef) · [Исходные данные](../../docs/core_catalog/bindings/knowledge_extra_libdmtx.help.lm2#L46) · [Проверка вызова](../../docs/core_catalog/bindings/knowledge_extra_libdmtx.help.lm2#L59)
+
+**Практические примеры**
+
+- [Восстановить данные из штрихкода Data Matrix](../../docs/core_catalog/bindings/help/knowledge_extra_libdmtx.ru.md#scenario-more_data_dmtx_roundtrip)
 
 <a id="family-configuration-matrices"></a>
 ### Матрицы и преобразования

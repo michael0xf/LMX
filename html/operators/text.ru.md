@@ -798,6 +798,33 @@
 
   **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Строковый тип](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D1%80%D0%BE%D0%BA%D0%BE%D0%B2%D1%8B%D0%B9_%D1%82%D0%B8%D0%BF) · [Википедия: Стандартная библиотека языка Си](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B0%D0%BD%D0%B4%D0%B0%D1%80%D1%82%D0%BD%D0%B0%D1%8F_%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%D1%8F%D0%B7%D1%8B%D0%BA%D0%B0_%D0%A1%D0%B8) · [Репозиторий: gb: gb_string_make](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L1525)
 
+  <a id="scenario-more_systems_gb_string_growth"></a>
+  **Нарастить строку с принадлежащей ей памятью**
+
+  Создадим строку «Moon» распределителем памяти gb и допишем « base». При увеличении строка может переместиться, поэтому сохраним возвращённый адрес.
+
+  ```lm3
+  include: "../bindings/os.lm2"
+  include: "../bindings/text.lm2"
+  include: "../bindings/standard.lm2"
+
+  MoreSystemsGbStringGrowth:
+      return: int
+      run:
+          text\gb\gbString: caption text\gb\string_make(os\memory\gb\heap_allocator() "Moon")
+          Standard\assert(caption != 0)
+          caption := text\gb\string_appendc(caption " base")
+          Standard\assert(caption != 0 && text\gb\string_length(caption) = 9)
+          Standard\assert(Standard\strcmp(caption "Moon base") = 0)
+          text\gb\string_free(caption)
+          Standard\puts("gb string = Moon base; length = 9")
+          return: 0
+  ```
+
+  Результат — «Moon base» длиной 9 байтов. Освободим строку функцией gb_string_free, которая использует сохранённый распределитель.
+
+  [Прототип C99](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_gb_string_growth.c&lang=ru&ref=main#line-1) · [Пример LMX](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_gb_string_growth.lm3&lang=ru&ref=main#line-1)
+
 - [`text\string_make_length`](../../docs/core_catalog/bindings/text.lm2#L3566)
 
   **Форма вызова [`gb_string_make_length`](../../docs/core_catalog/bindings/text.lm2#L3566):**
@@ -1006,6 +1033,39 @@
 
   **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Пул строк](https://ru.wikipedia.org/wiki/%D0%9F%D1%83%D0%BB_%D1%81%D1%82%D1%80%D0%BE%D0%BA) · [Репозиторий: libwapcaplet: lwc_intern_string](https://github.com/netsurf-browser/libwapcaplet/blob/74e49210e9c56381c1e60aea309dc80074a54ede/include/libwapcaplet/libwapcaplet.h#L90)
 
+  <a id="scenario-more_data_wapcaplet_intern"></a>
+  **Сопоставить интернированные имена**
+
+  Интернирование хранит одинаковые строки в общей записи. Получим два имени color и одно COLOR, затем сравним имена без учёта регистра.
+
+  ```lm3
+  include: "../bindings/text.lm2"
+  include: "../bindings/standard.lm2"
+  include: "../bindings/extensions/netsurf_extra_libwapcaplet.lm2"
+
+  WapcapletIntern:
+      return: int
+      run:
+          @text\libwapcaplet\lwc_string: first
+          @text\libwapcaplet\lwc_string: again
+          @text\libwapcaplet\lwc_string: upper
+          native_bool: equal false
+          Standard\assert(text\lwc_intern_string("color", 5, @first) = WapcapletNative\lwc_error_ok())
+          Standard\assert(text\lwc_intern_string("color", 5, @again) = WapcapletNative\lwc_error_ok())
+          Standard\assert(text\lwc_intern_string("COLOR", 5, @upper) = WapcapletNative\lwc_error_ok())
+          Standard\assert(first = again)
+          Standard\assert(text\lwc_string_caseless_isequal(first, upper, @equal) = WapcapletNative\lwc_error_ok() && equal)
+          WapcapletNative\unref(first)
+          WapcapletNative\unref(again)
+          WapcapletNative\unref(upper)
+          Standard\puts("shared name: color; case-insensitive match")
+          return: 0
+  ```
+
+  Одинаковые имена имеют один адрес, а сравнение с COLOR возвращает истину. Каждую полученную ссылку освобождаем; общая запись удаляется при последней ссылке.
+
+  [Прототип C99](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_data_wapcaplet_intern.c&lang=ru&ref=main#line-1) · [Пример LMX](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_data_wapcaplet_intern.lm3&lang=ru&ref=main#line-1)
+
 - [`text\lwc_iterate_strings`](../../docs/core_catalog/bindings/text.lm2#L3957)
 
   Переберите context и верните каждую string в нем.
@@ -1111,6 +1171,10 @@ SharedName:
 Код 0 означает, что в `result` записана ссылка на строку. Верните её вызовом `lwc_string_unref`, когда имя больше не нужно.
 
 [`lwc_intern_string`](../../docs/core_catalog/bindings/help/netsurf_extra_libwapcaplet.ru.md#method-capi_6ed903f5d6d05d4f) · [Исходные данные](../../docs/core_catalog/bindings/netsurf_extra_libwapcaplet.help.lm2#L63) · [Проверка вызова](../../docs/core_catalog/bindings/netsurf_extra_libwapcaplet.help.lm2#L90)
+
+**Практические примеры**
+
+- [Сопоставить интернированные имена](../../docs/core_catalog/bindings/help/netsurf_extra_libwapcaplet.ru.md#scenario-more_data_wapcaplet_intern)
 
 <a id="purpose-classification"></a>
 ## Классы символов и регистр
@@ -2702,6 +2766,33 @@ SharedName:
 
   **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Строковый тип](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D1%80%D0%BE%D0%BA%D0%BE%D0%B2%D1%8B%D0%B9_%D1%82%D0%B8%D0%BF) · [Википедия: Стандартная библиотека языка Си](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B0%D0%BD%D0%B4%D0%B0%D1%80%D1%82%D0%BD%D0%B0%D1%8F_%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%D1%8F%D0%B7%D1%8B%D0%BA%D0%B0_%D0%A1%D0%B8) · [Репозиторий: ea_libc](https://github.com/embeddedartistry/libc)
 
+  <a id="scenario-more_systems_ea_overlap_move"></a>
+  **Удалить префикс с перекрытием областей памяти**
+
+  В строке «prefix:value» найдём двоеточие и сдвинем значение к началу. memmove корректно работает, когда исходная и целевая области перекрываются.
+
+  ```lm3
+  include: "../bindings/os.lm2"
+  include: "../bindings/text.lm2"
+  include: "../bindings/standard.lm2"
+
+  MoreSystemsEaOverlapMove:
+      return: int
+      run:
+          []char: buffer "prefix:value"
+          size_t: prefix text\ea_libc\lmx_ea_strcspn(@buffer[0] ":")
+          Standard\assert(prefix = 6)
+          size_t: remaining text\ea_libc\lmx_ea_strlen(@buffer[0]) - prefix
+          Standard\assert(os\memory\ea_libc\lmx_ea_memmove(@buffer[0] @buffer[prefix + 1] remaining) = @buffer[0])
+          Standard\assert(text\ea_libc\lmx_ea_strlen(@buffer[0]) = 5 && Standard\strcmp(@buffer[0] "value") = 0)
+          Standard\puts("overlapping move: prefix:value -> value")
+          return: 0
+  ```
+
+  Получится строка «value» длиной 5. Завершающий нулевой байт переносится вместе с содержимым.
+
+  [Прототип C99](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_ea_overlap_move.c&lang=ru&ref=main#line-1) · [Пример LMX](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_ea_overlap_move.lm3&lang=ru&ref=main#line-1)
+
 - [`text\lmx_ea_strncmp`](../../docs/core_catalog/bindings/text.lm2#L1535)
 
   **Форма вызова [`lmx_ea_strncmp`](../../docs/core_catalog/bindings/text.lm2#L1535):**
@@ -2834,9 +2925,9 @@ SharedName:
 
   Регулярное выражение задаёт одну или несколько цифр, точку и ровно две цифры после неё. Поиск возвращает начало совпадения и записывает его длину в отдельную переменную.
 
-  ```lm2
+  ```lm3
+  include: "../bindings/standard.lm2"
   include: "../bindings/text.lm2"
-  include: "<assert.h>" "<stdio.h>" "<string.h>"
 
   RegexExtractPrice:
       return: int
@@ -2846,15 +2937,16 @@ SharedName:
           const_char_ptr: input @inputBytes[0]
           int: length 0
           int: offset text\re_match(@pricePattern[0], input, @length)
-          c.assert(offset = 7 && length = 5)
-          c.assert(c.memcmp(input + offset, "12.50", length) = 0)
-          c.printf("price: %.*s\n", length, input + offset)
+          Standard\assert(offset = 7 && length = 5)
+          Standard\assert(Standard\memcmp(@inputBytes[offset], "12.50", length) = 0)
+          Standard\assert(Standard\memcmp(@inputBytes[offset] "12.50" length) = 0)
+          Standard\puts("price: 12.50")
           return: 0
   ```
 
   В строке price: 12.50 EUR совпадение начинается с байта 7 и занимает 5 байт. Печатаем только найденный фрагмент: price: 12.50.
 
-  [Прототип C99](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fdata_regex_extract_price.c&lang=ru&ref=main#line-1) · [Пример LMX](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fdata_regex_extract_price.lm2&lang=ru&ref=main#line-1)
+  [Прототип C99](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fdata_regex_extract_price.c&lang=ru&ref=main#line-1) · [Пример LMX](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fdata_regex_extract_price.lm3&lang=ru&ref=main#line-1)
 
 - [`text\re_matchp`](../../docs/core_catalog/bindings/text.lm2#L9604)
 
@@ -2879,9 +2971,9 @@ SharedName:
 
   Один раз подготовим шаблон кода из двух заглавных букв, дефиса и трёх цифр. Начало и конец строки включены в условие, поэтому лишний суффикс тоже считается ошибкой.
 
-  ```lm2
+  ```lm3
+  include: "../bindings/standard.lm2"
   include: "../bindings/text.lm2"
-  include: "<assert.h>" "<stdio.h>"
 
   RegexReusePattern:
       return: int
@@ -2893,18 +2985,18 @@ SharedName:
           []char: extendedCode "AB-123x\0"
           text\tiny_regex_c\re_t: pattern text\re_compile(@codePattern[0])
           int: length 0
-          c.assert(pattern != 0)
-          c.assert(text\re_matchp(pattern, @firstCode[0], @length) = 0 && length = 6)
-          c.assert(text\re_matchp(pattern, @secondCode[0], @length) = 0 && length = 6)
-          c.assert(text\re_matchp(pattern, @lowercaseCode[0], @length) = -1)
-          c.assert(text\re_matchp(pattern, @extendedCode[0], @length) = -1)
-          c.puts("codes: 2 accepted, 2 rejected")
+          Standard\assert(pattern != 0)
+          Standard\assert(text\re_matchp(pattern, @firstCode[0], @length) = 0 && length = 6)
+          Standard\assert(text\re_matchp(pattern, @secondCode[0], @length) = 0 && length = 6)
+          Standard\assert(text\re_matchp(pattern, @lowercaseCode[0], @length) = -1)
+          Standard\assert(text\re_matchp(pattern, @extendedCode[0], @length) = -1)
+          Standard\puts("codes: 2 accepted, 2 rejected")
           return: 0
   ```
 
   Коды AB-123 и ZX-009 проходят, ab-123 и AB-123x — нет. Используется один подготовленный шаблон tiny-regex-c; отдельного освобождения он не требует.
 
-  [Прототип C99](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fdata_regex_reuse_pattern.c&lang=ru&ref=main#line-1) · [Пример LMX](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fdata_regex_reuse_pattern.lm2&lang=ru&ref=main#line-1)
+  [Прототип C99](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fdata_regex_reuse_pattern.c&lang=ru&ref=main#line-1) · [Пример LMX](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fdata_regex_reuse_pattern.lm3&lang=ru&ref=main#line-1)
 
 <a id="example-capi_25f09bf8f4ed9160"></a>
 ### Пример на LMX · `re_match`
@@ -4980,6 +5072,36 @@ FindRun:
 
   **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Число с плавающей запятой](https://ru.wikipedia.org/wiki/%D0%A7%D0%B8%D1%81%D0%BB%D0%BE_%D1%81_%D0%BF%D0%BB%D0%B0%D0%B2%D0%B0%D1%8E%D1%89%D0%B5%D0%B9_%D0%B7%D0%B0%D0%BF%D1%8F%D1%82%D0%BE%D0%B9) · [Репозиторий: ryu: d2fixed_buffered_n](https://github.com/ulfjack/ryu/blob/4c0618b0e44f7ef027ebae05d2cc7812048f7c8f/ryu/ryu.h#L34)
 
+  <a id="scenario-more_data_ryu_decimal"></a>
+  **Записать десятичную цену и малое число**
+
+  Запишем цену с двумя цифрами после точки и отдельно представим малое число в краткой форме. Варианты buffered_n возвращают число записанных байтов без завершающего нуля.
+
+  ```lm3
+  include: "../bindings/text.lm2"
+  include: "../bindings/standard.lm2"
+
+  RyuDecimal:
+      return: int
+      run:
+          [32]char: price
+          [32]char: small
+          int: priceLength text\d2fixed_buffered_n(12.5, 2, @price[0])
+          int: smallLength text\d2s_buffered_n(0.000000125, @small[0])
+          Standard\assert(priceLength > 0 && priceLength < 32)
+          Standard\assert(smallLength > 0 && smallLength < 32)
+          price[priceLength] := 0
+          small[smallLength] := 0
+          Standard\assert(Standard\strcmp(@price[0], "12.50") = 0)
+          Standard\assert(Standard\strcmp(@small[0], "1.25E-7") = 0)
+          Standard\puts("price 12.50; small 1.25E-7")
+          return: 0
+  ```
+
+  Добавим нуль в свободную ячейку каждого буфера и проверим строки 12.50 и 1.25E-7. Фиксированная точность подходит для вывода цены, краткая запись сохраняет значение числа.
+
+  [Прототип C99](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_data_ryu_decimal.c&lang=ru&ref=main#line-1) · [Пример LMX](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_data_ryu_decimal.lm3&lang=ru&ref=main#line-1)
+
 - [`text\d2s`](../../docs/core_catalog/bindings/text.lm2#L8134)
 
   **Форма вызова [`d2s`](../../docs/core_catalog/bindings/text.lm2#L8134):**
@@ -5105,6 +5227,10 @@ ScientificText:
 Первые три байта содержат `1E0`. Функция возвращает длину 3 и не дописывает нуль в конце.
 
 [`d2s_buffered_n`](../../docs/core_catalog/bindings/help/core_helpers_ryu.ru.md#method-capi_03546f11cfae0158) · [Исходные данные](../../docs/core_catalog/bindings/core_helpers_ryu.help.lm2#L56) · [Проверка вызова](../../docs/core_catalog/bindings/core_helpers_ryu.help.lm2#L76)
+
+**Практические примеры**
+
+- [Записать десятичную цену и малое число](../../docs/core_catalog/bindings/help/core_helpers_ryu.ru.md#scenario-more_data_ryu_decimal)
 
 ### Форматирование в буфер или новую строку
 
@@ -6098,9 +6224,9 @@ UTF-8 представляет кодовую точку одним или не�
 
   Буква A, греческая омега и смайлик занимают разное число байтов в UTF-8. Декодер возвращает адрес следующей кодовой точки, поэтому вручную вычислять длину каждого символа не нужно.
 
-  ```lm2
+  ```lm3
+  include: "../bindings/standard.lm2"
   include: "../bindings/text.lm2"
-  include: "<assert.h>" "<stdio.h>"
 
   Utf8Walk:
       return: int
@@ -6108,20 +6234,20 @@ UTF-8 представляет кодовую точку одним или не�
           []char: cursorBytes "AΩ🙂\0"
           @text\utf8\const_utf8_int8_t: cursor @cursorBytes[0]
           text\utf8\utf8_int32_t: codepoint 0
-          c.assert(text\utf8valid(cursor) = 0)
+          Standard\assert(text\utf8valid(cursor) = 0)
           cursor := text\utf8codepoint(cursor, @codepoint)
-          c.assert(codepoint = 0x41)
+          Standard\assert(codepoint = 0x41)
           cursor := text\utf8codepoint(cursor, @codepoint)
-          c.assert(codepoint = 0x3A9)
+          Standard\assert(codepoint = 0x3A9)
           cursor := text\utf8codepoint(cursor, @codepoint)
-          c.assert(codepoint = 0x1F642 && cursor[0] = 0)
-          c.puts("U+0041 U+03A9 U+1F642")
+          Standard\assert(codepoint = 0x1F642 && cursor[0] = 0)
+          Standard\puts("U+0041 U+03A9 U+1F642")
           return: 0
   ```
 
   Последовательно получаем U+0041, U+03A9 и U+1F642, после чего указатель достигает завершающего нуля. Строка при обходе не изменяется.
 
-  [Прототип C99](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fdata_utf8_walk.c&lang=ru&ref=main#line-1) · [Пример LMX](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fdata_utf8_walk.lm2&lang=ru&ref=main#line-1)
+  [Прототип C99](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fdata_utf8_walk.c&lang=ru&ref=main#line-1) · [Пример LMX](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fdata_utf8_walk.lm3&lang=ru&ref=main#line-1)
 
 - [`text\utf8codepointcalcsize`](../../docs/core_catalog/bindings/text.lm2#L12107)
 
@@ -6310,26 +6436,27 @@ UTF-8 представляет кодовую точку одним или не�
 
   Сначала проверим корректность UTF-8, затем измерим строку двумя способами. Число кодовых точек нужно для обхода Unicode, а число байтов — для размера буфера.
 
-  ```lm2
+  ```lm3
+  include: "../bindings/standard.lm2"
   include: "../bindings/text.lm2"
-  include: "<assert.h>" "<stdio.h>"
 
   Utf8Lengths:
       return: int
       run:
           []char: inputBytes "Привет, LMX!\0"
           @text\utf8\const_utf8_int8_t: input @inputBytes[0]
-          c.assert(text\utf8valid(input) = 0)
+          Standard\assert(text\utf8valid(input) = 0)
           size_t: characters text\utf8len(input)
           size_t: bytes text\utf8size_lazy(input)
-          c.assert(characters = 12 && bytes = 18)
-          c.printf("code points: %zu, bytes: %zu\n", characters, bytes)
+          Standard\assert(characters = 12 && bytes = 18)
+          Standard\assert(characters = 12 && bytes = 18)
+          Standard\puts("code points: 12, bytes: 18")
           return: 0
   ```
 
   Привет, LMX! содержит 12 кодовых точек и занимает 18 байт без завершающего нуля. В этом примере каждая кодовая точка соответствует отдельному видимому символу.
 
-  [Прототип C99](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fdata_utf8_lengths.c&lang=ru&ref=main#line-1) · [Пример LMX](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fdata_utf8_lengths.lm2&lang=ru&ref=main#line-1)
+  [Прототип C99](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fdata_utf8_lengths.c&lang=ru&ref=main#line-1) · [Пример LMX](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fdata_utf8_lengths.lm3&lang=ru&ref=main#line-1)
 
 - [`text\utf8lwr`](../../docs/core_catalog/bindings/text.lm2#L12243)
 
@@ -6354,9 +6481,9 @@ UTF-8 представляет кодовую точку одним или не�
 
   Сначала сравним две кириллические строки без учёта регистра. Для изменения регистра создадим отдельную копию: исходная строковая константа остаётся только для чтения.
 
-  ```lm2
+  ```lm3
+  include: "../bindings/standard.lm2"
   include: "../bindings/text.lm2"
-  include: "<assert.h>" "<stdio.h>" "<stdlib.h>"
 
   Utf8Case:
       return: int
@@ -6364,18 +6491,18 @@ UTF-8 представляет кодовую точку одним или не�
           []char: upperWord "ПРИВЕТ\0"
           []char: lowerWord "привет\0"
           @text\utf8\utf8_int8_t: lower text\utf8dup(@upperWord[0])
-          c.assert(lower != 0)
-          c.assert(text\utf8casecmp(@upperWord[0], @lowerWord[0]) = 0)
+          Standard\assert(lower != 0)
+          Standard\assert(text\utf8casecmp(@upperWord[0], @lowerWord[0]) = 0)
           text\utf8lwr(lower)
-          c.assert(text\utf8cmp(lower, @lowerWord[0]) = 0)
-          c.puts(lower)
-          c.free(lower)
+          Standard\assert(text\utf8cmp(lower, @lowerWord[0]) = 0)
+          Standard\puts(lower)
+          Standard\free(lower)
           return: 0
   ```
 
   ПРИВЕТ и привет равны при таком сравнении. Копия после приведения к нижнему регистру содержит привет; после вывода освобождаем её.
 
-  [Прототип C99](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fdata_utf8_case.c&lang=ru&ref=main#line-1) · [Пример LMX](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fdata_utf8_case.lm2&lang=ru&ref=main#line-1)
+  [Прототип C99](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fdata_utf8_case.c&lang=ru&ref=main#line-1) · [Пример LMX](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fdata_utf8_case.lm3&lang=ru&ref=main#line-1)
 
 - [`text\utf8lwrcodepoint`](../../docs/core_catalog/bindings/text.lm2#L12196)
 

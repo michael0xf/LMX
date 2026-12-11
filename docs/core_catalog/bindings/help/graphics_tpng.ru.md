@@ -22,6 +22,10 @@ TryPng:
 
 [`tpng_get_rgba`](#method-capi_fccffc9fb2add23b)
 
+## Практические примеры
+
+- [Прочитать прозрачность из PNG](#scenario-more_systems_tpng_rgba)
+
 ## Как читать справку
 
 В форме вызова `input_` обозначает значение из таблицы аргументов. До вызова подготовьте объекты и буферы. Сохраняйте их, пока библиотека ими пользуется.
@@ -63,3 +67,31 @@ image\tpng\tpng_get_rgba(input_rawData input_rawSize input_w input_h)
 Источник: [tpng.h:43](https://github.com/jcorks/tPNG/blob/6fed937e35b17fb888f9b14461a55641dac972be/tpng.h#L43) · [tpng.h:45](https://github.com/jcorks/tPNG/blob/6fed937e35b17fb888f9b14461a55641dac972be/tpng.h#L45) · [tpng.h:45](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/tpng/tpng.h#L45)
 
 **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: PNG](https://ru.wikipedia.org/wiki/PNG) · [Репозиторий: tpng: tpng_get_rgba](https://github.com/jcorks/tPNG/blob/6fed937e35b17fb888f9b14461a55641dac972be/tpng.h#L45)
+
+<a id="scenario-more_systems_tpng_rgba"></a>
+**Прочитать прозрачность из PNG**
+
+Передадим tPNG два пикселя PNG: непрозрачный красный и наполовину прозрачный зелёный. Буфер результата содержит RGBA независимо от способа хранения PNG.
+
+```lm3
+include: "../bindings/image.lm2"
+include: "../bindings/standard.lm2"
+include: "fixtures/more_systems_media.lm3"
+
+MoreSystemsTpngRgba:
+    return: int
+    run:
+        uint: width 0
+        uint: height 0
+        []uchar: expected [255 0 0 255 0 255 0 128]
+        @uchar: rgba image\tpng\tpng_get_rgba(@SystemsFixtures\png[0] length(SystemsFixtures\png) @width @height)
+        Standard\assert(rgba != 0 && width = 2 && height = 1)
+        Standard\assert(Standard\memcmp(rgba @expected[0] 8) = 0)
+        Standard\free(rgba)
+        Standard\puts("PNG: opaque red and translucent green")
+        return: 0
+```
+
+Размер равен 2 × 1, каналы красного пикселя — (255, 0, 0, 255), зелёного — (0, 255, 0, 128). Буфер освобождается приложением.
+
+[Прототип C99](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_tpng_rgba.c&lang=ru&ref=main#line-1) · [Пример LMX](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_tpng_rgba.lm3&lang=ru&ref=main#line-1)

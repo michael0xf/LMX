@@ -19,6 +19,10 @@ The result is 0.0. The reserved code is distinct from the positive levels of the
 
 [`LogL10toY`](#method-capi_a5bc24f63861b7ce)
 
+## Practical examples
+
+- [Read a TIFF scanline](#scenario-more_data_tiff_scanline)
+
 ## Function examples
 
 [`LogL16toY`](#worked-capi_4fca2cdd7ed0edba) · [`TIFFDataWidth`](#worked-capi_b8fc4b2cb6320a09) · [`TIFFFileno`](#worked-capi_8529c80af56ed092) · [`TIFFFlush`](#worked-capi_f6195af5dbe83e48)
@@ -4388,6 +4392,37 @@ image\tiff\libtiff\TIFFReadScanline(input_tif input_buf input_row input_sample)
 Source: [tiffio.h:475](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtiff/libtiff/tiffio.h#L475)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: TIFF](https://en.wikipedia.org/wiki/TIFF) · [Repository: libtiff](https://gitlab.com/libtiff/libtiff)
+
+<a id="scenario-more_data_tiff_scanline"></a>
+**Read a TIFF scanline**
+
+Write a minimal embedded TIFF containing two grayscale samples and read its scanline. Ask the decoder for scanline size before reading into a fixed buffer.
+
+```lm3
+include: "../bindings/image.lm2"
+include: "../bindings/standard.lm2"
+include: "fixtures/more_data_tiff_scanline.lm3"
+
+TiffScanline:
+    return: int
+    run:
+        @Standard\File: file Standard\fopen("pixels.tif", "wb")
+        Standard\assert(file != 0 && Standard\fwrite(@TiffScanlineFixture\bytes[0], 1, 124, file) = 124)
+        Standard\assert(Standard\fclose(file) = 0)
+        @image\tiff\libtiff\TIFF: tiffImage image\tiff\TIFFOpen("pixels.tif", "r")
+        [2]uint8_t: pixels
+        Standard\assert(tiffImage != 0 && image\tiff\TIFFScanlineSize(tiffImage) = 2)
+        Standard\assert(image\tiff\TIFFReadScanline(tiffImage, @pixels[0], 0, 0) = 1)
+        Standard\assert(pixels[0] = 0 && pixels[1] = 255)
+        image\tiff\TIFFClose(tiffImage)
+        Standard\assert(Standard\remove("pixels.tif") = 0)
+        Standard\puts("TIFF grayscale row: 0, 255")
+        return: 0
+```
+
+Verify a two-byte row containing black 0 and white 255. Close the image and remove the temporary file.
+
+[C99 prototype](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_data_tiff_scanline.c&lang=en&ref=main#line-1) · [LMX source](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_data_tiff_scanline.lm3&lang=en&ref=main#line-1)
 
 
 <a id="method-capi_84e6ffeda825c37a"></a>

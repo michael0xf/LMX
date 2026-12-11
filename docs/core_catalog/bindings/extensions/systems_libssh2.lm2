@@ -1,0 +1,53 @@
+include: "../net.lm2"
+include: "libssh2.h"
+
+SshNative:
+    createSessionCall:
+        return: @net\ssh\libssh2\LIBSSH2_SESSION
+        run:
+            return: c.libssh2_session_init()
+    ---
+    createSessionCallSignature :: createSessionCall
+    @createSessionCallSignature: createSession createSessionCall\run
+    LIBSSH2_KNOWNHOST_FILE_OPENSSHCall:
+        return: int
+        run:
+            return: c.LIBSSH2_KNOWNHOST_FILE_OPENSSH
+    ---
+    LIBSSH2_KNOWNHOST_FILE_OPENSSHCallSignature :: LIBSSH2_KNOWNHOST_FILE_OPENSSHCall
+    @LIBSSH2_KNOWNHOST_FILE_OPENSSHCallSignature: LIBSSH2_KNOWNHOST_FILE_OPENSSH LIBSSH2_KNOWNHOST_FILE_OPENSSHCall\run
+    LIBSSH2_KNOWNHOST_TYPE_PLAINCall:
+        return: int
+        run:
+            return: c.LIBSSH2_KNOWNHOST_TYPE_PLAIN
+    ---
+    LIBSSH2_KNOWNHOST_TYPE_PLAINCallSignature :: LIBSSH2_KNOWNHOST_TYPE_PLAINCall
+    @LIBSSH2_KNOWNHOST_TYPE_PLAINCallSignature: LIBSSH2_KNOWNHOST_TYPE_PLAIN LIBSSH2_KNOWNHOST_TYPE_PLAINCall\run
+    LIBSSH2_KNOWNHOST_KEYENC_BASE64Call:
+        return: int
+        run:
+            return: c.LIBSSH2_KNOWNHOST_KEYENC_BASE64
+    ---
+    LIBSSH2_KNOWNHOST_KEYENC_BASE64CallSignature :: LIBSSH2_KNOWNHOST_KEYENC_BASE64Call
+    @LIBSSH2_KNOWNHOST_KEYENC_BASE64CallSignature: LIBSSH2_KNOWNHOST_KEYENC_BASE64 LIBSSH2_KNOWNHOST_KEYENC_BASE64Call\run
+    LIBSSH2_KNOWNHOST_KEY_ED25519Call:
+        return: int
+        run:
+            return: c.LIBSSH2_KNOWNHOST_KEY_ED25519
+    ---
+    LIBSSH2_KNOWNHOST_KEY_ED25519CallSignature :: LIBSSH2_KNOWNHOST_KEY_ED25519Call
+    @LIBSSH2_KNOWNHOST_KEY_ED25519CallSignature: LIBSSH2_KNOWNHOST_KEY_ED25519 LIBSSH2_KNOWNHOST_KEY_ED25519Call\run
+    LIBSSH2_KNOWNHOST_CHECK_MATCHCall:
+        return: int
+        run:
+            return: c.LIBSSH2_KNOWNHOST_CHECK_MATCH
+    ---
+    LIBSSH2_KNOWNHOST_CHECK_MATCHCallSignature :: LIBSSH2_KNOWNHOST_CHECK_MATCHCall
+    @LIBSSH2_KNOWNHOST_CHECK_MATCHCallSignature: LIBSSH2_KNOWNHOST_CHECK_MATCH LIBSSH2_KNOWNHOST_CHECK_MATCHCall\run
+    LIBSSH2_KNOWNHOST_CHECK_NOTFOUNDCall:
+        return: int
+        run:
+            return: c.LIBSSH2_KNOWNHOST_CHECK_NOTFOUND
+    ---
+    LIBSSH2_KNOWNHOST_CHECK_NOTFOUNDCallSignature :: LIBSSH2_KNOWNHOST_CHECK_NOTFOUNDCall
+    @LIBSSH2_KNOWNHOST_CHECK_NOTFOUNDCallSignature: LIBSSH2_KNOWNHOST_CHECK_NOTFOUND LIBSSH2_KNOWNHOST_CHECK_NOTFOUNDCall\run

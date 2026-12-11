@@ -21,6 +21,10 @@ The second header lacks a closing bracket. The parser returns 2, the first erron
 
 [`ini_parse_string`](#method-capi_1117ef09b39579e4)
 
+## Practical examples
+
+- [Read INI settings and locate an invalid line](#scenario-more_data_ini_settings)
+
 ## Function examples
 
 [`ini_parse_string_length`](#worked-capi_9e33c6ee265ffd85)
@@ -204,6 +208,32 @@ See documentation in header file.
 Source: [ini.c:320](https://github.com/benhoyt/inih/blob/18d8e283993c752731d31176241f9da136454789/ini.c#L320) · [ini.h:94](https://github.com/benhoyt/inih/blob/18d8e283993c752731d31176241f9da136454789/ini.h#L94) · [ini.h:97](https://github.com/benhoyt/inih/blob/18d8e283993c752731d31176241f9da136454789/ini.h#L97)
 
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: INI file](https://en.wikipedia.org/wiki/INI_file) · [Repository: inih: ini_parse_string](https://github.com/benhoyt/inih/blob/18d8e283993c752731d31176241f9da136454789/ini.h#L97)
+
+<a id="scenario-more_data_ini_settings"></a>
+**Read INI settings and locate an invalid line**
+
+Parse a sensor section containing a name and sample rate. The handler receives section, key and value and copies recognized settings into a structure.
+
+```lm3
+include: "../bindings/document.lm2"
+include: "../bindings/standard.lm2"
+include: "../bindings/extensions/text_hash_extra_inih.lm2"
+
+IniSettings:
+    return: int
+    run:
+        InihNative\Settings: settings
+        Standard\memset(@settings, 0, sizeof(settings))
+        Standard\assert(document\config\ini_parse_string("[sensor]\nname=north\nrate=42\n", InihNative\settingsCallback(), @settings) = 0)
+        Standard\assert(settings\rate = 42 && Standard\strcmp(@settings\name[0], "north") = 0 && settings\fields = 2)
+        Standard\assert(document\config\ini_parse_string("[sensor]\ninvalid\n", InihNative\settingsCallback(), @settings) = 2)
+        Standard\puts("INI sensor north: rate 42; invalid line 2")
+        return: 0
+```
+
+Check name north, rate 42 and two accepted fields. A second document containing a line without an equals sign reports error line 2.
+
+[C99 prototype](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_data_ini_settings.c&lang=en&ref=main#line-1) · [LMX source](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_data_ini_settings.lm3&lang=en&ref=main#line-1)
 
 
 <a id="method-capi_9e33c6ee265ffd85"></a>

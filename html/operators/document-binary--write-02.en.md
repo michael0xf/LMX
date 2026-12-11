@@ -838,6 +838,10 @@ On success the buffer contains hexadecimal `96 01`. The high bit of the first by
 
 [`pb_encode_varint`](../../docs/core_catalog/bindings/help/archives_nanopb.md#method-capi_c147d1fb808842eb) · [Reference inputs](../../docs/core_catalog/bindings/archives_nanopb.help.lm2#L58) · [Call check](../../docs/core_catalog/bindings/archives_nanopb.help.lm2#L84)
 
+**Practical examples**
+
+- [Encode a Protocol Buffers field explicitly](../../docs/core_catalog/bindings/help/archives_nanopb.md#scenario-more_data_nanopb_varint)
+
 ### Strings, bytes and special values
 
 | Arguments | Meaning and use |
@@ -1411,9 +1415,10 @@ On success the buffer contains hexadecimal `96 01`. The high bit of the first by
 
   A MessagePack binary value carries an explicit length. It therefore preserves all of A, zero, B, ! even though a C string function would stop at the second byte.
 
-  ```lm2
+  ```lm3
+  include: "../bindings/standard.lm2"
   include: "../bindings/document.lm2"
-  include: "<assert.h>" "<stdio.h>" "<stdlib.h>" "<string.h>"
+  include: "../bindings/extensions/mpack.lm2"
 
   MpackBinary:
       return: int
@@ -1426,22 +1431,22 @@ On success the buffer contains hexadecimal `96 01`. The high bit of the first by
           size_t: bytes 0
           document\binary\mpack_writer_init_growable(@writer, @data, @bytes)
           document\binary\mpack_write_bin(@writer, payload, 4)
-          c.assert(document\binary\mpack_writer_destroy(@writer) = c.mpack_ok)
+          Standard\assert(document\binary\mpack_writer_destroy(@writer) = MpackNative\mpack_ok())
           document\binary\mpack_tree_init_data(@tree, data, bytes)
           document\binary\mpack_tree_parse(@tree)
-          c.assert(document\binary\mpack_tree_error(@tree) = c.mpack_ok)
+          Standard\assert(document\binary\mpack_tree_error(@tree) = MpackNative\mpack_ok())
           document\binary\mpack\mpack_node_t: value document\binary\mpack_tree_root(@tree)
-          c.assert(document\binary\mpack_node_bin_size(value) = 4)
-          c.assert(c.memcmp(document\binary\mpack_node_bin_data(value), payload, 4) = 0)
-          c.assert(document\binary\mpack_tree_destroy(@tree) = c.mpack_ok)
-          c.free(data)
-          c.puts("binary bytes: 4, zero preserved")
+          Standard\assert(document\binary\mpack_node_bin_size(value) = 4)
+          Standard\assert(Standard\memcmp(document\binary\mpack_node_bin_data(value), payload, 4) = 0)
+          Standard\assert(document\binary\mpack_tree_destroy(@tree) = MpackNative\mpack_ok())
+          Standard\free(data)
+          Standard\puts("binary bytes: 4, zero preserved")
           return: 0
   ```
 
   The decoded size is four and a bytewise comparison confirms the entire sequence. Destroy the reader tree before releasing the encoded data.
 
-  [C99 prototype](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fdata_mpack_binary.c&lang=en&ref=main#line-1) · [LMX source](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fdata_mpack_binary.lm2&lang=en&ref=main#line-1)
+  [C99 prototype](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fdata_mpack_binary.c&lang=en&ref=main#line-1) · [LMX source](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fdata_mpack_binary.lm3&lang=en&ref=main#line-1)
 
 - [`document\binary\mpack_write_bytes`](../../docs/core_catalog/bindings/document.lm2#L5003)
 
@@ -1922,6 +1927,42 @@ On success the buffer contains hexadecimal `96 01`. The high bit of the first by
   [Full method reference](../../docs/core_catalog/bindings/help/archives_nanopb.md#method-capi_a54e4a7cd9436da1).
 
   **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Protocol Buffers](https://en.wikipedia.org/wiki/Protocol_Buffers) · [Repository: nanopb: pb_encode_tag](https://github.com/nanopb/nanopb/blob/93550bb52a6216a7396d0a168a42b3a88223d811/pb_encode.h#L147)
+
+  <a id="scenario-more_data_nanopb_varint"></a>
+  **Encode a Protocol Buffers field explicitly**
+
+  Build one field with field number 1 and integer value 150. Its tag describes the field number and encoding, while varint uses a variable byte count for small integers.
+
+  ```lm3
+  include: "../bindings/document.lm2"
+  include: "../bindings/standard.lm2"
+  include: "../bindings/extensions/archives_nanopb.lm2"
+
+  NanopbVarint:
+      return: int
+      run:
+          [16]uint8_t: bytes
+          document\binary\nanopb\pb_ostream_t: output document\binary\pb_ostream_from_buffer(@bytes[0], 16)
+          document\binary\nanopb\pb_istream_t: input
+          document\binary\nanopb\pb_wire_type_t: wire
+          uint32_t: field
+          uint64_t: value
+          native_bool: eof
+          Standard\assert(document\binary\pb_encode_tag(@output, NanopbNative\PB_WT_VARINT(), 1))
+          Standard\assert(document\binary\pb_encode_varint(@output, 150))
+          Standard\assert(output\bytes_written = 3 && bytes[0] = 8 && bytes[1] = 150 && bytes[2] = 1)
+          input := document\binary\pb_istream_from_buffer(@bytes[0], output\bytes_written)
+          Standard\assert(document\binary\pb_decode_tag(@input, @wire, @field, @eof))
+          Standard\assert(!eof && wire = NanopbNative\PB_WT_VARINT() && field = 1)
+          Standard\assert(document\binary\pb_decode_varint(@input, @value))
+          Standard\assert(value = 150 && input\bytes_left = 0)
+          Standard\puts("field 1: 150; encoded bytes: 3")
+          return: 0
+  ```
+
+  The exact bytes are 08 96 01; decoding recovers the tag and value 150 and consumes the input. Both streams borrow the caller’s buffer.
+
+  [C99 prototype](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_data_nanopb_varint.c&lang=en&ref=main#line-1) · [LMX source](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_data_nanopb_varint.lm3&lang=en&ref=main#line-1)
 
 - [`document\binary\pb_encode_tag_for_field`](../../docs/core_catalog/bindings/document.lm2#L8052)
 

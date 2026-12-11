@@ -1480,6 +1480,37 @@ Array builder добавляет элементы в порядке вызово
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: BSON](https://ru.wikipedia.org/wiki/BSON) · [Википедия: MongoDB](https://ru.wikipedia.org/wiki/MongoDB) · [Репозиторий: mongo_c_driver: bson_append_int32](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson.h#L880)
 
+  <a id="scenario-more_data_bson_document"></a>
+  **Собрать BSON-документ без соединения с сервером**
+
+  BSON хранит поля документа вместе с их двоичными типами. Создадим локальный документ с именем датчика north и целой частотой 42; для этих операций сервер MongoDB не требуется.
+
+  ```lm3
+  include: "../bindings/document.lm2"
+  include: "../bindings/standard.lm2"
+
+  BsonDocument:
+      return: int
+      run:
+          @document\bson\mongo_c_driver\bson_t: sensorDocument document\bson\bson_new()
+          document\bson\mongo_c_driver\bson_iter_t: field
+          uint32_t: length
+          Standard\assert(sensorDocument != 0)
+          Standard\assert(document\bson\bson_append_utf8(sensorDocument, "name", -1, "north", -1))
+          Standard\assert(document\bson\bson_append_int32(sensorDocument, "rate", -1, 42))
+          Standard\assert(document\bson\bson_iter_init_find(@field, sensorDocument, "rate") && document\bson\bson_iter_int32(@field) = 42)
+          Standard\assert(document\bson\bson_iter_init_find(@field, sensorDocument, "name"))
+          const_char_ptr: name document\bson\bson_iter_utf8(@field, @length)
+          Standard\assert(length = 5 && Standard\strcmp(name, "north") = 0)
+          document\bson\bson_destroy(sensorDocument)
+          Standard\puts("BSON sensor north: rate 42")
+          return: 0
+  ```
+
+  Итератор находит поля по имени и возвращает ожидаемые значения. Строка принадлежит документу и читается до bson_destroy.
+
+  [Прототип C99](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_data_bson_document.c&lang=ru&ref=main#line-1) · [Пример LMX](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_data_bson_document.lm3&lang=ru&ref=main#line-1)
+
 - [`document\bson\bson_append_int64`](../../docs/core_catalog/bindings/document.lm2#L19772)
 
   **Форма вызова [`bson_append_int64`](../../docs/core_catalog/bindings/document.lm2#L19772):**
@@ -3493,6 +3524,10 @@ BsonSeriesTwo:
 Версия 2.5.9 имеет старший номер 2. Последующие исправления в этой ветке не меняют результат проверки.
 
 [`bson_get_major_version`](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.ru.md#method-capi_198a741c0cd2d423) · [Исходные данные](../../docs/core_catalog/bindings/databases_mongo_c_driver.help.lm2#L41) · [Проверка вызова](../../docs/core_catalog/bindings/databases_mongo_c_driver.help.lm2#L53)
+
+**Практические примеры**
+
+- [Собрать BSON-документ без соединения с сервером](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.ru.md#scenario-more_data_bson_document)
 
 <a id="purpose-iteration"></a>
 ## Обход и поиск полей

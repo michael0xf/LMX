@@ -19,6 +19,10 @@ FinishParagraph:
 
 [`hubbub_parser_completed`](#method-capi_4cd886a8d69706ad)
 
+## Практические примеры
+
+- [Разобрать HTML-сущность на границе частей](#scenario-more_data_hubbub_chunks)
+
 ## Примеры вызовов
 
 [`hubbub_parser_destroy`](#worked-capi_8d1840bcbefef2a3)
@@ -267,6 +271,40 @@ document\html\libhubbub\hubbub_parser_parse_chunk(input_parser input_data input_
 Источник: [parser.c:227](https://github.com/netsurf-browser/libhubbub/blob/68989e60c786f1ee490db95c44769c368d135262/src/parser.c#L227) · [parser.h:78](https://github.com/netsurf-browser/libhubbub/blob/68989e60c786f1ee490db95c44769c368d135262/include/hubbub/parser.h#L78) · [parser.h:79](https://github.com/netsurf-browser/libhubbub/blob/68989e60c786f1ee490db95c44769c368d135262/include/hubbub/parser.h#L79)
 
 **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Репозиторий: libhubbub: hubbub_parser_parse_chunk](https://github.com/netsurf-browser/libhubbub/blob/68989e60c786f1ee490db95c44769c368d135262/include/hubbub/parser.h#L79)
+
+<a id="scenario-more_data_hubbub_chunks"></a>
+**Разобрать HTML-сущность на границе частей**
+
+Передадим HTML двумя частями, разделив запись &amp; посередине. Обработчик токенов собирает текст и считает начальные и конечные теги.
+
+```lm3
+include: "../bindings/document.lm2"
+include: "../bindings/standard.lm2"
+include: "../bindings/extensions/netsurf_extra_libhubbub.lm2"
+
+HubbubChunks:
+    return: int
+    run:
+        @document\html\libhubbub\hubbub_parser: parser
+        document\html\libhubbub\hubbub_parser_optparams: options
+        HubbubNative\Tokens: output
+        Standard\memset(@output, 0, sizeof(output))
+        Standard\assert(document\html\hubbub_parser_create("UTF-8", true, @parser) = HubbubNative\HUBBUB_OK())
+        options\token_handler\handler := HubbubNative\tokenCallback()
+        options\token_handler\pw := @output
+        Standard\assert(document\html\hubbub_parser_setopt(parser, HubbubNative\HUBBUB_PARSER_TOKEN_HANDLER(), @options) = HubbubNative\HUBBUB_OK())
+        Standard\assert(document\html\hubbub_parser_parse_chunk(parser, (cast: (const_uint8_t_ptr) "<p>A&am"), 7) = HubbubNative\HUBBUB_OK())
+        Standard\assert(document\html\hubbub_parser_parse_chunk(parser, (cast: (const_uint8_t_ptr) "p;B</p>"), 7) = HubbubNative\HUBBUB_OK())
+        Standard\assert(document\html\hubbub_parser_completed(parser) = HubbubNative\HUBBUB_OK())
+        Standard\assert(output\starts = 1 && output\ends = 1 && Standard\strcmp(@output\text[0], "A&B") = 0)
+        Standard\assert(document\html\hubbub_parser_destroy(parser) = HubbubNative\HUBBUB_OK())
+        Standard\puts("HTML tokens: 1 start, 1 end, text A&B")
+        return: 0
+```
+
+После явного завершения потока получаем текст A&B, один открывающий и один закрывающий тег. Буфер результата принадлежит вызывающей стороне, состояние парсера освобождается отдельно.
+
+[Прототип C99](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_data_hubbub_chunks.c&lang=ru&ref=main#line-1) · [Пример LMX](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_data_hubbub_chunks.lm3&lang=ru&ref=main#line-1)
 
 
 <a id="method-capi_e2784a553a9c62f1"></a>

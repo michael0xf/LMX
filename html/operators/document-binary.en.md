@@ -436,6 +436,10 @@ The function returns 5. This is the format revision. CMP releases have their own
 
 [`cmp_mp_version`](../../docs/core_catalog/bindings/help/archives_cmp.md#method-capi_08f8746b69de6589) · [Reference inputs](../../docs/core_catalog/bindings/archives_cmp.help.lm2#L41) · [Call check](../../docs/core_catalog/bindings/archives_cmp.help.lm2#L53)
 
+**Practical examples**
+
+- [Write and read a MessagePack array](../../docs/core_catalog/bindings/help/archives_cmp.md#scenario-more_data_cmp_messagepack)
+
 <a id="purpose-trees"></a>
 ## Trees and traversal
 

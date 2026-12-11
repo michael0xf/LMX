@@ -1,0 +1,18 @@
+include: "../net.lm2"
+include: "../../examples/more_systems_dyad_callback.h"
+
+DyadNative:
+    destroyCallbackCall:
+        return: net\dyad\dyad_Callback
+        run:
+            return: c.more_systems_dyad_destroyed
+    ---
+    destroyCallbackCallSignature :: destroyCallbackCall
+    @destroyCallbackCallSignature: destroyCallback destroyCallbackCall\run
+    DYAD_EVENT_DESTROYCall:
+        return: int
+        run:
+            return: c.DYAD_EVENT_DESTROY
+    ---
+    DYAD_EVENT_DESTROYCallSignature :: DYAD_EVENT_DESTROYCall
+    @DYAD_EVENT_DESTROYCallSignature: DYAD_EVENT_DESTROY DYAD_EVENT_DESTROYCall\run

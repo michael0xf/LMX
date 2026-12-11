@@ -1,0 +1,17 @@
+  include: "../bindings/standard.lm2"
+  include: "../bindings/extensions/geospatial_h3.lm2"
+
+  CellParentAggregation:
+      return: int
+      run:
+          geo\h3\H3Index: cell
+          geo\h3\H3Index: parent
+          [17]char: text
+          Standard\assert(geo\stringToH3("8928308280fffff" @cell) = H3Native\success())
+          Standard\assert(geo\isValidCell(cell) && geo\getResolution(cell) = 9)
+          Standard\assert(geo\cellToParent(cell 7 @parent) = H3Native\success())
+          Standard\assert(geo\isValidCell(parent) && geo\getResolution(parent) = 7)
+          Standard\assert(geo\h3ToString(parent @text[0] 17) = H3Native\success())
+          Standard\assert(Standard\strcmp(@text[0] "872830828ffffff") = 0)
+          Standard\puts("H3 resolution 9 -> 7: 8928308280fffff -> 872830828ffffff")
+          return: 0

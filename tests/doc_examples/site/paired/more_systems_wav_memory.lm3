@@ -1,0 +1,30 @@
+include: "../bindings/audio.lm2"
+include: "../bindings/standard.lm2"
+include: "../bindings/extensions/media_dr_wav.lm2"
+
+MoreSystemsWavMemory:
+    return: int
+    run:
+        audio\dr_wav\drwav: writer
+        audio\dr_wav\drwav: reader
+        DrWavNative\Format: format
+        format\container := DrWavNative\drwav_container_riff()
+        format\format := DrWavNative\DR_WAVE_FORMAT_PCM()
+        format\channels := 1
+        format\sampleRate := 8000
+        format\bitsPerSample := 16
+        []short: samples [-1000 0 1000 2000]
+        [4]short: restored
+        @: bytes 0
+        size_t: size 0
+        Standard\assert(audio\dr_wav\drwav_init_memory_write(@writer @bytes @size @format 0))
+        Standard\assert(audio\dr_wav\drwav_write_pcm_frames(@writer 4 @samples[0]) = 4)
+        Standard\assert(audio\dr_wav\drwav_uninit(@writer) = DrWavNative\DRWAV_SUCCESS())
+        Standard\assert(audio\dr_wav\drwav_init_memory(@reader bytes size 0))
+        Standard\assert(reader\channels = 1 && reader\sampleRate = 8000 && reader\totalPCMFrameCount = 4)
+        Standard\assert(audio\dr_wav\drwav_read_pcm_frames_s16(@reader 4 @restored[0]) = 4)
+        Standard\assert(Standard\memcmp(@samples[0] @restored[0] 8) = 0)
+        Standard\assert(audio\dr_wav\drwav_uninit(@reader) = DrWavNative\DRWAV_SUCCESS())
+        audio\dr_wav\drwav_free(bytes 0)
+        Standard\puts("WAV: 8000 Hz mono, 4 samples preserved")
+        return: 0

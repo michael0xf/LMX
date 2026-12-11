@@ -1,0 +1,19 @@
+  include: "../bindings/net.lm2"
+  include: "../bindings/standard.lm2"
+  include: "../bindings/extensions/systems_enet.lm2"
+
+  MoreSystemsEnetPacketResize:
+      return: int
+      run:
+          []uchar: first [1 2 3 4]
+          @net\enet\ENetPacket: packet net\enet\enet_packet_create(@first[0] 4 EnetNative\ENET_PACKET_FLAG_RELIABLE())
+          Standard\assert(packet != 0 && packet\dataLength = 4)
+          Standard\assert(net\enet\enet_packet_resize(packet 6) = 0)
+          Standard\assert(packet\dataLength = 6 && Standard\memcmp(packet\data @first[0] 4) = 0)
+          packet\data[4] := 5
+          packet\data[5] := 6
+          Standard\assert(packet\data[0] = 1 && packet\data[5] = 6)
+          Standard\assert(packet\flags & EnetNative\ENET_PACKET_FLAG_RELIABLE())
+          net\enet\enet_packet_destroy(packet)
+          Standard\puts("ENet packet: 6 bytes, reliable flag preserved")
+          return: 0

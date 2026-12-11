@@ -343,6 +343,37 @@
 
   **По теме:** [DevDocs: Синхронизация и потоки C: по теме](https://devdocs.io/c/thread) · [Википедия: C11](https://ru.wikipedia.org/wiki/C11) · [Репозиторий: tinycthread: tss_create](https://github.com/tinycthread/tinycthread/blob/8d1608be0e9b47d7d80c1ce28efa5608da5fd1b5/source/tinycthread.h#L410)
 
+  <a id="scenario-more_systems_thread_local_slot"></a>
+  **Хранить контекст в локальном слоте потока**
+
+  Создадим ключ локального хранилища потока и привяжем к нему адрес счётчика. Такой слот позволяет вспомогательному коду найти контекст текущего потока.
+
+  ```lm3
+  include: "../bindings/os.lm2"
+  include: "../bindings/standard.lm2"
+  include: "../bindings/extensions/systems_tinycthread.lm2"
+
+  MoreSystemsThreadLocalSlot:
+      return: int
+      run:
+          os\thread\tinycthread\tss_t: key
+          int: counter 42
+          Standard\assert(os\thread\tinycthread\tss_create(@key 0) = TinycthreadNative\thrd_success())
+          Standard\assert(os\thread\tinycthread\tss_get(key) = 0)
+          Standard\assert(os\thread\tinycthread\tss_set(key @counter) = TinycthreadNative\thrd_success())
+          @int: saved os\thread\tinycthread\tss_get(key)
+          Standard\assert(saved = @counter && saved[0] = 42)
+          Standard\assert(os\thread\tinycthread\tss_set(key 0) = TinycthreadNative\thrd_success())
+          Standard\assert(os\thread\tinycthread\tss_get(key) = 0)
+          os\thread\tinycthread\tss_delete(key)
+          Standard\puts("thread-local slot: 42, then empty")
+          return: 0
+  ```
+
+  Повторное чтение возвращает тот же адрес и значение 42. После очистки слот пуст; ключ освобождается отдельно от самого счётчика.
+
+  [Прототип C99](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_thread_local_slot.c&lang=ru&ref=main#line-1) · [Пример LMX](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_thread_local_slot.lm3&lang=ru&ref=main#line-1)
+
 - [`os\thread\tss_delete`](../../docs/core_catalog/bindings/os.lm2#L13362)
 
   Удалить storage, специфичное для thread. function освобождает любые ресурсы, используемые данным storage для конкретного thread.
@@ -1498,6 +1529,10 @@ SameThread:
 Результат 0 подтверждает, что это разные потоки. Сравнение не зависит от способа хранения их идентификаторов.
 
 [`thrd_equal`](../../docs/core_catalog/bindings/help/systems_tinycthread.ru.md#method-capi_dd46ba538bf8ad27) · [Исходные данные](../../docs/core_catalog/bindings/systems_tinycthread.help.lm2#L53) · [Проверка вызова](../../docs/core_catalog/bindings/systems_tinycthread.help.lm2#L67)
+
+**Практические примеры**
+
+- [Хранить контекст в локальном слоте потока](../../docs/core_catalog/bindings/help/systems_tinycthread.ru.md#scenario-more_systems_thread_local_slot)
 
 ### Сигналы и их обработчики
 
@@ -3687,6 +3722,34 @@ SameThread:
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_cute_sync.ru.md#method-capi_152910621df72896).
 
   **По теме:** [DevDocs: Синхронизация и потоки C: по теме](https://devdocs.io/c/thread) · [Википедия: Семафор (программирование)](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D0%BC%D0%B0%D1%84%D0%BE%D1%80_%28%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%29) · [Википедия: Synchronization (computer science) (англ.)](https://en.wikipedia.org/wiki/Synchronization_%28computer_science%29) · [Википедия: Параллельные вычисления](https://ru.wikipedia.org/wiki/%D0%9F%D0%B0%D1%80%D0%B0%D0%BB%D0%BB%D0%B5%D0%BB%D1%8C%D0%BD%D1%8B%D0%B5_%D0%B2%D1%8B%D1%87%D0%B8%D1%81%D0%BB%D0%B5%D0%BD%D0%B8%D1%8F) · [Репозиторий: cute_sync](https://github.com/RandyGaul/cute_headers)
+
+  <a id="scenario-more_systems_cute_semaphore"></a>
+  **Учитывать свободные места семафором**
+
+  Семафор хранит число доступных разрешений. Создадим два разрешения и будем забирать их неблокирующим вызовом try.
+
+  ```lm3
+  include: "../bindings/os.lm2"
+  include: "../bindings/standard.lm2"
+
+  MoreSystemsCuteSemaphore:
+      return: int
+      run:
+          os\thread\cute_sync\cute_semaphore_t: slots os\thread\cute_sync\cute_semaphore_create(2)
+          Standard\assert(os\thread\cute_sync\cute_semaphore_try(@slots))
+          Standard\assert(os\thread\cute_sync\cute_semaphore_try(@slots))
+          Standard\assert(os\thread\cute_sync\cute_semaphore_try(@slots) = 0)
+          Standard\assert(os\thread\cute_sync\cute_semaphore_post(@slots))
+          Standard\assert(os\thread\cute_sync\cute_semaphore_try(@slots))
+          Standard\assert(os\thread\cute_sync\cute_semaphore_try(@slots) = 0)
+          os\thread\cute_sync\cute_semaphore_destroy(@slots)
+          Standard\puts("semaphore: 2 permits consumed, 1 returned and consumed")
+          return: 0
+  ```
+
+  Первые две попытки успешны, третья сообщает отсутствие места. Возврат одного разрешения делает следующую попытку успешной.
+
+  [Прототип C99](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_cute_semaphore.c&lang=ru&ref=main#line-1) · [Пример LMX](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_cute_semaphore.lm3&lang=ru&ref=main#line-1)
 
 - [`os\thread\cute_semaphore_destroy`](../../docs/core_catalog/bindings/os.lm2#L11035)
 
@@ -6193,6 +6256,10 @@ JobsLeft:
 В момент чтения осталось 8 задач. Следующее чтение может дать другой результат, если работу продолжает соседний поток.
 
 [`cute_atomic_get`](../../docs/core_catalog/bindings/help/bundles_extra_cute_sync.ru.md#method-capi_1485a27592554898) · [Исходные данные](../../docs/core_catalog/bindings/bundles_extra_cute_sync.help.lm2#L47) · [Проверка вызова](../../docs/core_catalog/bindings/bundles_extra_cute_sync.help.lm2#L60)
+
+**Практические примеры**
+
+- [Учитывать свободные места семафором](../../docs/core_catalog/bindings/help/bundles_extra_cute_sync.ru.md#scenario-more_systems_cute_semaphore)
 
 ### Барьеры памяти и синхронизации
 

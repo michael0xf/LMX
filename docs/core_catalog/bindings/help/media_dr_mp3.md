@@ -23,6 +23,10 @@ The input contains no audio frame. The result is 0, so there are no samples to r
 
 [`drmp3dec_decode_frame`](#method-capi_decf731eafcbadf0)
 
+## Practical examples
+
+- [Convert audio samples to 16-bit PCM](#scenario-more_systems_mp3_pcm_quantize)
+
 ## Function examples
 
 [`drmp3_get_mp3_frame_count`](#worked-capi_3af2fcdadc405762)
@@ -1080,6 +1084,31 @@ audio\dr_mp3\drmp3dec_f32_to_s16(input_in input_out input_num_samples)
 Source: [dr_mp3.h:311](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_mp3.h#L311) · [dr_mp3.h:312](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_mp3.h#L312)
 
 **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Pulse-code modulation](https://en.wikipedia.org/wiki/Pulse-code_modulation) · [Wikipedia: MP3](https://en.wikipedia.org/wiki/MP3) · [Repository: dr_mp3: drmp3dec_f32_to_s16](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_mp3.h#L312)
+
+<a id="scenario-more_systems_mp3_pcm_quantize"></a>
+**Convert audio samples to 16-bit PCM**
+
+Convert floating samples from −1 to 1 into integer PCM samples. PCM stores each sample’s amplitude without compression.
+
+```lm3
+include: "../bindings/audio.lm2"
+include: "../bindings/standard.lm2"
+
+MoreSystemsMp3PcmQuantize:
+    return: int
+    run:
+        []float: samples [-1.0, -0.5, 0.0, 0.5, 1.0]
+        [5]short: pcm
+        audio\dr_mp3\drmp3dec_f32_to_s16(@samples[0] @pcm[0] 5)
+        Standard\assert(pcm[0] = -32768 && pcm[1] = -16384 && pcm[2] = 0)
+        Standard\assert(pcm[3] = 16384 && pcm[4] = 32767)
+        Standard\puts("PCM16 = -32768, -16384, 0, 16384, 32767")
+        return: 0
+```
+
+Zero stays zero, the endpoints become −32768 and 32767, and half-amplitude samples become −16384 and 16384.
+
+[C99 prototype](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_mp3_pcm_quantize.c&lang=en&ref=main#line-1) · [LMX source](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_mp3_pcm_quantize.lm3&lang=en&ref=main#line-1)
 
 
 <a id="method-capi_bd4b77ae672c761d"></a>

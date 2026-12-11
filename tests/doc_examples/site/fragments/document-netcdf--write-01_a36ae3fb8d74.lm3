@@ -1,0 +1,25 @@
+  include: "../bindings/document.lm2"
+  include: "../bindings/standard.lm2"
+  include: "../bindings/extensions/scientific_formats_netcdf.lm2"
+
+  NetcdfValues:
+      return: int
+      run:
+          int: file
+          int: dimension
+          int: variable
+          [3]int: input [5, 10, 15]
+          [3]int: output
+          Standard\assert(document\netcdf\nc_create("readings.nc", NetcdfNative\NC_CLOBBER(), @file) = NetcdfNative\NC_NOERR())
+          Standard\assert(document\netcdf\nc_def_dim(file, "sample", 3, @dimension) = NetcdfNative\NC_NOERR())
+          Standard\assert(document\netcdf\nc_def_var(file, "readings", NetcdfNative\NC_INT(), 1, @dimension, @variable) = NetcdfNative\NC_NOERR())
+          Standard\assert(document\netcdf\nc_enddef(file) = NetcdfNative\NC_NOERR())
+          Standard\assert(document\netcdf\nc_put_var_int(file, variable, @input[0]) = NetcdfNative\NC_NOERR())
+          Standard\assert(document\netcdf\nc_close(file) = NetcdfNative\NC_NOERR())
+          Standard\assert(document\netcdf\nc_open("readings.nc", NetcdfNative\NC_NOWRITE(), @file) = NetcdfNative\NC_NOERR())
+          Standard\assert(document\netcdf\nc_inq_varid(file, "readings", @variable) = NetcdfNative\NC_NOERR())
+          Standard\assert(document\netcdf\nc_get_var_int(file, variable, @output[0]) = NetcdfNative\NC_NOERR())
+          Standard\assert(Standard\memcmp(@input[0], @output[0], 3 * sizeof(input[0])) = 0)
+          Standard\assert(document\netcdf\nc_close(file) = NetcdfNative\NC_NOERR() && Standard\remove("readings.nc") = 0)
+          Standard\puts("netCDF readings: 5, 10, 15")
+          return: 0

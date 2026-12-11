@@ -155,10 +155,9 @@
 
   Применим фильтр [1,−1] к отсчётам [1,2,3]. Линейная свёртка имеет четыре элемента, поэтому дополним оба входа нулями до длины 4. Преобразуем их в спектры, перемножим комплексные коэффициенты и выполним обратное преобразование.
 
-  ```lm2
+  ```lm3
+  include: "../bindings/standard.lm2"
   include: "../bindings/math.lm2"
-  include: "<assert.h>" "<stdio.h>" "<math.h>" "<stdlib.h>"
-  include: "kiss_fft.h"
 
   KissfftLinearConvolution:
       return: int
@@ -181,8 +180,8 @@
               i := i + 1
           math\transform\kissfft\kiss_fft_cfg: forward math\transform\kiss_fft_alloc(4 0 0 0)
           math\transform\kissfft\kiss_fft_cfg: inverse math\transform\kiss_fft_alloc(4 1 0 0)
-          c.assert(forward != 0)
-          c.assert(inverse != 0)
+          Standard\assert(forward != 0)
+          Standard\assert(inverse != 0)
           math\transform\kiss_fft(forward @input[0] @a[0])
           math\transform\kiss_fft(forward @filter[0] @b[0])
           i := 0
@@ -193,18 +192,18 @@
           math\transform\kiss_fft(inverse @product[0] @output[0])
           i := 0
           while: i < 4
-              c.assert(c.fabs(output[i]\r / 4.0 - expected[i]) < 1e-5)
-              c.assert(c.fabs(output[i]\i) < 1e-5)
+              Standard\assert(math\fabs(output[i]\r / 4.0 - expected[i]) < 1e-5)
+              Standard\assert(math\fabs(output[i]\i) < 1e-5)
               i := i + 1
-          c.free(inverse)
-          c.free(forward)
-          c.puts("filtered samples = [1, 1, 1, -3]")
+          Standard\free(inverse)
+          Standard\free(forward)
+          Standard\puts("filtered samples = [1, 1, 1, -3]")
           return: 0
   ```
 
   После деления результата обратного преобразования на 4 получаем [1,1,1,−3]. Дополнение нулями сохраняет линейную свёртку, а планы прямого и обратного преобразований освобождаются.
 
-  [Прототип C99](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fkissfft-linear-convolution.c&lang=ru&ref=main#line-1) · [Пример LMX](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fkissfft-linear-convolution.lm2&lang=ru&ref=main#line-1)
+  [Прототип C99](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fkissfft-linear-convolution.c&lang=ru&ref=main#line-1) · [Пример LMX](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fkissfft-linear-convolution.lm3&lang=ru&ref=main#line-1)
 
 - [`math\transform\kiss_fft_alloc`](../../docs/core_catalog/bindings/math.lm2#L40392)
 
@@ -314,10 +313,9 @@
 
   В буфере чередуются отсчёты левого [1,0,−1,0] и правого [2,2,2,2] каналов. stride=2 позволяет читать каждый второй элемент прямо из общего буфера. Для второго канала сдвинем начальный указатель на один элемент.
 
-  ```lm2
+  ```lm3
+  include: "../bindings/standard.lm2"
   include: "../bindings/math.lm2"
-  include: "<assert.h>" "<stdio.h>" "<math.h>" "<stdlib.h>"
-  include: "kiss_fft.h"
 
   KissfftInterleavedChannels:
       return: int
@@ -332,25 +330,25 @@
               interleaved[i]\i := 0.0
               i := i + 1
           math\transform\kissfft\kiss_fft_cfg: plan math\transform\kiss_fft_alloc(4 0 0 0)
-          c.assert(plan != 0)
+          Standard\assert(plan != 0)
           math\transform\kiss_fft_stride(plan @interleaved[0] @left[0] 2)
           math\transform\kiss_fft_stride(plan @interleaved[1] @right[0] 2)
-          c.assert(c.fabs(left[0]\r) < 1e-5)
-          c.assert(c.fabs(left[1]\r - 2.0) < 1e-5)
-          c.assert(c.fabs(right[0]\r - 8.0) < 1e-5)
+          Standard\assert(math\fabs(left[0]\r) < 1e-5)
+          Standard\assert(math\fabs(left[1]\r - 2.0) < 1e-5)
+          Standard\assert(math\fabs(right[0]\r - 8.0) < 1e-5)
           i := 1
           while: i < 4
-              c.assert(c.fabs(right[i]\r) < 1e-5)
-              c.assert(c.fabs(right[i]\i) < 1e-5)
+              Standard\assert(math\fabs(right[i]\r) < 1e-5)
+              Standard\assert(math\fabs(right[i]\i) < 1e-5)
               i := i + 1
-          c.free(plan)
-          c.puts("left bin 1 = 2; right DC = 8")
+          Standard\free(plan)
+          Standard\puts("left bin 1 = 2; right DC = 8")
           return: 0
   ```
 
   У левого канала коэффициент номер 1 равен 2, у правого постоянная составляющая равна 8. Остальные проверяемые компоненты равны нулю; разделять буфер на две копии не понадобилось.
 
-  [Прототип C99](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fkissfft-interleaved-channels.c&lang=ru&ref=main#line-1) · [Пример LMX](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fkissfft-interleaved-channels.lm2&lang=ru&ref=main#line-1)
+  [Прототип C99](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fkissfft-interleaved-channels.c&lang=ru&ref=main#line-1) · [Пример LMX](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fkissfft-interleaved-channels.lm3&lang=ru&ref=main#line-1)
 
 - [`math\transform\kiss_fftnd`](../../docs/core_catalog/bindings/math.lm2#L40473)
 
@@ -511,10 +509,9 @@
 
   Восемь отсчётов [1,0,−1,0,1,0,−1,0] содержат два периода косинуса. Вещественное быстрое преобразование Фурье переводит их в пять комплексных частотных коэффициентов. Затем обратное преобразование и деление на восемь восстанавливают отсчёты.
 
-  ```lm2
+  ```lm3
+  include: "../bindings/standard.lm2"
   include: "../bindings/math.lm2"
-  include: "<assert.h>" "<stdio.h>" "<math.h>" "<stdlib.h>"
-  include: "kiss_fftr.h"
 
   KissfftRealTone:
       return: int
@@ -524,31 +521,31 @@
           [5]math\transform\kissfft\kiss_fft_cpx: spectrum
           math\transform\kissfft\kiss_fftr_cfg: forward math\transform\kiss_fftr_alloc(8 0 0 0)
           math\transform\kissfft\kiss_fftr_cfg: inverse math\transform\kiss_fftr_alloc(8 1 0 0)
-          c.assert(forward != 0)
-          c.assert(inverse != 0)
+          Standard\assert(forward != 0)
+          Standard\assert(inverse != 0)
           math\transform\kiss_fftr(forward @input[0] @spectrum[0])
           int: k 0
           while: k < 5
               float: expected 0.0
               if: k = 2
                   expected := 4.0
-              c.assert(c.fabs(spectrum[k]\r - expected) < 1e-5)
-              c.assert(c.fabs(spectrum[k]\i) < 1e-5)
+              Standard\assert(math\fabs(spectrum[k]\r - expected) < 1e-5)
+              Standard\assert(math\fabs(spectrum[k]\i) < 1e-5)
               k := k + 1
           math\transform\kiss_fftri(inverse @spectrum[0] @restored[0])
           int: i 0
           while: i < 8
-              c.assert(c.fabs(restored[i] / 8.0 - input[i]) < 1e-5)
+              Standard\assert(math\fabs(restored[i] / 8.0 - input[i]) < 1e-5)
               i := i + 1
-          c.free(inverse)
-          c.free(forward)
-          c.puts("bin 2 = 4; eight samples restored")
+          Standard\free(inverse)
+          Standard\free(forward)
+          Standard\puts("bin 2 = 4; eight samples restored")
           return: 0
   ```
 
   Единственный ненулевой коэффициент в сохранённой половине спектра имеет номер 2 и значение 4. Восстановленные отсчёты совпадают с входными; оба плана преобразования освобождаются после работы.
 
-  [Прототип C99](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fkissfft-real-tone.c&lang=ru&ref=main#line-1) · [Пример LMX](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fkissfft-real-tone.lm2&lang=ru&ref=main#line-1)
+  [Прототип C99](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fkissfft-real-tone.c&lang=ru&ref=main#line-1) · [Пример LMX](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fkissfft-real-tone.lm3&lang=ru&ref=main#line-1)
 
 - [`math\transform\kiss_fftr_alloc`](../../docs/core_catalog/bindings/math.lm2#L40407)
 
@@ -995,6 +992,50 @@
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_pffft.ru.md#method-capi_b49ad375cea68ddd).
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Быстрое преобразование Фурье](https://ru.wikipedia.org/wiki/%D0%91%D1%8B%D1%81%D1%82%D1%80%D0%BE%D0%B5_%D0%BF%D1%80%D0%B5%D0%BE%D0%B1%D1%80%D0%B0%D0%B7%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5_%D0%A4%D1%83%D1%80%D1%8C%D0%B5) · [Репозиторий: pffft: pffft_transform_ordered](https://github.com/marton78/pffft/blob/bffd965c3b07acff8c222ce17f573a2343fd4aad/include/pffft/pffft.h#L178)
+
+  <a id="scenario-more_science_real_fft_roundtrip"></a>
+  **Постоянный сигнал и обратное БПФ**
+
+  Преобразуем 32 вещественных отсчёта, каждый равен 1. В упорядоченном спектре PFFFT первый элемент хранит постоянную составляющую, второй — частоту Найквиста.
+
+  ```lm3
+  include: "../bindings/standard.lm2"
+  include: "../bindings/extensions/numeric_extra_pffft.lm2"
+
+  RealFftRoundtrip:
+      return: int
+      run:
+          @math\transform\pffft\PFFFT_Setup: plan math\transform\pffft_new_setup(32 PffftNative\realTransform())
+          @float: input math\transform\pffft_aligned_malloc(32 * sizeof(float))
+          @float: spectrum math\transform\pffft_aligned_malloc(32 * sizeof(float))
+          @float: output math\transform\pffft_aligned_malloc(32 * sizeof(float))
+          Standard\assert(plan != 0 && input != 0 && spectrum != 0 && output != 0)
+          int: i 0
+          while: i < 32
+              input[i] := 1
+              i := i + 1
+          math\transform\pffft_transform_ordered(plan input spectrum 0 PffftNative\forward())
+          Standard\assert(math\fabsf(spectrum[0] - 32) < 1e-5)
+          i := 1
+          while: i < 32
+              Standard\assert(math\fabsf(spectrum[i]) < 1e-5)
+              i := i + 1
+          math\transform\pffft_transform_ordered(plan spectrum output 0 PffftNative\backward())
+          i := 0
+          while: i < 32
+              Standard\assert(math\fabsf(output[i] / 32 - 1) < 1e-5)
+              i := i + 1
+          math\transform\pffft_aligned_free(output)
+          math\transform\pffft_aligned_free(spectrum)
+          math\transform\pffft_aligned_free(input)
+          math\transform\pffft_destroy_setup(plan)
+          Standard\puts("DC = 32; inverse / 32 restores 32 unit samples")
+          return: 0
+  ```
+
+  Постоянная составляющая равна 32, остальные коэффициенты — нулю. Обратное преобразование делим на 32 и получаем исходные единицы с допуском 10⁻⁵.
+
+  [Прототип C99](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_science_real_fft_roundtrip.c&lang=ru&ref=main#line-1) · [Пример LMX](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_science_real_fft_roundtrip.lm3&lang=ru&ref=main#line-1)
 
 - [`math\transform\pffft_zconvert_zp`](../../docs/core_catalog/bindings/math.lm2#L41034)
 
@@ -1674,6 +1715,10 @@ PaddingToPowerOfTwo:
 
 [`pffft_next_power_of_two`](../../docs/core_catalog/bindings/help/numeric_extra_pffft.ru.md#method-capi_59749e9a3e6b7a49) · [Исходные данные](../../docs/core_catalog/bindings/numeric_extra_pffft.help.lm2#L48) · [Проверка вызова](../../docs/core_catalog/bindings/numeric_extra_pffft.help.lm2#L61)
 
+**Практические примеры**
+
+- [Постоянный сигнал и обратное БПФ](../../docs/core_catalog/bindings/help/numeric_extra_pffft.ru.md#scenario-more_science_real_fft_roundtrip)
+
 <a id="purpose-wavelets"></a>
 ## Wavelet-преобразования
 
@@ -1777,6 +1822,40 @@ PaddingToPowerOfTwo:
   [Полная справка](../../docs/core_catalog/bindings/help/base_wavelib.ru.md#method-capi_895eada2929b4390).
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Вейвлет-преобразование](https://ru.wikipedia.org/wiki/%D0%92%D0%B5%D0%B9%D0%B2%D0%BB%D0%B5%D1%82-%D0%BF%D1%80%D0%B5%D0%BE%D0%B1%D1%80%D0%B0%D0%B7%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5) · [Репозиторий: wavelib: dwt](https://github.com/rafat/wavelib/blob/7f61bf592f3c470b2a7d8199431fde821d7253ac/header/wavelib.h#L215)
+
+  <a id="scenario-more_science_haar_reconstruction"></a>
+  **Разложение Хаара и восстановление**
+
+  Разложим восемь отсчётов [1,…,8] на один уровень вейвлетом Хаара. Коэффициенты разделяют локальные средние и изменения соседних отсчётов.
+
+  ```lm3
+  include: "../bindings/standard.lm2"
+  include: "../bindings/math.lm2"
+
+  HaarReconstruction:
+      return: int
+      run:
+          [8]double: input [1, 2, 3, 4, 5, 6, 7, 8]
+          [8]double: output
+          math\transform\wavelib\wave_object: wave math\transform\wave_init("haar")
+          Standard\assert(wave != 0)
+          math\transform\wavelib\wt_object: transform math\transform\wt_init(wave "dwt" 8 1)
+          Standard\assert(transform != 0)
+          math\transform\dwt(transform @input[0])
+          math\transform\idwt(transform @output[0])
+          int: i 0
+          while: i < 8
+              Standard\assert(math\fabs(output[i] - input[i]) < 1e-12)
+              i := i + 1
+          math\transform\wt_free(transform)
+          math\transform\wave_free(wave)
+          Standard\puts("Haar reconstruction = [1, 2, 3, 4, 5, 6, 7, 8]")
+          return: 0
+  ```
+
+  Обратное преобразование восстанавливает все восемь чисел с абсолютной ошибкой меньше 10⁻¹². После проверки освободим объект преобразования, затем вейвлет.
+
+  [Прототип C99](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_science_haar_reconstruction.c&lang=ru&ref=main#line-1) · [Пример LMX](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_science_haar_reconstruction.lm3&lang=ru&ref=main#line-1)
 
 - [`math\transform\dwt2`](../../docs/core_catalog/bindings/math.lm2#L41672)
 
@@ -2047,6 +2126,10 @@ ScalePositions:
 Библиотека предлагает 4 масштаба. По 8 позиций на масштаб дают 32 позиции в сетке.
 
 [`getCWTScaleLength`](../../docs/core_catalog/bindings/help/base_wavelib.ru.md#method-capi_083f8084ae837c48) · [Исходные данные](../../docs/core_catalog/bindings/base_wavelib.help.lm2#L42) · [Проверка вызова](../../docs/core_catalog/bindings/base_wavelib.help.lm2#L54)
+
+**Практические примеры**
+
+- [Разложение Хаара и восстановление](../../docs/core_catalog/bindings/help/base_wavelib.ru.md#scenario-more_science_haar_reconstruction)
 
 <a id="purpose-plans"></a>
 ## Планы, размеры и рабочая память

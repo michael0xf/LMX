@@ -622,6 +622,10 @@ The result is 12606. It is the starting value for processing the message bytes.
 
 [`canard_v0_crc_seed_from_data_type_signature`](../../docs/core_catalog/bindings/help/control_extra_libcanard.md#method-capi_15f79afcd27ddaef) · [Reference inputs](../../docs/core_catalog/bindings/control_extra_libcanard.help.lm2#L47) · [Call check](../../docs/core_catalog/bindings/control_extra_libcanard.help.lm2#L60)
 
+**Practical examples**
+
+- [Serialize a short message into a CAN frame](../../docs/core_catalog/bindings/help/control_extra_libcanard.md#scenario-more_systems_canard_frame)
+
 ### State and parameter queries
 
 Queries return properties of an existing object, sizes and results of earlier work.
@@ -731,5 +735,58 @@ Creation and initialization prepare working state; reset returns it to the start
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_libcanard.md#method-capi_076a70152a96d111).
 
   **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Cyphal](https://en.wikipedia.org/wiki/Cyphal) · [Wikipedia: CAN bus](https://en.wikipedia.org/wiki/CAN_bus) · [Repository: libcanard: canard_new](https://github.com/OpenCyphal/libcanard/blob/f82291298ef19cf2ae1abee75007a5d8fae83801/libcanard/canard.h#L391)
+
+  <a id="scenario-more_systems_canard_frame"></a>
+  **Serialize a short message into a CAN frame**
+
+  Create a Cyphal/CAN node with ID 11 and queue a three-byte payload. A callback copies the completed frame into memory instead of hardware.
+
+  ```lm3
+  include: "../bindings/net.lm2"
+  include: "../bindings/standard.lm2"
+  include: "../bindings/extensions/control_extra_libcanard.lm2"
+
+  MoreSystemsCanardFrame:
+      return: int
+      run:
+          CanardNative\Bus: bus
+          Standard\memset(@bus 0 sizeof(bus))
+          CanardNative\Allocator: allocator
+          CanardNative\configureAllocator(@allocator)
+          CanardNative\Memory: memory
+          memory\vtable := @allocator
+          memory\context := @bus
+          CanardNative\Resources: resources
+          resources\tx_transfer := memory
+          resources\tx_frame := memory
+          resources\rx_session := memory
+          resources\rx_payload := memory
+          resources\rx_filters := memory
+          CanardNative\Callbacks: callbacks
+          CanardNative\configureCallbacks(@callbacks)
+          CanardNative\Node: node
+          Standard\assert(net\can\libcanard\canard_new(@node @callbacks resources 1 8 123 0))
+          node\user_context := @bus
+          node\tx\fd := 0
+          Standard\assert(net\can\libcanard\canard_set_node_id(@node 11))
+          []uchar: payload [10 20 30]
+          CanardNative\Payload: data
+          data\bytes\size := 3
+          data\bytes\data := @payload[0]
+          data\next := 0
+          Standard\assert(net\can\libcanard\canard_publish_13b(@node 2000 1 CanardNative\canard_prio_nominal() 123 7 data 0))
+          Standard\assert(net\can\libcanard\canard_pending_ifaces(@node) = 1)
+          net\can\libcanard\canard_poll(@node 1)
+          Standard\assert(net\can\libcanard\canard_pending_ifaces(@node) = 0 && bus\count = 1 && bus\size = 4)
+          Standard\assert(Standard\memcmp(bus\bytes @payload[0] 3) = 0 && bus\bytes[3] = 0xe7)
+          net\can\libcanard\canard_destroy(@node)
+          Standard\assert(bus\allocations = 0)
+          Standard\puts("CAN frame: 0A 14 1E E7; queue drained")
+          return: 0
+  ```
+
+  After poll the queue is empty: the frame contains three payload bytes and tail 0xE7, marking start, end and transfer ID 7. Destroying the node releases every allocation.
+
+  [C99 prototype](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_canard_frame.c&lang=en&ref=main#line-1) · [LMX source](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_canard_frame.lm3&lang=en&ref=main#line-1)
 
 [All operator groups](../operators.en.md)

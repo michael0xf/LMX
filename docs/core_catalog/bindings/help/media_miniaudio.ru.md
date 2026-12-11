@@ -20,6 +20,10 @@ UnchangedSample:
 
 [`ma_volume_db_to_linear`](#method-capi_9a2f8cee60c4d8f0)
 
+## Практические примеры
+
+- [Прочитать аудиобуфер с повтором](#scenario-more_systems_audio_buffer_loop)
+
 ## Примеры вызовов
 
 [`ma_audio_buffer_get_length_in_pcm_frames`](#worked-capi_b126f52c94bace0f) · [`ma_audio_buffer_read_pcm_frames`](#worked-capi_521a9bfbad8a2922) · [`ma_biquad_get_heap_size`](#worked-capi_00dc8acd6a19de15) · [`ma_bpf_get_heap_size`](#worked-capi_626020283f98994d)
@@ -1166,6 +1170,39 @@ audio\miniaudio\ma_audio_buffer_ref_init(input_format input_channels input_pData
 Источник: [miniaudio.h:5911](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L5911) · [miniaudio.h:60243](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L60243) · [miniaudio.h:5900](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L5900)
 
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Digital audio (англ.)](https://en.wikipedia.org/wiki/Digital_audio) · [Википедия: Цифровая звукозапись](https://ru.wikipedia.org/wiki/%D0%A6%D0%B8%D1%84%D1%80%D0%BE%D0%B2%D0%B0%D1%8F_%D0%B7%D0%B2%D1%83%D0%BA%D0%BE%D0%B7%D0%B0%D0%BF%D0%B8%D1%81%D1%8C) · [Репозиторий: miniaudio](https://github.com/mackron/miniaudio)
+
+<a id="scenario-more_systems_audio_buffer_loop"></a>
+**Прочитать аудиобуфер с повтором**
+
+Создадим представление четырёх монофонических PCM-отсчётов без копирования. Представление хранит текущую позицию чтения, а исходными данными владеет приложение.
+
+```lm3
+include: "../bindings/audio.lm2"
+include: "../bindings/standard.lm2"
+include: "../bindings/extensions/media_miniaudio.lm2"
+
+MoreSystemsAudioBufferLoop:
+    return: int
+    run:
+        []short: samples [10 20 30 40]
+        [6]short: output
+        audio\miniaudio\ma_audio_buffer_ref: buffer
+        Standard\assert(audio\miniaudio\ma_audio_buffer_ref_init(MiniaudioNative\ma_format_s16() 1 @samples[0] 4 @buffer) = MiniaudioNative\MA_SUCCESS())
+        Standard\assert(audio\miniaudio\ma_audio_buffer_ref_read_pcm_frames(@buffer @output[0] 6 MiniaudioNative\MA_TRUE()) = 6)
+        int: i 0
+        while: i < 6
+            Standard\assert(output[i] = samples[i % 4])
+            i += 1
+        Standard\assert(audio\miniaudio\ma_audio_buffer_ref_seek_to_pcm_frame(@buffer 3) = MiniaudioNative\MA_SUCCESS())
+        Standard\assert(audio\miniaudio\ma_audio_buffer_ref_read_pcm_frames(@buffer @output[0] 2 MiniaudioNative\MA_FALSE()) = 1 && output[0] = 40)
+        audio\miniaudio\ma_audio_buffer_ref_uninit(@buffer)
+        Standard\puts("looped PCM = 10, 20, 30, 40, 10, 20")
+        return: 0
+```
+
+Чтение шести кадров с повтором выдаёт 10, 20, 30, 40, 10, 20. После перехода к четвёртому кадру обычное чтение возвращает только один оставшийся кадр.
+
+[Прототип C99](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_audio_buffer_loop.c&lang=ru&ref=main#line-1) · [Пример LMX](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_audio_buffer_loop.lm3&lang=ru&ref=main#line-1)
 
 
 <a id="method-capi_fe4542228142a115"></a>

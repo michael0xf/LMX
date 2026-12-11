@@ -1,0 +1,27 @@
+  include: "../bindings/standard.lm2"
+  include: "../bindings/image.lm2"
+
+  PngRgbaRoundtrip:
+      return: int
+      run:
+          []uchar: pixels [255 0 0 255 0 255 0 255 0 0 255 128 255 255 255 255]
+          @uchar: png 0
+          @uchar: restored 0
+          size_t: size 0
+          uint: width 0
+          uint: height 0
+          uint: error image\lodepng_encode32(@png @size @pixels[0] 2 2)
+          if: error != 0
+              Standard\free(png)
+              return: 1
+          error := image\lodepng_decode32(@restored @width @height png size)
+          Standard\free(png)
+          if: error != 0
+              Standard\free(restored)
+              return: 1
+          int: ok width = 2 && height = 2 && Standard\memcmp(restored @pixels[0] 16) = 0
+          Standard\free(restored)
+          if: ok = 0
+              return: 1
+          Standard\puts("png-rgba-roundtrip: ok")
+          return: 0

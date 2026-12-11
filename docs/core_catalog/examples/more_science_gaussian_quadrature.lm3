@@ -1,0 +1,20 @@
+include: "../bindings/standard.lm2"
+include: "../bindings/math.lm2"
+
+GaussianQuadrature:
+    return: int
+    run:
+        [3]double: x
+        [3]double: w
+        double: value 0
+        double: mass 0
+        math\integrate\lmx_sparse_gqu(3 @x[0] @w[0])
+        int: i 0
+        while: i < 3
+            value := value + w[i] * x[i] * x[i] * x[i] * x[i]
+            mass := mass + w[i]
+            i := i + 1
+        Standard\assert(math\fabs(mass - 1.0) < 1e-14)
+        Standard\assert(math\fabs(value - 0.2) < 1e-14)
+        Standard\puts("integral x^4 on [0,1] = 0.2; weight sum = 1")
+        return: 0

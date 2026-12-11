@@ -19,6 +19,10 @@ The method returns 1 and advances the session counter. The next call on the same
 
 [`MQTT_GetPacketId`](#method-capi_587391547ed397fb)
 
+## Practical examples
+
+- [Match MQTT subscription filters](#scenario-more_systems_mqtt_topic_filter)
+
 ## Function examples
 
 [`MQTTPropAdd_AuthData`](#worked-capi_9590823e0c0b715a) · [`MQTTPropAdd_MaxPacketSize`](#worked-capi_8ff26d4df14604b6) · [`MQTTPropertyBuilder_Init`](#worked-capi_496dc9102fa575a2) · [`MQTT_CancelCallback`](#worked-capi_199a2d89cd1ea87e)
@@ -2704,6 +2708,32 @@ the '#' wildcard also matches the parent level. For example, "sport/" matches
 Source: [core_mqtt.h:1383](https://github.com/FreeRTOS/coreMQTT/blob/1d2a3eac563466663454ccabd15facb2ec29ebb8/source/include/core_mqtt.h#L1383) · [core_mqtt.h:1431](https://github.com/FreeRTOS/coreMQTT/blob/1d2a3eac563466663454ccabd15facb2ec29ebb8/source/include/core_mqtt.h#L1431)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: MQTT](https://en.wikipedia.org/wiki/MQTT) · [Repository: coremqtt: MQTT_MatchTopic](https://github.com/FreeRTOS/coreMQTT/blob/1d2a3eac563466663454ccabd15facb2ec29ebb8/source/include/core_mqtt.h#L1431)
+
+<a id="scenario-more_systems_mqtt_topic_filter"></a>
+**Match MQTT subscription filters**
+
+Compare home/kitchen/temp with subscription filters. A + matches one topic level and # matches the remaining path.
+
+```lm3
+include: "../bindings/net.lm2"
+include: "../bindings/standard.lm2"
+include: "../bindings/extensions/control_extra_coremqtt.lm2"
+
+MoreSystemsMqttTopicFilter:
+    return: int
+    run:
+        native_bool: matches 0
+        Standard\assert(net\mqtt\coremqtt\MQTT_MatchTopic("home/kitchen/temp" 17 "home/+/temp" 11 @matches) = MqttNative\MQTTSuccess() && matches)
+        Standard\assert(net\mqtt\coremqtt\MQTT_MatchTopic("home/kitchen/temp" 17 "home/#" 6 @matches) = MqttNative\MQTTSuccess() && matches)
+        Standard\assert(net\mqtt\coremqtt\MQTT_MatchTopic("home/kitchen/temp" 17 "home/+/humidity" 15 @matches) = MqttNative\MQTTSuccess() && matches = 0)
+        Standard\assert(net\mqtt\coremqtt\MQTT_MatchTopic("office/kitchen/temp" 19 "home/#" 6 @matches) = MqttNative\MQTTSuccess() && matches = 0)
+        Standard\puts("MQTT filters: 2 matches, 2 nonmatches")
+        return: 0
+```
+
+The filters home/+/temp and home/# match. home/+/humidity and a different root level do not.
+
+[C99 prototype](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_mqtt_topic_filter.c&lang=en&ref=main#line-1) · [LMX source](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_mqtt_topic_filter.lm3&lang=en&ref=main#line-1)
 
 
 <a id="method-capi_a331a14a130a92ab"></a>

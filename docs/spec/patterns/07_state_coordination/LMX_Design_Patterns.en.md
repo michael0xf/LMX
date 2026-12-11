@@ -13,7 +13,7 @@ All six original patterns remain separate. Message-based LMX alternatives preser
 
 ## Catalog
 
-### 065. [Read-Write Lock](065_read_write_lock_comparision.md)
+### 065. [Read-Write Lock](065_read_write_lock_comparision.en.md)
 
 Reading a consistent snapshot without overlapping a mutation.
 
@@ -23,7 +23,7 @@ Reading a consistent snapshot without overlapping a mutation.
 
 This is a functional alternative for consistent scalar reads, not an implementation of an L3 RW-lock. Parallel access to a large immutable snapshot requires a separate protocol.
 
-### 066. [Double-Checked Locking](066_double_checked_locking_comparision.md)
+### 066. [Double-Checked Locking](066_double_checked_locking_comparision.en.md)
 
 Safe once-only lazy initialization under concurrent access.
 
@@ -33,7 +33,7 @@ Safe once-only lazy initialization under concurrent access.
 
 LMX needs no double check because concurrent clients serialize at the owner. The mechanism changes while retaining the once-only goal. Java requires volatile for this DCL; Rust uses an established primitive.
 
-### 067. [Guarded Suspension](067_guarded_suspension_comparision.md)
+### 067. [Guarded Suspension](067_guarded_suspension_comparision.en.md)
 
 A request receives its result only after a readiness predicate becomes true.
 
@@ -43,7 +43,7 @@ A request receives its result only after a readiness predicate becomes true.
 
 Java/Rust release the lock while waiting and recheck the predicate. LMX stores the request and ends its turn so publish can reach the owner: an event-driven guarded wait.
 
-### 068. [Balking](068_balking_comparision.md)
+### 068. [Balking](068_balking_comparision.en.md)
 
 If an action is already underway, another request immediately declines to execute it.
 
@@ -53,7 +53,7 @@ If an action is already underway, another request immediately declines to execut
 
 Balking refuses rather than retaining a waiter as Guarded Suspension does. LMX checks and changes its flag in one turn; Java/Rust use atomic compare-and-set.
 
-### 069. [Thread-Local Storage](069_thread_local_storage_comparision.md)
+### 069. [Thread-Local Storage](069_thread_local_storage_comparision.en.md)
 
 Isolating a counter within one execution participant.
 
@@ -63,7 +63,7 @@ Isolating a counter within one execution participant.
 
 Message-local state survives migration to another OS worker between turns. It is a useful task/actor-local alternative, not literal TLS: thread-affine native resources need an OS-thread-affinity policy.
 
-### 070. [Monitor Object](070_monitor_object_comparision.md)
+### 070. [Monitor Object](070_monitor_object_comparision.en.md)
 
 An object protects an invariant across a complete operation on its state.
 

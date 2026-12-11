@@ -1175,6 +1175,40 @@ Conversions change the byte representation; the output buffer must hold the enco
 
   **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Transport Layer Security](https://en.wikipedia.org/wiki/Transport_Layer_Security) · [Wikipedia: Mbed TLS](https://en.wikipedia.org/wiki/Mbed_TLS) · [Repository: mbedtls](https://github.com/Mbed-TLS/mbedtls)
 
+  <a id="scenario-more_systems_mbedtls_base64"></a>
+  **Represent binary bytes as Base64 text**
+
+  Encode the bytes 00 FF 41 as Base64. First ask for the required capacity, including space for the terminating zero.
+
+  ```lm3
+  include: "../bindings/crypto.lm2"
+  include: "../bindings/standard.lm2"
+  include: "../bindings/extensions/base_mbedtls.lm2"
+
+  MoreSystemsMbedtlsBase64:
+      return: int
+      run:
+          []uchar: binary [0 255 65]
+          [5]uchar: encoded
+          [3]uchar: restored
+          size_t: required 0
+          size_t: written 0
+          Standard\assert(crypto\mbedtls\mbedtls_base64_encode(0 0 @required @binary[0] 3) = MbedtlsNative\MBEDTLS_ERR_BASE64_BUFFER_TOO_SMALL())
+          Standard\assert(required = 5)
+          Standard\assert(crypto\mbedtls\mbedtls_base64_encode(@encoded[0] 5 @written @binary[0] 3) = 0)
+          Standard\assert(written = 4 && Standard\memcmp(@encoded[0] "AP9B" 5) = 0)
+          Standard\assert(crypto\mbedtls\mbedtls_base64_decode(@restored[0] 3 @written @encoded[0] 4) = 0)
+          Standard\assert(written = 3 && Standard\memcmp(@restored[0] @binary[0] 3) = 0)
+          []uchar: invalid [65 36 57 66]
+          Standard\assert(crypto\mbedtls\mbedtls_base64_decode(@restored[0] 3 @written @invalid[0] 4) = MbedtlsNative\MBEDTLS_ERR_BASE64_INVALID_CHARACTER())
+          Standard\puts("Base64: 00 FF 41 -> AP9B -> 00 FF 41")
+          return: 0
+  ```
+
+  The text is AP9B, and decoding restores all three bytes, including zero. An invalid $ character causes a decoding error.
+
+  [C99 prototype](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_mbedtls_base64.c&lang=en&ref=main#line-1) · [LMX source](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_mbedtls_base64.lm3&lang=en&ref=main#line-1)
+
 - [`crypto\mbedtls_base64_self_test`](../../docs/core_catalog/bindings/crypto.lm2#L11513)
 
   Checkup routine

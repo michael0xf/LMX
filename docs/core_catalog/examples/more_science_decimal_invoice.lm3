@@ -1,0 +1,20 @@
+include: "../bindings/standard.lm2"
+include: "../bindings/extensions/base_decnumber.lm2"
+
+DecimalInvoice:
+    return: int
+    run:
+        number\decimal\decnumber\decContext: ctx
+        number\decimal\decnumber\decDouble: a
+        number\decimal\decnumber\decDouble: b
+        number\decimal\decnumber\decDouble: total
+        [25]char: text
+        number\decimal\decContextDefault(@ctx DecNumberNative\decimal64Context())
+        number\decimal\decDoubleFromString(@a "0.10" @ctx)
+        number\decimal\decDoubleFromString(@b "0.20" @ctx)
+        number\decimal\decDoubleAdd(@total @a @b @ctx)
+        number\decimal\decDoubleToString(@total @text[0])
+        Standard\assert(Standard\strcmp(@text[0] "0.30") = 0)
+        Standard\assert(ctx\status = 0)
+        Standard\puts("decimal total = 0.30")
+        return: 0

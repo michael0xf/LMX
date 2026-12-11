@@ -20,6 +20,10 @@ A cubic spline has degree 3. The order is one greater, giving 4.
 
 [`ts_bspline_degree`](#method-capi_b9568333041150bd)
 
+## Practical examples
+
+- [A point on a linear spline](#scenario-more_science_linear_spline_point)
+
 ## Function examples
 
 [`ts_bspline_derive`](#worked-capi_cc7b674cff9a5f6d) · [`ts_bspline_eval`](#worked-capi_37afc99e7f92c7fc) · [`ts_bspline_num_knots`](#worked-capi_0e7bd610b395c7f5) · [`ts_bspline_order`](#worked-capi_69578d70d1f9f4d1)
@@ -813,6 +817,36 @@ Calling `run` yields a `tsError` value that another method of the same input typ
 Source: [tinyspline.h:1721](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/tinyspline/src/tinyspline.h#L1721) · [tinyspline.h:1741](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/tinyspline/src/tinyspline.h#L1741)
 
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: B-spline](https://en.wikipedia.org/wiki/B-spline) · [Repository: tinyspline](https://github.com/msteinbeck/tinyspline)
+
+<a id="scenario-more_science_linear_spline_point"></a>
+**A point on a linear spline**
+
+Create a two-dimensional degree-one spline with control points (0,0) and (4,8). CLAMPED knots anchor its endpoints at those points.
+
+```lm3
+include: "../bindings/standard.lm2"
+include: "../bindings/extensions/base_tinyspline.lm2"
+
+LinearSplinePoint:
+    return: int
+    run:
+        math\spline\tinyspline\tsBSpline: spline math\spline\ts_bspline_init()
+        math\spline\tinyspline\tsDeBoorNet: net math\spline\ts_deboornet_init()
+        [4]double: control [0, 0, 4, 8]
+        Standard\assert(math\spline\ts_bspline_new(2 2 1 TinySplineNative\clampedSpline() @spline 0) = TinySplineNative\success())
+        Standard\assert(math\spline\ts_bspline_set_control_points(@spline @control[0] 0) = TinySplineNative\success())
+        Standard\assert(math\spline\ts_bspline_eval(@spline 0.25 @net 0) = TinySplineNative\success())
+        const_double_ptr: point math\spline\ts_deboornet_result_ptr(@net)
+        Standard\assert(math\fabs(point[0] - 1) < 1e-12 && math\fabs(point[1] - 2) < 1e-12)
+        math\spline\ts_deboornet_free(@net)
+        math\spline\ts_bspline_free(@spline)
+        Standard\puts("spline(0.25) = (1, 2)")
+        return: 0
+```
+
+Parameter 0.25 gives (1,2) within 10⁻¹². The result belongs to the De Boor net, so read it before freeing the net and spline.
+
+[C99 prototype](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_science_linear_spline_point.c&lang=en&ref=main#line-1) · [LMX source](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_science_linear_spline_point.lm3&lang=en&ref=main#line-1)
 
 
 <a id="method-capi_a0ea985dde9d99b2"></a>

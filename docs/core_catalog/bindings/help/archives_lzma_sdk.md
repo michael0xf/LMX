@@ -20,6 +20,10 @@ The checksum is `0xCBF43926`. Including a trailing zero byte would change it.
 
 [`CrcCalc`](#method-capi_bbee104113a18a45)
 
+## Practical examples
+
+- [Prepare samples with a delta filter](#scenario-more_data_lzma_delta)
+
 ## Function examples
 
 [`AesGenTables`](#worked-capi_fc7b57454c26dcce) · [`Bcj2Dec_Decode`](#worked-capi_a7fbb0305abbd0f6) · [`Bcj2Enc_Init`](#worked-capi_df1b693f0808e2ca) · [`CrcGenerateTable`](#worked-capi_191acfa161c0b61d)
@@ -1704,6 +1708,35 @@ archive\lzma_sdk\Delta_Encode(input_state input_delta input_data input_size)
 Source: [Delta.h:14](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Delta.h#L14)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZMA](https://en.wikipedia.org/wiki/LZMA) · [Repository: lzma_sdk](https://github.com/ip7z/7zip)
+
+<a id="scenario-more_data_lzma_delta"></a>
+**Prepare samples with a delta filter**
+
+A delta filter replaces bytes with differences from earlier samples; repeated differences can then compress well. Use a distance of one byte for samples 10, 13, 16, 19.
+
+```lm3
+include: "../bindings/archive.lm2"
+include: "../bindings/standard.lm2"
+
+LzmaDelta:
+    return: int
+    run:
+        [256]uint8_t: state
+        [4]uint8_t: samples [10, 13, 16, 19]
+        [4]uint8_t: original [10, 13, 16, 19]
+        archive\Delta_Init(@state[0])
+        archive\Delta_Encode(@state[0], 1, @samples[0], 4)
+        Standard\assert(samples[0] = 10 && samples[1] = 3 && samples[2] = 3 && samples[3] = 3)
+        archive\Delta_Init(@state[0])
+        archive\Delta_Decode(@state[0], 1, @samples[0], 4)
+        Standard\assert(Standard\memcmp(@samples[0], @original[0], 4) = 0)
+        Standard\puts("delta: 10, 3, 3, 3; restored 4 samples")
+        return: 0
+```
+
+The encoded sequence is 10, 3, 3, 3. Reset the state before decoding and verify exact recovery of the original four samples.
+
+[C99 prototype](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_data_lzma_delta.c&lang=en&ref=main#line-1) · [LMX source](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_data_lzma_delta.lm3&lang=en&ref=main#line-1)
 
 
 <a id="method-capi_a5ff9fe9acfe68f4"></a>

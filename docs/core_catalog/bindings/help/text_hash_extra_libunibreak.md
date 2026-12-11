@@ -21,6 +21,10 @@ Code 2 prohibits the break. Ordinary line layout keeps these letters together.
 
 [`is_line_breakable`](#method-capi_2478e5bc67112c89)
 
+## Practical examples
+
+- [Find user-perceived character boundaries](#scenario-more_data_unibreak_graphemes)
+
 ## Reading the reference
 
 In a call shape, a name starting with `input_` stands for a value in the argument table. Prepare objects and buffers before calling and keep them alive while the library uses them.
@@ -245,6 +249,33 @@ text\unicode\libunibreak\set_graphemebreaks_utf8(input_s input_len input_lang in
 Source: [graphemebreak.c:314](https://github.com/adah1972/libunibreak/blob/28a2756b864c343f438cd22537d49d394d4666a5/src/graphemebreak.c#L314) · [graphemebreak.h:62](https://github.com/adah1972/libunibreak/blob/28a2756b864c343f438cd22537d49d394d4666a5/src/graphemebreak.h#L62)
 
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Grapheme](https://en.wikipedia.org/wiki/Grapheme) · [Wikipedia: Wrapping (text)](https://en.wikipedia.org/wiki/Wrapping_%28text%29) · [Wikipedia: Unicode](https://en.wikipedia.org/wiki/Unicode) · [Repository: libunibreak](https://github.com/adah1972/libunibreak)
+
+<a id="scenario-more_data_unibreak_graphemes"></a>
+**Find user-perceived character boundaries**
+
+The letter a followed by a combining accent occupies three UTF-8 bytes but forms one user-perceived character, a grapheme cluster. Append b and locate the cluster boundaries.
+
+```lm3
+include: "../bindings/text.lm2"
+include: "../bindings/standard.lm2"
+include: "../bindings/extensions/text_hash_extra_libunibreak.lm2"
+
+UnibreakGraphemes:
+    return: int
+    run:
+        [4]uint8_t: characters ['a', 0xcc, 0x81, 'b']
+        [4]char: marks
+        text\unicode\init_graphemebreak()
+        text\unicode\set_graphemebreaks_utf8(@characters[0], 4, 0, @marks[0])
+        Standard\assert(marks[0] = UnibreakNative\GRAPHEMEBREAK_NOBREAK() && marks[1] = UnibreakNative\GRAPHEMEBREAK_INSIDEACHAR())
+        Standard\assert(marks[2] = UnibreakNative\GRAPHEMEBREAK_BREAK() && marks[3] = UnibreakNative\GRAPHEMEBREAK_BREAK())
+        Standard\puts("4 UTF-8 bytes: 2 grapheme clusters")
+        return: 0
+```
+
+Boundaries occur after the accent and after b; the accent’s first byte is marked as inside a character. The result has two clusters without separating a letter from its accent.
+
+[C99 prototype](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_data_unibreak_graphemes.c&lang=en&ref=main#line-1) · [LMX source](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_data_unibreak_graphemes.lm3&lang=en&ref=main#line-1)
 
 
 <a id="method-capi_f06785d5966c5853"></a>

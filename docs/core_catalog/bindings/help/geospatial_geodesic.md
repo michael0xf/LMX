@@ -582,10 +582,10 @@ Source: [geodesic.h:233](https://github.com/geographiclib/geographiclib-c/blob/3
 
 On the WGS84 ellipsoid, take equatorial points at longitudes 0° and 1°. The inverse geodesic problem finds their distance and initial direction. Feed both into the direct problem to reconstruct the second point.
 
-```lm2
+```lm3
+include: "../bindings/standard.lm2"
 include: "../bindings/geo.lm2"
-include: "<assert.h>" "<stdio.h>" "<math.h>"
-include: "geodesic.h"
+include: "../bindings/math.lm2"
 
 GeodesicEquatorRoundtrip:
     return: int
@@ -598,18 +598,18 @@ GeodesicEquatorRoundtrip:
         double: longitude 0.0
         geo\geod_init(@earth 6378137.0 1.0 / 298.257223563)
         geo\geod_inverse(@earth 0.0 0.0 0.0 1.0 @distance @bearing @endBearing)
-        c.assert(c.fabs(distance - 111319.49079327357) < 1e-6)
-        c.assert(c.fabs(bearing - 90.0) < 1e-12)
+        Standard\assert(math\fabs(distance - 111319.49079327357) < 1e-6)
+        Standard\assert(math\fabs(bearing - 90.0) < 1e-12)
         geo\geod_direct(@earth 0.0 0.0 bearing distance @latitude @longitude @endBearing)
-        c.assert(c.fabs(latitude) < 1e-12)
-        c.assert(c.fabs(longitude - 1.0) < 1e-12)
-        c.puts("equatorial distance = 111319.491 m; endpoint = (0, 1)")
+        Standard\assert(math\fabs(latitude) < 1e-12)
+        Standard\assert(math\fabs(longitude - 1.0) < 1e-12)
+        Standard\puts("equatorial distance = 111319.491 m; endpoint = (0, 1)")
         return: 0
 ```
 
 The distance is approximately 111,319.491 m and the initial direction is 90°, due east. The direct calculation returns latitude 0° and longitude 1°.
 
-[C99 prototype](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fgeodesic-equator-roundtrip.c&lang=en&ref=main#line-1) · [LMX source](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fgeodesic-equator-roundtrip.lm2&lang=en&ref=main#line-1)
+[C99 prototype](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fgeodesic-equator-roundtrip.c&lang=en&ref=main#line-1) · [LMX source](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fgeodesic-equator-roundtrip.lm3&lang=en&ref=main#line-1)
 
 
 <a id="method-capi_ca37107106eb5591"></a>
@@ -958,10 +958,10 @@ Source: [geodesic.h:657](https://github.com/geographiclib/geographiclib-c/blob/3
 
 On a sphere of radius 6,371 km, form a triangle from equatorial longitudes 0° and 90° and the North Pole. Add its vertices to a polygon; geod_polygon_compute closes the contour and computes its surface area and perimeter.
 
-```lm2
+```lm3
+include: "../bindings/standard.lm2"
 include: "../bindings/geo.lm2"
-include: "<assert.h>" "<stdio.h>" "<math.h>"
-include: "geodesic.h"
+include: "../bindings/math.lm2"
 
 GeodesicSphericalTriangle:
     return: int
@@ -978,16 +978,16 @@ GeodesicSphericalTriangle:
         geo\geod_polygon_addpoint(@sphere @triangle 0.0 90.0)
         geo\geod_polygon_addpoint(@sphere @triangle 90.0 0.0)
         geo\geodesic\unsigned_GEOD_DLL: vertices geo\geod_polygon_compute(@sphere @triangle 0 1 @area @perimeter)
-        c.assert(vertices = 3)
-        c.assert(c.fabs(area / (0.5 * pi * radius * radius) - 1.0) < 1e-12)
-        c.assert(c.fabs(perimeter / (1.5 * pi * radius) - 1.0) < 1e-12)
-        c.puts("vertices = 3; area = pi*R^2/2; perimeter = 3*pi*R/2")
+        Standard\assert(vertices = 3)
+        Standard\assert(math\fabs(area / (0.5 * pi * radius * radius) - 1.0) < 1e-12)
+        Standard\assert(math\fabs(perimeter / (1.5 * pi * radius) - 1.0) < 1e-12)
+        Standard\puts("vertices = 3; area = pi*R^2/2; perimeter = 3*pi*R/2")
         return: 0
 ```
 
 The contour has three vertices and covers one eighth of the sphere, with area πR²/2. Each side is a quarter of a great circle, so the perimeter is 3πR/2.
 
-[C99 prototype](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fgeodesic-spherical-triangle.c&lang=en&ref=main#line-1) · [LMX source](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fgeodesic-spherical-triangle.lm2&lang=en&ref=main#line-1)
+[C99 prototype](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fgeodesic-spherical-triangle.c&lang=en&ref=main#line-1) · [LMX source](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fgeodesic-spherical-triangle.lm3&lang=en&ref=main#line-1)
 
 
 <a id="method-capi_8080e962e56ab2a9"></a>

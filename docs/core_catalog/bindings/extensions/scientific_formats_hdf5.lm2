@@ -1,0 +1,46 @@
+include: "../document.lm2"
+include: "<assert.h>" "<stdio.h>" "<string.h>" "<hdf5.h>"
+
+Hdf5Native:
+    H5F_ACC_RDONLYCall:
+        return: uint
+        run:
+            return: c.H5F_ACC_RDONLY
+    ---
+    H5F_ACC_RDONLYCallSignature :: H5F_ACC_RDONLYCall
+    @H5F_ACC_RDONLYCallSignature: H5F_ACC_RDONLY H5F_ACC_RDONLYCall\run
+    H5F_ACC_TRUNCCall:
+        return: uint
+        run:
+            return: c.H5F_ACC_TRUNC
+    ---
+    H5F_ACC_TRUNCCallSignature :: H5F_ACC_TRUNCCall
+    @H5F_ACC_TRUNCCallSignature: H5F_ACC_TRUNC H5F_ACC_TRUNCCall\run
+    H5P_DEFAULTCall:
+        return: document\hdf5\hdf5\hid_t
+        run:
+            return: c.H5P_DEFAULT
+    ---
+    H5P_DEFAULTCallSignature :: H5P_DEFAULTCall
+    @H5P_DEFAULTCallSignature: H5P_DEFAULT H5P_DEFAULTCall\run
+    H5S_ALLCall:
+        return: document\hdf5\hdf5\hid_t
+        run:
+            return: c.H5S_ALL
+    ---
+    H5S_ALLCallSignature :: H5S_ALLCall
+    @H5S_ALLCallSignature: H5S_ALL H5S_ALLCall\run
+    H5T_NATIVE_INTCall:
+        return: document\hdf5\hdf5\hid_t
+        run:
+            return: c.H5T_NATIVE_INT
+    ---
+    H5T_NATIVE_INTCallSignature :: H5T_NATIVE_INTCall
+    @H5T_NATIVE_INTCallSignature: H5T_NATIVE_INT H5T_NATIVE_INTCall\run
+    H5T_STD_I32LECall:
+        return: document\hdf5\hdf5\hid_t
+        run:
+            return: c.H5T_STD_I32LE
+    ---
+    H5T_STD_I32LECallSignature :: H5T_STD_I32LECall
+    @H5T_STD_I32LECallSignature: H5T_STD_I32LE H5T_STD_I32LECall\run

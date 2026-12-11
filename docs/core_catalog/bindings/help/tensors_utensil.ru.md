@@ -21,6 +21,10 @@ MeanSquareLoss:
 
 [`ut_mse`](#method-capi_39f1c95ba963d9cb)
 
+## Практические примеры
+
+- [Произведение матриц Utensil](#scenario-more_science_utensil_matrix_product)
+
 ## Примеры вызовов
 
 [`ut_clone`](#worked-capi_8dbff3b9f9b59fd7) · [`ut_global_avgpool2d`](#worked-capi_5c1951294be48454) · [`ut_layernorm_alloc`](#worked-capi_8149f5151d020171) · [`ut_linear_forward`](#worked-capi_8f9847aea7bbb0c2)
@@ -2796,6 +2800,43 @@ tensor\utensil\ut_matmul(input_a input_b)
 Источник: [utensil.h:1250](https://github.com/zserge/utensil/blob/e6e77dd4eef2c5e9df336c2aa629096dc3ffa143/utensil.h#L1250)
 
 **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Tensor (machine learning) (англ.)](https://en.wikipedia.org/wiki/Tensor_%28machine_learning%29) · [Википедия: Нейронная сеть](https://ru.wikipedia.org/wiki/%D0%9D%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Репозиторий: utensil: ut_matmul](https://github.com/zserge/utensil/blob/e6e77dd4eef2c5e9df336c2aa629096dc3ffa143/utensil.h#L1250)
+
+<a id="scenario-more_science_utensil_matrix_product"></a>
+**Произведение матриц Utensil**
+
+Перемножим матрицы [[1,2],[3,4]] и [[2,0],[1,2]], обе размером 2×2. Их элементы записаны по строкам.
+
+```lm3
+include: "../bindings/standard.lm2"
+include: "../bindings/extensions/tensors_utensil.lm2"
+
+UtensilMatrixProduct:
+    return: int
+    run:
+        [2]int: shape [2, 2]
+        [4]float: av [1, 2, 3, 4]
+        [4]float: bv [2, 0, 1, 2]
+        [4]float: expected [4, 4, 10, 8]
+        @tensor\utensil\ut_tensor: a tensor\ut_from_data(2 @shape[0] @av[0] UtensilNative\cpuDevice())
+        @tensor\utensil\ut_tensor: b tensor\ut_from_data(2 @shape[0] @bv[0] UtensilNative\cpuDevice())
+        Standard\assert(a != 0 && b != 0)
+        @tensor\utensil\ut_tensor: out tensor\ut_matmul(a b)
+        Standard\assert(out != 0)
+        Standard\assert(out\shape\ndim = 2 && out\shape\shape[0] = 2 && out\shape\shape[1] = 2)
+        int: i 0
+        while: i < 4
+            Standard\assert(out\data[i] = expected[i])
+            i := i + 1
+        tensor\ut_free(out)
+        tensor\ut_free(b)
+        tensor\ut_free(a)
+        Standard\puts("matrix product = [[4, 4], [10, 8]]")
+        return: 0
+```
+
+Получаем [[4,4],[10,8]]. Проверим каждую координату и освободим оба входных тензора и отдельный результат.
+
+[Прототип C99](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_science_utensil_matrix_product.c&lang=ru&ref=main#line-1) · [Пример LMX](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_science_utensil_matrix_product.lm3&lang=ru&ref=main#line-1)
 
 
 <a id="method-capi_adbce6f8dc6ef61d"></a>

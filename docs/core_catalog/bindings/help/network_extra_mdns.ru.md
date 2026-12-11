@@ -19,6 +19,10 @@ DnsNumber:
 
 [`mdns_ntohs`](#method-capi_37a84d2fbf02d1ca)
 
+## Практические примеры
+
+- [Упаковать доменное имя в формат mDNS](#scenario-more_systems_mdns_name)
+
 ## Примеры вызовов
 
 [`mdns_answer_get_record_count`](#worked-capi_bc5da6d05ca907af) · [`mdns_discovery_send`](#worked-capi_1a17c528ee5ca7a0) · [`mdns_is_string_ref`](#worked-capi_86bb8d8fb1a9f919) · [`mdns_record_parse_a`](#worked-capi_a74f2a5478d19ca2)
@@ -1492,6 +1496,35 @@ net\discovery\mdns\mdns_string_make(input_buffer input_capacity input_data input
 Источник: [mdns.h:349](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bfc4d4c19620445782806/mdns.h#L349)
 
 **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: DNS](https://ru.wikipedia.org/wiki/DNS) · [Википедия: Многоадресный DNS](https://ru.wikipedia.org/wiki/%D0%9C%D0%BD%D0%BE%D0%B3%D0%BE%D0%B0%D0%B4%D1%80%D0%B5%D1%81%D0%BD%D1%8B%D0%B9_DNS) · [Репозиторий: mdns: mdns_string_make](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bfc4d4c19620445782806/mdns.h#L349)
+
+<a id="scenario-more_systems_mdns_name"></a>
+**Упаковать доменное имя в формат mDNS**
+
+Имя printer.local. передаётся как цепочка меток с длинами, а не как обычная строка. Запишем его в буфер без отправки пакета.
+
+```lm3
+include: "../bindings/net.lm2"
+include: "../bindings/standard.lm2"
+
+MoreSystemsMdnsName:
+    return: int
+    run:
+        [64]uchar: wire
+        [64]char: decoded
+        Standard\memset(@wire[0] 0 64)
+        size_t: offset 0
+        @: end net\discovery\mdns\mdns_string_make(@wire[0] 64 @wire[0] "printer.local." 14 0)
+        Standard\assert(end = @wire[15] && wire[0] = 7 && wire[8] = 5 && wire[14] = 0)
+        net\discovery\mdns\mdns_string_t: name net\discovery\mdns\mdns_string_extract(@wire[0] 15 @offset @decoded[0] 64)
+        Standard\assert(name\length = 14 && Standard\memcmp(name\str "printer.local." 14) = 0)
+        Standard\assert(offset = 15)
+        Standard\puts("mDNS name: printer.local.; wire bytes = 15")
+        return: 0
+```
+
+Обратное чтение возвращает исходное имя, а смещение сдвигается ровно за завершающий нулевой байт.
+
+[Прототип C99](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_mdns_name.c&lang=ru&ref=main#line-1) · [Пример LMX](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_mdns_name.lm3&lang=ru&ref=main#line-1)
 
 
 <a id="method-capi_bed42eb848210876"></a>

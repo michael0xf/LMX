@@ -19,6 +19,10 @@ Version 2.5.9 has major number 2. Patch releases in this series pass the same ch
 
 [`bson_get_major_version`](#method-capi_198a741c0cd2d423)
 
+## Practical examples
+
+- [Build a BSON document locally](#scenario-more_data_bson_document)
+
 ## Function examples
 
 [`bcon_ensure_double`](#worked-capi_5111e71aaf0ced66) · [`bson_append_array_end`](#worked-capi_cee4358a3d95c185) · [`bson_append_null`](#worked-capi_63bbe01d450d0ecc) · [`bson_array_builder_append_null`](#worked-capi_987a0345c0bb7f75)
@@ -2046,6 +2050,37 @@ document\bson\mongo_c_driver\bson_append_int32(input_bson input_key input_key_le
 Source: [bson.h:880](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson.h#L880) · [creating.c:29](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/mongo_c_driver/src/libbson/examples/creating.c#L29) · [bson.h:871](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libbson/src/bson/bson.h#L871) · [bson.h:872](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libbson/src/bson/bson.h#L872) · [bson.h:873](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libbson/src/bson/bson.h#L873)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: BSON](https://en.wikipedia.org/wiki/BSON) · [Wikipedia: MongoDB](https://en.wikipedia.org/wiki/MongoDB) · [Repository: mongo_c_driver: bson_append_int32](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson.h#L880)
+
+<a id="scenario-more_data_bson_document"></a>
+**Build a BSON document locally**
+
+BSON stores document fields together with their binary types. Create a local document containing sensor name north and integer rate 42; these operations do not require a MongoDB server.
+
+```lm3
+include: "../bindings/document.lm2"
+include: "../bindings/standard.lm2"
+
+BsonDocument:
+    return: int
+    run:
+        @document\bson\mongo_c_driver\bson_t: sensorDocument document\bson\bson_new()
+        document\bson\mongo_c_driver\bson_iter_t: field
+        uint32_t: length
+        Standard\assert(sensorDocument != 0)
+        Standard\assert(document\bson\bson_append_utf8(sensorDocument, "name", -1, "north", -1))
+        Standard\assert(document\bson\bson_append_int32(sensorDocument, "rate", -1, 42))
+        Standard\assert(document\bson\bson_iter_init_find(@field, sensorDocument, "rate") && document\bson\bson_iter_int32(@field) = 42)
+        Standard\assert(document\bson\bson_iter_init_find(@field, sensorDocument, "name"))
+        const_char_ptr: name document\bson\bson_iter_utf8(@field, @length)
+        Standard\assert(length = 5 && Standard\strcmp(name, "north") = 0)
+        document\bson\bson_destroy(sensorDocument)
+        Standard\puts("BSON sensor north: rate 42")
+        return: 0
+```
+
+The iterator finds fields by name and returns the expected values. Its string belongs to the document and is read before bson_destroy.
+
+[C99 prototype](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_data_bson_document.c&lang=en&ref=main#line-1) · [LMX source](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_data_bson_document.lm3&lang=en&ref=main#line-1)
 
 
 <a id="method-capi_27de59c4bff59954"></a>

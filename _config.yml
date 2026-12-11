@@ -14,6 +14,8 @@ include:
   - LMX_semantics.ru.md
   - LMX_semantics_guide.en.md
   - LMX_semantics_guide.ru.md
+  - FUSION.en.md
+  - FUSION.ru.md
   # Jekyll 3 filters each nested basename separately. Include the source
   # directories and file types, while docs/tasks and other branches stay excluded.
   - '[c]ore_catalog'
@@ -28,6 +30,7 @@ include:
   - '[s]ignatures'
   - '[s]qlite_catalog'
   - '[e]xamples'
+  - '[f]ixtures'
   - '[a]rray_expressions'
   - '[e]xpression_slices'
   - '[a]ssignment_forms'

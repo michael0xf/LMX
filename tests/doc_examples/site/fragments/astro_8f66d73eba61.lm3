@@ -1,0 +1,18 @@
+  include: "../bindings/standard.lm2"
+  include: "../bindings/astro.lm2"
+
+  CalendarJulianDay:
+      return: int
+      run:
+          double: base
+          double: day
+          double: fraction
+          int: year
+          int: month
+          int: date
+          Standard\assert(astro\eraCal2jd(2000 1 1 @base @day) = 0)
+          Standard\assert(base + day = 2451544.5)
+          Standard\assert(astro\eraJd2cal(base day @year @month @date @fraction) = 0)
+          Standard\assert(year = 2000 && month = 1 && date = 1 && fraction = 0)
+          Standard\puts("2000-01-01 00:00 = JD 2451544.5; calendar round trip passed")
+          return: 0

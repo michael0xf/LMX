@@ -37,6 +37,35 @@
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Vector database (англ.)](https://en.wikipedia.org/wiki/Vector_database) · [Википедия: База данных](https://ru.wikipedia.org/wiki/%D0%91%D0%B0%D0%B7%D0%B0_%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D1%85) · [Репозиторий: sqlite_vec](https://github.com/asg017/sqlite-vec)
 
+  <a id="scenario-more_data_sqlite_vec_distance"></a>
+  **Вычислить расстояние между векторами в SQLite**
+
+  Зарегистрируем sqlite-vec в базе SQLite в памяти. Расстояние L2 между [1, 2] и [4, 6] вычисляется как квадратный корень из суммы квадратов разностей координат.
+
+  ```lm3
+  include: "../bindings/db.lm2"
+  include: "../bindings/standard.lm2"
+  include: "../bindings/extensions/sqlite3.lm2"
+
+  SqliteVecDistance:
+      return: int
+      run:
+          @db\sql\sqlite3\sqlite3: database 0
+          @db\sql\sqlite3\sqlite3_stmt: query 0
+          Standard\assert(db\sql\open(":memory:", @database) = SqliteNative\SQLITE_OK())
+          Standard\assert(db\sql\vector\sqlite3_vec_init(database, 0, 0) = SqliteNative\SQLITE_OK())
+          Standard\assert(db\sql\prepare_v2(database, "SELECT vec_distance_L2('[1,2]', '[4,6]')", -1, @query, 0) = SqliteNative\SQLITE_OK())
+          Standard\assert(db\sql\step(query) = SqliteNative\SQLITE_ROW() && db\sql\column_double(query, 0) = 5.0)
+          Standard\assert(db\sql\step(query) = SqliteNative\SQLITE_DONE())
+          Standard\assert(db\sql\finalize(query) = SqliteNative\SQLITE_OK() && db\sql\close(database) = SqliteNative\SQLITE_OK())
+          Standard\puts("SQLite vector L2 distance: 5")
+          return: 0
+  ```
+
+  Запрос возвращает 5, поскольку разности равны 3 и 4. Завершим чтение, освободим подготовленный запрос и закроем базу.
+
+  [Прототип C99](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_data_sqlite_vec_distance.c&lang=ru&ref=main#line-1) · [Пример LMX](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_data_sqlite_vec_distance.lm3&lang=ru&ref=main#line-1)
+
 - [`db\sql\vector\sqlite3_vec_numpy_init`](../../docs/core_catalog/bindings/db.lm2#L31563)
 
   **Форма вызова [`sqlite3_vec_numpy_init`](../../docs/core_catalog/bindings/db.lm2#L31563):**
@@ -99,3 +128,7 @@ EnableVectors:
 Код 0 означает успех. На том же соединении выражение `vec_distance_L2('[0,0]', '[3,4]')` теперь даёт расстояние 5.
 
 [`sqlite3_vec_init`](../../docs/core_catalog/bindings/help/sqlite_vec_sqlite_vec.ru.md#method-capi_ed587c8c4b279f1f) · [Исходные данные](../../docs/core_catalog/bindings/sqlite_vec_sqlite_vec.help.lm2#L62) · [Проверка вызова](../../docs/core_catalog/bindings/sqlite_vec_sqlite_vec.help.lm2#L83)
+
+**Практические примеры**
+
+- [Вычислить расстояние между векторами в SQLite](../../docs/core_catalog/bindings/help/sqlite_vec_sqlite_vec.ru.md#scenario-more_data_sqlite_vec_distance)

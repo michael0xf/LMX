@@ -644,6 +644,43 @@ A container is first split into streams and packets; a decoder then receives com
 
   **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Advanced Video Coding](https://en.wikipedia.org/wiki/Advanced_Video_Coding) · [Repository: h264bsd](https://github.com/oneam/h264bsd)
 
+  <a id="scenario-more_systems_h264_golomb"></a>
+  **Read three numbers from an H.264 bitstream**
+
+  An exponential Golomb code represents small integers with short bit sequences. Pack the codes 1, 010 and 011 into the byte 0xA6.
+
+  ```lm3
+  include: "../bindings/video.lm2"
+  include: "../bindings/standard.lm2"
+  include: "../bindings/extensions/media_h264bsd.lm2"
+
+  MoreSystemsH264Golomb:
+      return: int
+      run:
+          []uchar: bytes [0xa6]
+          video\h264bsd\strmData_t: stream
+          stream\pStrmBuffStart := @bytes[0]
+          stream\pStrmCurrPos := @bytes[0]
+          stream\bitPosInWord := 0
+          stream\strmBuffSize := 1
+          stream\strmBuffReadBits := 0
+          uint: value 99
+          uint: expected 0
+          while: expected < 3
+              Standard\assert(video\h264bsd\h264bsdDecodeExpGolombUnsigned(@stream @value) = H264bsdNative\HANTRO_OK())
+              Standard\assert(value = expected)
+              expected += 1
+          Standard\assert(stream\strmBuffReadBits = 7)
+          Standard\assert(video\h264bsd\h264bsdGetBits(@stream 1) = 0)
+          Standard\assert(stream\strmBuffReadBits = 8)
+          Standard\puts("Exp-Golomb values = 0, 1, 2; bits = 7")
+          return: 0
+  ```
+
+  The decoder reads 0, 1 and 2 in order, consuming seven bits. The final zero bit remains unread.
+
+  [C99 prototype](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_h264_golomb.c&lang=en&ref=main#line-1) · [LMX source](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_h264_golomb.lm3&lang=en&ref=main#line-1)
+
 - [`video\h264bsdDecodeMacroblock`](../../docs/core_catalog/bindings/video.lm2#L498)
 
   ------------------------------------------------------------------------------
@@ -2264,6 +2301,54 @@ A container is first split into streams and packets; a decoder then receives com
 
   **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: MPEG-1](https://en.wikipedia.org/wiki/MPEG-1) · [Repository: pl_mpeg: plm_frame_to_rgb](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece7ef4f64230b4fb8e1fb9eb6023/pl_mpeg.h#L747)
 
+  <a id="scenario-more_systems_plmpeg_yuv_rgb"></a>
+  **Convert luma and chroma planes into RGB**
+
+  A YCbCr frame stores luma separately from colour differences. Create four neutral pixels with luma levels 16 and 235 and chroma components of 128.
+
+  ```lm3
+  include: "../bindings/video.lm2"
+  include: "../bindings/standard.lm2"
+
+  MoreSystemsPlmpegYuvRgb:
+      return: int
+      run:
+          []uchar: luma [16 235 16 235]
+          []uchar: cb [128]
+          []uchar: cr [128]
+          [12]uchar: rgb
+          video\pl_mpeg\plm_frame_t: frame
+          Standard\memset(@frame 0 sizeof(frame))
+          frame\width := 2
+          frame\height := 2
+          frame\y\width := 2
+          frame\y\height := 2
+          frame\y\data := @luma[0]
+          frame\cb\width := 1
+          frame\cb\height := 1
+          frame\cb\data := @cb[0]
+          frame\cr\width := 1
+          frame\cr\height := 1
+          frame\cr\data := @cr[0]
+          video\pl_mpeg\plm_frame_to_rgb(@frame @rgb[0] 6)
+          int: i 0
+          while: i < 4
+              int: expected 0
+              if: i % 2 != 0
+                  expected := 254
+              int: channel 0
+              while: channel < 3
+                  Standard\assert(rgb[3 * i + channel] = expected)
+                  channel += 1
+              i += 1
+          Standard\puts("YCbCr -> RGB: black 0, white 254")
+          return: 0
+  ```
+
+  Conversion produces black (0, 0, 0) and white (254, 254, 254). The value 254 reflects integer rounding in the conversion.
+
+  [C99 prototype](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_plmpeg_yuv_rgb.c&lang=en&ref=main#line-1) · [LMX source](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_plmpeg_yuv_rgb.lm3&lang=en&ref=main#line-1)
+
 - [`video\plm_frame_to_rgba`](../../docs/core_catalog/bindings/video.lm2#L3422)
 
   **Call shape [`plm_frame_to_rgba`](../../docs/core_catalog/bindings/video.lm2#L3422):**
@@ -2760,6 +2845,62 @@ Set frame dimensions and format and prepare encoder storage before encoding. min
   [Full method reference](../../docs/core_catalog/bindings/help/media_jo_mpeg.md#method-capi_4b1df25f0240a045).
 
   **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: MPEG-1](https://en.wikipedia.org/wiki/MPEG-1) · [Author's source: jo_mpeg](https://www.jonolick.com/code.html)
+
+  <a id="scenario-more_systems_mpeg_gray_clip"></a>
+  **Encode a short grey MPEG-1 clip**
+
+  Write four grey 16 × 16 RGBX frames at 25 frames per second, then give the temporary file to the low-level pl_mpeg video decoder.
+
+  ```lm3
+  include: "../bindings/video.lm2"
+  include: "../bindings/standard.lm2"
+
+  MoreSystemsMpegGrayClip:
+      return: int
+      run:
+          [1024]uchar: pixels
+          [768]uchar: rgb
+          int: i 0
+          while: i < 256
+              pixels[4 * i] := 128
+              pixels[4 * i + 1] := 128
+              pixels[4 * i + 2] := 128
+              pixels[4 * i + 3] := 255
+              i += 1
+          @Standard\File: file Standard\tmpfile()
+          Standard\assert(file != 0)
+          int: n 0
+          while: n < 4
+              video\jo_mpeg\jo_write_mpeg(file @pixels[0] 16 16 25)
+              n += 1
+          Standard\assert(Standard\fflush(file) = 0)
+          Standard\rewind(file)
+          @video\pl_mpeg\plm_buffer_t: buffer video\pl_mpeg\plm_buffer_create_with_file(file 0)
+          Standard\assert(buffer != 0)
+          @video\pl_mpeg\plm_video_t: decoder video\pl_mpeg\plm_video_create_with_buffer(buffer 1)
+          Standard\assert(decoder != 0)
+          video\pl_mpeg\plm_video_set_no_delay(decoder 1)
+          n := 0
+          while: n < 4
+              @video\pl_mpeg\plm_frame_t: frame video\pl_mpeg\plm_video_decode(decoder)
+              Standard\assert(frame != 0 && frame\width = 16 && frame\height = 16)
+              Standard\assert(video\pl_mpeg\plm_video_get_framerate(decoder) = 25.0)
+              video\pl_mpeg\plm_frame_to_rgb(frame @rgb[0] 48)
+              i := 0
+              while: i < 768
+                  Standard\assert(rgb[i] >= 126 && rgb[i] <= 130)
+                  i += 1
+              n += 1
+          Standard\assert(video\pl_mpeg\plm_video_decode(decoder) = 0)
+          video\pl_mpeg\plm_video_destroy(decoder)
+          Standard\assert(Standard\fclose(file) = 0)
+          Standard\puts("MPEG-1: 4 grey 16x16 frames at 25 fps")
+          return: 0
+  ```
+
+  The decoder returns four frames with the same dimensions and frame rate. All restored pixel channels are close to 128; a small tolerance allows for lossy compression.
+
+  [C99 prototype](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_mpeg_gray_clip.c&lang=en&ref=main#line-1) · [LMX source](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_mpeg_gray_clip.lm3&lang=en&ref=main#line-1)
 
 - [`video\nestegg_free_packet`](../../docs/core_catalog/bindings/video.lm2#L3080)
 
@@ -4578,6 +4719,10 @@ The file receives one MPEG frame. The function has no return value, so inspect t
 
 [`jo_write_mpeg`](../../docs/core_catalog/bindings/help/media_jo_mpeg.md#method-capi_4b1df25f0240a045) · [Reference inputs](../../docs/core_catalog/bindings/media_jo_mpeg.help.lm2#L75) · [Call check](../../docs/core_catalog/bindings/media_jo_mpeg.help.lm2#L116)
 
+**Practical examples**
+
+- [Encode a short grey MPEG-1 clip](../../docs/core_catalog/bindings/help/media_jo_mpeg.md#scenario-more_systems_mpeg_gray_clip)
+
 <a id="example-capi_c159a44fbad96ea6"></a>
 ### LMX example · `plm_buffer_get_remaining`
 
@@ -4595,6 +4740,10 @@ CanReadStartCode:
 All four bytes remain. The length check permits a read, while the bytes themselves identify the code.
 
 [`plm_buffer_get_remaining`](../../docs/core_catalog/bindings/help/media_pl_mpeg.md#method-capi_c159a44fbad96ea6) · [Reference inputs](../../docs/core_catalog/bindings/media_pl_mpeg.help.lm2#L47) · [Call check](../../docs/core_catalog/bindings/media_pl_mpeg.help.lm2#L60)
+
+**Practical examples**
+
+- [Convert luma and chroma planes into RGB](../../docs/core_catalog/bindings/help/media_pl_mpeg.md#scenario-more_systems_plmpeg_yuv_rgb)
 
 <a id="purpose-input"></a>
 ## Reading and seeking
@@ -4730,6 +4879,80 @@ A streaming buffer retains unprocessed bytes. File and application-provided sour
   [Full method reference](../../docs/core_catalog/bindings/help/media_minih264.md#method-capi_456860c95259f83f).
 
   **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Advanced Video Coding](https://en.wikipedia.org/wiki/Advanced_Video_Coding) · [Repository: minih264: H264E_sizeof](https://github.com/lieff/minih264/blob/207dee34b6996cc51570ca3b92f2f98c76176749/minih264e.h#L264)
+
+  <a id="scenario-more_systems_h264_key_frame"></a>
+  **Encode an H.264 key frame**
+
+  Supply a grey 16 × 16 YUV420 frame. Luma uses a full-size plane, while both chroma planes have half the width and height.
+
+  ```lm3
+  include: "../bindings/video.lm2"
+  include: "../bindings/standard.lm2"
+  include: "../bindings/extensions/media_minih264.lm2"
+
+  MoreSystemsH264KeyFrame:
+      return: int
+      run:
+          Minih264Native\CreateOptions: config
+          Standard\memset(@config 0 sizeof(config))
+          config\width := 16
+          config\height := 16
+          config\gop := 1
+          config\const_input_flag := 1
+          config\num_layers := 1
+          int: persistentSize 0
+          int: scratchSize 0
+          Standard\assert(video\minih264\H264E_sizeof(@config @persistentSize @scratchSize) = Minih264Native\H264E_STATUS_SUCCESS())
+          @video\minih264\H264E_persist_t: encoder Standard\malloc(persistentSize)
+          @video\minih264\H264E_scratch_t: scratch Standard\malloc(scratchSize)
+          @uchar: pixels Standard\malloc(384)
+          Standard\assert(encoder != 0 && scratch != 0 && pixels != 0)
+          Standard\memset(pixels 128 384)
+          Standard\assert(video\minih264\H264E_init(encoder @config) = Minih264Native\H264E_STATUS_SUCCESS())
+          video\minih264\H264E_io_yuv_t: frame
+          frame\yuv[0] := pixels
+          frame\yuv[1] := @pixels[256]
+          frame\yuv[2] := @pixels[320]
+          frame\stride[0] := 16
+          frame\stride[1] := 8
+          frame\stride[2] := 8
+          Minih264Native\RunOptions: options
+          Standard\memset(@options 0 sizeof(options))
+          options\frame_type := Minih264Native\H264E_FRAME_TYPE_KEY()
+          options\encode_speed := Minih264Native\H264E_SPEED_FASTEST()
+          options\desired_frame_bytes := 1000
+          options\qp_min := 10
+          options\qp_max := 20
+          @uchar: encoded 0
+          int: size 0
+          int: sps 0
+          int: pps 0
+          int: idr 0
+          Standard\assert(video\minih264\H264E_encode(encoder scratch @options @frame @encoded @size) = Minih264Native\H264E_STATUS_SUCCESS())
+          Standard\assert(encoded != 0 && size > 8)
+          int: i 0
+          while: i + 3 < size
+              if: encoded[i] = 0 && encoded[i + 1] = 0 && encoded[i + 2] = 1
+                  int: kind encoded[i + 3] & 31
+                  sps := sps | (kind = 7)
+                  pps := pps | (kind = 8)
+                  idr := idr | (kind = 5)
+              i += 1
+          Standard\assert(sps && pps && idr)
+          i := 0
+          while: i < 384
+              Standard\assert(pixels[i] = 128)
+              i += 1
+          Standard\free(pixels)
+          Standard\free(scratch)
+          Standard\free(encoder)
+          Standard\puts("H.264 key frame: SPS, PPS and IDR present")
+          return: 0
+  ```
+
+  The encoder produces sequence parameters SPS, picture parameters PPS and an IDR key frame. Input pixels remain 128; the output buffer belongs to the encoder workspace.
+
+  [C99 prototype](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_h264_key_frame.c&lang=en&ref=main#line-1) · [LMX source](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_h264_key_frame.lm3&lang=en&ref=main#line-1)
 
 - [`video\abs`](../../docs/core_catalog/bindings/video.lm2#L96)
 
@@ -7365,6 +7588,30 @@ A streaming buffer retains unprocessed bytes. File and application-provided sour
 
   **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: WebM](https://en.wikipedia.org/wiki/WebM) · [Repository: nestegg: nestegg_sniff_webm](https://github.com/kinetiknz/nestegg/blob/767aab25013acefbdcc6d68a2a7a2c9081303e3f/include/nestegg/nestegg.h#L559)
 
+  <a id="scenario-more_systems_webm_signature"></a>
+  **Identify WebM from its EBML header**
+
+  EBML stores fields with identifiers and lengths; its DocType field names the container format. Supply a minimal header with DocType=webm.
+
+  ```lm3
+  include: "../bindings/video.lm2"
+  include: "../bindings/standard.lm2"
+
+  MoreSystemsWebmSignature:
+      return: int
+      run:
+          []uchar: header [0x1a 0x45 0xdf 0xa3 0x87 0x42 0x82 0x84 119 101 98 109]
+          Standard\assert(video\nestegg\nestegg_sniff_webm(@header[0] 12) = 1)
+          Standard\assert(video\nestegg\nestegg_sniff_mkv(@header[0] 12) = 0)
+          Standard\assert(video\nestegg\nestegg_sniff_webm(@header[0] 4) = 0)
+          Standard\puts("EBML DocType: WebM accepted, Matroska rejected")
+          return: 0
+  ```
+
+  The WebM probe accepts it and the Matroska probe does not. A four-byte truncated input is not identified as WebM either.
+
+  [C99 prototype](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_webm_signature.c&lang=en&ref=main#line-1) · [LMX source](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_webm_signature.lm3&lang=en&ref=main#line-1)
+
 - [`video\nestegg_tstamp_scale`](../../docs/core_catalog/bindings/video.lm2#L2731)
 
   Query the tstamp scale of the media stream in nanoseconds.
@@ -7413,6 +7660,10 @@ Code 5 identifies the odd width. Neither size is available yet. Retry with an ev
 
 [`H264E_sizeof`](../../docs/core_catalog/bindings/help/media_minih264.md#method-capi_456860c95259f83f) · [Reference inputs](../../docs/core_catalog/bindings/media_minih264.help.lm2#L60) · [Call check](../../docs/core_catalog/bindings/media_minih264.help.lm2#L87)
 
+**Practical examples**
+
+- [Encode an H.264 key frame](../../docs/core_catalog/bindings/help/media_minih264.md#scenario-more_systems_h264_key_frame)
+
 <a id="example-capi_d95083c99fbd0633"></a>
 ### LMX example · `h264bsdCountLeadingZeros`
 
@@ -7431,6 +7682,10 @@ Seven zeros precede the first set bit. The same value in a four-bit word would h
 
 [`h264bsdCountLeadingZeros`](../../docs/core_catalog/bindings/help/media_h264bsd.md#method-capi_d95083c99fbd0633) · [Reference inputs](../../docs/core_catalog/bindings/media_h264bsd.help.lm2#L53) · [Call check](../../docs/core_catalog/bindings/media_h264bsd.help.lm2#L67)
 
+**Practical examples**
+
+- [Read three numbers from an H.264 bitstream](../../docs/core_catalog/bindings/help/media_h264bsd.md#scenario-more_systems_h264_golomb)
+
 <a id="example-capi_10edd758cdb5fa82"></a>
 ### LMX example · `nestegg_sniff_webm`
 
@@ -7448,3 +7703,7 @@ DetectWebm:
 The result is 0 because the required EBML header at the start of a WebM file is missing.
 
 [`nestegg_sniff_webm`](../../docs/core_catalog/bindings/help/media_nestegg.md#method-capi_10edd758cdb5fa82) · [Reference inputs](../../docs/core_catalog/bindings/media_nestegg.help.lm2#L51) · [Call check](../../docs/core_catalog/bindings/media_nestegg.help.lm2#L65)
+
+**Practical examples**
+
+- [Identify WebM from its EBML header](../../docs/core_catalog/bindings/help/media_nestegg.md#scenario-more_systems_webm_signature)

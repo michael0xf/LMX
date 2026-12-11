@@ -20,6 +20,10 @@ The length is 2. The first CBOR byte signals the encoding and the second holds 2
 
 [`cbor_encoder_get_buffer_size`](#method-capi_b4614a8ac8da2f6c)
 
+## Practical examples
+
+- [Visit TinyCBOR array items](#scenario-more_data_tinycbor_array)
+
 ## Function examples
 
 [`cbor_encoder_get_extra_bytes_needed`](#worked-capi_a902960495df5f9d)
@@ -785,6 +789,48 @@ sa: cbor_encoder_create_map
 Source: [cborencoder.c:523](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cborencoder.c#L523) · [cbor.h:270](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L270) · [cborencoder.c:523](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/tinycbor/src/cborencoder.c#L523)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Array (data structure)](https://en.wikipedia.org/wiki/Array_%28data_structure%29) · [Wikipedia: CBOR](https://en.wikipedia.org/wiki/CBOR) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [Repository: tinycbor: cbor_encoder_create_array](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L270)
+
+<a id="scenario-more_data_tinycbor_array"></a>
+**Visit TinyCBOR array items**
+
+Encode two integers into an array with a declared length. Checked container closure detects a mismatch between the declared and actual element count.
+
+```lm3
+include: "../bindings/document.lm2"
+include: "../bindings/standard.lm2"
+include: "../bindings/extensions/storage_extra_tinycbor.lm2"
+
+TinycborArray:
+    return: int
+    run:
+        [32]uint8_t: bytes
+        document\binary\tinycbor\CborEncoder: encoder
+        document\binary\tinycbor\CborEncoder: array
+        document\binary\tinycbor\CborParser: parser
+        document\binary\tinycbor\CborValue: root
+        document\binary\tinycbor\CborValue: item
+        int: first
+        int: second
+        document\binary\cbor_encoder_init(@encoder, @bytes[0], 32, 0)
+        Standard\assert(document\binary\cbor_encoder_create_array(@encoder, @array, 2) = TinyCborNative\CborNoError())
+        Standard\assert(document\binary\cbor_encode_int(@array, 7) = TinyCborNative\CborNoError() && document\binary\cbor_encode_int(@array, -2) = TinyCborNative\CborNoError())
+        Standard\assert(document\binary\cbor_encoder_close_container_checked(@encoder, @array) = TinyCborNative\CborNoError())
+        size_t: length document\binary\cbor_encoder_get_buffer_size(@encoder, @bytes[0])
+        Standard\assert(length = 3 && bytes[0] = 0x82 && bytes[1] = 7 && bytes[2] = 0x21)
+        Standard\assert(document\binary\cbor_parser_init(@bytes[0], length, 0, @parser, @root) = TinyCborNative\CborNoError())
+        Standard\assert(document\binary\cbor_value_enter_container(@root, @item) = TinyCborNative\CborNoError())
+        Standard\assert(document\binary\cbor_value_get_int(@item, @first) = TinyCborNative\CborNoError() && first = 7)
+        Standard\assert(document\binary\cbor_value_advance(@item) = TinyCborNative\CborNoError())
+        Standard\assert(document\binary\cbor_value_get_int(@item, @second) = TinyCborNative\CborNoError() && second = -2)
+        Standard\assert(document\binary\cbor_value_advance(@item) = TinyCborNative\CborNoError() && document\binary\cbor_value_at_end(@item))
+        Standard\assert(document\binary\cbor_value_leave_container(@root, @item) = TinyCborNative\CborNoError() && document\binary\cbor_value_at_end(@root))
+        Standard\puts("TinyCBOR array: 7, -2; 3 bytes")
+        return: 0
+```
+
+Read 7 and -2 by advancing the iterator, then verify the array and complete input are exhausted. Output uses the same canonical bytes 82 07 21.
+
+[C99 prototype](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_data_tinycbor_array.c&lang=en&ref=main#line-1) · [LMX source](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_data_tinycbor_array.lm3&lang=en&ref=main#line-1)
 
 
 <a id="method-capi_51dca7d4afcb8b06"></a>

@@ -21,6 +21,10 @@ MissingVariable:
 
 [`nc_inq_varid`](#method-capi_f5aee3a7923cf9c6)
 
+## Практические примеры
+
+- [Сохранить измерения в классическом netCDF](#scenario-more_data_netcdf_values)
+
 ## Примеры вызовов
 
 [`NCJreclaim`](#worked-capi_09723d711859db97) · [`NC_NOTNC3_put_varm`](#worked-capi_e4bdd0f8ad60c9ba) · [`NC_NOTNC4_get_vlen_element`](#worked-capi_e0c5f9110dca339a) · [`NC_RO_sync`](#worked-capi_887618405f44f786)
@@ -14346,6 +14350,43 @@ document\netcdf\netcdf\nc_put_var_int(input_ncid input_varid input_op)
 Источник: [netcdf.h:1776](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf.h#L1776) · [dvarget.c:113](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dvarget.c#L113) · [dvarput.c:922](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dvarput.c#L922) · [netcdf.m4:1260](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1260)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Array (data type) (англ.)](https://en.wikipedia.org/wiki/Array_%28data_type%29) · [Википедия: NetCDF](https://ru.wikipedia.org/wiki/NetCDF) · [Википедия: Массив (тип данных)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%81%D1%81%D0%B8%D0%B2_%28%D1%82%D0%B8%D0%BF_%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D1%85%29) · [Репозиторий: netcdf](https://github.com/Unidata/netcdf-c)
+
+<a id="scenario-more_data_netcdf_values"></a>
+**Сохранить измерения в классическом netCDF**
+
+Опишем размерность sample длиной три и целочисленную переменную readings. После nc_enddef файл переходит от описания структуры к записи значений.
+
+```lm3
+include: "../bindings/document.lm2"
+include: "../bindings/standard.lm2"
+include: "../bindings/extensions/scientific_formats_netcdf.lm2"
+
+NetcdfValues:
+    return: int
+    run:
+        int: file
+        int: dimension
+        int: variable
+        [3]int: input [5, 10, 15]
+        [3]int: output
+        Standard\assert(document\netcdf\nc_create("readings.nc", NetcdfNative\NC_CLOBBER(), @file) = NetcdfNative\NC_NOERR())
+        Standard\assert(document\netcdf\nc_def_dim(file, "sample", 3, @dimension) = NetcdfNative\NC_NOERR())
+        Standard\assert(document\netcdf\nc_def_var(file, "readings", NetcdfNative\NC_INT(), 1, @dimension, @variable) = NetcdfNative\NC_NOERR())
+        Standard\assert(document\netcdf\nc_enddef(file) = NetcdfNative\NC_NOERR())
+        Standard\assert(document\netcdf\nc_put_var_int(file, variable, @input[0]) = NetcdfNative\NC_NOERR())
+        Standard\assert(document\netcdf\nc_close(file) = NetcdfNative\NC_NOERR())
+        Standard\assert(document\netcdf\nc_open("readings.nc", NetcdfNative\NC_NOWRITE(), @file) = NetcdfNative\NC_NOERR())
+        Standard\assert(document\netcdf\nc_inq_varid(file, "readings", @variable) = NetcdfNative\NC_NOERR())
+        Standard\assert(document\netcdf\nc_get_var_int(file, variable, @output[0]) = NetcdfNative\NC_NOERR())
+        Standard\assert(Standard\memcmp(@input[0], @output[0], 3 * sizeof(input[0])) = 0)
+        Standard\assert(document\netcdf\nc_close(file) = NetcdfNative\NC_NOERR() && Standard\remove("readings.nc") = 0)
+        Standard\puts("netCDF readings: 5, 10, 15")
+        return: 0
+```
+
+Повторное открытие находит переменную по имени и восстанавливает 5, 10, 15. После сравнения массивов закроем и удалим файл.
+
+[Прототип C99](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_data_netcdf_values.c&lang=ru&ref=main#line-1) · [Пример LMX](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_data_netcdf_values.lm3&lang=ru&ref=main#line-1)
 
 
 <a id="method-capi_ecc50dd14c949114"></a>

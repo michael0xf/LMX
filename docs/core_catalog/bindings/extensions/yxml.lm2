@@ -1,0 +1,24 @@
+include: "yxml.h"
+
+YxmlNative:
+    YXML_ELEMSTARTValue:
+        return: int
+        get:
+            return: c.YXML_ELEMSTART
+    ---
+    YXML_ELEMSTARTValueSignature :: YXML_ELEMSTARTValue
+    @YXML_ELEMSTARTValueSignature: YXML_ELEMSTART YXML_ELEMSTARTValue\get
+    YXML_ELEMENDValue:
+        return: int
+        get:
+            return: c.YXML_ELEMEND
+    ---
+    YXML_ELEMENDValueSignature :: YXML_ELEMENDValue
+    @YXML_ELEMENDValueSignature: YXML_ELEMEND YXML_ELEMENDValue\get
+    YXML_OKValue:
+        return: int
+        get:
+            return: c.YXML_OK
+    ---
+    YXML_OKValueSignature :: YXML_OKValue
+    @YXML_OKValueSignature: YXML_OK YXML_OKValue\get

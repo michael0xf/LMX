@@ -61,6 +61,38 @@
 
   **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Десятичная система счисления](https://ru.wikipedia.org/wiki/%D0%94%D0%B5%D1%81%D1%8F%D1%82%D0%B8%D1%87%D0%BD%D0%B0%D1%8F_%D1%81%D0%B8%D1%81%D1%82%D0%B5%D0%BC%D0%B0_%D1%81%D1%87%D0%B8%D1%81%D0%BB%D0%B5%D0%BD%D0%B8%D1%8F) · [Википедия: Десятичное число с плавающей запятой](https://ru.wikipedia.org/wiki/%D0%94%D0%B5%D1%81%D1%8F%D1%82%D0%B8%D1%87%D0%BD%D0%BE%D0%B5_%D1%87%D0%B8%D1%81%D0%BB%D0%BE_%D1%81_%D0%BF%D0%BB%D0%B0%D0%B2%D0%B0%D1%8E%D1%89%D0%B5%D0%B9_%D0%B7%D0%B0%D0%BF%D1%8F%D1%82%D0%BE%D0%B9) · [Исходники автора: decnumber](https://speleotrove.com/decimal/decnumber.html)
 
+  <a id="scenario-more_science_decimal_invoice"></a>
+  **Точная сумма десятичных цен**
+
+  Сложим цены 0,10 и 0,20 в десятичном формате decDouble. Контекст задаёт точность и правила округления.
+
+  ```lm3
+  include: "../bindings/standard.lm2"
+  include: "../bindings/extensions/base_decnumber.lm2"
+
+  DecimalInvoice:
+      return: int
+      run:
+          number\decimal\decnumber\decContext: ctx
+          number\decimal\decnumber\decDouble: a
+          number\decimal\decnumber\decDouble: b
+          number\decimal\decnumber\decDouble: total
+          [25]char: text
+          number\decimal\decContextDefault(@ctx DecNumberNative\decimal64Context())
+          number\decimal\decDoubleFromString(@a "0.10" @ctx)
+          number\decimal\decDoubleFromString(@b "0.20" @ctx)
+          number\decimal\decDoubleAdd(@total @a @b @ctx)
+          number\decimal\decDoubleToString(@total @text[0])
+          Standard\assert(Standard\strcmp(@text[0] "0.30") = 0)
+          Standard\assert(ctx\status = 0)
+          Standard\puts("decimal total = 0.30")
+          return: 0
+  ```
+
+  Получаем строку 0.30 без ошибки двоичного представления десятых; флаги контекста подтверждают точное вычисление.
+
+  [Прототип C99](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_science_decimal_invoice.c&lang=ru&ref=main#line-1) · [Пример LMX](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_science_decimal_invoice.lm3&lang=ru&ref=main#line-1)
+
 - [`number\decimal\decDoubleDivide`](../../docs/core_catalog/bindings/number.lm2#L4567)
 
   **Форма вызова [`decDoubleDivide`](../../docs/core_catalog/bindings/number.lm2#L4567):**

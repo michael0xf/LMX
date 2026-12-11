@@ -173,39 +173,39 @@ image\code\qrcodegen\qrcodegen_encodeBinary(input_dataAndTemp input_dataLen inpu
 
 Подготовим 40 двоичных байтов, включая нулевой. Сначала ограничим код версией 1, затем разрешим версии до 4.
 
-```lm2
+```lm3
+include: "../bindings/standard.lm2"
 include: "../bindings/image.lm2"
-include: "<stdio.h>"
-include: "<qrcodegen.h>"
+include: "../bindings/extensions/qrcodegen.lm2"
 
 QrBinaryCapacity:
     return: int
     run:
-        [c.qrcodegen_BUFFER_LEN_MAX]uint8_t: data
-        [c.qrcodegen_BUFFER_LEN_MAX]uint8_t: code
+        [QrcodeNative\qrcodegen_BUFFER_LEN_MAX()]uint8_t: data
+        [QrcodeNative\qrcodegen_BUFFER_LEN_MAX()]uint8_t: code
         int: i 0
         while: i < 40
             data[i] := (i * 7) & 255
             i += 1
-        if: image\code\qrcodegen_encodeBinary(@data[0] 40 @code[0] c.qrcodegen_Ecc_MEDIUM 1 1 c.qrcodegen_Mask_1 0) != 0
+        if: image\code\qrcodegen_encodeBinary(@data[0] 40 @code[0] QrcodeNative\qrcodegen_Ecc_MEDIUM() 1 1 QrcodeNative\qrcodegen_Mask_1() 0) != 0
             return: 1
         i := 0
         while: i < 40
             data[i] := (i * 7) & 255
             i += 1
-        if: image\code\qrcodegen_encodeBinary(@data[0] 40 @code[0] c.qrcodegen_Ecc_MEDIUM 1 4 c.qrcodegen_Mask_1 0) = 0
+        if: image\code\qrcodegen_encodeBinary(@data[0] 40 @code[0] QrcodeNative\qrcodegen_Ecc_MEDIUM() 1 4 QrcodeNative\qrcodegen_Mask_1() 0) = 0
             return: 1
         if: image\code\qrcodegen_getSize(@code[0]) != 29
             return: 1
         if: image\code\qrcodegen_getModule(@code[0] 28 0) = 0 || image\code\qrcodegen_getModule(@code[0] 27 1) != 0
             return: 1
-        c.puts("qr-binary-capacity: ok")
+        Standard\puts("qr-binary-capacity: ok")
         return: 0
 ```
 
 В первую попытку данные не помещаются. Во вторую выбирается версия 3 с сеткой 29×29; первый нулевой байт не завершает двоичное сообщение.
 
-[Прототип C99](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fqr-binary-capacity.c&lang=ru&ref=main#line-1) · [Пример LMX](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fqr-binary-capacity.lm2&lang=ru&ref=main#line-1)
+[Прототип C99](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fqr-binary-capacity.c&lang=ru&ref=main#line-1) · [Пример LMX](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fqr-binary-capacity.lm3&lang=ru&ref=main#line-1)
 
 
 <a id="method-capi_d3a76b5635b38a20"></a>
@@ -450,18 +450,18 @@ image\code\qrcodegen\qrcodegen_encodeText(input_text input_tempBuffer input_qrco
 
 Закодируем HELLO WORLD в QR версии 1 со средним уровнем коррекции ошибок и фиксированной маской. Затем прочитаем модули сетки через qrcodegen_getModule.
 
-```lm2
+```lm3
+include: "../bindings/standard.lm2"
 include: "../bindings/image.lm2"
-include: "<stdio.h>"
-include: "<qrcodegen.h>"
+include: "../bindings/extensions/qrcodegen.lm2"
 
 QrTextGrid:
     return: int
     run:
         []char: payload "HELLO WORLD\0"
-        [c.qrcodegen_BUFFER_LEN_MAX]uint8_t: work
-        [c.qrcodegen_BUFFER_LEN_MAX]uint8_t: code
-        if: image\code\qrcodegen_encodeText(@payload[0] @work[0] @code[0] c.qrcodegen_Ecc_MEDIUM 1 1 c.qrcodegen_Mask_0 0) = 0
+        [QrcodeNative\qrcodegen_BUFFER_LEN_MAX()]uint8_t: work
+        [QrcodeNative\qrcodegen_BUFFER_LEN_MAX()]uint8_t: code
+        if: image\code\qrcodegen_encodeText(@payload[0] @work[0] @code[0] QrcodeNative\qrcodegen_Ecc_MEDIUM() 1 1 QrcodeNative\qrcodegen_Mask_0() 0) = 0
             return: 1
         int: size image\code\qrcodegen_getSize(@code[0])
         if: size != 21 || image\code\qrcodegen_getModule(@code[0] 0 0) = 0
@@ -478,13 +478,13 @@ QrTextGrid:
             y += 1
         if: dark <= 0 || dark >= size * size
             return: 1
-        c.puts("qr-text-grid: ok")
+        Standard\puts("qr-text-grid: ok")
         return: 0
 ```
 
 Размер сетки равен 21×21. Проверяются тёмная внешняя рамка, светлый промежуток и тёмный центр углового поискового узора.
 
-[Прототип C99](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fqr-text-grid.c&lang=ru&ref=main#line-1) · [Пример LMX](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fqr-text-grid.lm2&lang=ru&ref=main#line-1)
+[Прототип C99](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fqr-text-grid.c&lang=ru&ref=main#line-1) · [Пример LMX](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fqr-text-grid.lm3&lang=ru&ref=main#line-1)
 
 
 <a id="method-capi_a122e965b5e2274b"></a>

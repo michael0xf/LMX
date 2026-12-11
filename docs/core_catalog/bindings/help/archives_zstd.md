@@ -2429,10 +2429,9 @@ Source: [zstd.h:306](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41
 
 Create one compression context and process two messages of different lengths, changing the compression level for the second.
 
-```lm2
+```lm3
+include: "../bindings/standard.lm2"
 include: "../bindings/archive.lm2"
-include: "<stdio.h>"
-include: "<string.h>"
 
 ZstdReuseContext:
     return: int
@@ -2460,19 +2459,19 @@ ZstdReuseContext:
             if: archive\isError(decoded) != 0 || decoded != messageSize
                 failed := 1
                 break
-            if: c.memcmp(@restored[0] message messageSize) != 0
+            if: Standard\memcmp(@restored[0] message messageSize) != 0
                 failed := 1
                 break
             i += 1
         if: archive\isError(archive\freeCCtx(context)) != 0 || failed != 0
             return: 1
-        c.puts("zstd-reuse-context: ok")
+        Standard\puts("zstd-reuse-context: ok")
         return: 0
 ```
 
 Each resulting frame can be decoded independently. The context is released after both operations; the output buffers remain caller-owned.
 
-[C99 prototype](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fzstd-reuse-context.c&lang=en&ref=main#line-1) · [LMX source](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fzstd-reuse-context.lm2&lang=en&ref=main#line-1)
+[C99 prototype](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fzstd-reuse-context.c&lang=en&ref=main#line-1) · [LMX source](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fzstd-reuse-context.lm3&lang=en&ref=main#line-1)
 
 
 <a id="method-capi_5ce93dc50fcf0be6"></a>
@@ -5654,11 +5653,10 @@ Source: [zstd.h:179](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41
 
 Compress 512 bytes into a frame that records the original size, then read that size before decompression.
 
-```lm2
+```lm3
+include: "../bindings/standard.lm2"
 include: "../bindings/archive.lm2"
-include: "<stdio.h>"
-include: "<string.h>"
-include: "<zstd.h>"
+include: "../bindings/extensions/zstd.lm2"
 
 ZstdFrameSize:
     return: int
@@ -5675,20 +5673,20 @@ ZstdFrameSize:
             return: 1
         if: archive\getFrameContentSize(@packed[0] count) != 512
             return: 1
-        if: archive\getFrameContentSize(@packed[0] 3) != c.ZSTD_CONTENTSIZE_ERROR
+        if: archive\getFrameContentSize(@packed[0] 3) != ZstdNative\ZSTD_CONTENTSIZE_ERROR()
             return: 1
         size_t: decoded archive\decompress(@restored[0] 512 @packed[0] count)
         if: archive\isError(decoded) != 0 || decoded != 512
             return: 1
-        if: c.memcmp(@input[0] @restored[0] 512) != 0
+        if: Standard\memcmp(@input[0] @restored[0] 512) != 0
             return: 1
-        c.puts("zstd-frame-size: ok")
+        Standard\puts("zstd-frame-size: ok")
         return: 0
 ```
 
 The header reports 512 bytes and the decoded block matches the input. A truncated header is reported as an error rather than a zero-length payload.
 
-[C99 prototype](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fzstd-frame-size.c&lang=en&ref=main#line-1) · [LMX source](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fzstd-frame-size.lm2&lang=en&ref=main#line-1)
+[C99 prototype](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fzstd-frame-size.c&lang=en&ref=main#line-1) · [LMX source](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fzstd-frame-size.lm3&lang=en&ref=main#line-1)
 
 
 <a id="method-capi_a271e91beaeb99ec"></a>

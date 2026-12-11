@@ -159,10 +159,11 @@ A one-shot function checks a whole buffer. Incremental variants update state ove
 
   The chunks “1234” and “56789” can be read independently. Compute each CRC-32 and combine them using the second chunk’s length.
 
-  ```lm2
+  ```lm3
+  include: "../bindings/standard.lm2"
   include: "../bindings/archive.lm2"
+
   # Adapter: ../bindings/archive.lm2; reference: ../bindings/help/base_zlib.md.
-  include: "<stdio.h>"
   ZlibCombineChecksums:
       return: int
       run:
@@ -176,13 +177,13 @@ A one-shot function checks a whole buffer. Incremental variants update state ove
               return: 1
           if: archive\crc32_combine(left right 4) = combined
               return: 1
-          c.puts("zlib-combine-checksums: ok")
+          Standard\puts("zlib-combine-checksums: ok")
           return: 0
   ```
 
   The result equals the CRC-32 of “123456789”: 0xCBF43926. Combining checksums does not require reading the original data again.
 
-  [C99 prototype](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fzlib-combine-checksums.c&lang=en&ref=main#line-1) · [LMX source](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fzlib-combine-checksums.lm2&lang=en&ref=main#line-1)
+  [C99 prototype](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fzlib-combine-checksums.c&lang=en&ref=main#line-1) · [LMX source](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fzlib-combine-checksums.lm3&lang=en&ref=main#line-1)
 
 - [`archive\crc32_combine64`](../../docs/core_catalog/bindings/archive.lm2#L12655)
 
@@ -446,6 +447,10 @@ The checksum is `0xCBF43926`. Including a trailing zero byte would change it.
 
 [`CrcCalc`](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_bbee104113a18a45) · [Reference inputs](../../docs/core_catalog/bindings/archives_lzma_sdk.help.lm2#L54) · [Call check](../../docs/core_catalog/bindings/archives_lzma_sdk.help.lm2#L68)
 
+**Practical examples**
+
+- [Prepare samples with a delta filter](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#scenario-more_data_lzma_delta)
+
 <a id="example-capi_21c948acc80dbbdd"></a>
 #### LMX example · `mz_crc32`
 
@@ -640,9 +645,9 @@ The checksum is 3421780262. Including a trailing terminator would change the inp
 
   Read “Wikipedia” in three chunks: “Wi”, “kipe” and “dia”, carrying the Adler-32 state forward.
 
-  ```lm2
+  ```lm3
+  include: "../bindings/standard.lm2"
   include: "../bindings/archive.lm2"
-  include: "<stdio.h>"
 
   ZlibIncrementalAdler:
       return: int
@@ -657,13 +662,13 @@ The checksum is 3421780262. Including a trailing terminator would change the inp
           state := archive\zlib\adler32(state @message[6] 3)
           if: state != archive\zlib\adler32(1 @message[0] 9) || state != 0x11e60398
               return: 1
-          c.puts("zlib-incremental-adler: ok")
+          Standard\puts("zlib-incremental-adler: ok")
           return: 0
   ```
 
   The final value 0x11E60398 matches the whole-message checksum. An empty chunk leaves the state unchanged.
 
-  [C99 prototype](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fzlib-incremental-adler.c&lang=en&ref=main#line-1) · [LMX source](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fzlib-incremental-adler.lm2&lang=en&ref=main#line-1)
+  [C99 prototype](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fzlib-incremental-adler.c&lang=en&ref=main#line-1) · [LMX source](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fzlib-incremental-adler.lm3&lang=en&ref=main#line-1)
 
 ### xxHash hashing
 

@@ -1,0 +1,10 @@
+include: "zstd.h"
+
+ZstdNative:
+    ZSTD_CONTENTSIZE_ERRORValue:
+        return: ulonglong
+        get:
+            return: c.ZSTD_CONTENTSIZE_ERROR
+    ---
+    ZSTD_CONTENTSIZE_ERRORValueSignature :: ZSTD_CONTENTSIZE_ERRORValue
+    @ZSTD_CONTENTSIZE_ERRORValueSignature: ZSTD_CONTENTSIZE_ERROR ZSTD_CONTENTSIZE_ERRORValue\get

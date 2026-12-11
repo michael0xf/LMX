@@ -20,6 +20,10 @@ Result −1 signals failure. The directory object is not ready for reading files
 
 [`tinydir_open`](#method-capi_a1cfc64ca51a6dae)
 
+## Practical examples
+
+- [Read the name and extension of an existing file](#scenario-more_systems_tinydir_file)
+
 ## Reading the reference
 
 In a call shape, a name starting with `input_` stands for a value in the argument table. Prepare objects and buffers before calling and keep them alive while the library uses them.
@@ -120,6 +124,35 @@ os\path\tinydir\tinydir_file_open(input_file input_path)
 Source: [tinydir.h:254](https://github.com/cxong/tinydir/blob/6ba79293a5e4ea015343e20453b4f4595c644515/tinydir.h#L254) · [file_open_sample.c:12](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/tinydir/samples/file_open_sample.c#L12)
 
 **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Directory (computing)](https://en.wikipedia.org/wiki/Directory_%28computing%29) · [Repository: tinydir: tinydir_file_open](https://github.com/cxong/tinydir/blob/6ba79293a5e4ea015343e20453b4f4595c644515/tinydir.h#L254)
+
+<a id="scenario-more_systems_tinydir_file"></a>
+**Read the name and extension of an existing file**
+
+Create a small report.csv file and ask tinydir for its description. The lookup inspects a real file in the working directory.
+
+```lm3
+include: "../bindings/os.lm2"
+include: "../bindings/standard.lm2"
+
+MoreSystemsTinydirFile:
+    return: int
+    run:
+        @Standard\File: output Standard\fopen("report.csv" "wb")
+        Standard\assert(output != 0)
+        Standard\assert(Standard\fputs("name,value\n" output) >= 0)
+        Standard\assert(Standard\fclose(output) = 0)
+        os\path\tinydir\tinydir_file: file
+        Standard\assert(os\path\tinydir\tinydir_file_open(@file "report.csv") = 0)
+        Standard\assert(file\is_reg != 0 && file\is_dir = 0)
+        Standard\assert(Standard\strcmp(file\name "report.csv") = 0 && Standard\strcmp(file\extension "csv") = 0)
+        Standard\assert(Standard\remove("report.csv") = 0)
+        Standard\puts("file = report.csv; extension = csv")
+        return: 0
+```
+
+The description identifies a regular file and returns report.csv as its name and csv as its extension. Remove the temporary file after checking it.
+
+[C99 prototype](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_tinydir_file.c&lang=en&ref=main#line-1) · [LMX source](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_tinydir_file.lm3&lang=en&ref=main#line-1)
 
 
 <a id="method-capi_9bd6fd5a2929cd21"></a>

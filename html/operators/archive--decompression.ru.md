@@ -2105,6 +2105,10 @@ PendingOutput:
 
 [`heatshrink_decoder_finish`](../../docs/core_catalog/bindings/help/storage_extra_heatshrink.ru.md#method-capi_0789c79a656d9661) · [Исходные данные](../../docs/core_catalog/bindings/storage_extra_heatshrink.help.lm2#L55) · [Проверка вызова](../../docs/core_catalog/bindings/storage_extra_heatshrink.help.lm2#L80)
 
+**Практические примеры**
+
+- [Сжать повторяющиеся данные потоком heatshrink](../../docs/core_catalog/bindings/help/storage_extra_heatshrink.ru.md#scenario-more_data_heatshrink_roundtrip)
+
 ### Обработка готового блока
 
 | Аргументы | Назначение и использование |

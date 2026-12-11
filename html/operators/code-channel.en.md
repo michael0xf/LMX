@@ -213,6 +213,10 @@ Three set bits give 1. The value 3 has two set bits and gives 0.
 
 [`parity`](../../docs/core_catalog/bindings/help/channel_codes_libcorrect.md#method-capi_3a3fdd65c233230c) · [Reference inputs](../../docs/core_catalog/bindings/channel_codes_libcorrect.help.lm2#L42) · [Call check](../../docs/core_catalog/bindings/channel_codes_libcorrect.help.lm2#L54)
 
+**Practical examples**
+
+- [Repair a message with two corrupted bytes](../../docs/core_catalog/bindings/help/channel_codes_libcorrect.md#scenario-more_systems_reed_solomon_repair)
+
 <a id="purpose-decoding"></a>
 ## Decoding and error correction
 
@@ -923,6 +927,42 @@ Creation and initialization prepare working state; reset returns it to the start
   [Full method reference](../../docs/core_catalog/bindings/help/channel_codes_libcorrect.md#method-capi_97379cf98839f8c8).
 
   **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Error correction code](https://en.wikipedia.org/wiki/Error_correction_code) · [Repository: libcorrect: correct_reed_solomon_create](https://github.com/quiet/libcorrect/blob/ee82e6673a806dfdf0a969b975ab36596ecc5401/include/correct.h#L198)
+
+  <a id="scenario-more_systems_reed_solomon_repair"></a>
+  **Repair a message with two corrupted bytes**
+
+  Add eight Reed–Solomon parity bytes to a 247-byte message. This code can correct up to four unknown byte errors in a block.
+
+  ```lm3
+  include: "../bindings/code.lm2"
+  include: "../bindings/standard.lm2"
+  include: "../bindings/extensions/channel_codes_libcorrect.lm2"
+
+  MoreSystemsReedSolomonRepair:
+      return: int
+      run:
+          [247]uchar: message
+          int: i 0
+          while: i < 247
+              message[i] := i
+              i += 1
+          [255]uchar: encoded
+          [247]uchar: restored
+          @code\channel\libcorrect\correct_reed_solomon: codec code\channel\libcorrect\correct_reed_solomon_create(CorrectNative\correct_rs_primitive_polynomial_8_4_3_2_0() 1 1 8)
+          Standard\assert(codec != 0)
+          Standard\assert(code\channel\libcorrect\correct_reed_solomon_encode(codec @message[0] 247 @encoded[0]) = 255)
+          encoded[1] := encoded[1] ^ 0x55
+          encoded[249] := encoded[249] ^ 0xa3
+          Standard\assert(code\channel\libcorrect\correct_reed_solomon_decode(codec @encoded[0] 255 @restored[0]) = 247)
+          Standard\assert(Standard\memcmp(@message[0] @restored[0] 247) = 0)
+          code\channel\libcorrect\correct_reed_solomon_destroy(codec)
+          Standard\puts("Reed-Solomon: 2 corrupted bytes repaired")
+          return: 0
+  ```
+
+  Corrupt two bytes of the encoded block. Decoding recovers the original 247 message bytes.
+
+  [C99 prototype](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_reed_solomon_repair.c&lang=en&ref=main#line-1) · [LMX source](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_reed_solomon_repair.lm3&lang=en&ref=main#line-1)
 
 ### Completion and release
 

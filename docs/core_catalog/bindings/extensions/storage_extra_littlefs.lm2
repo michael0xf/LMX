@@ -1,0 +1,39 @@
+include: "../fs.lm2"
+include: "<assert.h>" "<stdio.h>" "../../examples/more_data_littlefs_device.h"
+
+LittlefsNative:
+    ResetMemoryDeviceCall:
+        return: void
+        run:
+            c.memset(@c.more_data_lfs_flash[0], 255, sizeof(c.more_data_lfs_flash))
+    ---
+    ResetMemoryDeviceCallSignature :: ResetMemoryDeviceCall
+    @ResetMemoryDeviceCallSignature: resetMemoryDevice ResetMemoryDeviceCall\run
+    MemoryDeviceConfigCall:
+        return: @fs\littlefs\const_struct_lfs_config
+        run:
+            return: @c.more_data_lfs_config
+    ---
+    MemoryDeviceConfigCallSignature :: MemoryDeviceConfigCall
+    @MemoryDeviceConfigCallSignature: memoryDeviceConfig MemoryDeviceConfigCall\run
+    LFS_O_CREATCall:
+        return: int
+        run:
+            return: c.LFS_O_CREAT
+    ---
+    LFS_O_CREATCallSignature :: LFS_O_CREATCall
+    @LFS_O_CREATCallSignature: LFS_O_CREAT LFS_O_CREATCall\run
+    LFS_O_RDONLYCall:
+        return: int
+        run:
+            return: c.LFS_O_RDONLY
+    ---
+    LFS_O_RDONLYCallSignature :: LFS_O_RDONLYCall
+    @LFS_O_RDONLYCallSignature: LFS_O_RDONLY LFS_O_RDONLYCall\run
+    LFS_O_WRONLYCall:
+        return: int
+        run:
+            return: c.LFS_O_WRONLY
+    ---
+    LFS_O_WRONLYCallSignature :: LFS_O_WRONLYCall
+    @LFS_O_WRONLYCallSignature: LFS_O_WRONLY LFS_O_WRONLYCall\run

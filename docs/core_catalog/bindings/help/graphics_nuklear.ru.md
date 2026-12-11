@@ -20,6 +20,10 @@ CaptionStorage:
 
 [`nk_strlen`](#method-capi_de420af4d5515780)
 
+## Практические примеры
+
+- [Удалить символ UTF-8 из редакторского буфера](#scenario-more_systems_nuklear_utf8_edit)
+
 ## Примеры вызовов
 
 [`nk__begin`](#worked-capi_4751e2be561dd940) · [`nk_button_image`](#worked-capi_669a3ac3f8f755da) · [`nk_button_pop_behavior`](#worked-capi_d2e8a8b76dcd5aee) · [`nk_chart_end`](#worked-capi_4b2713901acb3abe)
@@ -16199,6 +16203,35 @@ ui\nuklear\nk_str_init_fixed(input_arg1 input_memory input_size)
 Источник: [nuklear.h:4491](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L4491) · [nuklear.h:4482](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nuklear/nuklear.h#L4482) · [nuklear.h:4491](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nuklear/nuklear.h#L4491)
 
 **По теме:** [DevDocs: Структуры: представление данных в C](https://devdocs.io/c/language/struct) · [Википедия: Immediate mode (computer graphics) (англ.)](https://en.wikipedia.org/wiki/Immediate_mode_%28computer_graphics%29) · [Википедия: Графический интерфейс пользователя](https://ru.wikipedia.org/wiki/%D0%93%D1%80%D0%B0%D1%84%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%B8%D0%B9_%D0%B8%D0%BD%D1%82%D0%B5%D1%80%D1%84%D0%B5%D0%B9%D1%81_%D0%BF%D0%BE%D0%BB%D1%8C%D0%B7%D0%BE%D0%B2%D0%B0%D1%82%D0%B5%D0%BB%D1%8F) · [Репозиторий: nuklear: nk_str_init_fixed](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L4491)
+
+<a id="scenario-more_systems_nuklear_utf8_edit"></a>
+**Удалить символ UTF-8 из редакторского буфера**
+
+Поместим строку «AéB» в строковый буфер Nuklear. В ней три символа, но четыре байта UTF-8: буква é занимает два байта.
+
+```lm3
+include: "../bindings/ui.lm2"
+include: "../bindings/standard.lm2"
+
+MoreSystemsNuklearUtf8Edit:
+    return: int
+    run:
+        [32]char: memory
+        ui\nuklear\struct_nk_str: text
+        ui\nuklear\nk_str_init_fixed(@text @memory[0] 32)
+        Standard\assert(ui\nuklear\nk_str_append_text_utf8(@text "AéB" 3) = 3)
+        Standard\assert(ui\nuklear\nk_str_len(@text) = 3 && ui\nuklear\nk_str_len_char(@text) = 4)
+        ui\nuklear\nk_str_delete_runes(@text 1 1)
+        Standard\assert(ui\nuklear\nk_str_len(@text) = 2 && ui\nuklear\nk_str_len_char(@text) = 2)
+        Standard\assert(Standard\memcmp(ui\nuklear\nk_str_get_const(@text) "AB" 2) = 0)
+        ui\nuklear\nk_str_free(@text)
+        Standard\puts("Nuklear UTF-8 edit: A\u00e9B -> AB")
+        return: 0
+```
+
+Удаление символа с индексом 1 даёт «AB». Счётчики символов и байтов после удаления равны двум.
+
+[Прототип C99](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_nuklear_utf8_edit.c&lang=ru&ref=main#line-1) · [Пример LMX](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_nuklear_utf8_edit.lm3&lang=ru&ref=main#line-1)
 
 
 <a id="method-capi_d5dd134eaff9f054"></a>

@@ -266,7 +266,7 @@ implicit/system failures are not converted to false, none, or success.
 
 ## 7. Mutation algorithm and identity
 
-`copy` transfers stored addresses into distinct slots while retaining addressed records and their parents. `merge` instead deeply composes its explicit sources through one common graph map, preserving shared targets/cycles and remapping copied internal parents under the independent/immutable rules. The receiving DATA is not an implicit source. Fresh declarations or multi-source merge provide independent mutable state; duplicate same-level variable declarations are rejected. [Storage and assignment](../../ARRAY_STORAGE.en.md).
+Mutation preserves the target descriptor and the identity of its existing referenced records. Before changing storage, the operation validates the requested range and prepares the insertion values. The slot and reference rules are the same as in the preceding section.
 
 After successful preparation, a size change reserves capacity before any
 target write. A fixed target rejects this size-changing path before mutation.

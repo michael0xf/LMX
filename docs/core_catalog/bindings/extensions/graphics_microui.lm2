@@ -1,0 +1,18 @@
+include: "../ui.lm2"
+include: "microui.h"
+
+MicrouiNative:
+    MU_KEY_SHIFTCall:
+        return: int
+        run:
+            return: c.MU_KEY_SHIFT
+    ---
+    MU_KEY_SHIFTCallSignature :: MU_KEY_SHIFTCall
+    @MU_KEY_SHIFTCallSignature: MU_KEY_SHIFT MU_KEY_SHIFTCall\run
+    MU_KEY_CTRLCall:
+        return: int
+        run:
+            return: c.MU_KEY_CTRL
+    ---
+    MU_KEY_CTRLCallSignature :: MU_KEY_CTRLCall
+    @MU_KEY_CTRLCallSignature: MU_KEY_CTRL MU_KEY_CTRLCall\run

@@ -1,0 +1,11 @@
+# Native additions for geospatial:h3.
+include: "../geo.lm2"
+
+H3Native:
+    SuccessCall:
+        return: geo\h3\H3Error
+        run:
+            return: c.E_SUCCESS
+    ---
+    SuccessCallSignature :: SuccessCall
+    @SuccessCallSignature: success SuccessCall\run

@@ -133,6 +133,35 @@ AES, BCJ2 and Delta transform blocks using their own algorithms; their state is 
 
   **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZMA](https://en.wikipedia.org/wiki/LZMA) · [Repository: lzma_sdk](https://github.com/ip7z/7zip)
 
+  <a id="scenario-more_data_lzma_delta"></a>
+  **Prepare samples with a delta filter**
+
+  A delta filter replaces bytes with differences from earlier samples; repeated differences can then compress well. Use a distance of one byte for samples 10, 13, 16, 19.
+
+  ```lm3
+  include: "../bindings/archive.lm2"
+  include: "../bindings/standard.lm2"
+
+  LzmaDelta:
+      return: int
+      run:
+          [256]uint8_t: state
+          [4]uint8_t: samples [10, 13, 16, 19]
+          [4]uint8_t: original [10, 13, 16, 19]
+          archive\Delta_Init(@state[0])
+          archive\Delta_Encode(@state[0], 1, @samples[0], 4)
+          Standard\assert(samples[0] = 10 && samples[1] = 3 && samples[2] = 3 && samples[3] = 3)
+          archive\Delta_Init(@state[0])
+          archive\Delta_Decode(@state[0], 1, @samples[0], 4)
+          Standard\assert(Standard\memcmp(@samples[0], @original[0], 4) = 0)
+          Standard\puts("delta: 10, 3, 3, 3; restored 4 samples")
+          return: 0
+  ```
+
+  The encoded sequence is 10, 3, 3, 3. Reset the state before decoding and verify exact recovery of the original four samples.
+
+  [C99 prototype](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_data_lzma_delta.c&lang=en&ref=main#line-1) · [LMX source](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_data_lzma_delta.lm3&lang=en&ref=main#line-1)
+
 ### Size bounds and parameters
 
 | Arguments | Purpose and use |
@@ -2522,6 +2551,61 @@ A capacity of 113 bytes suffices, so the margin is 13. After compression, keep t
 
   **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Lempel–Ziv–Storer–Szymanski](https://en.wikipedia.org/wiki/Lempel%E2%80%93Ziv%E2%80%93Storer%E2%80%93Szymanski) · [Repository: heatshrink: heatshrink_encoder_sink](https://github.com/atomicobject/heatshrink/blob/7d419e1fa4830d0b919b9b6a91fe2fb786cf3280/heatshrink_encoder.h#L96)
 
+  <a id="scenario-more_data_heatshrink_roundtrip"></a>
+  **Compress repeated data with heatshrink streams**
+
+  Feed 32 bytes of repeated text to an encoder with a 256-byte window. Finishing input and polling output are separate operations; keep polling until all output is collected.
+
+  ```lm3
+  include: "../bindings/archive.lm2"
+  include: "../bindings/standard.lm2"
+  include: "../bindings/extensions/storage_extra_heatshrink.lm2"
+
+  HeatshrinkRoundtrip:
+      return: int
+      run:
+          []char: input "abababababababababababababababab\0"
+          [64]uint8_t: compressed
+          [64]uint8_t: restored
+          @archive\heatshrink\heatshrink_encoder: encoder archive\heatshrink_encoder_alloc(8, 4)
+          @archive\heatshrink\heatshrink_decoder: decoder archive\heatshrink_decoder_alloc(64, 8, 4)
+          size_t: accepted
+          size_t: produced
+          size_t: encoded 0
+          size_t: decoded 0
+          int: finished 0
+          Standard\assert(encoder != 0 && decoder != 0)
+          Standard\assert(archive\heatshrink_encoder_sink(encoder, (cast: (@uint8_t) @input[0]), 32, @accepted) = HeatshrinkNative\HSER_SINK_OK() && accepted = 32)
+          while: !finished
+              archive\heatshrink\HSE_finish_res: finish archive\heatshrink_encoder_finish(encoder)
+              Standard\assert(finish >= 0)
+              archive\heatshrink\HSE_poll_res: poll HeatshrinkNative\HSER_POLL_MORE()
+              while: poll = HeatshrinkNative\HSER_POLL_MORE()
+                  Standard\assert(encoded < 64)
+                  poll := archive\heatshrink_encoder_poll(encoder, @compressed[encoded], 64 - encoded, @produced)
+                  Standard\assert(poll >= 0)
+                  encoded := encoded + produced
+              finished := finish = HeatshrinkNative\HSER_FINISH_DONE()
+          Standard\assert(encoded < 32)
+          Standard\assert(archive\heatshrink_decoder_sink(decoder, @compressed[0], encoded, @accepted) = HeatshrinkNative\HSDR_SINK_OK() && accepted = encoded)
+          archive\heatshrink\HSD_poll_res: decodePoll HeatshrinkNative\HSDR_POLL_MORE()
+          while: decodePoll = HeatshrinkNative\HSDR_POLL_MORE()
+              Standard\assert(decoded < 64)
+              decodePoll := archive\heatshrink_decoder_poll(decoder, @restored[decoded], 64 - decoded, @produced)
+              Standard\assert(decodePoll >= 0)
+              decoded := decoded + produced
+          Standard\assert(archive\heatshrink_decoder_finish(decoder) = HeatshrinkNative\HSDR_FINISH_DONE())
+          Standard\assert(decoded = 32 && Standard\memcmp(@input[0], @restored[0], 32) = 0)
+          archive\heatshrink_decoder_free(decoder)
+          archive\heatshrink_encoder_free(encoder)
+          Standard\puts("heatshrink: compressed and restored 32 bytes")
+          return: 0
+  ```
+
+  The compressed representation is shorter than the input and a decoder with matching parameters restores all 32 bytes. Each call checks accepted or produced byte counts and remaining buffer space.
+
+  [C99 prototype](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_data_heatshrink_roundtrip.c&lang=en&ref=main#line-1) · [LMX source](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_data_heatshrink_roundtrip.lm3&lang=en&ref=main#line-1)
+
 - [`archive\deflateEnd`](../../docs/core_catalog/bindings/archive.lm2#L9971)
 
   **Call shape [`deflateEnd`](../../docs/core_catalog/bindings/archive.lm2#L9971):**
@@ -2821,10 +2905,9 @@ A capacity of 113 bytes suffices, so the margin is 13. After compression, keep t
 
   Create 4096 bytes with period 37 and compress them with ordinary LZ4 and the HC mode, which spends more time looking for matches.
 
-  ```lm2
+  ```lm3
+  include: "../bindings/standard.lm2"
   include: "../bindings/archive.lm2"
-  include: "<stdio.h>"
-  include: "<string.h>"
 
   Lz4HighCompression:
       return: int
@@ -2843,19 +2926,19 @@ A capacity of 113 bytes suffices, so the margin is 13. After compression, keep t
               return: 1
           if: archive\decompress_safe(@dense[0] @restored[0] denseSize 4096) != 4096
               return: 1
-          if: c.memcmp(@input[0] @restored[0] 4096) != 0
+          if: Standard\memcmp(@input[0] @restored[0] 4096) != 0
               return: 1
           if: archive\decompress_safe(@fast[0] @restored[0] fastSize 4096) != 4096
               return: 1
-          if: c.memcmp(@input[0] @restored[0] 4096) != 0
+          if: Standard\memcmp(@input[0] @restored[0] 4096) != 0
               return: 1
-          c.puts("lz4-high-compression: ok")
+          Standard\puts("lz4-high-compression: ok")
           return: 0
   ```
 
   Both representations use the ordinary LZ4 decoder and recover the same bytes. For this input, HC is no larger than the ordinary result.
 
-  [C99 prototype](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Flz4-high-compression.c&lang=en&ref=main#line-1) · [LMX source](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Flz4-high-compression.lm2&lang=en&ref=main#line-1)
+  [C99 prototype](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Flz4-high-compression.c&lang=en&ref=main#line-1) · [LMX source](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Flz4-high-compression.lm3&lang=en&ref=main#line-1)
 
 - [`archive\compress_HC_extStateHC`](../../docs/core_catalog/bindings/archive.lm2#L2396)
 
@@ -2900,10 +2983,9 @@ A capacity of 113 bytes suffices, so the margin is 13. After compression, keep t
 
   Compress 48 repetitive bytes. Give the receiver both the compressed block length and the capacity of a separate output buffer.
 
-  ```lm2
+  ```lm3
+  include: "../bindings/standard.lm2"
   include: "../bindings/archive.lm2"
-  include: "<stdio.h>"
-  include: "<string.h>"
 
   Lz4BlockRoundtrip:
       return: int
@@ -2918,17 +3000,17 @@ A capacity of 113 bytes suffices, so the margin is 13. After compression, keep t
           if: count <= 0
               return: 1
           int: decoded archive\decompress_safe(@compressed[0] @restored[0] count 48)
-          if: decoded != 48 || c.memcmp(@input[0] @restored[0] 48) != 0
+          if: decoded != 48 || Standard\memcmp(@input[0] @restored[0] 48) != 0
               return: 1
           if: archive\decompress_safe(@compressed[0] @tooSmall[0] count 8) >= 0
               return: 1
-          c.puts("lz4-block-roundtrip: ok")
+          Standard\puts("lz4-block-roundtrip: ok")
           return: 0
   ```
 
   Decompression returns 48 and restores every input byte. A second attempt with insufficient output capacity is rejected.
 
-  [C99 prototype](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Flz4-block-roundtrip.c&lang=en&ref=main#line-1) · [LMX source](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Flz4-block-roundtrip.lm2&lang=en&ref=main#line-1)
+  [C99 prototype](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Flz4-block-roundtrip.c&lang=en&ref=main#line-1) · [LMX source](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Flz4-block-roundtrip.lm3&lang=en&ref=main#line-1)
 
 - [`archive\compress_fast`](../../docs/core_catalog/bindings/archive.lm2#L1495)
 
@@ -3289,10 +3371,9 @@ A capacity of 113 bytes suffices, so the margin is 13. After compression, keep t
 
   Create one compression context and process two messages of different lengths, changing the compression level for the second.
 
-  ```lm2
+  ```lm3
+  include: "../bindings/standard.lm2"
   include: "../bindings/archive.lm2"
-  include: "<stdio.h>"
-  include: "<string.h>"
 
   ZstdReuseContext:
       return: int
@@ -3320,19 +3401,19 @@ A capacity of 113 bytes suffices, so the margin is 13. After compression, keep t
               if: archive\isError(decoded) != 0 || decoded != messageSize
                   failed := 1
                   break
-              if: c.memcmp(@restored[0] message messageSize) != 0
+              if: Standard\memcmp(@restored[0] message messageSize) != 0
                   failed := 1
                   break
               i += 1
           if: archive\isError(archive\freeCCtx(context)) != 0 || failed != 0
               return: 1
-          c.puts("zstd-reuse-context: ok")
+          Standard\puts("zstd-reuse-context: ok")
           return: 0
   ```
 
   Each resulting frame can be decoded independently. The context is released after both operations; the output buffers remain caller-owned.
 
-  [C99 prototype](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fzstd-reuse-context.c&lang=en&ref=main#line-1) · [LMX source](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fzstd-reuse-context.lm2&lang=en&ref=main#line-1)
+  [C99 prototype](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fzstd-reuse-context.c&lang=en&ref=main#line-1) · [LMX source](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fzstd-reuse-context.lm3&lang=en&ref=main#line-1)
 
 - [`archive\compressSequences`](../../docs/core_catalog/bindings/archive.lm2#L14909)
 
@@ -3714,10 +3795,9 @@ A capacity of 113 bytes suffices, so the margin is 13. After compression, keep t
 
   Compress a 256-byte alternating pattern as raw DEFLATE, without a zlib header or ZIP directory.
 
-  ```lm2
+  ```lm3
+  include: "../bindings/standard.lm2"
   include: "../bindings/archive.lm2"
-  include: "<stdio.h>"
-  include: "<string.h>"
 
   MinizRawDeflate:
       return: int
@@ -3736,15 +3816,15 @@ A capacity of 113 bytes suffices, so the margin is 13. After compression, keep t
               return: 1
           size_t: decoded archive\tinfl_decompress_mem_to_mem(@restored[0] 256 packed packedSize 0)
           archive\mz_free(packed)
-          if: decoded != 256 || c.memcmp(@input[0] @restored[0] 256) != 0
+          if: decoded != 256 || Standard\memcmp(@input[0] @restored[0] 256) != 0
               return: 1
-          c.puts("miniz-raw-deflate: ok")
+          Standard\puts("miniz-raw-deflate: ok")
           return: 0
   ```
 
   The low-level decoder restores exactly the original 256 bytes. Release the encoder-allocated buffer with mz_free.
 
-  [C99 prototype](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fminiz-raw-deflate.c&lang=en&ref=main#line-1) · [LMX source](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fminiz-raw-deflate.lm2&lang=en&ref=main#line-1)
+  [C99 prototype](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fminiz-raw-deflate.c&lang=en&ref=main#line-1) · [LMX source](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fminiz-raw-deflate.lm3&lang=en&ref=main#line-1)
 
 - [`archive\tdefl_compress_mem_to_mem`](../../docs/core_catalog/bindings/archive.lm2#L8897)
 
@@ -4008,40 +4088,39 @@ A capacity of 113 bytes suffices, so the margin is 13. After compression, keep t
 
   Compress “red green blue red green blue” into a buffer sized with compressBound, then restore it into separate storage.
 
-  ```lm2
+  ```lm3
+  include: "../bindings/standard.lm2"
   include: "../bindings/archive.lm2"
+
   # Adapter: ../bindings/archive.lm2; reference: ../bindings/help/base_zlib.md.
-  include: "<stdlib.h>"
-  include: "<string.h>"
-  include: "<stdio.h>"
   ZlibMessageRoundtrip:
       return: int
       run:
           []uchar: input [114 101 100 32 103 114 101 101 110 32 98 108 117 101 32 114 101 100 32 103 114 101 101 110 32 98 108 117 101]
           archive\zlib\uLong: inputSize 29
           archive\zlib\uLongf: packedSize archive\zlib\compressBound(inputSize)
-          @archive\zlib\Bytef: packed c.malloc(packedSize)
+          @archive\zlib\Bytef: packed Standard\malloc(packedSize)
           if: packed = 0
               return: 1
           int: result archive\zlib\compress2(packed @packedSize @input[0] inputSize 9)
           if: result != 0
-              c.free(packed)
+              Standard\free(packed)
               return: 1
           [29]uchar: restored
           archive\zlib\uLongf: restoredSize 29
           result := archive\zlib\uncompress(@restored[0] @restoredSize packed packedSize)
-          c.free(packed)
+          Standard\free(packed)
           if: result != 0 || restoredSize != inputSize
               return: 1
-          if: c.memcmp(@input[0] @restored[0] inputSize) != 0
+          if: Standard\memcmp(@input[0] @restored[0] inputSize) != 0
               return: 1
-          c.puts("zlib-message-roundtrip: ok")
+          Standard\puts("zlib-message-roundtrip: ok")
           return: 0
   ```
 
   The restored length and every byte match the original. Allocated capacity is kept separate from the actual compressed length.
 
-  [C99 prototype](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fzlib-message-roundtrip.c&lang=en&ref=main#line-1) · [LMX source](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fzlib-message-roundtrip.lm2&lang=en&ref=main#line-1)
+  [C99 prototype](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fzlib-message-roundtrip.c&lang=en&ref=main#line-1) · [LMX source](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fzlib-message-roundtrip.lm3&lang=en&ref=main#line-1)
 
 - [`archive\zlib\deflate`](../../docs/core_catalog/bindings/archive.lm2#L12803)
 

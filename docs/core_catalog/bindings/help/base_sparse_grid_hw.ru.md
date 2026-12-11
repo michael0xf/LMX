@@ -20,6 +20,10 @@ GridPoints:
 
 [`lmx_sparse_cce_order`](#method-capi_3f328afa80aba66f)
 
+## Практические примеры
+
+- [Интеграл по равномерному распределению](#scenario-more_science_gaussian_quadrature)
+
 ## Примеры вызовов
 
 [`lmx_sparse_ccl_order`](#worked-capi_0bb0caf1568caef1) · [`lmx_sparse_nwspgr_size`](#worked-capi_40334215c1498655)
@@ -446,6 +450,38 @@ math\integrate\sparse_grid_hw\lmx_sparse_gqu(input_n input_x input_w)
 Источник: [lmx_sparse_grid_hw.h:20](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_sparse_grid_hw.h#L20) · [sparse_grid_hw.c:1260](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sparse_grid_hw/sparse_grid_hw.c#L1260) · [Quadrature.cmake:46](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Quadrature.cmake#L46) · [QuadratureSymbols.cmake:276](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/QuadratureSymbols.cmake#L276) · [sparse_grid_hw.c:1267](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sparse_grid_hw/sparse_grid_hw.c#L1267) · [sparse_grid_hw.c:1265](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sparse_grid_hw/sparse_grid_hw.c#L1265)
 
 **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Sparse grid (англ.)](https://en.wikipedia.org/wiki/Sparse_grid) · [Википедия: Численное интегрирование](https://ru.wikipedia.org/wiki/%D0%A7%D0%B8%D1%81%D0%BB%D0%B5%D0%BD%D0%BD%D0%BE%D0%B5_%D0%B8%D0%BD%D1%82%D0%B5%D0%B3%D1%80%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5) · [Исходники автора: sparse_grid_hw](https://people.sc.fsu.edu/~jburkardt/c_src/sparse_grid_hw/sparse_grid_hw.html)
+
+<a id="scenario-more_science_gaussian_quadrature"></a>
+**Интеграл по равномерному распределению**
+
+Трёхточечное правило Гаусса на [0,1] даёт узлы и веса для интегрирования полинома x⁴. Суммируем значения функции с этими весами.
+
+```lm3
+include: "../bindings/standard.lm2"
+include: "../bindings/math.lm2"
+
+GaussianQuadrature:
+    return: int
+    run:
+        [3]double: x
+        [3]double: w
+        double: value 0
+        double: mass 0
+        math\integrate\lmx_sparse_gqu(3 @x[0] @w[0])
+        int: i 0
+        while: i < 3
+            value := value + w[i] * x[i] * x[i] * x[i] * x[i]
+            mass := mass + w[i]
+            i := i + 1
+        Standard\assert(math\fabs(mass - 1.0) < 1e-14)
+        Standard\assert(math\fabs(value - 0.2) < 1e-14)
+        Standard\puts("integral x^4 on [0,1] = 0.2; weight sum = 1")
+        return: 0
+```
+
+Сумма весов равна 1, интеграл равен 1/5 с абсолютной погрешностью меньше 10⁻¹⁴. На этом интервале интеграл также является средним значением функции.
+
+[Прототип C99](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_science_gaussian_quadrature.c&lang=ru&ref=main#line-1) · [Пример LMX](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_science_gaussian_quadrature.lm3&lang=ru&ref=main#line-1)
 
 
 <a id="method-capi_bdbbee1ccb7cb112"></a>

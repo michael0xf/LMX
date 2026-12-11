@@ -20,6 +20,10 @@ The uncompressed size is 3. This is the required capacity even if the entry take
 
 [`zip_entry_size`](#method-capi_f65ca532064869ff)
 
+## Practical examples
+
+- [Store a named file in ZIP](#scenario-more_data_kuba_zip_entry)
+
 ## Function examples
 
 [`zip_entries_delete`](#worked-capi_58c22a1bf46c20dd) · [`zip_entry_close`](#worked-capi_a9d9a36d16d6e7df) · [`zip_entry_comp_size`](#worked-capi_00c60ebb8e58b467)
@@ -1354,6 +1358,41 @@ archive\kuba_zip\zip_entry_write(input_zip input_buf input_bufsize)
 Source: [zip.h:392](https://github.com/kuba--/zip/blob/5f68005531b1505129baa27de2dfbf26c0d4172a/src/zip.h#L392) · [zip.h:401](https://github.com/kuba--/zip/blob/5f68005531b1505129baa27de2dfbf26c0d4172a/src/zip.h#L401)
 
 **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: ZIP (file format)](https://en.wikipedia.org/wiki/ZIP_%28file_format%29) · [Repository: kuba_zip: zip_entry_write](https://github.com/kuba--/zip/blob/5f68005531b1505129baa27de2dfbf26c0d4172a/src/zip.h#L401)
+
+<a id="scenario-more_data_kuba_zip_entry"></a>
+**Store a named file in ZIP**
+
+Create a ZIP containing one notes.txt entry, then reopen it for reading. An entry name locates its content without extracting other files.
+
+```lm3
+include: "../bindings/archive.lm2"
+include: "../bindings/standard.lm2"
+
+KubaZipEntry:
+    return: int
+    run:
+        @archive\kuba_zip\struct_zip_t: zipArchive archive\zip_open("notes.zip", 6, 'w')
+        [6]char: text
+        Standard\memset(@text[0], 0, 6)
+        Standard\assert(zipArchive != 0)
+        Standard\assert(archive\zip_entry_open(zipArchive, "notes.txt") = 0)
+        Standard\assert(archive\zip_entry_write(zipArchive, "hello", 5) = 0)
+        Standard\assert(archive\zip_entry_close(zipArchive) = 0)
+        archive\zip_close(zipArchive)
+        zipArchive := archive\zip_open("notes.zip", 0, 'r')
+        Standard\assert(zipArchive != 0 && archive\zip_entry_open(zipArchive, "notes.txt") = 0)
+        Standard\assert(archive\zip_entry_size(zipArchive) = 5)
+        Standard\assert(archive\zip_entry_noallocread(zipArchive, @text[0], 5) = 5 && Standard\strcmp(@text[0], "hello") = 0)
+        Standard\assert(archive\zip_entry_close(zipArchive) = 0)
+        archive\zip_close(zipArchive)
+        Standard\assert(Standard\remove("notes.zip") = 0)
+        Standard\puts("ZIP notes.txt: hello")
+        return: 0
+```
+
+The entry contains five bytes and reads back as hello. Close the entry before the archive and remove the temporary ZIP after checking it.
+
+[C99 prototype](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_data_kuba_zip_entry.c&lang=en&ref=main#line-1) · [LMX source](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_data_kuba_zip_entry.lm3&lang=en&ref=main#line-1)
 
 
 <a id="method-capi_d77a201e748c0329"></a>

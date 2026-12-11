@@ -20,6 +20,10 @@ CaptureCapacity:
 
 [`pcre2_get_ovector_count_8`](#method-capi_0000e6895c02782f)
 
+## Практические примеры
+
+- [Выделить группы регулярного выражения](#scenario-more_data_pcre2_capture)
+
 ## Примеры вызовов
 
 [`pcre2_get_match_data_size_8`](#worked-capi_007a864eb88ddccb) · [`pcre2_get_ovector_count_16`](#worked-capi_1f2a32b07aed4bd4) · [`pcre2_jit_stack_free_8`](#worked-capi_870bfbc9073975bf) · [`pcre2_next_match_8`](#worked-capi_973b8559d04fec29)
@@ -499,6 +503,39 @@ text\regex\pcre2\pcre2_compile_8(input_arg1 input_arg2 input_arg3 input_arg4 inp
 Источник: [pcre2.h.in:1022](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pcre2/src/pcre2.h.in#L1022) · [pcre2_compile.c:10308](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pcre2/src/pcre2_compile.c#L10308) · [pcre2.h.generic:881](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pcre2/src/pcre2.h.generic#L881)
 
 **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: PCRE](https://ru.wikipedia.org/wiki/PCRE) · [Репозиторий: pcre2](https://github.com/PCRE2Project/pcre2)
+
+<a id="scenario-more_data_pcre2_capture"></a>
+**Выделить группы регулярного выражения**
+
+Скомпилируем выражение для записи имя=число и сопоставим его со строкой item=42. Скобки создают группы, а вектор смещений указывает их границы в исходной строке.
+
+```lm3
+include: "../bindings/text.lm2"
+include: "../bindings/standard.lm2"
+include: "../bindings/extensions/knowledge_extra_pcre2.lm2"
+
+Pcre2Capture:
+    return: int
+    run:
+        int: error
+        size_t: offset
+        @text\regex\pcre2\pcre2_code_8: pattern text\regex\pcre2_compile_8((cast: (text\regex\pcre2\PCRE2_SPTR8) "^([a-z]+)=([0-9]+)$"), Pcre2Native\PCRE2_ZERO_TERMINATED(), 0, @error, @offset, 0)
+        Standard\assert(pattern != 0)
+        @text\regex\pcre2\pcre2_match_data_8: match text\regex\pcre2_match_data_create_from_pattern_8(pattern, 0)
+        Standard\assert(match != 0)
+        Standard\assert(text\regex\pcre2_match_8(pattern, (cast: (text\regex\pcre2\PCRE2_SPTR8) "item=42"), 7, 0, 0, match, 0) = 3)
+        @size_t: bounds text\regex\pcre2_get_ovector_pointer_8(match)
+        Standard\assert(bounds[2] = 0 && bounds[3] = 4 && bounds[4] = 5 && bounds[5] = 7)
+        Standard\assert(text\regex\pcre2_match_8(pattern, (cast: (text\regex\pcre2\PCRE2_SPTR8) "item=x"), 6, 0, 0, match, 0) = Pcre2Native\PCRE2_ERROR_NOMATCH())
+        text\regex\pcre2_match_data_free_8(match)
+        text\regex\pcre2_code_free_8(pattern)
+        Standard\puts("capture groups: item, 42; invalid record rejected")
+        return: 0
+```
+
+Получаем полное совпадение и две группы: item и 42. Проверим смещения и отказ для item=x, затем освободим данные поиска и скомпилированное выражение.
+
+[Прототип C99](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_data_pcre2_capture.c&lang=ru&ref=main#line-1) · [Пример LMX](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_data_pcre2_capture.lm3&lang=ru&ref=main#line-1)
 
 
 <a id="method-capi_6ede87d66fae9b64"></a>

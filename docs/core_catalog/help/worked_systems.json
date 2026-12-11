@@ -20,7 +20,7 @@
       "The restored length and every byte match the original. Allocated capacity is kept separate from the actual compressed length."
     ],
     "c99": "docs/core_catalog/examples/zlib-message-roundtrip.c",
-    "lmx": "docs/core_catalog/examples/zlib-message-roundtrip.lm2",
+    "lmx": "docs/core_catalog/examples/zlib-message-roundtrip.lm3",
     "build": {
       "sources": [
         "third_party/lmx_c99_compact/vendor/zlib/adler32.c",
@@ -64,7 +64,7 @@
       "The result equals the CRC-32 of “123456789”: 0xCBF43926. Combining checksums does not require reading the original data again."
     ],
     "c99": "docs/core_catalog/examples/zlib-combine-checksums.c",
-    "lmx": "docs/core_catalog/examples/zlib-combine-checksums.lm2",
+    "lmx": "docs/core_catalog/examples/zlib-combine-checksums.lm3",
     "build": {
       "sources": [
         "third_party/lmx_c99_compact/vendor/zlib/adler32.c",
@@ -106,7 +106,7 @@
       "The final value 0x11E60398 matches the whole-message checksum. An empty chunk leaves the state unchanged."
     ],
     "c99": "docs/core_catalog/examples/zlib-incremental-adler.c",
-    "lmx": "docs/core_catalog/examples/zlib-incremental-adler.lm2",
+    "lmx": "docs/core_catalog/examples/zlib-incremental-adler.lm3",
     "build": {
       "sources": [
         "third_party/lmx_c99_compact/vendor/zlib/adler32.c",
@@ -151,7 +151,7 @@
       "Decompression returns 48 and restores every input byte. A second attempt with insufficient output capacity is rejected."
     ],
     "c99": "docs/core_catalog/examples/lz4-block-roundtrip.c",
-    "lmx": "docs/core_catalog/examples/lz4-block-roundtrip.lm2",
+    "lmx": "docs/core_catalog/examples/lz4-block-roundtrip.lm3",
     "build": {
       "sources": [
         "third_party/lmx_c99_compact/vendor/lz4/lib/lz4.c",
@@ -188,7 +188,7 @@
       "Both representations use the ordinary LZ4 decoder and recover the same bytes. For this input, HC is no larger than the ordinary result."
     ],
     "c99": "docs/core_catalog/examples/lz4-high-compression.c",
-    "lmx": "docs/core_catalog/examples/lz4-high-compression.lm2",
+    "lmx": "docs/core_catalog/examples/lz4-high-compression.lm3",
     "build": {
       "sources": [
         "third_party/lmx_c99_compact/vendor/lz4/lib/lz4.c",
@@ -226,7 +226,7 @@
       "The header reports 512 bytes and the decoded block matches the input. A truncated header is reported as an error rather than a zero-length payload."
     ],
     "c99": "docs/core_catalog/examples/zstd-frame-size.c",
-    "lmx": "docs/core_catalog/examples/zstd-frame-size.lm2",
+    "lmx": "docs/core_catalog/examples/zstd-frame-size.lm3",
     "build": {
       "sources": [
         "third_party/lmx_c99_compact/extensions/archives/generated/zstd.c"
@@ -266,7 +266,7 @@
       "Each resulting frame can be decoded independently. The context is released after both operations; the output buffers remain caller-owned."
     ],
     "c99": "docs/core_catalog/examples/zstd-reuse-context.c",
-    "lmx": "docs/core_catalog/examples/zstd-reuse-context.lm2",
+    "lmx": "docs/core_catalog/examples/zstd-reuse-context.lm3",
     "build": {
       "sources": [
         "third_party/lmx_c99_compact/extensions/archives/generated/zstd.c"
@@ -306,7 +306,7 @@
       "Both paths match the known digest beginning BDDD813C. The digest size is chosen at initialization, and final completes the stream state."
     ],
     "c99": "docs/core_catalog/examples/monocypher-blake2b-stream.c",
-    "lmx": "docs/core_catalog/examples/monocypher-blake2b-stream.lm2",
+    "lmx": "docs/core_catalog/examples/monocypher-blake2b-stream.lm3",
     "build": {
       "sources": [
         "third_party/lmx_c99_compact/vendor/monocypher/src/monocypher.c"
@@ -342,7 +342,7 @@
       "The original message authenticates and is recovered. Changing one byte of either the ciphertext or header causes authentication to fail."
     ],
     "c99": "docs/core_catalog/examples/monocypher-authenticated-message.c",
-    "lmx": "docs/core_catalog/examples/monocypher-authenticated-message.lm2",
+    "lmx": "docs/core_catalog/examples/monocypher-authenticated-message.lm3",
     "build": {
       "sources": [
         "third_party/lmx_c99_compact/vendor/monocypher/src/monocypher.c"
@@ -380,7 +380,7 @@
       "Both peers obtain the same nonzero shared secret and then the same 32-byte BLAKE2b result. Temporary secret material is wiped after comparison."
     ],
     "c99": "docs/core_catalog/examples/monocypher-shared-secret.c",
-    "lmx": "docs/core_catalog/examples/monocypher-shared-secret.lm2",
+    "lmx": "docs/core_catalog/examples/monocypher-shared-secret.lm3",
     "build": {
       "sources": [
         "third_party/lmx_c99_compact/vendor/monocypher/src/monocypher.c"
@@ -417,7 +417,7 @@
       "The original message is accepted; changing either the message or signature is rejected. Wipe the temporary secret-key buffer afterwards."
     ],
     "c99": "docs/core_catalog/examples/monocypher-signed-message.c",
-    "lmx": "docs/core_catalog/examples/monocypher-signed-message.lm2",
+    "lmx": "docs/core_catalog/examples/monocypher-signed-message.lm3",
     "build": {
       "sources": [
         "third_party/lmx_c99_compact/vendor/monocypher/src/monocypher.c"
@@ -459,7 +459,7 @@
       "The extracted 12 bytes match the input, and a missing filename is not found. The writer, reader and archive buffer are released separately."
     ],
     "c99": "docs/core_catalog/examples/miniz-memory-zip.c",
-    "lmx": "docs/core_catalog/examples/miniz-memory-zip.lm2",
+    "lmx": "docs/core_catalog/examples/miniz-memory-zip.lm3",
     "build": {
       "sources": [
         "third_party/lmx_c99_compact/vendor/miniz/miniz.c",
@@ -503,7 +503,7 @@
       "The low-level decoder restores exactly the original 256 bytes. Release the encoder-allocated buffer with mz_free."
     ],
     "c99": "docs/core_catalog/examples/miniz-raw-deflate.c",
-    "lmx": "docs/core_catalog/examples/miniz-raw-deflate.lm2",
+    "lmx": "docs/core_catalog/examples/miniz-raw-deflate.lm3",
     "build": {
       "sources": [
         "third_party/lmx_c99_compact/vendor/miniz/miniz.c",
@@ -544,7 +544,7 @@
       "The four-byte hash differs from the two-byte prefix hash. The known “abc” vector also gives 0x32D153FF with seed zero."
     ],
     "c99": "docs/core_catalog/examples/xxhash-binary-length.c",
-    "lmx": "docs/core_catalog/examples/xxhash-binary-length.lm2",
+    "lmx": "docs/core_catalog/examples/xxhash-binary-length.lm3",
     "build": {
       "sources": [
         "third_party/lmx_c99_compact/vendor/xxhash/xxhash.c"
@@ -583,7 +583,7 @@
       "The intermediate digest matches the prefix; the final digest matches the entire message. Reading a digest does not reset accumulated state."
     ],
     "c99": "docs/core_catalog/examples/xxhash-stream-snapshot.c",
-    "lmx": "docs/core_catalog/examples/xxhash-stream-snapshot.lm2",
+    "lmx": "docs/core_catalog/examples/xxhash-stream-snapshot.lm3",
     "build": {
       "sources": [
         "third_party/lmx_c99_compact/vendor/xxhash/xxhash.c"
@@ -619,7 +619,7 @@
       "Decoding restores both 64-bit halves. The first byte is the most significant byte of the high half, making the saved representation independent of CPU byte order."
     ],
     "c99": "docs/core_catalog/examples/xxhash-canonical-128.c",
-    "lmx": "docs/core_catalog/examples/xxhash-canonical-128.lm2",
+    "lmx": "docs/core_catalog/examples/xxhash-canonical-128.lm3",
     "build": {
       "sources": [
         "third_party/lmx_c99_compact/vendor/xxhash/xxhash.c"
@@ -659,7 +659,7 @@
       "After the second piece, the method is GET and the version is HTTP/1.1. End-of-input succeeds because the final line ending already completed the request."
     ],
     "c99": "docs/core_catalog/examples/http-request-in-pieces.c",
-    "lmx": "docs/core_catalog/examples/http-request-in-pieces.lm2",
+    "lmx": "docs/core_catalog/examples/http-request-in-pieces.lm3",
     "build": {
       "sources": [
         "third_party/lmx_c99_compact/vendor/llhttp/src/api.c",
@@ -699,7 +699,7 @@
       "The parser accepts all bytes, recognizes the final zero-length chunk and reports status 200. The same parser accepts a following 204 response without being initialized again."
     ],
     "c99": "docs/core_catalog/examples/http-chunked-response.c",
-    "lmx": "docs/core_catalog/examples/http-chunked-response.lm2",
+    "lmx": "docs/core_catalog/examples/http-chunked-response.lm3",
     "build": {
       "sources": [
         "third_party/lmx_c99_compact/vendor/llhttp/src/api.c",
@@ -741,7 +741,7 @@
       "The first parse reports HPE_INVALID_CONTENT_LENGTH and an error reason. After reset, the new request succeeds without inheriting the previous error."
     ],
     "c99": "docs/core_catalog/examples/http-invalid-length.c",
-    "lmx": "docs/core_catalog/examples/http-invalid-length.lm2",
+    "lmx": "docs/core_catalog/examples/http-invalid-length.lm3",
     "build": {
       "sources": [
         "third_party/lmx_c99_compact/vendor/llhttp/src/api.c",
@@ -779,7 +779,7 @@
       "The grid is 21 by 21. Checks distinguish the dark outer border, light gap and dark center of a corner finder pattern."
     ],
     "c99": "docs/core_catalog/examples/qr-text-grid.c",
-    "lmx": "docs/core_catalog/examples/qr-text-grid.lm2",
+    "lmx": "docs/core_catalog/examples/qr-text-grid.lm3",
     "build": {
       "sources": [
         "third_party/lmx_c99_compact/vendor/qrcodegen/c/qrcodegen.c"
@@ -815,7 +815,7 @@
       "The first attempt has insufficient capacity. The second selects version 3 with a 29-by-29 grid; the initial zero does not terminate a binary message."
     ],
     "c99": "docs/core_catalog/examples/qr-binary-capacity.c",
-    "lmx": "docs/core_catalog/examples/qr-binary-capacity.lm2",
+    "lmx": "docs/core_catalog/examples/qr-binary-capacity.lm3",
     "build": {
       "sources": [
         "third_party/lmx_c99_compact/vendor/qrcodegen/c/qrcodegen.c"
@@ -850,7 +850,7 @@
       "The dimensions and all 16 bytes are restored, including a partially transparent pixel. Both buffers allocated by LodePNG are freed."
     ],
     "c99": "docs/core_catalog/examples/png-rgba-roundtrip.c",
-    "lmx": "docs/core_catalog/examples/png-rgba-roundtrip.lm2",
+    "lmx": "docs/core_catalog/examples/png-rgba-roundtrip.lm3",
     "build": {
       "sources": [
         "third_party/lmx_c99_compact/vendor/lodepng/lodepng.cpp"
@@ -891,7 +891,7 @@
       "The size is 4 by 1. Each gray level is copied to red, green and blue, and the added alpha channel is 255."
     ],
     "c99": "docs/core_catalog/examples/png-gray-to-rgba.c",
-    "lmx": "docs/core_catalog/examples/png-gray-to-rgba.lm2",
+    "lmx": "docs/core_catalog/examples/png-gray-to-rgba.lm3",
     "build": {
       "sources": [
         "third_party/lmx_c99_compact/vendor/lodepng/lodepng.cpp"
@@ -929,7 +929,7 @@
       "All four items receive coordinates within the atlas. Pairwise checks confirm that their occupied areas do not overlap."
     ],
     "c99": "docs/core_catalog/examples/stb-pack-atlas.c",
-    "lmx": "docs/core_catalog/examples/stb-pack-atlas.lm2",
+    "lmx": "docs/core_catalog/examples/stb-pack-atlas.lm3",
     "build": {
       "sources": [
         "third_party/lmx_c99_compact/src/stb/stb_rect_pack.c"

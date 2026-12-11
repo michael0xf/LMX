@@ -3038,6 +3038,45 @@ imap задаёт расстояния между элементами по ос
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Array (data type) (англ.)](https://en.wikipedia.org/wiki/Array_%28data_type%29) · [Википедия: NetCDF](https://ru.wikipedia.org/wiki/NetCDF) · [Википедия: Массив (тип данных)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%81%D1%81%D0%B8%D0%B2_%28%D1%82%D0%B8%D0%BF_%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D1%85%29) · [Репозиторий: pnetcdf](https://github.com/Parallel-NetCDF/PnetCDF)
 
+  <a id="scenario-more_data_pnetcdf_collective"></a>
+  **Выполнить коллективный ввод-вывод PnetCDF**
+
+  Откроем PnetCDF на коммуникаторе MPI_COMM_SELF, содержащем один процесс. Коллективные операции участвуют в общем вызове всех процессов коммуникатора; здесь это позволяет проверить файловый цикл автономно.
+
+  ```lm3
+  include: "../bindings/document.lm2"
+  include: "../bindings/standard.lm2"
+  include: "../bindings/extensions/scientific_formats_pnetcdf.lm2"
+
+  PnetcdfCollective:
+      return: int
+      run:
+          int: file
+          int: dimension
+          int: variable
+          [3]int: input [3, 6, 9]
+          [3]int: output
+          Standard\assert(PnetcdfNative\initialize() = PnetcdfNative\MPI_SUCCESS())
+          Standard\assert(document\netcdf\ncmpi_create(PnetcdfNative\MPI_COMM_SELF(), "parallel.nc", PnetcdfNative\NC_CLOBBER(), PnetcdfNative\MPI_INFO_NULL(), @file) = PnetcdfNative\NC_NOERR())
+          Standard\assert(document\netcdf\ncmpi_def_dim(file, "sample", 3, @dimension) = PnetcdfNative\NC_NOERR())
+          Standard\assert(document\netcdf\ncmpi_def_var(file, "readings", PnetcdfNative\NC_INT(), 1, @dimension, @variable) = PnetcdfNative\NC_NOERR())
+          Standard\assert(document\netcdf\ncmpi_enddef(file) = PnetcdfNative\NC_NOERR())
+          Standard\assert(document\netcdf\ncmpi_put_var_int_all(file, variable, @input[0]) = PnetcdfNative\NC_NOERR())
+          Standard\assert(document\netcdf\ncmpi_close(file) = PnetcdfNative\NC_NOERR())
+          Standard\assert(document\netcdf\ncmpi_open(PnetcdfNative\MPI_COMM_SELF(), "parallel.nc", PnetcdfNative\NC_NOWRITE(), PnetcdfNative\MPI_INFO_NULL(), @file) = PnetcdfNative\NC_NOERR())
+          Standard\assert(document\netcdf\ncmpi_inq_varid(file, "readings", @variable) = PnetcdfNative\NC_NOERR())
+          Standard\assert(document\netcdf\ncmpi_get_var_int_all(file, variable, @output[0]) = PnetcdfNative\NC_NOERR())
+          Standard\assert(Standard\memcmp(@input[0], @output[0], 3 * sizeof(input[0])) = 0)
+          Standard\assert(document\netcdf\ncmpi_close(file) = PnetcdfNative\NC_NOERR() && Standard\remove("parallel.nc") = 0)
+          Standard\assert(PnetcdfNative\finalize() = PnetcdfNative\MPI_SUCCESS())
+          Standard\puts("PnetCDF collective values: 3, 6, 9")
+          return: 0
+  ```
+
+  Запись и чтение возвращают целые 3, 6, 9. После закрытия файла удалим его и завершим MPI; тот же порядок операций нужен при расширении на несколько процессов.
+
+  [Прототип C99](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_data_pnetcdf_collective.c&lang=ru&ref=main#line-1) · [Пример LMX](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_data_pnetcdf_collective.lm3&lang=ru&ref=main#line-1)
+
 - [`document\netcdf\ncmpi_put_var_long`](../../docs/core_catalog/bindings/document.lm2#L81045)
 
   **Форма вызова [`ncmpi_put_var_long`](../../docs/core_catalog/bindings/document.lm2#L81045):**

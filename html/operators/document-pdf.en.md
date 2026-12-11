@@ -73,6 +73,42 @@ A PDF document owns pages, objects and resources. Dictionaries and arrays descri
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: PDF](https://en.wikipedia.org/wiki/PDF) · [Repository: pdfgen: pdf_create](https://github.com/AndreRenaud/PDFGen/blob/e75438983ab0fb66f51b2cfb71b78d038b680045/pdfgen.h#L182)
 
+  <a id="scenario-more_data_pdfgen_page"></a>
+  **Build a PDF page containing text**
+
+  Create a page measuring 200 by 100 points and place Hello in Courier. A PDF point is 1/72 inch; measure the text with the same font.
+
+  ```lm3
+  include: "../bindings/document.lm2"
+  include: "../bindings/standard.lm2"
+  include: "../bindings/extensions/documents_pdfgen.lm2"
+
+  PdfgenPage:
+      return: int
+      run:
+          @document\pdf\pdfgen\struct_pdf_doc: pdfDocument document\pdf\pdf_create(200, 100, 0)
+          float: width
+          [5]char: signature
+          @Standard\File: file Standard\tmpfile()
+          Standard\assert(pdfDocument != 0 && file != 0)
+          Standard\assert(document\pdf\pdf_set_font(pdfDocument, "Courier") = 0)
+          @document\pdf\pdfgen\struct_pdf_object: page document\pdf\pdf_append_page(pdfDocument)
+          Standard\assert(page != 0)
+          Standard\assert(document\pdf\pdf_add_text(pdfDocument, page, "Hello", 10, 20, 50, PdfgenNative\PDF_BLACK()) = 0)
+          Standard\assert(document\pdf\pdf_get_font_text_width(pdfDocument, "Courier", "Hello", 10, @width) = 0 && width > 29.95 && width < 29.97)
+          Standard\assert(document\pdf\pdf_save_file(pdfDocument, file) = 0)
+          Standard\rewind(file)
+          Standard\assert(Standard\fread(@signature[0], 1, 5, file) = 5 && Standard\memcmp(@signature[0], "%PDF-", 5) = 0)
+          Standard\assert(Standard\fclose(file) = 0)
+          document\pdf\pdf_destroy(pdfDocument)
+          Standard\puts("PDF page: 200 x 100; text width: 29.96")
+          return: 0
+  ```
+
+  At font size 10, the computed width of Hello is about 29.96 points. The saved stream starts with %PDF-; close the file and release the document after checking it.
+
+  [C99 prototype](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_data_pdfgen_page.c&lang=en&ref=main#line-1) · [LMX source](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_data_pdfgen_page.lm3&lang=en&ref=main#line-1)
+
 - [`document\pdf\pdf_destroy`](../../docs/core_catalog/bindings/document.lm2#L99998)
 
   Destroy the pdf object, and all of its associated memory
@@ -2530,6 +2566,45 @@ Create a page with dimensions and content, then add it to the document. Page num
 
   **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: PDF](https://en.wikipedia.org/wiki/PDF) · [Repository: pdfio: pdfioFileCreatePage](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio.h#L194)
 
+  <a id="scenario-more_data_pdfio_metadata"></a>
+  **Save a PDF and read its metadata**
+
+  Create a one-page PDF titled Field notes with explicit page dimensions. Even an empty page stream must be closed before closing the document.
+
+  ```lm3
+  include: "../bindings/document.lm2"
+  include: "../bindings/standard.lm2"
+
+  PdfioMetadata:
+      return: int
+      run:
+          document\pdf\pdfio\pdfio_rect_t: box
+          box\x1 := 0
+          box\y1 := 0
+          box\x2 := 200
+          box\y2 := 100
+          @document\pdf\pdfio\pdfio_file_t: file document\pdf\pdfioFileCreate("notes.pdf", "1.7", @box, @box, 0, 0)
+          Standard\assert(file != 0)
+          document\pdf\pdfioFileSetTitle(file, "Field notes")
+          @document\pdf\pdfio\pdfio_dict_t: page document\pdf\pdfioDictCreate(file)
+          Standard\assert(page != 0)
+          @document\pdf\pdfio\pdfio_stream_t: stream document\pdf\pdfioFileCreatePage(file, page)
+          Standard\assert(stream != 0)
+          Standard\assert(document\pdf\pdfioStreamClose(stream))
+          Standard\assert(document\pdf\pdfioFileClose(file))
+          file := document\pdf\pdfioFileOpen("notes.pdf", 0, 0, 0, 0)
+          Standard\assert(file != 0)
+          Standard\assert(document\pdf\pdfioFileGetNumPages(file) = 1 && Standard\strcmp(document\pdf\pdfioFileGetTitle(file), "Field notes") = 0)
+          Standard\assert(document\pdf\pdfioFileClose(file))
+          Standard\assert(Standard\remove("notes.pdf") = 0)
+          Standard\puts("PDF title: Field notes; pages: 1")
+          return: 0
+  ```
+
+  Reopen the PDF and check its title and page count. The title string belongs to the open file, so compare it before closing and deleting the PDF.
+
+  [C99 prototype](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_data_pdfio_metadata.c&lang=en&ref=main#line-1) · [LMX source](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_data_pdfio_metadata.lm3&lang=en&ref=main#line-1)
+
 - [`document\pdf\pdfioFileGetNumPages`](../../docs/core_catalog/bindings/document.lm2#L102237)
 
   **Call shape [`pdfioFileGetNumPages`](../../docs/core_catalog/bindings/document.lm2#L102237):**
@@ -2676,6 +2751,10 @@ Subtracting both margins gives a text width of 260 points. The document need not
 
 [`pdf_width`](../../docs/core_catalog/bindings/help/documents_pdfgen.md#method-capi_69504dbf1022ce9e) · [Reference inputs](../../docs/core_catalog/bindings/documents_pdfgen.help.lm2#L47) · [Call check](../../docs/core_catalog/bindings/documents_pdfgen.help.lm2#L60)
 
+**Practical examples**
+
+- [Build a PDF page containing text](../../docs/core_catalog/bindings/help/documents_pdfgen.md#scenario-more_data_pdfgen_page)
+
 <a id="example-capi_98004f45defe6c26"></a>
 ### LMX example · `pdfioArrayGetSize`
 
@@ -2692,6 +2771,10 @@ PdfArraySize:
 The size is 2. The last element has zero-based index 1.
 
 [`pdfioArrayGetSize`](../../docs/core_catalog/bindings/help/pdf_extra_pdfio.md#method-capi_98004f45defe6c26) · [Reference inputs](../../docs/core_catalog/bindings/pdf_extra_pdfio.help.lm2#L48) · [Call check](../../docs/core_catalog/bindings/pdf_extra_pdfio.help.lm2#L61)
+
+**Practical examples**
+
+- [Save a PDF and read its metadata](../../docs/core_catalog/bindings/help/pdf_extra_pdfio.md#scenario-more_data_pdfio_metadata)
 
 <a id="purpose-text"></a>
 ## Text and fonts

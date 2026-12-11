@@ -2299,6 +2299,10 @@ Two distinct keys give two entries. Replacing a value at an existing key will le
 
 [`apr_hash_count`](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_3abbbeae1e474cb4) · [Reference inputs](../../docs/core_catalog/bindings/platform_extra_apr.help.lm2#L48) · [Call check](../../docs/core_catalog/bindings/platform_extra_apr.help.lm2#L61)
 
+**Practical examples**
+
+- [Store settings in an APR pool hash table](../../docs/core_catalog/bindings/help/platform_extra_apr.md#scenario-more_systems_apr_hash_pool)
+
 <a id="purpose-queues"></a>
 ## Queues, lists and resource pools
 

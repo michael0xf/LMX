@@ -19,6 +19,10 @@ ImageElements:
 
 [`shape_size`](#method-capi_dc6db9b05e593795)
 
+## Практические примеры
+
+- [Квантованный слой и ReLU](#scenario-more_science_quantized_dense_relu)
+
 ## Примеры вызовов
 
 [`Concat`](#worked-capi_cd38bc96115c1273) · [`act_get_dec_bit`](#worked-capi_3a6ee1d1e020d8f3) · [`activation_free`](#worked-capi_b56458dbcd3aa42c) · [`add_s`](#worked-capi_198fe1634901afc1)
@@ -4454,6 +4458,34 @@ ml\nnom\local_fully_connected_q7(input_pV input_pM input_dim_vec input_num_of_ro
 Источник: [nnom_local.h:363](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L363) · [nnom_local.h:367](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L367) · [nnom_local.h:365](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L365) · [nnom_local.h:366](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L366) · [nnom_local.h:368](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L368) · [nnom_local.h:364](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L364) · [nnom_local.h:369](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L369) · [nnom_local.h:363](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L363) · [nnom_local.c:1264](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/src/backends/nnom_local.c#L1264) · [nnom_local.c:1138](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/src/backends/nnom_local.c#L1138) · [nnom_local_q15.c:1236](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/src/backends/nnom_local_q15.c#L1236) · [nnom_local_q15.c:1118](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/src/backends/nnom_local_q15.c#L1118)
 
 **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Нейронная сеть](https://ru.wikipedia.org/wiki/%D0%9D%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Репозиторий: nnom: local_fully_connected_q7](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L363)
+
+<a id="scenario-more_science_quantized_dense_relu"></a>
+**Квантованный слой и ReLU**
+
+Для входа [2,4] используем две строки целочисленных весов [3,1] и [−3,−1]. Выходной сдвиг на один бит делит накопленные суммы на 2; затем ReLU заменяет отрицательные значения нулём.
+
+```lm3
+include: "../bindings/standard.lm2"
+include: "../bindings/ml.lm2"
+
+QuantizedDenseRelu:
+    return: int
+    run:
+        [2]int8_t: input [2, 4]
+        [4]int8_t: weights [3, 1, -3, -1]
+        [2]int8_t: bias [0, 0]
+        [2]int8_t: output
+        ml\local_fully_connected_q7(@input[0] @weights[0] 2 2 0 1 @bias[0] @output[0] 0)
+        Standard\assert(output[0] = 5 && output[1] = -5)
+        ml\local_relu_q7(@output[0] 2)
+        Standard\assert(output[0] = 5 && output[1] = 0)
+        Standard\puts("quantized dense = [5, -5]; ReLU = [5, 0]")
+        return: 0
+```
+
+Полносвязный слой даёт [5,−5], после ReLU остаётся [5,0]. Пример показывает обработку целочисленных кодов без загрузки модели.
+
+[Прототип C99](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_science_quantized_dense_relu.c&lang=ru&ref=main#line-1) · [Пример LMX](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_science_quantized_dense_relu.lm3&lang=ru&ref=main#line-1)
 
 
 <a id="method-capi_befe592940661307"></a>

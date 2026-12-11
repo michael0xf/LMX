@@ -21,6 +21,10 @@ LastPixel:
 
 [`olivec_in_bounds`](#method-capi_72a92ba9e6bc5650)
 
+## Практические примеры
+
+- [Обрезать прямоугольник по краю изображения](#scenario-more_systems_olive_clipped_rect)
+
 ## Примеры вызовов
 
 [`olivec_barycentric`](#worked-capi_c8ba4b084c05d9cb) · [`olivec_blend_color`](#worked-capi_b8fc14b5872f4673) · [`olivec_frame`](#worked-capi_e48062f17698344a) · [`olivec_pixel_bilinear`](#worked-capi_4722bec7f1f36495)
@@ -205,6 +209,40 @@ image\olive\olivec_canvas(input_pixels input_width input_height input_stride)
 Источник: [olive.c:415](https://github.com/tsoding/olive.c/blob/e2a3edb585ea643717f4f0d7f927ee83c9ec472c/olive.c#L415) · [dots3d.c:27](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/olive/demos/dots3d.c#L27) · [olive.c:415](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/olive/olive.c#L415)
 
 **По теме:** [DevDocs: Структуры: представление данных в C](https://devdocs.io/c/language/struct) · [Википедия: Растеризация](https://ru.wikipedia.org/wiki/%D0%A0%D0%B0%D1%81%D1%82%D0%B5%D1%80%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: olive: olivec_canvas](https://github.com/tsoding/olive.c/blob/e2a3edb585ea643717f4f0d7f927ee83c9ec472c/olive.c#L415)
+
+<a id="scenario-more_systems_olive_clipped_rect"></a>
+**Обрезать прямоугольник по краю изображения**
+
+Создадим изображение 4 × 3 из 32-битных пикселей и нарисуем непрозрачный прямоугольник, начинающийся за левым краем.
+
+```lm3
+include: "../bindings/image.lm2"
+include: "../bindings/standard.lm2"
+
+MoreSystemsOliveClippedRect:
+    return: int
+    run:
+        [12]uint: pixels
+        image\olive\Olivec_Canvas: canvas image\olive\olivec_canvas(@pixels[0] 4 3 4)
+        image\olive\olivec_fill(canvas 0xff000000)
+        image\olive\olivec_rect(canvas, -1, 1, 3, 2, 0xff0000ff)
+        int: y 0
+        while: y < 3
+            int: x 0
+            while: x < 4
+                uint: expected 0xff000000
+                if: y >= 1 && x < 2
+                    expected := 0xff0000ff
+                Standard\assert(pixels[y * 4 + x] = expected)
+                x += 1
+            y += 1
+        Standard\puts("clipped rectangle: 4 pixels")
+        return: 0
+```
+
+Закрашены ровно четыре видимых пикселя в двух нижних строках. Остальные сохраняют цвет фона.
+
+[Прототип C99](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_olive_clipped_rect.c&lang=ru&ref=main#line-1) · [Пример LMX](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_olive_clipped_rect.lm3&lang=ru&ref=main#line-1)
 
 
 <a id="method-capi_34da2eadac15f32b"></a>

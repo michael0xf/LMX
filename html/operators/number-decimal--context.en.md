@@ -171,6 +171,10 @@ The result is 1 because that flag is set. Mask 4 would check the other set bit.
 
 [`decContextTestSavedStatus`](../../docs/core_catalog/bindings/help/base_decnumber.md#method-capi_29b390a260c00729) · [Reference inputs](../../docs/core_catalog/bindings/base_decnumber.help.lm2#L52) · [Call check](../../docs/core_catalog/bindings/base_decnumber.help.lm2#L66)
 
+**Practical examples**
+
+- [An exact sum of decimal prices](../../docs/core_catalog/bindings/help/base_decnumber.md#scenario-more_science_decimal_invoice)
+
 <a id="family-decimal64"></a>
 ### decimal64 format
 
@@ -1105,6 +1109,10 @@ HundredsPlace:
 The radix is 10. Moving left twice multiplies the place value by 10 twice, giving 100.
 
 [`mpd_radix`](../../docs/core_catalog/bindings/help/base_mpdecimal.md#method-capi_f065b1982630f0cd) · [Reference inputs](../../docs/core_catalog/bindings/base_mpdecimal.help.lm2#L45) · [Call check](../../docs/core_catalog/bindings/base_mpdecimal.help.lm2#L57)
+
+**Practical examples**
+
+- [Rounding a monetary amount to cents](../../docs/core_catalog/bindings/help/base_mpdecimal.md#scenario-more_science_round_money_to_cents)
 
 <a id="family-decimal128"></a>
 ### decimal128 format

@@ -20,6 +20,10 @@ A successful seek gives 1. The next read starts at frame 0. Keep the input buffe
 
 [`drflac_seek_to_pcm_frame`](#method-capi_f08afdc52770e901)
 
+## Practical examples
+
+- [Restore four FLAC samples](#scenario-more_systems_flac_samples)
+
 ## Function examples
 
 [`drflac_version_string`](#worked-capi_c0e6c38a3e9ff2aa)
@@ -835,6 +839,34 @@ drflac_close()
 Source: [dr_flac.h:1089](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_flac.h#L1089) · [dr_flac.h:1120](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_flac.h#L1120) · [dr_flac.h:1098](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/dr_libs/dr_flac.h#L1098) · [dr_flac.h:1101](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/dr_libs/dr_flac.h#L1101) · [dr_flac.h:1095](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/dr_libs/dr_flac.h#L1095)
 
 **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: FLAC](https://en.wikipedia.org/wiki/FLAC) · [Repository: dr_flac: drflac_open_memory](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_flac.h#L1120)
+
+<a id="scenario-more_systems_flac_samples"></a>
+**Restore four FLAC samples**
+
+Decode a short in-memory FLAC containing mono audio at 8000 Hz. FLAC preserves integer audio samples losslessly.
+
+```lm3
+include: "../bindings/audio.lm2"
+include: "../bindings/standard.lm2"
+include: "fixtures/more_systems_media.lm3"
+
+MoreSystemsFlacSamples:
+    return: int
+    run:
+        @audio\dr_flac\drflac: decoder audio\dr_flac\drflac_open_memory(@SystemsFixtures\flac[0] length(SystemsFixtures\flac) 0)
+        Standard\assert(decoder != 0 && decoder\channels = 1 && decoder\sampleRate = 8000)
+        [4]short: pcm
+        Standard\assert(audio\dr_flac\drflac_read_pcm_frames_s16(decoder 4 @pcm[0]) = 4)
+        Standard\assert(pcm[0] = -1000 && pcm[1] = 0 && pcm[2] = 1000 && pcm[3] = 2000)
+        Standard\assert(audio\dr_flac\drflac_read_pcm_frames_s16(decoder 1 @pcm[0]) = 0)
+        audio\dr_flac\drflac_close(decoder)
+        Standard\puts("FLAC samples = -1000, 0, 1000, 2000")
+        return: 0
+```
+
+Reading returns −1000, 0, 1000 and 2000; the next read returns zero frames. Close the decoder after checking the end of stream.
+
+[C99 prototype](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_flac_samples.c&lang=en&ref=main#line-1) · [LMX source](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_flac_samples.lm3&lang=en&ref=main#line-1)
 
 
 <a id="method-capi_0aaa806ba95cd1a4"></a>

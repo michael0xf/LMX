@@ -1,0 +1,27 @@
+include: "../bindings/standard.lm2"
+include: "../bindings/image.lm2"
+include: "../bindings/extensions/qrcodegen.lm2"
+
+QrBinaryCapacity:
+    return: int
+    run:
+        [QrcodeNative\qrcodegen_BUFFER_LEN_MAX()]uint8_t: data
+        [QrcodeNative\qrcodegen_BUFFER_LEN_MAX()]uint8_t: code
+        int: i 0
+        while: i < 40
+            data[i] := (i * 7) & 255
+            i += 1
+        if: image\code\qrcodegen_encodeBinary(@data[0] 40 @code[0] QrcodeNative\qrcodegen_Ecc_MEDIUM() 1 1 QrcodeNative\qrcodegen_Mask_1() 0) != 0
+            return: 1
+        i := 0
+        while: i < 40
+            data[i] := (i * 7) & 255
+            i += 1
+        if: image\code\qrcodegen_encodeBinary(@data[0] 40 @code[0] QrcodeNative\qrcodegen_Ecc_MEDIUM() 1 4 QrcodeNative\qrcodegen_Mask_1() 0) = 0
+            return: 1
+        if: image\code\qrcodegen_getSize(@code[0]) != 29
+            return: 1
+        if: image\code\qrcodegen_getModule(@code[0] 28 0) = 0 || image\code\qrcodegen_getModule(@code[0] 27 1) != 0
+            return: 1
+        Standard\puts("qr-binary-capacity: ok")
+        return: 0

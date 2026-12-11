@@ -1114,6 +1114,36 @@ A decoder turns compressed bytes into pixels. Read the dimensions and format, th
 
   **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: JPEG](https://en.wikipedia.org/wiki/JPEG) · [Author's source: tjpgdec](https://elm-chan.org/fsw/tjpgd/00index.html)
 
+  <a id="scenario-more_systems_jpeg_blocks"></a>
+  **Receive decoded JPEG blocks**
+
+  Give TJpgDec workspace and two callbacks: one supplies encoded bytes and the other receives rectangles of RGB pixels.
+
+  ```lm3
+  include: "../bindings/image.lm2"
+  include: "../bindings/standard.lm2"
+  include: "../bindings/extensions/graphics_tjpgdec.lm2"
+
+  MoreSystemsJpegBlocks:
+      return: int
+      run:
+          image\tjpgdec\JDEC: decoder
+          [4096]uchar: workspace
+          TjpgNative\Transfer: io
+          io\offset := 0
+          io\pixels := 0
+          Standard\assert(image\tjpgdec\jd_prepare(@decoder TjpgNative\inputCallback() @workspace[0] 4096 @io) = TjpgNative\JDR_OK())
+          Standard\assert(decoder\width = 8 && decoder\height = 8)
+          Standard\assert(image\tjpgdec\jd_decomp(@decoder TjpgNative\outputCallback() 0) = TjpgNative\JDR_OK())
+          Standard\assert(io\pixels = 64)
+          Standard\puts("TJpgDec: 64 RGB pixels received")
+          return: 0
+  ```
+
+  Decoding the 8 × 8 image delivers 64 pixels. The output callback checks that all three channels of every pixel equal 128.
+
+  [C99 prototype](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_jpeg_blocks.c&lang=en&ref=main#line-1) · [LMX source](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_jpeg_blocks.lm3&lang=en&ref=main#line-1)
+
 - [`image\lodepng_decode24_file`](../../docs/core_catalog/bindings/image.lm2#L72483)
 
   Same as lodepng_decode_file, but always decodes to 24-bit RGB raw image.
@@ -1371,6 +1401,10 @@ ReadJpegHeader:
 The stream ends before a JPEG start marker is found. Code `JDR_INP` (2) prevents further decoding.
 
 [`jd_prepare`](../../docs/core_catalog/bindings/help/graphics_tjpgdec.md#method-capi_2d369764c2d816c7) · [Reference inputs](../../docs/core_catalog/bindings/graphics_tjpgdec.help.lm2#L64) · [Call check](../../docs/core_catalog/bindings/graphics_tjpgdec.help.lm2#L81)
+
+**Practical examples**
+
+- [Receive decoded JPEG blocks](../../docs/core_catalog/bindings/help/graphics_tjpgdec.md#scenario-more_systems_jpeg_blocks)
 
 <a id="family-decoding-memory"></a>
 ### Decoding memory and reading pixels
@@ -1849,6 +1883,37 @@ The stream ends before a JPEG start marker is found. Code `JDR_INP` (2) prevents
 
   **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: BMP file format](https://en.wikipedia.org/wiki/BMP_file_format) · [Repository: libnsbmp: bmp_decode](https://github.com/netsurf-browser/libnsbmp/blob/3406e7e0bfb5a8edc73af1cd4ae39553907514fb/include/libnsbmp.h#L202)
 
+  <a id="scenario-more_data_nsbmp_pixel"></a>
+  **Decode a BMP pixel to RGBA**
+
+  Read an embedded one-pixel BMP. Callbacks allocate the bitmap buffer; the decoder converts file color ordering to RGBA.
+
+  ```lm3
+  include: "../bindings/image.lm2"
+  include: "../bindings/standard.lm2"
+  include: "../bindings/extensions/netsurf_extra_libnsbmp.lm2"
+  include: "fixtures/more_data_nsbmp_pixel.lm3"
+
+  NsbmpPixel:
+      return: int
+      run:
+          image\libnsbmp\bmp_bitmap_callback_vt: callbacks NsBmpNative\bitmapCallbacks()
+          image\libnsbmp\bmp_image: bitmapImage
+          Standard\assert(image\bmp_create(@bitmapImage, @callbacks) = NsBmpNative\BMP_OK())
+          Standard\assert(image\bmp_analyse(@bitmapImage, 58, @BmpPixelFixture\bytes[0]) = NsBmpNative\BMP_OK())
+          Standard\assert(bitmapImage\width = 1 && bitmapImage\height = 1)
+          Standard\assert(image\bmp_decode(@bitmapImage) = NsBmpNative\BMP_OK())
+          @uint8_t: pixel NsBmpNative\pixelBuffer(bitmapImage\bitmap)
+          Standard\assert(pixel[0] = 255 && pixel[1] = 0 && pixel[2] = 0 && pixel[3] = 255)
+          image\bmp_finalise(@bitmapImage)
+          Standard\puts("BMP 1 x 1: RGBA 255, 0, 0, 255")
+          return: 0
+  ```
+
+  Analysis reports 1×1 and the decoded pixel is opaque red: 255, 0, 0, 255. Finalizing the decoder releases its bitmap through the destroy callback.
+
+  [C99 prototype](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_data_nsbmp_pixel.c&lang=en&ref=main#line-1) · [LMX source](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_data_nsbmp_pixel.lm3&lang=en&ref=main#line-1)
+
 - [`image\bmp_decode_trans`](../../docs/core_catalog/bindings/image.lm2#L67163)
 
   Decode a BMP using "limited transparency"
@@ -1986,6 +2051,40 @@ The stream ends before a JPEG start marker is found. Code `JDR_INP` (2) prevents
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_cute_png.md#method-capi_45d4b590b141bf91).
 
   **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: PNG](https://en.wikipedia.org/wiki/PNG) · [Repository: cute_png](https://github.com/RandyGaul/cute_headers)
+
+  <a id="scenario-more_systems_cute_png_alpha"></a>
+  **Premultiply PNG colour by opacity**
+
+  Decode a two-pixel PNG and multiply its colour channels by alpha. This representation is useful for subsequent image compositing.
+
+  ```lm3
+  include: "../bindings/image.lm2"
+  include: "../bindings/standard.lm2"
+  include: "fixtures/more_systems_media.lm3"
+
+  MoreSystemsCutePngAlpha:
+      return: int
+      run:
+          image\cute_png\cp_image_t: pixels image\cute_png\cp_load_png_mem(@SystemsFixtures\png[0] length(SystemsFixtures\png))
+          Standard\assert(pixels\pix != 0 && pixels\w = 2 && pixels\h = 1)
+          image\cute_png\cp_premultiply(@pixels)
+          Standard\assert(pixels\pix[0]\r = 255 && pixels\pix[0]\a = 255)
+          Standard\assert(pixels\pix[1]\g = 128 && pixels\pix[1]\a = 128)
+          image\cute_png\cp_saved_png_t: encoded image\cute_png\cp_save_png_to_memory(@pixels)
+          Standard\assert(encoded\data != 0 && encoded\size > 0)
+          image\cute_png\cp_image_t: restored image\cute_png\cp_load_png_mem(encoded\data encoded\size)
+          Standard\assert(restored\pix != 0 && restored\w = 2 && restored\h = 1)
+          Standard\assert(Standard\memcmp(restored\pix pixels\pix 8) = 0)
+          image\cute_png\cp_free_png(@restored)
+          Standard\free(encoded\data)
+          image\cute_png\cp_free_png(@pixels)
+          Standard\puts("premultiplied green = 128; alpha = 128")
+          return: 0
+  ```
+
+  The translucent pixel’s green channel changes from 255 to 128 while alpha stays 128. Encoding and decoding PNG preserves these bytes.
+
+  [C99 prototype](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_cute_png_alpha.c&lang=en&ref=main#line-1) · [LMX source](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_cute_png_alpha.lm3&lang=en&ref=main#line-1)
 
 - [`image\cp_load_png_wh`](../../docs/core_catalog/bindings/image.lm2#L2504)
 
@@ -2224,6 +2323,40 @@ The stream ends before a JPEG start marker is found. Code `JDR_INP` (2) prevents
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libnsgif.md#method-capi_bf297ee77f7bb39e).
 
   **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: GIF](https://en.wikipedia.org/wiki/GIF) · [Repository: libnsgif: nsgif_frame_decode](https://github.com/netsurf-browser/libnsgif/blob/b9e3b0aadce374cce45c34feb55ad73a3381ff98/include/nsgif.h#L358)
+
+  <a id="scenario-more_data_nsgif_frame"></a>
+  **Decode a GIF frame**
+
+  Give the decoder an embedded GIF and explicitly mark the end of input. Scanning exposes dimensions and frame count before a frame bitmap is decoded.
+
+  ```lm3
+  include: "../bindings/image.lm2"
+  include: "../bindings/standard.lm2"
+  include: "../bindings/extensions/netsurf_extra_libnsgif.lm2"
+  include: "fixtures/more_data_nsgif_frame.lm3"
+
+  NsgifFrame:
+      return: int
+      run:
+          NsGifNative\BitmapCallbacks: callbacks NsGifNative\bitmapCallbacks()
+          @image\libnsgif\nsgif_t: decoder
+          @image\libnsgif\nsgif_bitmap_t: bitmap
+          Standard\assert(image\nsgif_create(@callbacks, NsGifNative\NSGIF_BITMAP_FMT_R8G8B8A8(), @decoder) = NsGifNative\NSGIF_OK())
+          Standard\assert(image\nsgif_data_scan(decoder, 35, @GifFrameFixture\bytes[0]) = NsGifNative\NSGIF_OK())
+          image\nsgif_data_complete(decoder)
+          @image\libnsgif\const_nsgif_info_t: info image\nsgif_get_info(decoder)
+          Standard\assert(info != 0 && info\width = 1 && info\height = 1 && info\frame_count = 1)
+          Standard\assert(image\nsgif_frame_decode(decoder, 0, @bitmap) = NsGifNative\NSGIF_OK())
+          @uint8_t: pixel NsGifNative\pixelBuffer(bitmap)
+          Standard\assert(pixel[0] = 255 && pixel[1] = 0 && pixel[2] = 0 && pixel[3] = 255)
+          image\nsgif_destroy(decoder)
+          Standard\puts("GIF frame 0: RGBA 255, 0, 0, 255")
+          return: 0
+  ```
+
+  The GIF has one 1×1 frame containing an opaque red pixel. The decoder owns its frame buffer and releases it through the supplied callbacks.
+
+  [C99 prototype](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_data_nsgif_frame.c&lang=en&ref=main#line-1) · [LMX source](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_data_nsgif_frame.lm3&lang=en&ref=main#line-1)
 
 - [`image\qoi_decode`](../../docs/core_catalog/bindings/image.lm2#L73883)
 
@@ -2612,6 +2745,10 @@ Shifting right by two bytes leaves 1, identifying the major decoder series.
 
 [`WebPGetDecoderVersion`](../../docs/core_catalog/bindings/help/media_libwebp.md#method-capi_b4fa37c89c11a23d) · [Reference inputs](../../docs/core_catalog/bindings/media_libwebp.help.lm2#L42) · [Call check](../../docs/core_catalog/bindings/media_libwebp.help.lm2#L54)
 
+**Practical examples**
+
+- [Preserve RGBA losslessly in WebP](../../docs/core_catalog/bindings/help/media_libwebp.md#scenario-more_systems_webp_lossless)
+
 <a id="example-capi_aaeba1d4aaa853bc"></a>
 #### LMX example · `cp_inflate`
 
@@ -2631,6 +2768,10 @@ UnpackLetters:
 On a return value of 1, `letters` contains `abc`. The first five input bytes described the block and its length.
 
 [`cp_inflate`](../../docs/core_catalog/bindings/help/bundles_extra_cute_png.md#method-capi_aaeba1d4aaa853bc) · [Reference inputs](../../docs/core_catalog/bindings/bundles_extra_cute_png.help.lm2#L66) · [Call check](../../docs/core_catalog/bindings/bundles_extra_cute_png.help.lm2#L88)
+
+**Practical examples**
+
+- [Premultiply PNG colour by opacity](../../docs/core_catalog/bindings/help/bundles_extra_cute_png.md#scenario-more_systems_cute_png_alpha)
 
 <a id="example-capi_3d56ff4bdb00c6eb"></a>
 #### LMX example · `qoi_decode`
@@ -2652,6 +2793,10 @@ With no QOI signature, decoding returns a null pointer. Discard the descriptor f
 
 [`qoi_decode`](../../docs/core_catalog/bindings/help/graphics_qoi.md#method-capi_3d56ff4bdb00c6eb) · [Reference inputs](../../docs/core_catalog/bindings/graphics_qoi.help.lm2#L60) · [Call check](../../docs/core_catalog/bindings/graphics_qoi.help.lm2#L76)
 
+**Practical examples**
+
+- [Preserve transparent pixels in QOI](../../docs/core_catalog/bindings/help/graphics_qoi.md#scenario-more_systems_qoi_pixels)
+
 <a id="example-capi_990f3d70ee3bd816"></a>
 #### LMX example · `spng_decoded_image_size`
 
@@ -2670,6 +2815,10 @@ PixelStorage:
 On success the function returns 0 and writes 4 to `byteCount`. Read the output size only after checking the status.
 
 [`spng_decoded_image_size`](../../docs/core_catalog/bindings/help/graphics_libspng.md#method-capi_990f3d70ee3bd816) · [Reference inputs](../../docs/core_catalog/bindings/graphics_libspng.help.lm2#L61) · [Call check](../../docs/core_catalog/bindings/graphics_libspng.help.lm2#L82)
+
+**Practical examples**
+
+- [Size a buffer and decode PNG with libspng](../../docs/core_catalog/bindings/help/graphics_libspng.md#scenario-more_systems_spng_decode)
 
 <a id="family-decoding-container"></a>
 ### Image setup and buffer release
@@ -2776,6 +2925,41 @@ On success the function returns 0 and writes 4 to `byteCount`. Read the output s
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_gifdec.md#method-capi_3f53eb9c0fa1f275).
 
   **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: GIF](https://en.wikipedia.org/wiki/GIF) · [Repository: gifdec: gd_open_gif](https://github.com/lecram/gifdec/blob/1dcbae19363597314f6623010cc80abad4e47f7c/gifdec.h#L45)
+
+  <a id="scenario-more_systems_gif_single_frame"></a>
+  **Read a GIF frame and rewind**
+
+  Write a minimal one-red-pixel GIF to a temporary file. gifdec reads frames sequentially and expands its palette into RGB.
+
+  ```lm3
+  include: "../bindings/image.lm2"
+  include: "../bindings/standard.lm2"
+  include: "fixtures/more_systems_media.lm3"
+
+  MoreSystemsGifSingleFrame:
+      return: int
+      run:
+          @Standard\File: file Standard\fopen("pixel.gif" "wb")
+          Standard\assert(file != 0 && Standard\fwrite(@SystemsFixtures\gif[0] 1 length(SystemsFixtures\gif) file) = length(SystemsFixtures\gif))
+          Standard\assert(Standard\fclose(file) = 0)
+          @image\gifdec\gd_GIF: gif image\gifdec\gd_open_gif("pixel.gif")
+          Standard\assert(gif != 0 && gif\width = 1 && gif\height = 1)
+          [3]uchar: rgb
+          Standard\assert(image\gifdec\gd_get_frame(gif) = 1)
+          image\gifdec\gd_render_frame(gif @rgb[0])
+          Standard\assert(rgb[0] = 255 && rgb[1] = 0 && rgb[2] = 0)
+          Standard\assert(image\gifdec\gd_get_frame(gif) = 0)
+          image\gifdec\gd_rewind(gif)
+          Standard\assert(image\gifdec\gd_get_frame(gif) = 1)
+          image\gifdec\gd_close_gif(gif)
+          Standard\assert(Standard\remove("pixel.gif") = 0)
+          Standard\puts("GIF: red frame, end, rewind")
+          return: 0
+  ```
+
+  The first frame produces (255, 0, 0), followed by end of stream. Rewinding makes that frame available again.
+
+  [C99 prototype](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_gif_single_frame.c&lang=en&ref=main#line-1) · [LMX source](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_gif_single_frame.lm3&lang=en&ref=main#line-1)
 
 - [`image\ico_analyse`](../../docs/core_catalog/bindings/image.lm2#L67193)
 

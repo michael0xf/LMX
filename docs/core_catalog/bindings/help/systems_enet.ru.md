@@ -19,6 +19,10 @@ QueuedItems:
 
 [`enet_list_size`](#method-capi_7c035c48814806b1)
 
+## Практические примеры
+
+- [Дополнить пакет ENet перед отправкой](#scenario-more_systems_enet_packet_resize)
+
 ## Примеры вызовов
 
 [`enet_host_channel_limit`](#worked-capi_031a97569f2c730e) · [`enet_linked_version`](#worked-capi_e9f8f3732a9cfb93) · [`enet_packet_resize`](#worked-capi_f5b2ccadcaf39144) · [`enet_peer_receive`](#worked-capi_289a493a5e43989a)
@@ -1050,6 +1054,37 @@ net\enet\enet_packet_create(input_arg1 input_arg2 input_arg3)
 Источник: [packet.c:13](https://github.com/lsalzman/enet/blob/2662c0de09e36f2a2030ccc2c528a3e4c9e8138a/packet.c#L13) · [enet.h:562](https://github.com/lsalzman/enet/blob/2662c0de09e36f2a2030ccc2c528a3e4c9e8138a/include/enet/enet.h#L562)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: UDP](https://ru.wikipedia.org/wiki/UDP) · [Википедия: RUDP](https://ru.wikipedia.org/wiki/RUDP) · [Репозиторий: enet: enet_packet_create](https://github.com/lsalzman/enet/blob/2662c0de09e36f2a2030ccc2c528a3e4c9e8138a/include/enet/enet.h#L562)
+
+<a id="scenario-more_systems_enet_packet_resize"></a>
+**Дополнить пакет ENet перед отправкой**
+
+Создадим надёжный пакет из четырёх байтов и расширим его до шести. Пакет владеет копией полезных данных; сетевое соединение здесь не нужно.
+
+```lm3
+include: "../bindings/net.lm2"
+include: "../bindings/standard.lm2"
+include: "../bindings/extensions/systems_enet.lm2"
+
+MoreSystemsEnetPacketResize:
+    return: int
+    run:
+        []uchar: first [1 2 3 4]
+        @net\enet\ENetPacket: packet net\enet\enet_packet_create(@first[0] 4 EnetNative\ENET_PACKET_FLAG_RELIABLE())
+        Standard\assert(packet != 0 && packet\dataLength = 4)
+        Standard\assert(net\enet\enet_packet_resize(packet 6) = 0)
+        Standard\assert(packet\dataLength = 6 && Standard\memcmp(packet\data @first[0] 4) = 0)
+        packet\data[4] := 5
+        packet\data[5] := 6
+        Standard\assert(packet\data[0] = 1 && packet\data[5] = 6)
+        Standard\assert(packet\flags & EnetNative\ENET_PACKET_FLAG_RELIABLE())
+        net\enet\enet_packet_destroy(packet)
+        Standard\puts("ENet packet: 6 bytes, reliable flag preserved")
+        return: 0
+```
+
+Первые четыре байта сохраняются, последние два заполняются приложением. После проверки длины и содержимого пакет уничтожается.
+
+[Прототип C99](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_enet_packet_resize.c&lang=ru&ref=main#line-1) · [Пример LMX](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_enet_packet_resize.lm3&lang=ru&ref=main#line-1)
 
 
 <a id="method-capi_bc4f91bd7cb1a65d"></a>

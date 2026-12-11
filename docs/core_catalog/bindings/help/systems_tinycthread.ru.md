@@ -20,6 +20,10 @@ SameThread:
 
 [`thrd_equal`](#method-capi_dd46ba538bf8ad27)
 
+## Практические примеры
+
+- [Хранить контекст в локальном слоте потока](#scenario-more_systems_thread_local_slot)
+
 ## Примеры вызовов
 
 [`thrd_sleep`](#worked-capi_eda223a0470adaa0)
@@ -772,6 +776,37 @@ os\thread\tinycthread\tss_create(input_key input_dtor)
 Источник: [tinycthread.h:400](https://github.com/tinycthread/tinycthread/blob/8d1608be0e9b47d7d80c1ce28efa5608da5fd1b5/source/tinycthread.h#L400) · [tinycthread.h:410](https://github.com/tinycthread/tinycthread/blob/8d1608be0e9b47d7d80c1ce28efa5608da5fd1b5/source/tinycthread.h#L410)
 
 **По теме:** [DevDocs: Синхронизация и потоки C: по теме](https://devdocs.io/c/thread) · [Википедия: C11](https://ru.wikipedia.org/wiki/C11) · [Репозиторий: tinycthread: tss_create](https://github.com/tinycthread/tinycthread/blob/8d1608be0e9b47d7d80c1ce28efa5608da5fd1b5/source/tinycthread.h#L410)
+
+<a id="scenario-more_systems_thread_local_slot"></a>
+**Хранить контекст в локальном слоте потока**
+
+Создадим ключ локального хранилища потока и привяжем к нему адрес счётчика. Такой слот позволяет вспомогательному коду найти контекст текущего потока.
+
+```lm3
+include: "../bindings/os.lm2"
+include: "../bindings/standard.lm2"
+include: "../bindings/extensions/systems_tinycthread.lm2"
+
+MoreSystemsThreadLocalSlot:
+    return: int
+    run:
+        os\thread\tinycthread\tss_t: key
+        int: counter 42
+        Standard\assert(os\thread\tinycthread\tss_create(@key 0) = TinycthreadNative\thrd_success())
+        Standard\assert(os\thread\tinycthread\tss_get(key) = 0)
+        Standard\assert(os\thread\tinycthread\tss_set(key @counter) = TinycthreadNative\thrd_success())
+        @int: saved os\thread\tinycthread\tss_get(key)
+        Standard\assert(saved = @counter && saved[0] = 42)
+        Standard\assert(os\thread\tinycthread\tss_set(key 0) = TinycthreadNative\thrd_success())
+        Standard\assert(os\thread\tinycthread\tss_get(key) = 0)
+        os\thread\tinycthread\tss_delete(key)
+        Standard\puts("thread-local slot: 42, then empty")
+        return: 0
+```
+
+Повторное чтение возвращает тот же адрес и значение 42. После очистки слот пуст; ключ освобождается отдельно от самого счётчика.
+
+[Прототип C99](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_thread_local_slot.c&lang=ru&ref=main#line-1) · [Пример LMX](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_thread_local_slot.lm3&lang=ru&ref=main#line-1)
 
 
 <a id="method-capi_3dc0631076aa5509"></a>

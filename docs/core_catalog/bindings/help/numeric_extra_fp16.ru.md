@@ -19,6 +19,10 @@ DecodeHalf:
 
 [`lmx_fp16_ieee_to_float`](#method-capi_e39a35e284e54833)
 
+## Практические примеры
+
+- [Хранение отсчёта в половинной точности](#scenario-more_science_half_precision_storage)
+
 ## Примеры вызовов
 
 [`fp16_ieee_to_fp32_value`](#worked-capi_489e42148ed8b5b6)
@@ -185,6 +189,30 @@ number\float\fp16\fp16_ieee_from_fp32_value(input_f)
 Источник: [fp16.h:249](https://github.com/Maratyszcza/FP16/blob/782eea126dc5c755827be751a099eb01826175cf/include/fp16/fp16.h#L249) · [fp16.h:256](https://github.com/Maratyszcza/FP16/blob/782eea126dc5c755827be751a099eb01826175cf/include/fp16/fp16.h#L256)
 
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Число половинной точности](https://ru.wikipedia.org/wiki/%D0%A7%D0%B8%D1%81%D0%BB%D0%BE_%D0%BF%D0%BE%D0%BB%D0%BE%D0%B2%D0%B8%D0%BD%D0%BD%D0%BE%D0%B9_%D1%82%D0%BE%D1%87%D0%BD%D0%BE%D1%81%D1%82%D0%B8) · [Репозиторий: fp16: fp16_ieee_from_fp32_value](https://github.com/Maratyszcza/FP16/blob/782eea126dc5c755827be751a099eb01826175cf/include/fp16/fp16.h#L256)
+
+<a id="scenario-more_science_half_precision_storage"></a>
+**Хранение отсчёта в половинной точности**
+
+Упакуем отсчёт 1.5 в 16-битный формат IEEE 754 binary16 и восстановим его в float. Это значение представимо точно в обоих форматах.
+
+```lm3
+include: "../bindings/standard.lm2"
+include: "../bindings/number.lm2"
+
+HalfPrecisionStorage:
+    return: int
+    run:
+        uint16_t: stored number\float\fp16_ieee_from_fp32_value(1.5)
+        float: restored number\float\fp16_ieee_to_fp32_value(stored)
+        Standard\assert(stored = 0x3E00)
+        Standard\assert(restored = 1.5)
+        Standard\puts("binary16 = 0x3E00; restored = 1.5")
+        return: 0
+```
+
+Код binary16 равен 0x3E00, восстановленный отсчёт — 1.5. Проверки показывают и представление в памяти, и отсутствие потери для выбранного входа.
+
+[Прототип C99](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_science_half_precision_storage.c&lang=ru&ref=main#line-1) · [Пример LMX](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_science_half_precision_storage.lm3&lang=ru&ref=main#line-1)
 
 
 <a id="method-capi_28c5f578890d1dbf"></a>

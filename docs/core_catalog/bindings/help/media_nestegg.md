@@ -20,6 +20,10 @@ The result is 0 because the required EBML header at the start of a WebM file is 
 
 [`nestegg_sniff_webm`](#method-capi_10edd758cdb5fa82)
 
+## Practical examples
+
+- [Identify WebM from its EBML header](#scenario-more_systems_webm_signature)
+
 ## Function examples
 
 [`nestegg_read_reset`](#worked-capi_e6da36f56a9a2c5a)
@@ -935,6 +939,30 @@ video\nestegg\nestegg_sniff_webm(input_buffer input_length)
 Source: [nestegg.h:554](https://github.com/kinetiknz/nestegg/blob/767aab25013acefbdcc6d68a2a7a2c9081303e3f/include/nestegg/nestegg.h#L554) · [nestegg.h:559](https://github.com/kinetiknz/nestegg/blob/767aab25013acefbdcc6d68a2a7a2c9081303e3f/include/nestegg/nestegg.h#L559)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: WebM](https://en.wikipedia.org/wiki/WebM) · [Repository: nestegg: nestegg_sniff_webm](https://github.com/kinetiknz/nestegg/blob/767aab25013acefbdcc6d68a2a7a2c9081303e3f/include/nestegg/nestegg.h#L559)
+
+<a id="scenario-more_systems_webm_signature"></a>
+**Identify WebM from its EBML header**
+
+EBML stores fields with identifiers and lengths; its DocType field names the container format. Supply a minimal header with DocType=webm.
+
+```lm3
+include: "../bindings/video.lm2"
+include: "../bindings/standard.lm2"
+
+MoreSystemsWebmSignature:
+    return: int
+    run:
+        []uchar: header [0x1a 0x45 0xdf 0xa3 0x87 0x42 0x82 0x84 119 101 98 109]
+        Standard\assert(video\nestegg\nestegg_sniff_webm(@header[0] 12) = 1)
+        Standard\assert(video\nestegg\nestegg_sniff_mkv(@header[0] 12) = 0)
+        Standard\assert(video\nestegg\nestegg_sniff_webm(@header[0] 4) = 0)
+        Standard\puts("EBML DocType: WebM accepted, Matroska rejected")
+        return: 0
+```
+
+The WebM probe accepts it and the Matroska probe does not. A four-byte truncated input is not identified as WebM either.
+
+[C99 prototype](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_webm_signature.c&lang=en&ref=main#line-1) · [LMX source](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_webm_signature.lm3&lang=en&ref=main#line-1)
 
 
 <a id="method-capi_0d9c77ab854a72e4"></a>

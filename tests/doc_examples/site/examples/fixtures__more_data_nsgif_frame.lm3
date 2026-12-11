@@ -1,0 +1,4 @@
+# Bytes shared with docs/core_catalog/examples/more_data_bitmap_callbacks.h
+# SHA256: b3f33710ac622e7e8ba3c414ee4d9329ef9a233d2f705811484924add38ff253
+GifFrameFixture:
+    [35]uint8_t: bytes [71, 73, 70, 56, 57, 97, 1, 0, 1, 0, 128, 0, 0, 0, 0, 0, 255, 0, 0, 44, 0, 0, 0, 0, 1, 0, 1, 0, 0, 2, 2, 76, 1, 0, 59]

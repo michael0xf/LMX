@@ -171,6 +171,10 @@ SavedFlag:
 
 [`decContextTestSavedStatus`](../../docs/core_catalog/bindings/help/base_decnumber.ru.md#method-capi_29b390a260c00729) · [Исходные данные](../../docs/core_catalog/bindings/base_decnumber.help.lm2#L52) · [Проверка вызова](../../docs/core_catalog/bindings/base_decnumber.help.lm2#L66)
 
+**Практические примеры**
+
+- [Точная сумма десятичных цен](../../docs/core_catalog/bindings/help/base_decnumber.ru.md#scenario-more_science_decimal_invoice)
+
 <a id="family-decimal64"></a>
 ### Формат decimal64
 
@@ -1105,6 +1109,10 @@ HundredsPlace:
 Основание равно 10. Каждый шаг влево умножает вес разряда на 10, поэтому два шага дают 100.
 
 [`mpd_radix`](../../docs/core_catalog/bindings/help/base_mpdecimal.ru.md#method-capi_f065b1982630f0cd) · [Исходные данные](../../docs/core_catalog/bindings/base_mpdecimal.help.lm2#L45) · [Проверка вызова](../../docs/core_catalog/bindings/base_mpdecimal.help.lm2#L57)
+
+**Практические примеры**
+
+- [Округление денежной суммы до сотых](../../docs/core_catalog/bindings/help/base_mpdecimal.ru.md#scenario-more_science_round_money_to_cents)
 
 <a id="family-decimal128"></a>
 ### Формат decimal128

@@ -724,6 +724,36 @@ A decoder reads compressed bytes from memory, a file or read methods and writes 
 
   **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Digital audio](https://en.wikipedia.org/wiki/Digital_audio) · [Wikipedia: Digital recording](https://en.wikipedia.org/wiki/Digital_recording) · [Repository: cute_sound](https://github.com/RandyGaul/cute_headers)
 
+  <a id="scenario-more_systems_cute_sound_wav"></a>
+  **Load a WAV source without an audio device**
+
+  Read an in-memory WAV containing four mono samples. Loading a source separately from playback lets an application prepare audio in advance.
+
+  ```lm3
+  include: "../bindings/audio.lm2"
+  include: "../bindings/standard.lm2"
+  include: "../bindings/extensions/bundles_extra_cute_sound.lm2"
+  include: "fixtures/more_systems_media.lm3"
+
+  MoreSystemsCuteSoundWav:
+      return: int
+      run:
+          audio\cute_sound\cs_error_t: error
+          @audio\cute_sound\cs_audio_source_t: source audio\cute_sound\cs_read_mem_wav(@SystemsFixtures\wav[0] length(SystemsFixtures\wav) @error)
+          Standard\assert(source != 0 && error = CuteSoundNative\CUTE_SOUND_ERROR_NONE())
+          Standard\assert(audio\cute_sound\cs_get_sample_rate(source) = 8000 && audio\cute_sound\cs_get_channel_count(source) = 1)
+          Standard\assert(audio\cute_sound\cs_get_sample_count(source) = 4)
+          audio\cute_sound\cs_free_audio_source(source)
+          Standard\assert(audio\cute_sound\cs_read_mem_wav(@SystemsFixtures\wav[0] 8 @error) = 0)
+          Standard\assert(error = CuteSoundNative\CUTE_SOUND_ERROR_THE_FILE_IS_NOT_A_WAV_FILE())
+          Standard\puts("cute_sound source: 8000 Hz, mono, 4 samples")
+          return: 0
+  ```
+
+  The source reports 8000 Hz, one channel and four samples. A truncated header is rejected; release the valid source without starting a device.
+
+  [C99 prototype](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_cute_sound_wav.c&lang=en&ref=main#line-1) · [LMX source](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_cute_sound_wav.lm3&lang=en&ref=main#line-1)
+
 - [`audio\drwav_open_and_read_pcm_frames_f32`](../../docs/core_catalog/bindings/audio.lm2#L3328)
 
   **Call shape [`drwav_open_and_read_pcm_frames_f32`](../../docs/core_catalog/bindings/audio.lm2#L3328):**
@@ -1818,6 +1848,34 @@ A decoder reads compressed bytes from memory, a file or read methods and writes 
 
   **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: FLAC](https://en.wikipedia.org/wiki/FLAC) · [Repository: dr_flac: drflac_open_memory](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_flac.h#L1120)
 
+  <a id="scenario-more_systems_flac_samples"></a>
+  **Restore four FLAC samples**
+
+  Decode a short in-memory FLAC containing mono audio at 8000 Hz. FLAC preserves integer audio samples losslessly.
+
+  ```lm3
+  include: "../bindings/audio.lm2"
+  include: "../bindings/standard.lm2"
+  include: "fixtures/more_systems_media.lm3"
+
+  MoreSystemsFlacSamples:
+      return: int
+      run:
+          @audio\dr_flac\drflac: decoder audio\dr_flac\drflac_open_memory(@SystemsFixtures\flac[0] length(SystemsFixtures\flac) 0)
+          Standard\assert(decoder != 0 && decoder\channels = 1 && decoder\sampleRate = 8000)
+          [4]short: pcm
+          Standard\assert(audio\dr_flac\drflac_read_pcm_frames_s16(decoder 4 @pcm[0]) = 4)
+          Standard\assert(pcm[0] = -1000 && pcm[1] = 0 && pcm[2] = 1000 && pcm[3] = 2000)
+          Standard\assert(audio\dr_flac\drflac_read_pcm_frames_s16(decoder 1 @pcm[0]) = 0)
+          audio\dr_flac\drflac_close(decoder)
+          Standard\puts("FLAC samples = -1000, 0, 1000, 2000")
+          return: 0
+  ```
+
+  Reading returns −1000, 0, 1000 and 2000; the next read returns zero frames. Close the decoder after checking the end of stream.
+
+  [C99 prototype](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_flac_samples.c&lang=en&ref=main#line-1) · [LMX source](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_flac_samples.lm3&lang=en&ref=main#line-1)
+
 - [`audio\drflac_open_memory_and_read_pcm_frames_f32`](../../docs/core_catalog/bindings/audio.lm2#L1817)
 
   Same as drflac_open_memory_and_read_pcm_frames_s32(), except returns 32-bit floating-point samples.
@@ -2309,6 +2367,10 @@ RestartFlac:
 A successful seek gives 1. The next read starts at frame 0. Keep the input buffer alive until the decoder closes.
 
 [`drflac_seek_to_pcm_frame`](../../docs/core_catalog/bindings/help/media_dr_flac.md#method-capi_f08afdc52770e901) · [Reference inputs](../../docs/core_catalog/bindings/media_dr_flac.help.lm2#L57) · [Call check](../../docs/core_catalog/bindings/media_dr_flac.help.lm2#L77)
+
+**Practical examples**
+
+- [Restore four FLAC samples](../../docs/core_catalog/bindings/help/media_dr_flac.md#scenario-more_systems_flac_samples)
 
 <a id="family-audio-mp3"></a>
 ### MPEG Audio data
@@ -2914,6 +2976,31 @@ A successful seek gives 1. The next read starts at frame 0. Keep the input buffe
 
   **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Pulse-code modulation](https://en.wikipedia.org/wiki/Pulse-code_modulation) · [Wikipedia: MP3](https://en.wikipedia.org/wiki/MP3) · [Repository: dr_mp3: drmp3dec_f32_to_s16](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_mp3.h#L312)
 
+  <a id="scenario-more_systems_mp3_pcm_quantize"></a>
+  **Convert audio samples to 16-bit PCM**
+
+  Convert floating samples from −1 to 1 into integer PCM samples. PCM stores each sample’s amplitude without compression.
+
+  ```lm3
+  include: "../bindings/audio.lm2"
+  include: "../bindings/standard.lm2"
+
+  MoreSystemsMp3PcmQuantize:
+      return: int
+      run:
+          []float: samples [-1.0, -0.5, 0.0, 0.5, 1.0]
+          [5]short: pcm
+          audio\dr_mp3\drmp3dec_f32_to_s16(@samples[0] @pcm[0] 5)
+          Standard\assert(pcm[0] = -32768 && pcm[1] = -16384 && pcm[2] = 0)
+          Standard\assert(pcm[3] = 16384 && pcm[4] = 32767)
+          Standard\puts("PCM16 = -32768, -16384, 0, 16384, 32767")
+          return: 0
+  ```
+
+  Zero stays zero, the endpoints become −32768 and 32767, and half-amplitude samples become −16384 and 16384.
+
+  [C99 prototype](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_mp3_pcm_quantize.c&lang=en&ref=main#line-1) · [LMX source](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_mp3_pcm_quantize.lm3&lang=en&ref=main#line-1)
+
 - [`audio\drmp3dec_init`](../../docs/core_catalog/bindings/audio.lm2#L2826)
 
   Initializes a low level decoder.
@@ -3182,6 +3269,42 @@ A successful seek gives 1. The next read starts at frame 0. Keep the input buffe
 
   **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: MP3](https://en.wikipedia.org/wiki/MP3) · [Repository: minimp3: mp3dec_init](https://github.com/lieff/minimp3/blob/48e3a085f0e1a99446b34614e1e7f17f09dc2e82/minimp3.h#L29)
 
+  <a id="scenario-more_systems_mp3_silent_frame"></a>
+  **Decode a silent MP3 frame**
+
+  Construct an MPEG-1 Layer III frame at 44.1 kHz with zero audio data. Give the decoder one complete 417-byte frame.
+
+  ```lm3
+  include: "../bindings/audio.lm2"
+  include: "../bindings/standard.lm2"
+
+  MoreSystemsMp3SilentFrame:
+      return: int
+      run:
+          [417]uchar: frame
+          Standard\memset(@frame[0] 0 417)
+          frame[0] := 0xff
+          frame[1] := 0xfb
+          frame[2] := 0x90
+          audio\minimp3\mp3dec_t: decoder
+          audio\minimp3\mp3dec_frame_info_t: info
+          [2304]short: pcm
+          audio\minimp3\mp3dec_init(@decoder)
+          int: samples audio\minimp3\mp3dec_decode_frame(@decoder @frame[0] 417 @pcm[0] @info)
+          Standard\assert(samples = 1152 && info\channels = 2 && info\hz = 44100)
+          Standard\assert(info\frame_bytes = 417)
+          int: i 0
+          while: i < samples * info\channels
+              Standard\assert(pcm[i] = 0)
+              i += 1
+          Standard\puts("MP3: 1152 silent stereo samples at 44100 Hz")
+          return: 0
+  ```
+
+  It returns 1152 samples per channel, all zero in PCM. The frame metadata reports two channels and a 44100 Hz sample rate.
+
+  [C99 prototype](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_mp3_silent_frame.c&lang=en&ref=main#line-1) · [LMX source](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_mp3_silent_frame.lm3&lang=en&ref=main#line-1)
+
 - [`audio\mp3dec_iterate`](../../docs/core_catalog/bindings/audio.lm2#L56442)
 
   **Call shape [`mp3dec_iterate`](../../docs/core_catalog/bindings/audio.lm2#L56442):**
@@ -3335,6 +3458,10 @@ The input contains no audio frame. The result is 0, so there are no samples to r
 
 [`drmp3dec_decode_frame`](../../docs/core_catalog/bindings/help/media_dr_mp3.md#method-capi_decf731eafcbadf0) · [Reference inputs](../../docs/core_catalog/bindings/media_dr_mp3.help.lm2#L68) · [Call check](../../docs/core_catalog/bindings/media_dr_mp3.help.lm2#L91)
 
+**Practical examples**
+
+- [Convert audio samples to 16-bit PCM](../../docs/core_catalog/bindings/help/media_dr_mp3.md#scenario-more_systems_mp3_pcm_quantize)
+
 <a id="example-capi_7e39e65659d399ff"></a>
 #### LMX example · `mp3dec_detect_buf`
 
@@ -3352,6 +3479,10 @@ DetectMp3:
 Result −4 means there is neither an ID3 tag nor an MP3 audio frame. The buffer cannot be accepted as an MP3 start.
 
 [`mp3dec_detect_buf`](../../docs/core_catalog/bindings/help/media_minimp3.md#method-capi_7e39e65659d399ff) · [Reference inputs](../../docs/core_catalog/bindings/media_minimp3.help.lm2#L51) · [Call check](../../docs/core_catalog/bindings/media_minimp3.help.lm2#L65)
+
+**Practical examples**
+
+- [Decode a silent MP3 frame](../../docs/core_catalog/bindings/help/media_minimp3.md#scenario-more_systems_mp3_silent_frame)
 
 <a id="family-audio-buffer"></a>
 ### PCM buffers

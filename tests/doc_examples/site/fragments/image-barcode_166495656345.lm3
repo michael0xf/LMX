@@ -1,0 +1,24 @@
+  include: "../bindings/image.lm2"
+  include: "../bindings/standard.lm2"
+  include: "../bindings/extensions/knowledge_extra_libdmtx.lm2"
+
+  DmtxRoundtrip:
+      return: int
+      run:
+          []char: input "box-42\0"
+          @image\barcode\libdmtx\DmtxEncode: encoder image\barcode\dmtxEncodeCreate()
+          Standard\assert(encoder != 0)
+          Standard\assert(image\barcode\dmtxEncodeDataMatrix(encoder, 6, (cast: (@uchar) @input[0]), DmtxNative\DmtxFalse()) = DmtxNative\DmtxPass())
+          @image\barcode\libdmtx\DmtxDecode: decoder image\barcode\dmtxDecodeCreate(encoder\image, 1)
+          Standard\assert(decoder != 0)
+          image\barcode\libdmtx\DmtxTime: limit image\barcode\dmtxTimeAdd(image\barcode\dmtxTimeNow(), 2000)
+          @image\barcode\libdmtx\DmtxRegion: region image\barcode\dmtxRegionFindNext(decoder, @limit)
+          Standard\assert(region != 0)
+          @image\barcode\libdmtx\DmtxMessage: message image\barcode\dmtxDecodeMatrixRegion(decoder, region, DmtxNative\DmtxUndefined())
+          Standard\assert(message != 0 && message\outputIdx = 6 && Standard\memcmp(message\output, @input[0], 6) = 0)
+          Standard\assert(image\barcode\dmtxMessageDestroy(@message) = DmtxNative\DmtxPass())
+          Standard\assert(image\barcode\dmtxRegionDestroy(@region) = DmtxNative\DmtxPass())
+          Standard\assert(image\barcode\dmtxDecodeDestroy(@decoder) = DmtxNative\DmtxPass())
+          Standard\assert(image\barcode\dmtxEncodeDestroy(@encoder) = DmtxNative\DmtxPass())
+          Standard\puts("Data Matrix: box-42")
+          return: 0

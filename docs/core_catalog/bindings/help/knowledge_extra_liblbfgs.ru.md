@@ -25,6 +25,10 @@ AtMinimum:
 
 [`lbfgs`](#method-capi_3269b6dba5e31cab)
 
+## Практические примеры
+
+- [Минимум квадратичной функции](#scenario-more_science_quadratic_minimum)
+
 ## Примеры вызовов
 
 [`lbfgs_malloc`](#worked-capi_8e3faacc08ad183c)
@@ -71,6 +75,38 @@ math\optimize\liblbfgs\lbfgs(input_n input_x input_ptr_fx input_proc_evaluate in
 Источник: [lbfgs.h:440](https://github.com/chokkan/liblbfgs/blob/5ad02fbefefdeff339ab03635e673571055a0644/include/lbfgs.h#L440) · [lbfgs.h:477](https://github.com/chokkan/liblbfgs/blob/5ad02fbefefdeff339ab03635e673571055a0644/include/lbfgs.h#L477)
 
 **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Limited-memory BFGS (англ.)](https://en.wikipedia.org/wiki/Limited-memory_BFGS) · [Википедия: Оптимизация (математика)](https://ru.wikipedia.org/wiki/%D0%9E%D0%BF%D1%82%D0%B8%D0%BC%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F_%28%D0%BC%D0%B0%D1%82%D0%B5%D0%BC%D0%B0%D1%82%D0%B8%D0%BA%D0%B0%29) · [Репозиторий: liblbfgs: lbfgs](https://github.com/chokkan/liblbfgs/blob/5ad02fbefefdeff339ab03635e673571055a0644/include/lbfgs.h#L477)
+
+<a id="scenario-more_science_quadratic_minimum"></a>
+**Минимум квадратичной функции**
+
+Минимизируем (x−3)²+(y+2)² из точки (0,0). Обратный вызов возвращает значение функции и её градиент — направления изменения по каждой координате.
+
+```lm3
+include: "../bindings/standard.lm2"
+include: "../bindings/extensions/knowledge_extra_liblbfgs.lm2"
+
+QuadraticMinimum:
+    return: int
+    run:
+        @math\optimize\liblbfgs\lbfgsfloatval_t: x math\optimize\lbfgs_malloc(2)
+        math\optimize\liblbfgs\lbfgsfloatval_t: value
+        Standard\assert(x != 0)
+        x[0] := 0
+        x[1] := 0
+        math\optimize\liblbfgs\lbfgs_parameter_t: parameters
+        math\optimize\lbfgs_parameter_init(@parameters)
+        int: status math\optimize\lbfgs(2 x @value LbfgsNative\quadraticObjective() 0 0 @parameters)
+        Standard\assert(status = LbfgsNative\success())
+        Standard\assert(math\fabs(x[0] - 3) < 1e-6 && math\fabs(x[1] + 2) < 1e-6)
+        Standard\assert(value < 1e-12)
+        math\optimize\lbfgs_free(x)
+        Standard\puts("minimum = (3, -2); objective < 1e-12")
+        return: 0
+```
+
+L-BFGS находит (3,−2) с допуском 10⁻⁶, значение функции меньше 10⁻¹². Освободим вектор, выделенный библиотекой.
+
+[Прототип C99](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_science_quadratic_minimum.c&lang=ru&ref=main#line-1) · [Пример LMX](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_science_quadratic_minimum.lm3&lang=ru&ref=main#line-1)
 
 
 <a id="method-capi_1dc3cc24d811870c"></a>

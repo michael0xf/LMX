@@ -1870,3 +1870,7 @@ SkipRectangle:
 Code 2 means the rectangle is fully clipped, so drawing can be skipped.
 
 [`mu_check_clip`](../../docs/core_catalog/bindings/help/graphics_microui.md#method-capi_05763b940ffc14fe) · [Reference inputs](../../docs/core_catalog/bindings/graphics_microui.help.lm2#L50) · [Call check](../../docs/core_catalog/bindings/graphics_microui.help.lm2#L64)
+
+**Practical examples**
+
+- [Collect text and key state for an interface](../../docs/core_catalog/bindings/help/graphics_microui.md#scenario-more_systems_microui_input)

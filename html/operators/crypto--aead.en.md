@@ -227,6 +227,10 @@ The 32-byte tag brings the total to 132 bytes, excluding any separate header fie
 
 [`crypto_aead_aegis128l_abytes`](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_4ef88f9e4de8749e) · [Reference inputs](../../docs/core_catalog/bindings/base_libsodium.help.lm2#L45) · [Call check](../../docs/core_catalog/bindings/base_libsodium.help.lm2#L57)
 
+**Practical examples**
+
+- [Verify a message with a keyed authentication tag](../../docs/core_catalog/bindings/help/base_libsodium.md#scenario-more_systems_sodium_authentication)
+
 ### AEGIS-256
 
 Family functions use the matching key, nonce and tag sizes of the selected algorithm.
@@ -2730,10 +2734,9 @@ Set the key, nonce and lengths, then provide additional data and message chunks 
 
   Encrypt “launch at dawn” while authenticating a four-byte cleartext header. The key and nonce are fixed inputs for this reproducible example.
 
-  ```lm2
+  ```lm3
+  include: "../bindings/standard.lm2"
   include: "../bindings/crypto.lm2"
-  include: "<stdio.h>"
-  include: "<string.h>"
 
   MonocypherAuthenticatedMessage:
       return: int
@@ -2756,7 +2759,7 @@ Set the key, nonce and lengths, then provide additional data and message chunks 
           crypto\crypto_aead_lock(@ciphertext[0] @tag[0] @key[0] @nonce[0] @header[0] 4 @message[0] 14)
           int: ok crypto\crypto_aead_unlock(@restored[0] @tag[0] @key[0] @nonce[0] @header[0] 4 @ciphertext[0] 14) = 0
           if: ok != 0
-              ok := c.memcmp(@restored[0] @message[0] 14) = 0
+              ok := Standard\memcmp(@restored[0] @message[0] 14) = 0
           ciphertext[0] ^= 1
           if: crypto\crypto_aead_unlock(@restored[0] @tag[0] @key[0] @nonce[0] @header[0] 4 @ciphertext[0] 14) = 0
               ok := 0
@@ -2768,13 +2771,13 @@ Set the key, nonce and lengths, then provide additional data and message chunks 
           crypto\crypto_wipe(@restored[0] 14)
           if: ok = 0
               return: 1
-          c.puts("monocypher-authenticated-message: ok")
+          Standard\puts("monocypher-authenticated-message: ok")
           return: 0
   ```
 
   The original message authenticates and is recovered. Changing one byte of either the ciphertext or header causes authentication to fail.
 
-  [C99 prototype](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmonocypher-authenticated-message.c&lang=en&ref=main#line-1) · [LMX source](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmonocypher-authenticated-message.lm2&lang=en&ref=main#line-1)
+  [C99 prototype](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmonocypher-authenticated-message.c&lang=en&ref=main#line-1) · [LMX source](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmonocypher-authenticated-message.lm3&lang=en&ref=main#line-1)
 
 - [`crypto\crypto_aead_write`](../../docs/core_catalog/bindings/crypto.lm2#L27283)
 

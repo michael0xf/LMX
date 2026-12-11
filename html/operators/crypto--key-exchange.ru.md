@@ -1082,9 +1082,9 @@
 
   Для двух заданных секретных ключей получим открытые ключи X25519. Каждый участник выполнит обмен со своим секретным и чужим открытым ключом.
 
-  ```lm2
+  ```lm3
+  include: "../bindings/standard.lm2"
   include: "../bindings/crypto.lm2"
-  include: "<stdio.h>"
 
   MonocypherSharedSecret:
       return: int
@@ -1121,13 +1121,13 @@
           crypto\crypto_wipe(@rightKey[0] 32)
           if: ok = 0 || crypto\crypto_verify32(@alice[0] @zero[0]) != 0
               return: 1
-          c.puts("monocypher-shared-secret: ok")
+          Standard\puts("monocypher-shared-secret: ok")
           return: 0
   ```
 
   Обе стороны получают один ненулевой общий секрет, затем одинаковый 32-байтный результат BLAKE2b. Временные секретные данные стираются после сравнения.
 
-  [Прототип C99](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmonocypher-shared-secret.c&lang=ru&ref=main#line-1) · [Пример LMX](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmonocypher-shared-secret.lm2&lang=ru&ref=main#line-1)
+  [Прототип C99](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmonocypher-shared-secret.c&lang=ru&ref=main#line-1) · [Пример LMX](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmonocypher-shared-secret.lm3&lang=ru&ref=main#line-1)
 
 - [`crypto\crypto_x25519_dirty_fast`](../../docs/core_catalog/bindings/crypto.lm2#L27709)
 

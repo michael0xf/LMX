@@ -20,6 +20,10 @@ The euro sign occupies 3 bytes. Advance that far in a valid string to reach the 
 
 [`PQmblen`](#method-capi_167abcbd36f69441)
 
+## Practical examples
+
+- [Validate PostgreSQL connection settings locally](#scenario-more_data_libpq_conninfo)
+
 ## Function examples
 
 [`PQfullProtocolVersion`](#worked-capi_020b185303706717) · [`PQinitSSL`](#worked-capi_6c1fe25e5e449290) · [`PQnotifies`](#worked-capi_1c54b57dc0028e9e) · [`PQresultMemorySize`](#worked-capi_0c74532658c20014)
@@ -1391,6 +1395,44 @@ be freed when no longer needed via PQconninfoFree().
 Source: [fe-connect.c:6165](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/fe-connect.c#L6165) · [libpq-fe.h:348](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h#L348) · [libpq-fe.h:349](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h#L349)
 
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: PostgreSQL](https://en.wikipedia.org/wiki/PostgreSQL) · [Documentation: PQconninfoParse](https://www.postgresql.org/docs/18/libpq-connect.html) · [Repository: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
+
+<a id="scenario-more_data_libpq_conninfo"></a>
+**Validate PostgreSQL connection settings locally**
+
+Parse PostgreSQL connection settings without contacting a server. PQconninfoParse returns an array of named options terminated by a null keyword.
+
+```lm3
+include: "../bindings/db.lm2"
+include: "../bindings/standard.lm2"
+include: "../bindings/extensions/postgresql_postgresql_libpq.lm2"
+
+LibpqConninfo:
+    return: int
+    run:
+        @char: error 0
+        @db\sql\postgresql_libpq\PQconninfoOption: options db\sql\PQconninfoParse("host=localhost dbname=example user=reader", @error)
+        int: databaseFound 0
+        int: userFound 0
+        Standard\assert(options != 0 && error = 0)
+        @db\sql\postgresql_libpq\PQconninfoOption: option options
+        while: option\keyword != 0
+            if: Standard\strcmp(option\keyword, "dbname") = 0
+                databaseFound := option\val != 0 && Standard\strcmp(option\val, "example") = 0
+            if: Standard\strcmp(option\keyword, "user") = 0
+                userFound := option\val != 0 && Standard\strcmp(option\val, "reader") = 0
+            option := LibpqNative\nextOption(option)
+        Standard\assert(databaseFound && userFound)
+        db\sql\PQconninfoFree(options)
+        options := db\sql\PQconninfoParse("unknown_example_option=1", @error)
+        Standard\assert(options = 0 && error != 0)
+        db\sql\PQfreemem(error)
+        Standard\puts("PostgreSQL settings: database example, user reader; invalid option rejected")
+        return: 0
+```
+
+Verify database example and user reader. An unknown option is rejected; libpq uses separate functions to free the error string and option array.
+
+[C99 prototype](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_data_libpq_conninfo.c&lang=en&ref=main#line-1) · [LMX source](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_data_libpq_conninfo.lm3&lang=en&ref=main#line-1)
 
 
 <a id="method-capi_821206aeb06f01c3"></a>

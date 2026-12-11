@@ -17,6 +17,13 @@ GROUP = EXAMPLES / 'haskell_comparision'
 TARGET = PATTERNS / 'LMX_examples_and_analogies.ru.md'
 MARKER = '## Дополнительные главы и пояснения к примерам LMX'
 
+# Standalone comparison pages retain these notes. The combined guide states
+# them once in its introduction, before the individual scenarios.
+SHARED_NOTES = (
+    'Все размеры пересчитаны по актуальным исходникам. Обе LMX-формы включают объявления и полные Throws. Пользовательские Haskell-зависимости учитываются в полной границе один раз; несовпадающие механизмы остаются явно отмеченными аналогиями.',
+    'LMX всегда стартует с корня как L3 Thread без DATA и пользовательских аргументов. Именованные операции фикстуры выполняются после старта обычным механизмом вызовов; они не заменяют точку запуска программы.',
+)
+
 
 def relative_links(text, source, destination):
     def move(match):
@@ -43,14 +50,16 @@ def main():
 
 Все 24 исходных сценария имеют отдельные Haskell-реализации и страницы сравнения в [haskell_comparision](examples/haskell_comparision/README.md). Сохранены обе LMX-формы одного договора; одинаковый минимальный текст показан один раз. Граница полной пары или ограниченной аналогии указана у каждого сценария.
 
-LMX запускается с корня как L3 Thread без DATA и пользовательских аргументов. Именованные операции примеров выполняются после старта по обычным правилам; Haskell Main относится только к контрольному тестовому harness. [Профили запуска](../LMX_semantics.en.md#source-entry-profiles).
+LMX запускается с корня как L3 Thread без DATA и пользовательских аргументов. После запуска именованные операции примеров вызываются по обычным правилам. В Haskell отдельный Main служит для проверки примеров. [Профили запуска](../LMX_semantics.ru.md#source-entry-profiles).
 
-Размеры пересчитаны по актуальным исходникам. Сравниваются обе полные LMX-формы и сопоставимый иностранный листинг, включая необходимые собственные helpers и Throws. Неполные аналогии не получают числового победителя.
+Сравнение включает полный код: объявления, обработку отказов и необходимые вспомогательные функции. Общая зависимость учитывается один раз. Размеры приведены для опубликованных исходников; если механизмы языков позволяют показать только ограниченную аналогию, её граница объясняется рядом с примером и числовой победитель не выбирается.
 '''
     parts = [header.rstrip()]
     for entry in index['entries']:
         page = EXAMPLES / entry['lmx_style_comparison']
         text = page.read_text().split('\n', 1)[1].strip()
+        for note in SHARED_NOTES:
+            text = text.replace(note + '\n\n', '')
         text = relative_links(text, page.parent, TARGET.parent)
         parts.append(f'<a id="{entry["id"].lower()}"></a>\n### {entry["id"]}. {entry["title"]}\n\n' + text)
     TARGET.write_text(compose_guide('\n\n'.join(parts), EXAMPLES, TARGET, expected['additional_fixtures']))

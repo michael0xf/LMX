@@ -817,6 +817,10 @@ The result 1 confirms a match with the current palette’s background.
 
 [`gd_is_bgcolor`](../../docs/core_catalog/bindings/help/graphics_gifdec.md#method-capi_f3edcc8f2606fd75) · [Reference inputs](../../docs/core_catalog/bindings/graphics_gifdec.help.lm2#L51) · [Call check](../../docs/core_catalog/bindings/graphics_gifdec.help.lm2#L65)
 
+**Practical examples**
+
+- [Read a GIF frame and rewind](../../docs/core_catalog/bindings/help/graphics_gifdec.md#scenario-more_systems_gif_single_frame)
+
 <a id="example-capi_7824027916fd19fc"></a>
 #### LMX example · `nsgif_local_palette`
 
@@ -836,6 +840,10 @@ HasLocalPalette:
 The method returns false. The frame has no local palette, so use the global palette.
 
 [`nsgif_local_palette`](../../docs/core_catalog/bindings/help/netsurf_extra_libnsgif.md#method-capi_7824027916fd19fc) · [Reference inputs](../../docs/core_catalog/bindings/netsurf_extra_libnsgif.help.lm2#L65) · [Call check](../../docs/core_catalog/bindings/netsurf_extra_libnsgif.help.lm2#L87)
+
+**Practical examples**
+
+- [Decode a GIF frame](../../docs/core_catalog/bindings/help/netsurf_extra_libnsgif.md#scenario-more_data_nsgif_frame)
 
 <a id="family-animation-write"></a>
 ### Creating an animation
@@ -899,6 +907,50 @@ The method returns false. The frame has no local palette, so use the global pale
 
   **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: GIF](https://en.wikipedia.org/wiki/GIF) · [Author's source: jo_gif](https://www.jonolick.com/code.html)
 
+  <a id="scenario-more_systems_jo_gif_file"></a>
+  **Write a GIF frame with its palette**
+
+  Create a red 4 × 4 frame and pass it to jo_gif. A palette is the colour table referenced by GIF pixels.
+
+  ```lm3
+  include: "../bindings/image.lm2"
+  include: "../bindings/standard.lm2"
+
+  MoreSystemsJoGifFile:
+      return: int
+      run:
+          [64]uchar: pixels
+          int: i 0
+          while: i < 16
+              pixels[4 * i] := 255
+              pixels[4 * i + 1] := 0
+              pixels[4 * i + 2] := 0
+              pixels[4 * i + 3] := 255
+              i += 1
+          image\jo_gif\jo_gif_t: writer image\jo_gif\jo_gif_start("palette.gif" 4 4 0 255)
+          Standard\assert(writer\fp != 0)
+          image\jo_gif\jo_gif_frame(@writer @pixels[0] 5 0)
+          image\jo_gif\jo_gif_end(@writer)
+          @image\gifdec\gd_GIF: reader image\gifdec\gd_open_gif("palette.gif")
+          Standard\assert(reader != 0 && reader\width = 4 && reader\height = 4)
+          Standard\assert(image\gifdec\gd_get_frame(reader) = 1 && reader\gce\delay = 5)
+          [48]uchar: rgb
+          image\gifdec\gd_render_frame(reader @rgb[0])
+          i := 0
+          while: i < 16
+              Standard\assert(rgb[3 * i] >= 240 && rgb[3 * i + 1] <= 16 && rgb[3 * i + 2] <= 16)
+              i += 1
+          Standard\assert(image\gifdec\gd_get_frame(reader) = 0)
+          image\gifdec\gd_close_gif(reader)
+          Standard\assert(Standard\remove("palette.gif") = 0)
+          Standard\puts("jo_gif: red 4x4 frame, delay = 5 cs")
+          return: 0
+  ```
+
+  After closing the file, gifdec reads a red 4 × 4 frame with a delay of five hundredths of a second. Allow for palette quantization when checking colour.
+
+  [C99 prototype](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_jo_gif_file.c&lang=en&ref=main#line-1) · [LMX source](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_jo_gif_file.lm3&lang=en&ref=main#line-1)
+
 - [`image\msf_gif_begin`](../../docs/core_catalog/bindings/image.lm2#L73087)
 
   **Result:** Non-zero on success, 0 on error.
@@ -916,6 +968,44 @@ The method returns false. The frame has no local palette, so use the global pale
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_msf_gif.md#method-capi_a98b7ab22c3a203c).
 
   **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: GIF](https://en.wikipedia.org/wiki/GIF) · [Repository: msf_gif: msf_gif_begin](https://github.com/notnullnotvoid/msf_gif/blob/f56d744e0962fdf66f89a8c2e1188c69579d1845/msf_gif.h#L119)
+
+  <a id="scenario-more_systems_msf_gif_memory"></a>
+  **Build a GIF in memory and read its frame**
+
+  Encode a red 2 × 2 image as GIF with a delay of ten hundredths of a second. Read the result with stb_image, which supports GIF local palettes.
+
+  ```lm3
+  include: "../bindings/image.lm2"
+  include: "../bindings/standard.lm2"
+
+  MoreSystemsMsfGifMemory:
+      return: int
+      run:
+          []uchar: pixels [255 0 0 255 255 0 0 255 255 0 0 255 255 0 0 255]
+          image\msf_gif\MsfGifState: state
+          Standard\memset(@state 0 sizeof(state))
+          Standard\assert(image\msf_gif\msf_gif_begin(@state 2 2))
+          Standard\assert(image\msf_gif\msf_gif_frame(@state @pixels[0] 10 16 8))
+          image\msf_gif\MsfGifResult: result image\msf_gif\msf_gif_end(@state)
+          Standard\assert(result\data != 0 && result\dataSize > 0)
+          int: width 0
+          int: height 0
+          int: channels 0
+          @uchar: rgb image\stb\stbi_load_from_memory(result\data result\dataSize @width @height @channels 3)
+          Standard\assert(rgb != 0 && width = 2 && height = 2)
+          int: i 0
+          while: i < 4
+              Standard\assert(rgb[3 * i] >= 248 && rgb[3 * i + 1] <= 7 && rgb[3 * i + 2] <= 7)
+              i += 1
+          image\stb\stbi_image_free(rgb)
+          image\msf_gif\msf_gif_free(result)
+          Standard\puts("GIF memory encode: 2x2 red, delay = 10 cs")
+          return: 0
+  ```
+
+  The reader restores a red frame with the expected dimensions. Release the encoded buffer with msf_gif_free.
+
+  [C99 prototype](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_msf_gif_memory.c&lang=en&ref=main#line-1) · [LMX source](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_msf_gif_memory.lm3&lang=en&ref=main#line-1)
 
 - [`image\msf_gif_begin_to_file`](../../docs/core_catalog/bindings/image.lm2#L73109)
 
@@ -1065,6 +1155,10 @@ The result holds the writer state. Check `fp`, add a frame with `jo_gif_frame` a
 
 [`jo_gif_start`](../../docs/core_catalog/bindings/help/media_jo_gif.md#method-capi_004a3b6330597532) · [Reference inputs](../../docs/core_catalog/bindings/media_jo_gif.help.lm2#L78) · [Call check](../../docs/core_catalog/bindings/media_jo_gif.help.lm2#L119)
 
+**Practical examples**
+
+- [Write a GIF frame with its palette](../../docs/core_catalog/bindings/help/media_jo_gif.md#scenario-more_systems_jo_gif_file)
+
 <a id="example-capi_a98b7ab22c3a203c"></a>
 #### LMX example · `msf_gif_begin`
 
@@ -1083,6 +1177,10 @@ StartAnimation:
 A result of 1 means frames can be added. Finish with `msf_gif_end` and release the resulting buffer with `msf_gif_free` after use.
 
 [`msf_gif_begin`](../../docs/core_catalog/bindings/help/graphics_msf_gif.md#method-capi_a98b7ab22c3a203c) · [Reference inputs](../../docs/core_catalog/bindings/graphics_msf_gif.help.lm2#L65) · [Call check](../../docs/core_catalog/bindings/graphics_msf_gif.help.lm2#L98)
+
+**Practical examples**
+
+- [Build a GIF in memory and read its frame](../../docs/core_catalog/bindings/help/graphics_msf_gif.md#scenario-more_systems_msf_gif_memory)
 
 <a id="family-animation-data"></a>
 ### Animation data storage

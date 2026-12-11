@@ -15,23 +15,23 @@ An external database is accessed through an explicit interface. Its guarantees m
 
 ## Catalog
 
-### 016. [Repository](016_repository_comparision.md)
+### 016. [Repository](016_repository_comparision.en.md)
 
 Domain collection access hides retrieval details.
 
-**Separate implementation comparison:** [094. FindById — implementation](094_find_by_id_implementation_comparision.md)
+**Separate implementation comparison:** [094. FindById — implementation](094_find_by_id_implementation_comparision.en.md)
 
 **Scenario:** Use two materialized accounts (7,100) and (9,250); find 9 and then missing 10.
 
 **Observation:** Return the existing account 9, then absence; do not create a second instance.
 
-The finite 22-Nov contract and short LMX client are restored. Controls retain the natural standard facilities from 23-Nov. The narrow LMX implementation is shown separately; the wider 23-Nov algorithm has its own contract. The LMX implementation is shared and generic; the foreign client retains its stated application profile. The source comparison does not equate the complete general-purpose library coverage.
+Each version finds the first record with the requested id and returns a reference to it. LMX uses `findFirst`, Python uses `next` with a generator, and C# uses `FirstOrDefault`. A missing record has an explicit result. Example 094 shows the search algorithm separately from the repository client.
 
-### 094. [FindById — implementation](094_find_by_id_implementation_comparision.md)
+### 094. [FindById — implementation](094_find_by_id_implementation_comparision.en.md)
 
 Generic findFirst returns Maybe of the first element accepted by the supplied predicate.
 
-**Usage examples:** [016. Repository](016_repository_comparision.md)
+**Usage examples:** [016. Repository](016_repository_comparision.en.md)
 
 **Scenario:** Scan an ordered record sequence and return the first matching id or absence.
 
@@ -39,7 +39,7 @@ Generic findFirst returns Maybe of the first element accepted by the supplied pr
 
 All implementations explicitly show their own loop, id comparison, early return, and absence branch. Python next/filter and C# FirstOrDefault are not used to implement the helper. LMX/Python require id structurally; C# exposes that required access through IIdentified. The wider 23-Nov contract remains in a separate comparison and does not replace this finite task.
 
-### 017. [Unit of Work](017_unit_of_work_comparision.md)
+### 017. [Unit of Work](017_unit_of_work_comparision.en.md)
 
 Accumulate changes and flush them in one transaction.
 
@@ -49,7 +49,7 @@ Accumulate changes and flush them in one transaction.
 
 Python dict, C# Dictionary and an LMX map serve the same job. All three depend on the same transaction contract.
 
-### 018. [Data Mapper](018_data_mapper_comparision.md)
+### 018. [Data Mapper](018_data_mapper_comparision.en.md)
 
 Map stored rows to a persistence-independent domain representation.
 
@@ -59,7 +59,7 @@ Map stored rows to a persistence-independent domain representation.
 
 Every version separates mapping from the domain object. Records/dataclasses correspond to the ordinary LMX Structure.
 
-### 019. [Active Record](019_active_record_comparision.md)
+### 019. [Active Record](019_active_record_comparision.en.md)
 
 A row object owns data, domain behavior and persistence.
 
@@ -69,7 +69,7 @@ A row object owns data, domain behavior and persistence.
 
 Unlike Data Mapper, the domain object knows its storage port.
 
-### 020. [Table Data Gateway](020_table_data_gateway_comparision.md)
+### 020. [Table Data Gateway](020_table_data_gateway_comparision.en.md)
 
 One gateway serves every row in a table.
 
@@ -79,7 +79,7 @@ One gateway serves every row in a table.
 
 An LMX Structure or a Python/C# class groups table-wide operations; this is not one object per row.
 
-### 021. [Row Data Gateway](021_row_data_gateway_comparision.md)
+### 021. [Row Data Gateway](021_row_data_gateway_comparision.en.md)
 
 A gateway for one row stores its key and values, without domain rules.
 
@@ -89,7 +89,7 @@ A gateway for one row stores its key and values, without domain rules.
 
 One gateway per row distinguishes this from Table Data Gateway; the absence of business operations distinguishes it from Active Record.
 
-### 022. [DAO — Data Access Object](022_dao_comparision.md)
+### 022. [DAO — Data Access Object](022_dao_comparision.en.md)
 
 Application code depends on access operations rather than storage details.
 
@@ -99,7 +99,7 @@ Application code depends on access operations rather than storage details.
 
 LMX structural compatibility, Python duck typing and a C# interface express the boundary. This scalar DAO differs from a domain collection Repository.
 
-### 023. [DTO — Data Transfer Object](023_dto_comparision.md)
+### 023. [DTO — Data Transfer Object](023_dto_comparision.en.md)
 
 Project allowed fields into one transport value.
 
@@ -109,7 +109,7 @@ Project allowed fields into one transport value.
 
 All three projections are explicit. A serializer does not make whole-domain-graph export an appropriate DTO.
 
-### 024. [Domain Model](024_domain_model_comparision.md)
+### 024. [Domain Model](024_domain_model_comparision.en.md)
 
 Keep a business invariant with domain state.
 
@@ -119,7 +119,7 @@ Keep a business invariant with domain state.
 
 Every version combines data and the invariant without a persistence dependency.
 
-### 025. [Transaction Script](025_transaction_script_comparision.md)
+### 025. [Transaction Script](025_transaction_script_comparision.en.md)
 
 One procedure handles one application request.
 
@@ -129,7 +129,7 @@ One procedure handles one application request.
 
 Each language places the request rule and database sequence in one procedure; a rich domain object hierarchy is unnecessary.
 
-### 026. [Table Module](026_table_module_comparision.md)
+### 026. [Table Module](026_table_module_comparision.en.md)
 
 One module applies business logic to a complete row set.
 
@@ -139,7 +139,7 @@ One module applies business logic to a complete row set.
 
 All versions perform the same multiply-and-sum loop; organization, not collection syntax, defines the pattern.
 
-### 027. [Service Layer](027_service_layer_comparision.md)
+### 027. [Service Layer](027_service_layer_comparision.en.md)
 
 Expose the same application operation to multiple interfaces.
 
@@ -149,7 +149,7 @@ Expose the same application operation to multiple interfaces.
 
 Transport adapters stay thin. The service coordinates the domain and infrastructure; unlike Transaction Script, debit rules live in the domain object.
 
-### 028. [Identity Map](028_identity_map_comparision.md)
+### 028. [Identity Map](028_identity_map_comparision.en.md)
 
 One session returns one object identity per key.
 
@@ -159,7 +159,7 @@ One session returns one object identity per key.
 
 Each implementation stores references. Copying on every get would violate the identity requirement.
 
-### 029. [Lazy Load](029_lazy_load_comparision.md)
+### 029. [Lazy Load](029_lazy_load_comparision.en.md)
 
 Load on first use and retain a successful value.
 
@@ -169,7 +169,7 @@ Load on first use and retain a successful value.
 
 All versions compute first, store the result, then publish the loaded flag.
 
-### 030. [Query Object](030_query_object_comparision.md)
+### 030. [Query Object](030_query_object_comparision.en.md)
 
 Represent a query as data and translate it to parameterized SQL.
 
@@ -179,23 +179,23 @@ Represent a query as data and translate it to parameterized SQL.
 
 Every implementation keeps parameters separate from SQL text.
 
-### 031. [Specification](031_specification_comparision.md)
+### 031. [Specification](031_specification_comparision.en.md)
 
 Compose predicates independently of their candidate values.
 
-**Separate implementation comparison:** [095. Specification combinator — implementation](095_specification_combinator_implementation_comparision.md)
+**Separate implementation comparison:** [095. Specification combinator — implementation](095_specification_combinator_implementation_comparision.en.md)
 
 **Scenario:** Combine nonnegative and below100 with AND; test -1,50,100.
 
 **Observation:** Results are false,true,false; the right predicate is skipped when the left is false.
 
-The finite 22-Nov contract and short LMX client are restored. Controls retain the natural standard facilities from 23-Nov. The narrow LMX implementation is shown separately; the wider 23-Nov algorithm has its own contract. The LMX implementation is shared and generic; the foreign client retains its stated application profile. The source comparison does not equate the complete general-purpose library coverage.
+LMX `allOf`, Python `all` and C# `All` test conditions in order and stop at the first false result. The “nonnegative and below 100” condition therefore skips its second test for a negative number. Example 095 separately shows how to construct this combined predicate.
 
-### 095. [Specification combinator — implementation](095_specification_combinator_implementation_comparision.md)
+### 095. [Specification combinator — implementation](095_specification_combinator_implementation_comparision.en.md)
 
 Generic allOf builds a short-circuit callable with the actual compatible signature.
 
-**Usage examples:** [031. Specification](031_specification_comparision.md)
+**Usage examples:** [031. Specification](031_specification_comparision.en.md)
 
 **Scenario:** Retain two callable references and return a new int predicate. At each invocation evaluate the left side, then the right side only after true.
 
@@ -203,23 +203,23 @@ Generic allOf builds a short-circuit callable with the actual compatible signatu
 
 LMX explicitly constructs the retained graph and selects its owner; Python closures and C# lambdas retain references through language facilities. All three implement their own AND using &&/and, without calling a ready both. No SQL expression builder or hidden AST evaluator is used. The wider 23-Nov contract remains in a separate comparison and does not replace this finite task.
 
-### 032. [Value Object](032_value_object_comparision.md)
+### 032. [Value Object](032_value_object_comparision.en.md)
 
 Equality follows component values rather than object identity.
 
-**Separate implementation comparison:** [096. Money value equality — implementation](096_money_value_equality_implementation_comparision.md)
+**Separate implementation comparison:** [096. Money value equality — implementation](096_money_value_equality_implementation_comparision.en.md)
 
 **Scenario:** Compare distinct Money(100,840) values, then compare with Money(100,978). Currency is an integer code.
 
 **Observation:** The first pair is equal and the third value differs. demo encodes the two checks as 10; equality does not require object identity.
 
-The finite 22-Nov contract and short LMX client are restored. Controls retain the natural standard facilities from 23-Nov. The narrow LMX implementation is shown separately; the wider 23-Nov algorithm has its own contract. The LMX implementation is shared and generic; the foreign client retains its stated application profile. The source comparison does not equate the complete general-purpose library coverage.
+Equality is determined by the cents/currency pair. LMX selects those fields explicitly; Python dataclass and C# record provide value-based equality. Independently created objects with equal fields compare equal. Example 096 separately shows a manual implementation of the same comparison.
 
-### 096. [Money value equality — implementation](096_money_value_equality_implementation_comparision.md)
+### 096. [Money value equality — implementation](096_money_value_equality_implementation_comparision.en.md)
 
 Generic equals applies an explicit projection and the shared equality dispatch.
 
-**Usage examples:** [032. Value Object](032_value_object_comparision.md)
+**Usage examples:** [032. Value Object](032_value_object_comparision.en.md)
 
 **Scenario:** Store read-only cents/currency and compare both components in order. Defaults are 100/840, with alternative currency 978.
 
@@ -227,7 +227,7 @@ Generic equals applies an explicit projection and the shared equality dispatch.
 
 Python uses a basic immutable tuple, removes the instance dictionary with __slots__, and exposes read-only properties; same is explicit. C# uses a readonly struct/get-only properties and explicit Same. LMX uses ready immutable primitive records and an explicit operand. No ready equality helper is imported by its own implementation; dataclass/record equality does not replace the shown algorithm. The wider 23-Nov contract remains in a separate comparison and does not replace this finite task.
 
-### 033. [Optimistic Offline Lock](033_optimistic_offline_lock_comparision.md)
+### 033. [Optimistic Offline Lock](033_optimistic_offline_lock_comparision.en.md)
 
 Atomically check the observed version and increment it when saving.
 
@@ -237,7 +237,7 @@ Atomically check the observed version and increment it when saving.
 
 The same database primitive provides correctness in every language. A local check before an unguarded UPDATE would race.
 
-### 034. [Pessimistic Offline Lock](034_pessimistic_offline_lock_comparision.md)
+### 034. [Pessimistic Offline Lock](034_pessimistic_offline_lock_comparision.en.md)
 
 Reserve a row for a business session without holding one SQL transaction open.
 

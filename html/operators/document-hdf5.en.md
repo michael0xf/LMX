@@ -2191,6 +2191,10 @@ There are 6 positions. Their number depends on the shape regardless of the type 
 
 [`H5Sget_simple_extent_npoints`](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_ca1d117fae20616d) · [Reference inputs](../../docs/core_catalog/bindings/scientific_formats_hdf5.help.lm2#L47) · [Call check](../../docs/core_catalog/bindings/scientific_formats_hdf5.help.lm2#L60)
 
+**Practical examples**
+
+- [Store an HDF5 dataset](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#scenario-more_data_hdf5_dataset)
+
 <a id="purpose-attributes"></a>
 ## Attributes
 

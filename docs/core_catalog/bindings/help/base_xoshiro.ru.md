@@ -19,6 +19,10 @@ FirstDraw:
 
 [`lmx_rng_next`](#method-capi_7976a554554eb93e)
 
+## Практические примеры
+
+- [Повторение случайных координат](#scenario-more_science_repeatable_uniform)
+
 ## Как читать справку
 
 В форме вызова `input_` обозначает значение из таблицы аргументов. До вызова подготовьте объекты и буферы. Сохраняйте их, пока библиотека ими пользуется.
@@ -265,3 +269,37 @@ random\xoshiro\lmx_rng_uniform(input_rng)
 Источник: [lmx_rng.h:16](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_rng.h#L16) · [lmx_rng.h:17](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_rng.h#L17)
 
 **По теме:** [DevDocs: Псевдослучайные числа: справочник C](https://devdocs.io/c/numeric/random) · [Википедия: Непрерывное равномерное распределение](https://ru.wikipedia.org/wiki/%D0%9D%D0%B5%D0%BF%D1%80%D0%B5%D1%80%D1%8B%D0%B2%D0%BD%D0%BE%D0%B5_%D1%80%D0%B0%D0%B2%D0%BD%D0%BE%D0%BC%D0%B5%D1%80%D0%BD%D0%BE%D0%B5_%D1%80%D0%B0%D1%81%D0%BF%D1%80%D0%B5%D0%B4%D0%B5%D0%BB%D0%B5%D0%BD%D0%B8%D0%B5) · [Википедия: Xorshift](https://ru.wikipedia.org/wiki/Xorshift) · [Исходники автора: xoshiro](https://prng.di.unimi.it/)
+
+<a id="scenario-more_science_repeatable_uniform"></a>
+**Повторение случайных координат**
+
+Два генератора xoshiro256** получат одно и то же зерно 2026. Сравним восемь равномерных координат в полуинтервале [0,1).
+
+```lm3
+include: "../bindings/standard.lm2"
+include: "../bindings/random.lm2"
+
+RepeatableUniform:
+    return: int
+    run:
+        random\xoshiro\lmx_rng: a
+        random\xoshiro\lmx_rng: b
+        random\lmx_rng_seed(@a 2026)
+        random\lmx_rng_seed(@b 2026)
+        double: first 0
+        int: i 0
+        while: i < 8
+            double: x random\lmx_rng_uniform(@a)
+            double: y random\lmx_rng_uniform(@b)
+            Standard\assert(x = y && x >= 0 && x < 1)
+            if: i = 0
+                first := x
+            i := i + 1
+        Standard\assert(first = 0.5737315027932676)
+        Standard\puts("8 uniform coordinates reproduced in [0,1)")
+        return: 0
+```
+
+Все восемь пар совпадают и остаются в заданных границах. Первый отсчёт дополнительно сверяется с эталоном 0.5737315027932676; одинаковое зерно воспроизводит весь набор.
+
+[Прототип C99](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_science_repeatable_uniform.c&lang=ru&ref=main#line-1) · [Пример LMX](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_science_repeatable_uniform.lm3&lang=ru&ref=main#line-1)

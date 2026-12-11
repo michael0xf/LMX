@@ -19,6 +19,10 @@ BytesQueued:
 
 [`evbuffer_get_length`](#method-capi_72cf4e02aeee7df6)
 
+## Практические примеры
+
+- [Читать строки, разделитель которых пришёл частями](#scenario-more_systems_event_split_lines)
+
 ## Примеры вызовов
 
 [`bufferevent_get_input`](#worked-capi_145f0c07779ef50b) · [`bufferevent_get_read_limit`](#worked-capi_9dfc9d9b9482b5f5) · [`evbuffer_get_contiguous_space`](#worked-capi_b4d4af7d8f99346d) · [`evconnlistener_enable`](#worked-capi_b5d470def06317ef)
@@ -3839,6 +3843,41 @@ net\event\libevent\evbuffer_new()
 Источник: [buffer.h:145](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/buffer.h#L145) · [buffer.h:152](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/buffer.h#L152)
 
 **По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: Событийно-ориентированное программирование](https://ru.wikipedia.org/wiki/%D0%A1%D0%BE%D0%B1%D1%8B%D1%82%D0%B8%D0%B9%D0%BD%D0%BE-%D0%BE%D1%80%D0%B8%D0%B5%D0%BD%D1%82%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%BD%D0%BE%D0%B5_%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5) · [Репозиторий: libevent](https://github.com/libevent/libevent)
+
+<a id="scenario-more_systems_event_split_lines"></a>
+**Читать строки, разделитель которых пришёл частями**
+
+В evbuffer сначала поступает «alpha» и возврат каретки, затем перевод строки и «beta». Строгий режим CRLF ждёт оба байта разделителя.
+
+```lm3
+include: "../bindings/net.lm2"
+include: "../bindings/standard.lm2"
+include: "../bindings/extensions/network_extra_libevent.lm2"
+
+MoreSystemsEventSplitLines:
+    return: int
+    run:
+        @net\event\libevent\struct_evbuffer: buffer net\event\libevent\evbuffer_new()
+        Standard\assert(buffer != 0)
+        Standard\assert(net\event\libevent\evbuffer_add(buffer "alpha\r" 6) = 0)
+        size_t: length 0
+        Standard\assert(net\event\libevent\evbuffer_readln(buffer @length EventNative\EVBUFFER_EOL_CRLF_STRICT()) = 0)
+        Standard\assert(net\event\libevent\evbuffer_add(buffer "\nbeta\r\n" 7) = 0)
+        @char: line net\event\libevent\evbuffer_readln(buffer @length EventNative\EVBUFFER_EOL_CRLF_STRICT())
+        Standard\assert(line != 0 && length = 5 && Standard\strcmp(line "alpha") = 0)
+        Standard\free(line)
+        line := net\event\libevent\evbuffer_readln(buffer @length EventNative\EVBUFFER_EOL_CRLF_STRICT())
+        Standard\assert(line != 0 && length = 4 && Standard\strcmp(line "beta") = 0)
+        Standard\free(line)
+        Standard\assert(net\event\libevent\evbuffer_get_length(buffer) = 0)
+        net\event\libevent\evbuffer_free(buffer)
+        Standard\puts("buffered lines = alpha, beta; remaining = 0")
+        return: 0
+```
+
+До получения LF готовой строки нет. Затем извлекаются «alpha» и «beta», а буфер становится пустым.
+
+[Прототип C99](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_event_split_lines.c&lang=ru&ref=main#line-1) · [Пример LMX](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_event_split_lines.lm3&lang=ru&ref=main#line-1)
 
 
 <a id="method-capi_5660f15d3f8efe3e"></a>

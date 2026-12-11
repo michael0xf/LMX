@@ -22,6 +22,10 @@ Status `FR_OK` (0) means success. The count is 3 because the read reached end of
 
 [`f_read`](#method-capi_59fbb6e1ff4223b9)
 
+## Practical examples
+
+- [Store a FAT file on a memory-backed disk](#scenario-more_data_fatfs_memory_disk)
+
 ## Function examples
 
 [`f_close`](#worked-capi_40d9de916f340e83)
@@ -1314,6 +1318,47 @@ fs\fatfs\f_write(input_fp input_buff input_btw input_bw)
 Source: [ff.h:326](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/fatfs/source/ff.h#L326) · [ff.c:4105](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/fatfs/source/ff.c#L4105) · [ff.c:4104](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/fatfs/source/ff.c#L4104) · [ff.c:4106](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/fatfs/source/ff.c#L4106) · [ff.c:4103](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/fatfs/source/ff.c#L4103)
 
 **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Computer file](https://en.wikipedia.org/wiki/Computer_file) · [Wikipedia: File Allocation Table](https://en.wikipedia.org/wiki/File_Allocation_Table) · [Author's source: fatfs](https://elm-chan.org/fsw/ff/)
+
+<a id="scenario-more_data_fatfs_memory_disk"></a>
+**Store a FAT file on a memory-backed disk**
+
+Format an array as a FAT volume and attach it through sector callbacks. Each sector contains 512 bytes and bounds checks keep access within the allocated disk.
+
+```lm3
+include: "../bindings/fs.lm2"
+include: "../bindings/standard.lm2"
+include: "../bindings/extensions/storage_extra_fatfs.lm2"
+
+FatfsMemoryDisk:
+    return: int
+    run:
+        fs\fatfs\FATFS: filesystem
+        fs\fatfs\FIL: file
+        FatfsNative\FormatOptions: options
+        Standard\memset(@options, 0, sizeof(options))
+        [4096]uint8_t: work
+        [6]char: output
+        Standard\memset(@output[0], 0, 6)
+        uint: transferred 0
+        options\fmt := FatfsNative\FM_FAT() | FatfsNative\FM_SFD()
+        FatfsNative\resetMemoryDisk()
+        Standard\assert(fs\f_mkfs("0:", @options, @work[0], 4096) = FatfsNative\FR_OK())
+        Standard\assert(fs\f_mount(@filesystem, "0:", 1) = FatfsNative\FR_OK())
+        Standard\assert(fs\f_open(@file, "0:/VALUE.TXT", FatfsNative\FA_CREATE_ALWAYS() | FatfsNative\FA_WRITE()) = FatfsNative\FR_OK())
+        Standard\assert(fs\f_write(@file, "hello", 5, @transferred) = FatfsNative\FR_OK() && transferred = 5)
+        Standard\assert(fs\f_close(@file) = FatfsNative\FR_OK() && fs\f_mount(0, "0:", 0) = FatfsNative\FR_OK())
+        Standard\assert(fs\f_mount(@filesystem, "0:", 1) = FatfsNative\FR_OK())
+        Standard\assert(fs\f_open(@file, "0:/VALUE.TXT", FatfsNative\FA_READ()) = FatfsNative\FR_OK())
+        Standard\assert(fs\f_read(@file, @output[0], 5, @transferred) = FatfsNative\FR_OK() && transferred = 5)
+        Standard\assert(Standard\strcmp(@output[0], "hello") = 0)
+        Standard\assert(fs\f_close(@file) = FatfsNative\FR_OK() && fs\f_mount(0, "0:", 0) = FatfsNative\FR_OK())
+        Standard\puts("FAT memory disk VALUE.TXT: hello")
+        return: 0
+```
+
+Write hello to VALUE.TXT, remount the volume and read back five bytes. Verify transferred byte counts separately from each operation’s success code.
+
+[C99 prototype](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_data_fatfs_memory_disk.c&lang=en&ref=main#line-1) · [LMX source](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_data_fatfs_memory_disk.lm3&lang=en&ref=main#line-1)
 
 
 <a id="method-capi_16f5f86e9828ccbc"></a>

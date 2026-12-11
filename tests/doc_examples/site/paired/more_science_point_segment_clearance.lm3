@@ -1,0 +1,20 @@
+include: "../bindings/standard.lm2"
+include: "../bindings/geo.lm2"
+include: "../bindings/math.lm2"
+
+PointSegmentClearance:
+    return: int
+    run:
+        geo\collision\libccd\ccd_vec3_t: a
+        geo\collision\libccd\ccd_vec3_t: b
+        geo\collision\libccd\ccd_vec3_t: point
+        geo\collision\libccd\ccd_vec3_t: nearest
+        geo\collision\ccdVec3Set(@a 0 0 0)
+        geo\collision\ccdVec3Set(@b 4 0 0)
+        geo\collision\ccdVec3Set(@point 2 3 0)
+        double: squared geo\collision\ccdVec3PointSegmentDist2(@point @a @b @nearest)
+        Standard\assert(math\fabs(squared - 9) < 1e-12)
+        Standard\assert(math\fabs(geo\collision\ccdVec3X(@nearest) - 2) < 1e-12)
+        Standard\assert(geo\collision\ccdVec3Y(@nearest) = 0 && geo\collision\ccdVec3Z(@nearest) = 0)
+        Standard\puts("nearest point = (2, 0, 0); squared clearance = 9")
+        return: 0

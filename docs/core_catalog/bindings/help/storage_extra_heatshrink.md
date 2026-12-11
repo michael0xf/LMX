@@ -19,6 +19,10 @@ Code `MORE` (1) means data remains. Collect it with `heatshrink_decoder_poll` be
 
 [`heatshrink_decoder_finish`](#method-capi_0789c79a656d9661)
 
+## Practical examples
+
+- [Compress repeated data with heatshrink streams](#scenario-more_data_heatshrink_roundtrip)
+
 ## Reading the reference
 
 In a call shape, a name starting with `input_` stands for a value in the argument table. Prepare objects and buffers before calling and keep them alive while the library uses them.
@@ -423,3 +427,58 @@ archive\heatshrink\heatshrink_encoder_sink(input_hse input_in_buf input_size inp
 Source: [heatshrink_encoder.h:93](https://github.com/atomicobject/heatshrink/blob/7d419e1fa4830d0b919b9b6a91fe2fb786cf3280/heatshrink_encoder.h#L93) · [heatshrink_encoder.h:96](https://github.com/atomicobject/heatshrink/blob/7d419e1fa4830d0b919b9b6a91fe2fb786cf3280/heatshrink_encoder.h#L96) · [heatshrink_encoder.h:93](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/heatshrink/heatshrink_encoder.h#L93)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Lempel–Ziv–Storer–Szymanski](https://en.wikipedia.org/wiki/Lempel%E2%80%93Ziv%E2%80%93Storer%E2%80%93Szymanski) · [Repository: heatshrink: heatshrink_encoder_sink](https://github.com/atomicobject/heatshrink/blob/7d419e1fa4830d0b919b9b6a91fe2fb786cf3280/heatshrink_encoder.h#L96)
+
+<a id="scenario-more_data_heatshrink_roundtrip"></a>
+**Compress repeated data with heatshrink streams**
+
+Feed 32 bytes of repeated text to an encoder with a 256-byte window. Finishing input and polling output are separate operations; keep polling until all output is collected.
+
+```lm3
+include: "../bindings/archive.lm2"
+include: "../bindings/standard.lm2"
+include: "../bindings/extensions/storage_extra_heatshrink.lm2"
+
+HeatshrinkRoundtrip:
+    return: int
+    run:
+        []char: input "abababababababababababababababab\0"
+        [64]uint8_t: compressed
+        [64]uint8_t: restored
+        @archive\heatshrink\heatshrink_encoder: encoder archive\heatshrink_encoder_alloc(8, 4)
+        @archive\heatshrink\heatshrink_decoder: decoder archive\heatshrink_decoder_alloc(64, 8, 4)
+        size_t: accepted
+        size_t: produced
+        size_t: encoded 0
+        size_t: decoded 0
+        int: finished 0
+        Standard\assert(encoder != 0 && decoder != 0)
+        Standard\assert(archive\heatshrink_encoder_sink(encoder, (cast: (@uint8_t) @input[0]), 32, @accepted) = HeatshrinkNative\HSER_SINK_OK() && accepted = 32)
+        while: !finished
+            archive\heatshrink\HSE_finish_res: finish archive\heatshrink_encoder_finish(encoder)
+            Standard\assert(finish >= 0)
+            archive\heatshrink\HSE_poll_res: poll HeatshrinkNative\HSER_POLL_MORE()
+            while: poll = HeatshrinkNative\HSER_POLL_MORE()
+                Standard\assert(encoded < 64)
+                poll := archive\heatshrink_encoder_poll(encoder, @compressed[encoded], 64 - encoded, @produced)
+                Standard\assert(poll >= 0)
+                encoded := encoded + produced
+            finished := finish = HeatshrinkNative\HSER_FINISH_DONE()
+        Standard\assert(encoded < 32)
+        Standard\assert(archive\heatshrink_decoder_sink(decoder, @compressed[0], encoded, @accepted) = HeatshrinkNative\HSDR_SINK_OK() && accepted = encoded)
+        archive\heatshrink\HSD_poll_res: decodePoll HeatshrinkNative\HSDR_POLL_MORE()
+        while: decodePoll = HeatshrinkNative\HSDR_POLL_MORE()
+            Standard\assert(decoded < 64)
+            decodePoll := archive\heatshrink_decoder_poll(decoder, @restored[decoded], 64 - decoded, @produced)
+            Standard\assert(decodePoll >= 0)
+            decoded := decoded + produced
+        Standard\assert(archive\heatshrink_decoder_finish(decoder) = HeatshrinkNative\HSDR_FINISH_DONE())
+        Standard\assert(decoded = 32 && Standard\memcmp(@input[0], @restored[0], 32) = 0)
+        archive\heatshrink_decoder_free(decoder)
+        archive\heatshrink_encoder_free(encoder)
+        Standard\puts("heatshrink: compressed and restored 32 bytes")
+        return: 0
+```
+
+The compressed representation is shorter than the input and a decoder with matching parameters restores all 32 bytes. Each call checks accepted or produced byte counts and remaining buffer space.
+
+[C99 prototype](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_data_heatshrink_roundtrip.c&lang=en&ref=main#line-1) · [LMX source](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_data_heatshrink_roundtrip.lm3&lang=en&ref=main#line-1)

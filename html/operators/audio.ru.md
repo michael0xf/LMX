@@ -190,6 +190,48 @@ PCM-кадр содержит по одному отсчёту каждого к
 
   **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: WAV](https://ru.wikipedia.org/wiki/WAV) · [Репозиторий: dr_wav: drwav_init_memory_write](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1290)
 
+  <a id="scenario-more_systems_wav_memory"></a>
+  **Записать и прочитать четыре отсчёта WAV**
+
+  Создадим монофонический WAV в памяти: 8000 отсчётов в секунду, по 16 бит на отсчёт. Закрытие записи завершает заголовок контейнера.
+
+  ```lm3
+  include: "../bindings/audio.lm2"
+  include: "../bindings/standard.lm2"
+  include: "../bindings/extensions/media_dr_wav.lm2"
+
+  MoreSystemsWavMemory:
+      return: int
+      run:
+          audio\dr_wav\drwav: writer
+          audio\dr_wav\drwav: reader
+          DrWavNative\Format: format
+          format\container := DrWavNative\drwav_container_riff()
+          format\format := DrWavNative\DR_WAVE_FORMAT_PCM()
+          format\channels := 1
+          format\sampleRate := 8000
+          format\bitsPerSample := 16
+          []short: samples [-1000 0 1000 2000]
+          [4]short: restored
+          @: bytes 0
+          size_t: size 0
+          Standard\assert(audio\dr_wav\drwav_init_memory_write(@writer @bytes @size @format 0))
+          Standard\assert(audio\dr_wav\drwav_write_pcm_frames(@writer 4 @samples[0]) = 4)
+          Standard\assert(audio\dr_wav\drwav_uninit(@writer) = DrWavNative\DRWAV_SUCCESS())
+          Standard\assert(audio\dr_wav\drwav_init_memory(@reader bytes size 0))
+          Standard\assert(reader\channels = 1 && reader\sampleRate = 8000 && reader\totalPCMFrameCount = 4)
+          Standard\assert(audio\dr_wav\drwav_read_pcm_frames_s16(@reader 4 @restored[0]) = 4)
+          Standard\assert(Standard\memcmp(@samples[0] @restored[0] 8) = 0)
+          Standard\assert(audio\dr_wav\drwav_uninit(@reader) = DrWavNative\DRWAV_SUCCESS())
+          audio\dr_wav\drwav_free(bytes 0)
+          Standard\puts("WAV: 8000 Hz mono, 4 samples preserved")
+          return: 0
+  ```
+
+  Читатель видит один канал и четыре отсчёта; значения −1000, 0, 1000 и 2000 сохраняются точно. Контекст и буфер освобождаются отдельно.
+
+  [Прототип C99](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_wav_memory.c&lang=ru&ref=main#line-1) · [Пример LMX](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_wav_memory.lm3&lang=ru&ref=main#line-1)
+
 - [`audio\drwav_init_memory_write_sequential`](../../docs/core_catalog/bindings/audio.lm2#L4193)
 
   **Форма вызова [`drwav_init_memory_write_sequential`](../../docs/core_catalog/bindings/audio.lm2#L4193):**
@@ -474,6 +516,42 @@ PCM-кадр содержит по одному отсчёту каждого к
 
   **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: MPEG-1 Audio Layer I](https://ru.wikipedia.org/wiki/MPEG-1_Audio_Layer_I) · [Исходники автора: jo_mp1](https://www.jonolick.com/code.html)
 
+  <a id="scenario-more_systems_mp1_silent_frame"></a>
+  **Декодировать бесшумный кадр MPEG Layer I**
+
+  Подадим короткий кадр MPEG-1 Layer I с нулевым распределением битов по частотным полосам. Его декодирование даёт тишину в двух каналах.
+
+  ```lm3
+  include: "../bindings/audio.lm2"
+  include: "../bindings/standard.lm2"
+
+  MoreSystemsMp1SilentFrame:
+      return: int
+      run:
+          [136]uchar: frame
+          Standard\memset(@frame[0] 0 136)
+          frame[0] := 0xff
+          frame[1] := 0xff
+          frame[2] := 0x40
+          @short: pcm 0
+          int: count 0
+          int: rate 0
+          int: channels 0
+          Standard\assert(audio\jo_mp1\jo_read_mp1(@frame[0] 136 @pcm @count @rate @channels))
+          Standard\assert(pcm != 0 && count = 768 && rate = 44100 && channels = 2)
+          int: i 0
+          while: i < count
+              Standard\assert(pcm[i] = 0)
+              i += 1
+          Standard\free(pcm)
+          Standard\puts("MPEG Layer I: 384 silent stereo samples at 44100 Hz")
+          return: 0
+  ```
+
+  Возвращаются 768 целых значений PCM: по 384 на канал при 44100 Гц. Все значения равны нулю; полученный буфер освобождается приложением.
+
+  [Прототип C99](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_mp1_silent_frame.c&lang=ru&ref=main#line-1) · [Пример LMX](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_mp1_silent_frame.lm3&lang=ru&ref=main#line-1)
+
 - [`audio\ma_encoder_config_init`](../../docs/core_catalog/bindings/audio.lm2#L43364)
 
   **Фрагмент исходного примера:**
@@ -733,6 +811,10 @@ CheckAudioHeader:
 Декодер отвергает заголовок Layer I и обнуляет число отсчётов. Двух начальных байтов недостаточно для распознавания кадра.
 
 [`jo_read_mp1`](../../docs/core_catalog/bindings/help/media_jo_mp1.ru.md#method-capi_dd7db9a5c2d6654c) · [Исходные данные](../../docs/core_catalog/bindings/media_jo_mp1.help.lm2#L72) · [Проверка вызова](../../docs/core_catalog/bindings/media_jo_mp1.help.lm2#L96)
+
+**Практические примеры**
+
+- [Декодировать бесшумный кадр MPEG Layer I](../../docs/core_catalog/bindings/help/media_jo_mp1.ru.md#scenario-more_systems_mp1_silent_frame)
 
 <a id="purpose-resampling"></a>
 ## Изменение частоты дискретизации
@@ -2030,3 +2112,7 @@ UnchangedSample:
 Множитель равен 1. На выходе останется 0,25, то есть звук сохранит громкость.
 
 [`ma_volume_db_to_linear`](../../docs/core_catalog/bindings/help/media_miniaudio.ru.md#method-capi_9a2f8cee60c4d8f0) · [Исходные данные](../../docs/core_catalog/bindings/media_miniaudio.help.lm2#L51) · [Проверка вызова](../../docs/core_catalog/bindings/media_miniaudio.help.lm2#L64)
+
+**Практические примеры**
+
+- [Прочитать аудиобуфер с повтором](../../docs/core_catalog/bindings/help/media_miniaudio.ru.md#scenario-more_systems_audio_buffer_loop)

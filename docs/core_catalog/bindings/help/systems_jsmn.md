@@ -105,9 +105,10 @@ Source: [jsmn.h:94](https://github.com/zserge/jsmn/blob/fdcef3ebf886fa210d14956d
 
 Give the parser only the first part of a document. It reports incomplete input; preserve its state and call it again with the full string containing the same prefix.
 
-```lm2
+```lm3
+include: "../bindings/standard.lm2"
 include: "../bindings/document.lm2"
-include: "<assert.h>" "<stdio.h>" "<stdlib.h>" "<string.h>"
+include: "../bindings/extensions/jsmn.lm2"
 
 JsmnIncremental:
     return: int
@@ -115,17 +116,18 @@ JsmnIncremental:
         []char: inputBytes "{\"ok\":true,\"n\":7}\0"
         const_char_ptr: input @inputBytes[0]
         document\json\jsmn\jsmn_parser: parser
-        @document\json\jsmn\jsmntok_t: tokens c.malloc(8 * sizeof(document\json\jsmn\jsmntok_t))
-        c.assert(tokens != 0)
+        @document\json\jsmn\jsmntok_t: tokens Standard\malloc(8 * sizeof(document\json\jsmn\jsmntok_t))
+        Standard\assert(tokens != 0)
         document\json\jsmn_init(@parser)
-        c.assert(document\json\jsmn_parse(@parser, input, 10, tokens, 8) = c.JSMN_ERROR_PART)
-        int: count document\json\jsmn_parse(@parser, input, c.strlen(input), tokens, 8)
-        c.assert(count = 5)
-        c.free(tokens)
-        c.printf("incomplete -> complete: %d tokens\n", count)
+        Standard\assert(document\json\jsmn_parse(@parser, input, 10, tokens, 8) = JsmnNative\JSMN_ERROR_PART())
+        int: count document\json\jsmn_parse(@parser, input, Standard\strlen(input), tokens, 8)
+        Standard\assert(count = 5)
+        Standard\free(tokens)
+        Standard\assert(count = 5)
+        Standard\puts("incomplete -> complete: 5 tokens")
         return: 0
 ```
 
 The first call returns JSMN_ERROR_PART and the second returns five tokens for the complete object. Tokens refer to slices of the original string, so retain both the input and token buffer while parsing.
 
-[C99 prototype](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fdata_jsmn_incremental.c&lang=en&ref=main#line-1) · [LMX source](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fdata_jsmn_incremental.lm2&lang=en&ref=main#line-1)
+[C99 prototype](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fdata_jsmn_incremental.c&lang=en&ref=main#line-1) · [LMX source](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fdata_jsmn_incremental.lm3&lang=en&ref=main#line-1)

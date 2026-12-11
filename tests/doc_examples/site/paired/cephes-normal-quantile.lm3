@@ -1,0 +1,12 @@
+include: "../bindings/standard.lm2"
+include: "../bindings/math.lm2"
+
+CephesNormalQuantile:
+    return: int
+    run:
+        double: z math\ndtri(0.95)
+        double: cutoff 100.0 + 15.0 * z
+        Standard\assert(math\fabs(cutoff - 124.67280440427209) < 1e-10)
+        Standard\assert(math\fabs(math\ndtr(z) - 0.95) < 1e-12)
+        Standard\puts("95th percentile = 124.673")
+        return: 0

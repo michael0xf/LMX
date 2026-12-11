@@ -19,6 +19,10 @@ Both versions are 3 here. The reader must still check the model dimensions and c
 
 [`rt_nnb_version`](#method-capi_ba13fbc7a4db6d45)
 
+## Practical examples
+
+- [Applying ReLU to a tensor](#scenario-more_science_relu_tensor)
+
 ## Function examples
 
 [`exec_abs`](#worked-capi_7086e769364ea4bd) · [`exec_batch_matmul`](#worked-capi_1af3c3f7fbccb42f) · [`exec_batch_normalization`](#worked-capi_1c38ae42c07e6d5a) · [`exec_depthwise_convolution`](#worked-capi_f4615defc46f9b8a)
@@ -3946,6 +3950,61 @@ Let `expectedStatus` hold the expected code of the same type. A match gives 1, i
 Source: [functions.h:578](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/functions.h#L578) · [functions.h:579](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/functions.h#L579)
 
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Rectified linear unit](https://en.wikipedia.org/wiki/Rectified_linear_unit) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Wikipedia: Activation function](https://en.wikipedia.org/wiki/Activation_function) · [Repository: nnabla_c_runtime: exec_relu](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/functions.h#L579)
+
+<a id="scenario-more_science_relu_tensor"></a>
+**Applying ReLU to a tensor**
+
+Describe input and output tensors for four values [−2,0,3,−0.5]. ReLU retains positive values and replaces the others with zero.
+
+```lm3
+include: "../bindings/standard.lm2"
+include: "../bindings/extensions/nnabla_c_runtime_nnabla_c_runtime.lm2"
+
+ReluTensor:
+    return: int
+    run:
+        [1]int: shape [4]
+        [4]float: values [-2, 0, 3, -0.5]
+        [4]float: result [0, 0, 0, 0]
+        [4]float: expected [0, 0, 3, 0]
+        # Tensor descriptors connect the shapes and storage to this operation.
+        NnablaNative\Variable: input
+        NnablaNative\Variable: output
+        Standard\memset(@input 0 sizeof(input))
+        Standard\memset(@output 0 sizeof(output))
+        input\shape\size := 1
+        input\shape\data := @shape[0]
+        input\type := NnablaNative\floatData()
+        input\data := @values[0]
+        output\shape\size := 1
+        output\shape\data := @shape[0]
+        output\type := NnablaNative\floatData()
+        output\data := @result[0]
+        [1]@NnablaNative\Variable: inputs [@input]
+        [1]@NnablaNative\Variable: outputs [@output]
+        NnablaNative\ReluContext: local
+        ml\nnabla\nnabla_c_runtime\rt_function_t: operation
+        Standard\memset(@local 0 sizeof(local))
+        Standard\memset(@operation 0 sizeof(operation))
+        operation\num_of_inputs := 1
+        operation\inputs := @inputs[0]
+        operation\num_of_outputs := 1
+        operation\outputs := @outputs[0]
+        operation\local_context := @local
+        Standard\assert(ml\nnabla\allocate_relu_local_context(@operation) = NnablaNative\success())
+        Standard\assert(ml\nnabla\exec_relu(@operation) = NnablaNative\success())
+        int: i 0
+        while: i < 4
+            Standard\assert(result[i] = expected[i])
+            i := i + 1
+        Standard\assert(ml\nnabla\free_relu_local_context(@operation) = NnablaNative\success())
+        Standard\puts("NNabla ReLU = [0, 0, 3, 0]")
+        return: 0
+```
+
+The result is [0,0,3,0]. Check preparation, execution, and local-context cleanup statuses; the buffers themselves belong to the caller.
+
+[C99 prototype](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_science_relu_tensor.c&lang=en&ref=main#line-1) · [LMX source](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_science_relu_tensor.lm3&lang=en&ref=main#line-1)
 
 
 <a id="method-capi_8c37f9962ab6d4f4"></a>

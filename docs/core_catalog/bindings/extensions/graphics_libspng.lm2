@@ -1,0 +1,11 @@
+include: "../image.lm2"
+include: "spng.h"
+
+SpngNative:
+    SPNG_FMT_RGBA8Call:
+        return: int
+        run:
+            return: c.SPNG_FMT_RGBA8
+    ---
+    SPNG_FMT_RGBA8CallSignature :: SPNG_FMT_RGBA8Call
+    @SPNG_FMT_RGBA8CallSignature: SPNG_FMT_RGBA8 SPNG_FMT_RGBA8Call\run

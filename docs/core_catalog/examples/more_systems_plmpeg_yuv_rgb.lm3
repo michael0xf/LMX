@@ -1,0 +1,36 @@
+include: "../bindings/video.lm2"
+include: "../bindings/standard.lm2"
+
+MoreSystemsPlmpegYuvRgb:
+    return: int
+    run:
+        []uchar: luma [16 235 16 235]
+        []uchar: cb [128]
+        []uchar: cr [128]
+        [12]uchar: rgb
+        video\pl_mpeg\plm_frame_t: frame
+        Standard\memset(@frame 0 sizeof(frame))
+        frame\width := 2
+        frame\height := 2
+        frame\y\width := 2
+        frame\y\height := 2
+        frame\y\data := @luma[0]
+        frame\cb\width := 1
+        frame\cb\height := 1
+        frame\cb\data := @cb[0]
+        frame\cr\width := 1
+        frame\cr\height := 1
+        frame\cr\data := @cr[0]
+        video\pl_mpeg\plm_frame_to_rgb(@frame @rgb[0] 6)
+        int: i 0
+        while: i < 4
+            int: expected 0
+            if: i % 2 != 0
+                expected := 254
+            int: channel 0
+            while: channel < 3
+                Standard\assert(rgb[3 * i + channel] = expected)
+                channel += 1
+            i += 1
+        Standard\puts("YCbCr -> RGB: black 0, white 254")
+        return: 0

@@ -1,0 +1,18 @@
+# Native additions for micro_mlp:afan_neural_network.
+include: "../ml.lm2"
+
+AfanNeuralNetworkNative:
+    LinearActivationCall:
+        return: ml\afan_neural_network\ActivationFunction
+        run:
+            return: c.LINEAR
+    ---
+    LinearActivationCallSignature :: LinearActivationCall
+    @LinearActivationCallSignature: linearActivation LinearActivationCall\run
+    MeanSquaredErrorCall:
+        return: ml\afan_neural_network\LossFunction
+        run:
+            return: c.MSE
+    ---
+    MeanSquaredErrorCallSignature :: MeanSquaredErrorCall
+    @MeanSquaredErrorCallSignature: meanSquaredError MeanSquaredErrorCall\run

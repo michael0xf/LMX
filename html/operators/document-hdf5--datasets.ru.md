@@ -1788,6 +1788,45 @@ Dataset связывает значения с типом элемента и da
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Array (data type) (англ.)](https://en.wikipedia.org/wiki/Array_%28data_type%29) · [Википедия: Hierarchical Data Format](https://ru.wikipedia.org/wiki/Hierarchical_Data_Format) · [Википедия: Массив (тип данных)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%81%D1%81%D0%B8%D0%B2_%28%D1%82%D0%B8%D0%BF_%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D1%85%29) · [Репозиторий: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
+  <a id="scenario-more_data_hdf5_dataset"></a>
+  **Сохранить набор данных HDF5**
+
+  Создадим файл HDF5 и одномерный набор samples из трёх целых. Пространство данных описывает форму массива, а тип файла задаёт переносимую запись 32-битных целых.
+
+  ```lm3
+  include: "../bindings/document.lm2"
+  include: "../bindings/standard.lm2"
+  include: "../bindings/extensions/scientific_formats_hdf5.lm2"
+
+  Hdf5Dataset:
+      return: int
+      run:
+          [1]document\hdf5\hdf5\hsize_t: dimensions [3]
+          [3]int: input [2, 4, 8]
+          [3]int: output
+          document\hdf5\hdf5\hid_t: file document\hdf5\H5Fcreate("samples.h5", Hdf5Native\H5F_ACC_TRUNC(), Hdf5Native\H5P_DEFAULT(), Hdf5Native\H5P_DEFAULT())
+          Standard\assert(file >= 0)
+          document\hdf5\hdf5\hid_t: space document\hdf5\H5Screate_simple(1, @dimensions[0], 0)
+          Standard\assert(space >= 0)
+          document\hdf5\hdf5\hid_t: dataset document\hdf5\H5Dcreate2(file, "samples", Hdf5Native\H5T_STD_I32LE(), space, Hdf5Native\H5P_DEFAULT(), Hdf5Native\H5P_DEFAULT(), Hdf5Native\H5P_DEFAULT())
+          Standard\assert(dataset >= 0)
+          Standard\assert(document\hdf5\H5Dwrite(dataset, Hdf5Native\H5T_NATIVE_INT(), Hdf5Native\H5S_ALL(), Hdf5Native\H5S_ALL(), Hdf5Native\H5P_DEFAULT(), @input[0]) >= 0)
+          Standard\assert(document\hdf5\H5Dclose(dataset) >= 0 && document\hdf5\H5Sclose(space) >= 0 && document\hdf5\H5Fclose(file) >= 0)
+          file := document\hdf5\H5Fopen("samples.h5", Hdf5Native\H5F_ACC_RDONLY(), Hdf5Native\H5P_DEFAULT())
+          Standard\assert(file >= 0)
+          dataset := document\hdf5\H5Dopen2(file, "samples", Hdf5Native\H5P_DEFAULT())
+          Standard\assert(dataset >= 0)
+          Standard\assert(document\hdf5\H5Dread(dataset, Hdf5Native\H5T_NATIVE_INT(), Hdf5Native\H5S_ALL(), Hdf5Native\H5S_ALL(), Hdf5Native\H5P_DEFAULT(), @output[0]) >= 0)
+          Standard\assert(Standard\memcmp(@input[0], @output[0], 3 * sizeof(input[0])) = 0)
+          Standard\assert(document\hdf5\H5Dclose(dataset) >= 0 && document\hdf5\H5Fclose(file) >= 0 && Standard\remove("samples.h5") = 0)
+          Standard\puts("HDF5 samples: 2, 4, 8")
+          return: 0
+  ```
+
+  После повторного открытия библиотека преобразует сохранённые значения к native int и возвращает 2, 4, 8. Закроем каждый дескриптор в порядке владения и удалим файл.
+
+  [Прототип C99](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_data_hdf5_dataset.c&lang=ru&ref=main#line-1) · [Пример LMX](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_data_hdf5_dataset.lm3&lang=ru&ref=main#line-1)
+
 - [`document\hdf5\H5Dwrite_async`](../../docs/core_catalog/bindings/document.lm2#L45142)
 
   ------------------------------------------------------------------------- function: H5Dwrite_async

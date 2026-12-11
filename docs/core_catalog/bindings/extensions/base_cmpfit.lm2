@@ -1,0 +1,26 @@
+# Native additions for base:cmpfit.
+include: "../math.lm2"
+include: "../../examples/more_science_line_residual.h"
+
+CmpfitNative:
+    ChiConvergedCall:
+        return: int
+        run:
+            return: c.MP_OK_CHI
+    ---
+    ChiConvergedCallSignature :: ChiConvergedCall
+    @ChiConvergedCallSignature: chiConverged ChiConvergedCall\run
+    DirectionConvergedCall:
+        return: int
+        run:
+            return: c.MP_OK_DIR
+    ---
+    DirectionConvergedCallSignature :: DirectionConvergedCall
+    @DirectionConvergedCallSignature: directionConverged DirectionConvergedCall\run
+    CalibrationResidualCall:
+        return: math\fit\cmpfit\mp_func
+        run:
+            return: c.more_science_line_residual
+    ---
+    CalibrationResidualCallSignature :: CalibrationResidualCall
+    @CalibrationResidualCallSignature: calibrationResidual CalibrationResidualCall\run

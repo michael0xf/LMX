@@ -1,0 +1,17 @@
+  include: "../bindings/ui.lm2"
+  include: "../bindings/standard.lm2"
+
+  MoreSystemsNuklearUtf8Edit:
+      return: int
+      run:
+          [32]char: memory
+          ui\nuklear\struct_nk_str: text
+          ui\nuklear\nk_str_init_fixed(@text @memory[0] 32)
+          Standard\assert(ui\nuklear\nk_str_append_text_utf8(@text "AéB" 3) = 3)
+          Standard\assert(ui\nuklear\nk_str_len(@text) = 3 && ui\nuklear\nk_str_len_char(@text) = 4)
+          ui\nuklear\nk_str_delete_runes(@text 1 1)
+          Standard\assert(ui\nuklear\nk_str_len(@text) = 2 && ui\nuklear\nk_str_len_char(@text) = 2)
+          Standard\assert(Standard\memcmp(ui\nuklear\nk_str_get_const(@text) "AB" 2) = 0)
+          ui\nuklear\nk_str_free(@text)
+          Standard\puts("Nuklear UTF-8 edit: A\u00e9B -> AB")
+          return: 0

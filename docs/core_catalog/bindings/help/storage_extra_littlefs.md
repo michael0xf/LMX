@@ -21,6 +21,10 @@ The accumulator is 873187033. No final inversion is applied, so it can be passed
 
 [`lfs_crc`](#method-capi_f288d7d026fe4d39)
 
+## Practical examples
+
+- [Keep a littlefs file across remounting](#scenario-more_data_littlefs_remount)
+
 ## Function examples
 
 [`lfs_fs_size`](#worked-capi_2b2c64b0a60be730)
@@ -890,6 +894,41 @@ Returns the number of bytes written, or a negative error code on failure.
 Source: [lfs.h:618](https://github.com/littlefs-project/littlefs/blob/6cb4e86540eca0d9ba62500a298385c9d863c8be/lfs.h#L618) · [lfs.h:624](https://github.com/littlefs-project/littlefs/blob/6cb4e86540eca0d9ba62500a298385c9d863c8be/lfs.h#L624) · [lfs.h:618](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/littlefs/lfs.h#L618)
 
 **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Computer file](https://en.wikipedia.org/wiki/Computer_file) · [Wikipedia: Flash file system](https://en.wikipedia.org/wiki/Flash_file_system) · [Wikipedia: File system](https://en.wikipedia.org/wiki/File_system) · [Repository: littlefs: lfs_file_write](https://github.com/littlefs-project/littlefs/blob/6cb4e86540eca0d9ba62500a298385c9d863c8be/lfs.h#L624)
+
+<a id="scenario-more_data_littlefs_remount"></a>
+**Keep a littlefs file across remounting**
+
+Create littlefs on a flash-memory model backed by a byte array. Read, program and erase callbacks check bounds; programming changes bits only from one to zero.
+
+```lm3
+include: "../bindings/fs.lm2"
+include: "../bindings/standard.lm2"
+include: "../bindings/extensions/storage_extra_littlefs.lm2"
+
+LittlefsRemount:
+    return: int
+    run:
+        fs\littlefs\lfs_t: filesystem
+        fs\littlefs\lfs_file_t: file
+        [7]char: output
+        Standard\memset(@output[0], 0, 7)
+        LittlefsNative\resetMemoryDevice()
+        Standard\assert(fs\lfs_format(@filesystem, LittlefsNative\memoryDeviceConfig()) = 0)
+        Standard\assert(fs\lfs_mount(@filesystem, LittlefsNative\memoryDeviceConfig()) = 0)
+        Standard\assert(fs\lfs_file_open(@filesystem, @file, "sample", LittlefsNative\LFS_O_CREAT() | LittlefsNative\LFS_O_WRONLY()) = 0)
+        Standard\assert(fs\lfs_file_write(@filesystem, @file, "abc123", 6) = 6)
+        Standard\assert(fs\lfs_file_close(@filesystem, @file) = 0 && fs\lfs_unmount(@filesystem) = 0)
+        Standard\assert(fs\lfs_mount(@filesystem, LittlefsNative\memoryDeviceConfig()) = 0)
+        Standard\assert(fs\lfs_file_open(@filesystem, @file, "sample", LittlefsNative\LFS_O_RDONLY()) = 0)
+        Standard\assert(fs\lfs_file_read(@filesystem, @file, @output[0], 6) = 6 && Standard\strcmp(@output[0], "abc123") = 0)
+        Standard\assert(fs\lfs_file_close(@filesystem, @file) = 0 && fs\lfs_unmount(@filesystem) = 0)
+        Standard\puts("littlefs after remount: abc123")
+        return: 0
+```
+
+After writing abc123, unmount and remount the filesystem. Reading recovers the same six bytes, confirming persistence in the device model.
+
+[C99 prototype](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_data_littlefs_remount.c&lang=en&ref=main#line-1) · [LMX source](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_data_littlefs_remount.lm3&lang=en&ref=main#line-1)
 
 
 <a id="method-capi_d121f19bace7d4eb"></a>

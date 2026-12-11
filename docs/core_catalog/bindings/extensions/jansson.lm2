@@ -1,0 +1,10 @@
+include: "jansson.h"
+
+JanssonNative:
+    JSON_REJECT_DUPLICATESValue:
+        return: size_t
+        get:
+            return: c.JSON_REJECT_DUPLICATES
+    ---
+    JSON_REJECT_DUPLICATESValueSignature :: JSON_REJECT_DUPLICATESValue
+    @JSON_REJECT_DUPLICATESValueSignature: JSON_REJECT_DUPLICATES JSON_REJECT_DUPLICATESValue\get

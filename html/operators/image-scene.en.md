@@ -131,6 +131,38 @@ Parsing creates a scene description; external buffers and geometry data are load
 
   **Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: GlTF](https://en.wikipedia.org/wiki/GlTF) · [Wikipedia: 3D computer graphics](https://en.wikipedia.org/wiki/3D_computer_graphics) · [Repository: cgltf: cgltf_parse](https://github.com/jkuhlmann/cgltf/blob/360db1a95480fe102ae9c69b27c5d101167ff5ba/cgltf.h#L843)
 
+  <a id="scenario-more_data_cgltf_transform"></a>
+  **Read a glTF node transform**
+
+  Parse a glTF scene containing one node translated by 2, 3 and 4 along the three axes. A world matrix combines a node’s local transform with its ancestors’ transforms.
+
+  ```lm3
+  include: "../bindings/image.lm2"
+  include: "../bindings/standard.lm2"
+  include: "../bindings/extensions/documents_cgltf.lm2"
+
+  CgltfTransform:
+      return: int
+      run:
+          []char: json "{\"asset\":{\"version\":\"2.0\"},\"nodes\":[{\"translation\":[2,3,4]}],\"scenes\":[{\"nodes\":[0]}],\"scene\":0}\0"
+          CgltfNative\Options: options
+          Standard\memset(@options, 0, sizeof(options))
+          @image\scene\cgltf\cgltf_data: data 0
+          [16]float: matrix
+          Standard\assert(image\scene\cgltf_parse(@options, @json[0], Standard\strlen(@json[0]), @data) = CgltfNative\cgltf_result_success())
+          Standard\assert(image\scene\cgltf_validate(data) = CgltfNative\cgltf_result_success() && data\nodes_count = 1)
+          image\scene\cgltf_node_transform_world(@data\nodes[0], @matrix[0])
+          Standard\assert(matrix[0] = 1 && matrix[5] = 1 && matrix[10] = 1 && matrix[15] = 1)
+          Standard\assert(matrix[12] = 2 && matrix[13] = 3 && matrix[14] = 4)
+          image\scene\cgltf_free(data)
+          Standard\puts("world translation: 2, 3, 4")
+          return: 0
+  ```
+
+  Validate the scene and inspect its matrix: diagonal entries are one and translation is (2, 3, 4). One cgltf_free releases the parsed document.
+
+  [C99 prototype](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_data_cgltf_transform.c&lang=en&ref=main#line-1) · [LMX source](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_data_cgltf_transform.lm3&lang=en&ref=main#line-1)
+
 - [`image\scene\cgltf_parse_file`](../../docs/core_catalog/bindings/image.lm2#L74594)
 
   **Call shape [`cgltf_parse_file`](../../docs/core_catalog/bindings/image.lm2#L74594):**
@@ -175,6 +207,37 @@ Parsing creates a scene description; external buffers and geometry data are load
 
   **Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: Wavefront .obj file](https://en.wikipedia.org/wiki/Wavefront_.obj_file) · [Repository: fast_obj: fast_obj_read](https://github.com/thisistherk/fast_obj/blob/42629f744269e004907a6fb4f16c6c7f69acc586/fast_obj.h#L175)
 
+  <a id="scenario-more_data_fast_obj_triangle"></a>
+  **Read a Wavefront OBJ triangle**
+
+  Write a small OBJ containing three vertices and one face, then read it with fast_obj. Vertex indices start at one; element zero is reserved.
+
+  ```lm3
+  include: "../bindings/image.lm2"
+  include: "../bindings/standard.lm2"
+
+  FastObjTriangle:
+      return: int
+      run:
+          []char: obj "v 0 0 0\nv 2 0 0\nv 0 3 0\nf 1 2 3\n\0"
+          @Standard\File: file Standard\fopen("triangle.obj", "wb")
+          Standard\assert(file != 0)
+          Standard\assert(Standard\fwrite(@obj[0], 1, Standard\strlen(@obj[0]), file) = Standard\strlen(@obj[0]))
+          Standard\assert(Standard\fclose(file) = 0)
+          @image\scene\fast_obj\fastObjMesh: mesh image\scene\fast_obj_read("triangle.obj")
+          Standard\assert(mesh != 0 && mesh\face_count = 1 && mesh\face_vertices[0] = 3)
+          Standard\assert(mesh\indices[0]\p = 1 && mesh\indices[1]\p = 2 && mesh\indices[2]\p = 3)
+          Standard\assert(mesh\positions[6] = 2 && mesh\positions[10] = 3)
+          image\scene\fast_obj_destroy(mesh)
+          Standard\assert(Standard\remove("triangle.obj") = 0)
+          Standard\puts("triangle: 3 vertices, 1 face")
+          return: 0
+  ```
+
+  Check the face corner count, indices 1, 2, 3 and vertex coordinates. Release the mesh and remove the temporary file after checking it.
+
+  [C99 prototype](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_data_fast_obj_triangle.c&lang=en&ref=main#line-1) · [LMX source](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_data_fast_obj_triangle.lm3&lang=en&ref=main#line-1)
+
 - [`image\scene\fast_obj_read_with_callbacks`](../../docs/core_catalog/bindings/image.lm2#L74823)
 
   **Call shape [`fast_obj_read_with_callbacks`](../../docs/core_catalog/bindings/image.lm2#L74823):**
@@ -209,6 +272,10 @@ MissingFileHandlers:
 The loader returns a null pointer before opening the file. Reading the mesh requires the callback table.
 
 [`fast_obj_read_with_callbacks`](../../docs/core_catalog/bindings/help/documents_fast_obj.md#method-capi_5849ffce6b154bdf) · [Reference inputs](../../docs/core_catalog/bindings/documents_fast_obj.help.lm2#L57) · [Call check](../../docs/core_catalog/bindings/documents_fast_obj.help.lm2#L72)
+
+**Practical examples**
+
+- [Read a Wavefront OBJ triangle](../../docs/core_catalog/bindings/help/documents_fast_obj.md#scenario-more_data_fast_obj_triangle)
 
 <a id="purpose-nodes"></a>
 ## Nodes, geometry and materials
@@ -817,3 +884,7 @@ TriangleCoordinates:
 The function gives three coordinates per vertex, so the triangle requires nine numbers.
 
 [`cgltf_num_components`](../../docs/core_catalog/bindings/help/documents_cgltf.md#method-capi_0e4d6da9bdb099c2) · [Reference inputs](../../docs/core_catalog/bindings/documents_cgltf.help.lm2#L46) · [Call check](../../docs/core_catalog/bindings/documents_cgltf.help.lm2#L59)
+
+**Practical examples**
+
+- [Read a glTF node transform](../../docs/core_catalog/bindings/help/documents_cgltf.md#scenario-more_data_cgltf_transform)

@@ -1,0 +1,18 @@
+include: "../crypto.lm2"
+include: "sodium.h"
+
+SodiumNative:
+    crypto_auth_hmacsha256_KEYBYTESCall:
+        return: int
+        run:
+            return: c.crypto_auth_hmacsha256_KEYBYTES
+    ---
+    crypto_auth_hmacsha256_KEYBYTESCallSignature :: crypto_auth_hmacsha256_KEYBYTESCall
+    @crypto_auth_hmacsha256_KEYBYTESCallSignature: crypto_auth_hmacsha256_KEYBYTES crypto_auth_hmacsha256_KEYBYTESCall\run
+    crypto_auth_hmacsha256_BYTESCall:
+        return: int
+        run:
+            return: c.crypto_auth_hmacsha256_BYTES
+    ---
+    crypto_auth_hmacsha256_BYTESCallSignature :: crypto_auth_hmacsha256_BYTESCall
+    @crypto_auth_hmacsha256_BYTESCallSignature: crypto_auth_hmacsha256_BYTES crypto_auth_hmacsha256_BYTESCall\run

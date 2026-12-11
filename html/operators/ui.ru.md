@@ -858,6 +858,37 @@ ResetAssertionReport вызывается без аргументов и очи�
 
   **По теме:** [DevDocs: Структуры: представление данных в C](https://devdocs.io/c/language/struct) · [Википедия: Immediate mode (computer graphics) (англ.)](https://en.wikipedia.org/wiki/Immediate_mode_%28computer_graphics%29) · [Википедия: Графический интерфейс пользователя](https://ru.wikipedia.org/wiki/%D0%93%D1%80%D0%B0%D1%84%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%B8%D0%B9_%D0%B8%D0%BD%D1%82%D0%B5%D1%80%D1%84%D0%B5%D0%B9%D1%81_%D0%BF%D0%BE%D0%BB%D1%8C%D0%B7%D0%BE%D0%B2%D0%B0%D1%82%D0%B5%D0%BB%D1%8F) · [Репозиторий: microui: mu_init](https://github.com/rxi/microui/blob/0850aba860959c3e75fb3e97120ca92957f9d057/src/microui.h#L220)
 
+  <a id="scenario-more_systems_microui_input"></a>
+  **Накопить текст и состояние клавиш для интерфейса**
+
+  Передадим MicroUI две порции текста и нажатия Shift и Ctrl. Текстовый ввод и удерживаемые клавиши хранятся раздельно.
+
+  ```lm3
+  include: "../bindings/ui.lm2"
+  include: "../bindings/standard.lm2"
+  include: "../bindings/extensions/graphics_microui.lm2"
+
+  MoreSystemsMicrouiInput:
+      return: int
+      run:
+          ui\microui\mu_Context: context
+          ui\microui\mu_init(@context)
+          ui\microui\mu_input_text(@context "hel")
+          ui\microui\mu_input_text(@context "lo")
+          ui\microui\mu_input_keydown(@context MicrouiNative\MU_KEY_SHIFT())
+          ui\microui\mu_input_keydown(@context MicrouiNative\MU_KEY_CTRL())
+          ui\microui\mu_input_keyup(@context MicrouiNative\MU_KEY_SHIFT())
+          Standard\assert(Standard\strcmp(context\input_text "hello") = 0)
+          Standard\assert(context\key_down = MicrouiNative\MU_KEY_CTRL())
+          Standard\assert(context\key_pressed = (MicrouiNative\MU_KEY_SHIFT() | MicrouiNative\MU_KEY_CTRL()))
+          Standard\puts("MicroUI: hello; Ctrl held; Shift released")
+          return: 0
+  ```
+
+  Текст складывается в «hello». Отпускание Shift оставляет Ctrl нажатым; отдельная маска нажатий сохраняет оба события.
+
+  [Прототип C99](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_microui_input.c&lang=ru&ref=main#line-1) · [Пример LMX](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_microui_input.lm3&lang=ru&ref=main#line-1)
+
 - [`ui\mu_pool_init`](../../docs/core_catalog/bindings/ui.lm2#L573)
 
   ========================================================================= * пул *=========================================================================
@@ -4176,6 +4207,33 @@ ACharVariableName или aIntVariableName — имя глобального ст
 
   **По теме:** [DevDocs: Структуры: представление данных в C](https://devdocs.io/c/language/struct) · [Википедия: File dialog (англ.)](https://en.wikipedia.org/wiki/File_dialog) · [Википедия: Графический интерфейс пользователя](https://ru.wikipedia.org/wiki/%D0%93%D1%80%D0%B0%D1%84%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%B8%D0%B9_%D0%B8%D0%BD%D1%82%D0%B5%D1%80%D1%84%D0%B5%D0%B9%D1%81_%D0%BF%D0%BE%D0%BB%D1%8C%D0%B7%D0%BE%D0%B2%D0%B0%D1%82%D0%B5%D0%BB%D1%8F) · [Репозиторий: tinyfiledialogs](https://sourceforge.net/p/tinyfiledialogs/code/ci/5a93c0931fd3d298f9e045ce1d4cd37fa1ed8b2f/tree/)
 
+  <a id="scenario-more_systems_tinyfd_console_settings"></a>
+  **Временно выбрать консольный режим диалогов**
+
+  Сохраним настройку tinyfd_forceConsole и включим консольный режим для последующего вызова диалога. Обращение по имени позволяет настроить библиотеку через её публичные функции.
+
+  ```lm3
+  include: "../bindings/ui.lm2"
+  include: "../bindings/standard.lm2"
+
+  MoreSystemsTinyfdConsoleSettings:
+      return: int
+      run:
+          int: original ui\tinyfiledialogs\tinyfd_getGlobalInt("tinyfd_forceConsole")
+          Standard\assert(original >= 0)
+          Standard\assert(ui\tinyfiledialogs\tinyfd_setGlobalInt("tinyfd_forceConsole" 1) = 1)
+          Standard\assert(ui\tinyfiledialogs\tinyfd_getGlobalInt("tinyfd_forceConsole") = 1)
+          Standard\assert(ui\tinyfiledialogs\tinyfd_setGlobalInt("unknown_setting" 1) = -1)
+          Standard\assert(ui\tinyfiledialogs\tinyfd_setGlobalInt("tinyfd_forceConsole" original) = original)
+          Standard\assert(ui\tinyfiledialogs\tinyfd_getGlobalInt("tinyfd_forceConsole") = original)
+          Standard\puts("dialog console preference set and restored")
+          return: 0
+  ```
+
+  Чтение возвращает установленное значение 1. Неизвестное имя отвергается значением −1, а исходная настройка восстанавливается.
+
+  [Прототип C99](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_tinyfd_console_settings.c&lang=ru&ref=main#line-1) · [Пример LMX](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_tinyfd_console_settings.lm3&lang=ru&ref=main#line-1)
+
 <a id="example-capi_5ac89950768b6cae"></a>
 #### Пример на LMX · `tinyfd_getGlobalInt`
 
@@ -4193,6 +4251,10 @@ UnknownOption:
 Для неизвестного имени библиотека возвращает −1. Этот случай стоит отличать от настройки со значением 0.
 
 [`tinyfd_getGlobalInt`](../../docs/core_catalog/bindings/help/extras_tinyfiledialogs.ru.md#method-capi_5ac89950768b6cae) · [Исходные данные](../../docs/core_catalog/bindings/extras_tinyfiledialogs.help.lm2#L46) · [Проверка вызова](../../docs/core_catalog/bindings/extras_tinyfiledialogs.help.lm2#L59)
+
+**Практические примеры**
+
+- [Временно выбрать консольный режим диалогов](../../docs/core_catalog/bindings/help/extras_tinyfiledialogs.ru.md#scenario-more_systems_tinyfd_console_settings)
 
 ### Настройки и обработчики
 

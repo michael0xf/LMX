@@ -1,0 +1,16 @@
+  include: "../bindings/standard.lm2"
+  include: "../bindings/math.lm2"
+
+  LinmathReflection:
+      return: int
+      run:
+          math\linear\linmath\vec3: incoming [3.0, -4.0, 0.0]
+          math\linear\linmath\vec3: normal [0.0, 1.0, 0.0]
+          math\linear\linmath\vec3: reflected [0.0, 0.0, 0.0]
+          math\linear\linmath\vec3_reflect(reflected incoming normal)
+          Standard\assert(reflected[0] = 3.0)
+          Standard\assert(reflected[1] = 4.0)
+          Standard\assert(reflected[2] = 0.0)
+          Standard\assert(math\linear\vec3_len(reflected) = math\linear\vec3_len(incoming))
+          Standard\puts("reflected velocity = (3, 4, 0); speed = 5")
+          return: 0

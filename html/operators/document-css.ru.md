@@ -149,6 +149,53 @@
 
   **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: CSS](https://ru.wikipedia.org/wiki/CSS) · [Репозиторий: libcss: css_stylesheet_append_data](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/stylesheet.h#L142)
 
+  <a id="scenario-more_data_css_stylesheet"></a>
+  **Загрузить таблицу стилей и включить её в каскад**
+
+  Разберём правило CSS для цвета и размера заголовка. Контекст выбора хранит таблицы, участвующие в каскаде — порядке применения правил к элементам.
+
+  ```lm3
+  include: "../bindings/document.lm2"
+  include: "../bindings/standard.lm2"
+  include: "../bindings/extensions/netsurf_extra_libcss.lm2"
+
+  CssStylesheet:
+      return: int
+      run:
+          []char: text "h1 { color: red; font-size: 20px; }\0"
+          CssNative\Parameters: options
+          Standard\memset(@options, 0, sizeof(options))
+          @document\css\libcss\css_stylesheet: sheet
+          @document\css\libcss\css_select_ctx: context
+          size_t: before
+          size_t: after
+          uint32_t: count
+          options\params_version := CssNative\CSS_STYLESHEET_PARAMS_VERSION_1()
+          options\level := CssNative\CSS_LEVEL_21()
+          options\charset := "UTF-8"
+          options\url := "fixture.css"
+          options\resolve := CssNative\resolveUrlCallback()
+          Standard\assert(document\css\css_stylesheet_create(@options, @sheet) = CssNative\CSS_OK())
+          Standard\assert(document\css\css_stylesheet_size(sheet, @before) = CssNative\CSS_OK())
+          document\css\libcss\css_error: status document\css\css_stylesheet_append_data(sheet, (cast: (const_uint8_t_ptr) @text[0]), Standard\strlen(@text[0]))
+          Standard\assert(status = CssNative\CSS_OK() || status = CssNative\CSS_NEEDDATA())
+          Standard\assert(document\css\css_stylesheet_data_done(sheet) = CssNative\CSS_OK())
+          Standard\assert(document\css\css_stylesheet_size(sheet, @after) = CssNative\CSS_OK() && after > before)
+          Standard\assert(document\css\css_select_ctx_create(@context) = CssNative\CSS_OK())
+          Standard\assert(document\css\css_select_ctx_append_sheet(context, sheet, CssNative\CSS_ORIGIN_AUTHOR(), 0) = CssNative\CSS_OK())
+          Standard\assert(document\css\css_select_ctx_count_sheets(context, @count) = CssNative\CSS_OK() && count = 1)
+          Standard\assert(document\css\css_select_ctx_remove_sheet(context, sheet) = CssNative\CSS_OK())
+          Standard\assert(document\css\css_select_ctx_count_sheets(context, @count) = CssNative\CSS_OK() && count = 0)
+          Standard\assert(document\css\css_select_ctx_destroy(context) = CssNative\CSS_OK())
+          Standard\assert(document\css\css_stylesheet_destroy(sheet) = CssNative\CSS_OK())
+          Standard\puts("CSS rule parsed; cascade sheet count: 1 -> 0")
+          return: 0
+  ```
+
+  После разбора таблица занимает больше памяти; добавление и удаление меняют число таблиц в контексте с нуля на один и обратно. Контекст освобождаем до самой таблицы.
+
+  [Прототип C99](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_data_css_stylesheet.c&lang=ru&ref=main#line-1) · [Пример LMX](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_data_css_stylesheet.lm3&lang=ru&ref=main#line-1)
+
 - [`document\css\css_stylesheet_create`](../../docs/core_catalog/bindings/document.lm2#L25391)
 
   Создать таблицу стилей
@@ -3070,3 +3117,7 @@ FixedCssValue:
 Единица в таком представлении занимает 1024 шага. Двойка кодируется целым 2048.
 
 [`css_int_to_fixed`](../../docs/core_catalog/bindings/help/netsurf_extra_libcss.ru.md#method-capi_d727ee68b3b0352c) · [Исходные данные](../../docs/core_catalog/bindings/netsurf_extra_libcss.help.lm2#L47) · [Проверка вызова](../../docs/core_catalog/bindings/netsurf_extra_libcss.help.lm2#L60)
+
+**Практические примеры**
+
+- [Загрузить таблицу стилей и включить её в каскад](../../docs/core_catalog/bindings/help/netsurf_extra_libcss.ru.md#scenario-more_data_css_stylesheet)

@@ -20,6 +20,10 @@ Code −7 marks the normal end of the archive. Do not interpret the output heade
 
 [`mtar_read_header`](#method-capi_77ed8f2eca2347c3)
 
+## Practical examples
+
+- [Write and locate a named TAR member](#scenario-more_systems_tar_member)
+
 ## Reading the reference
 
 In a call shape, a name starting with `input_` stands for a value in the argument table. Prepare objects and buffers before calling and keep them alive while the library uses them.
@@ -180,6 +184,44 @@ archive\microtar\mtar_open(input_tar input_filename input_mode)
 Source: [microtar.h:65](https://github.com/rxi/microtar/blob/956791770defa4d06696b30db276e88a09ad3538/src/microtar.h#L65)
 
 **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Tar (computing)](https://en.wikipedia.org/wiki/Tar_%28computing%29) · [Repository: microtar: mtar_open](https://github.com/rxi/microtar/blob/956791770defa4d06696b30db276e88a09ad3538/src/microtar.h#L65)
+
+<a id="scenario-more_systems_tar_member"></a>
+**Write and locate a named TAR member**
+
+Create a TAR archive containing notes.txt and the text “milk, bread”. Finalizing writes the format’s terminating empty blocks.
+
+```lm3
+include: "../bindings/archive.lm2"
+include: "../bindings/standard.lm2"
+include: "../bindings/extensions/systems_microtar.lm2"
+
+MoreSystemsTarMember:
+    return: int
+    run:
+        archive\microtar\mtar_t: tar
+        archive\microtar\mtar_header_t: header
+        []char: text "milk, bread"
+        [12]char: restored
+        Standard\memset(@restored[0] 0 12)
+        Standard\assert(archive\microtar\mtar_open(@tar "notes.tar" "w") = MicrotarNative\MTAR_ESUCCESS())
+        Standard\assert(archive\microtar\mtar_write_file_header(@tar "notes.txt" 11) = MicrotarNative\MTAR_ESUCCESS())
+        Standard\assert(archive\microtar\mtar_write_data(@tar @text[0] 11) = MicrotarNative\MTAR_ESUCCESS())
+        Standard\assert(archive\microtar\mtar_finalize(@tar) = MicrotarNative\MTAR_ESUCCESS())
+        Standard\assert(archive\microtar\mtar_close(@tar) = MicrotarNative\MTAR_ESUCCESS())
+        Standard\assert(archive\microtar\mtar_open(@tar "notes.tar" "r") = MicrotarNative\MTAR_ESUCCESS())
+        Standard\assert(archive\microtar\mtar_find(@tar "notes.txt" @header) = MicrotarNative\MTAR_ESUCCESS())
+        Standard\assert(header\size = 11)
+        Standard\assert(archive\microtar\mtar_read_data(@tar @restored[0] 11) = MicrotarNative\MTAR_ESUCCESS())
+        Standard\assert(Standard\strcmp(@restored[0] @text[0]) = 0)
+        Standard\assert(archive\microtar\mtar_close(@tar) = MicrotarNative\MTAR_ESUCCESS())
+        Standard\assert(Standard\remove("notes.tar") = 0)
+        Standard\puts("TAR: notes.txt contains 11 bytes")
+        return: 0
+```
+
+Looking up the member by name returns its length, and reading restores all 11 bytes. Close the archive and remove the temporary file.
+
+[C99 prototype](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_tar_member.c&lang=en&ref=main#line-1) · [LMX source](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_tar_member.lm3&lang=en&ref=main#line-1)
 
 
 <a id="method-capi_423c7d59fa1ed388"></a>

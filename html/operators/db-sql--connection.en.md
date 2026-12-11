@@ -900,6 +900,44 @@ Open a connection with database options, then configure encoding, limits and cal
 
   **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: PostgreSQL](https://en.wikipedia.org/wiki/PostgreSQL) · [Documentation: PQconninfoParse](https://www.postgresql.org/docs/18/libpq-connect.html) · [Repository: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
 
+  <a id="scenario-more_data_libpq_conninfo"></a>
+  **Validate PostgreSQL connection settings locally**
+
+  Parse PostgreSQL connection settings without contacting a server. PQconninfoParse returns an array of named options terminated by a null keyword.
+
+  ```lm3
+  include: "../bindings/db.lm2"
+  include: "../bindings/standard.lm2"
+  include: "../bindings/extensions/postgresql_postgresql_libpq.lm2"
+
+  LibpqConninfo:
+      return: int
+      run:
+          @char: error 0
+          @db\sql\postgresql_libpq\PQconninfoOption: options db\sql\PQconninfoParse("host=localhost dbname=example user=reader", @error)
+          int: databaseFound 0
+          int: userFound 0
+          Standard\assert(options != 0 && error = 0)
+          @db\sql\postgresql_libpq\PQconninfoOption: option options
+          while: option\keyword != 0
+              if: Standard\strcmp(option\keyword, "dbname") = 0
+                  databaseFound := option\val != 0 && Standard\strcmp(option\val, "example") = 0
+              if: Standard\strcmp(option\keyword, "user") = 0
+                  userFound := option\val != 0 && Standard\strcmp(option\val, "reader") = 0
+              option := LibpqNative\nextOption(option)
+          Standard\assert(databaseFound && userFound)
+          db\sql\PQconninfoFree(options)
+          options := db\sql\PQconninfoParse("unknown_example_option=1", @error)
+          Standard\assert(options = 0 && error != 0)
+          db\sql\PQfreemem(error)
+          Standard\puts("PostgreSQL settings: database example, user reader; invalid option rejected")
+          return: 0
+  ```
+
+  Verify database example and user reader. An unknown option is rejected; libpq uses separate functions to free the error string and option array.
+
+  [C99 prototype](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_data_libpq_conninfo.c&lang=en&ref=main#line-1) · [LMX source](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_data_libpq_conninfo.lm3&lang=en&ref=main#line-1)
+
 - [`db\sql\PQisBusy`](../../docs/core_catalog/bindings/db.lm2#L23953)
 
   Routines for managing an asynchronous query

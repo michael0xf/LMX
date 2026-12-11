@@ -20,6 +20,10 @@ The next length is 32, so append 15 zeros.
 
 [`pffft_next_power_of_two`](#method-capi_59749e9a3e6b7a49)
 
+## Practical examples
+
+- [A constant signal and inverse FFT](#scenario-more_science_real_fft_roundtrip)
+
 ## Function examples
 
 [`pffft_is_power_of_two`](#worked-capi_188a6ab40bb54de2) · [`pffft_min_fft_size`](#worked-capi_9e60a93b1dd3493c) · [`pffftd_next_power_of_two`](#worked-capi_7485ae620a95019d)
@@ -727,6 +731,50 @@ input and output may alias.
 Source: [pffft.h:171](https://github.com/marton78/pffft/blob/bffd965c3b07acff8c222ce17f573a2343fd4aad/include/pffft/pffft.h#L171) · [pffft.h:178](https://github.com/marton78/pffft/blob/bffd965c3b07acff8c222ce17f573a2343fd4aad/include/pffft/pffft.h#L178)
 
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Fast Fourier transform](https://en.wikipedia.org/wiki/Fast_Fourier_transform) · [Repository: pffft: pffft_transform_ordered](https://github.com/marton78/pffft/blob/bffd965c3b07acff8c222ce17f573a2343fd4aad/include/pffft/pffft.h#L178)
+
+<a id="scenario-more_science_real_fft_roundtrip"></a>
+**A constant signal and inverse FFT**
+
+Transform 32 real samples, all equal to 1. In PFFFT’s ordered spectrum, the first element stores DC and the second stores the Nyquist component.
+
+```lm3
+include: "../bindings/standard.lm2"
+include: "../bindings/extensions/numeric_extra_pffft.lm2"
+
+RealFftRoundtrip:
+    return: int
+    run:
+        @math\transform\pffft\PFFFT_Setup: plan math\transform\pffft_new_setup(32 PffftNative\realTransform())
+        @float: input math\transform\pffft_aligned_malloc(32 * sizeof(float))
+        @float: spectrum math\transform\pffft_aligned_malloc(32 * sizeof(float))
+        @float: output math\transform\pffft_aligned_malloc(32 * sizeof(float))
+        Standard\assert(plan != 0 && input != 0 && spectrum != 0 && output != 0)
+        int: i 0
+        while: i < 32
+            input[i] := 1
+            i := i + 1
+        math\transform\pffft_transform_ordered(plan input spectrum 0 PffftNative\forward())
+        Standard\assert(math\fabsf(spectrum[0] - 32) < 1e-5)
+        i := 1
+        while: i < 32
+            Standard\assert(math\fabsf(spectrum[i]) < 1e-5)
+            i := i + 1
+        math\transform\pffft_transform_ordered(plan spectrum output 0 PffftNative\backward())
+        i := 0
+        while: i < 32
+            Standard\assert(math\fabsf(output[i] / 32 - 1) < 1e-5)
+            i := i + 1
+        math\transform\pffft_aligned_free(output)
+        math\transform\pffft_aligned_free(spectrum)
+        math\transform\pffft_aligned_free(input)
+        math\transform\pffft_destroy_setup(plan)
+        Standard\puts("DC = 32; inverse / 32 restores 32 unit samples")
+        return: 0
+```
+
+DC equals 32 and every other coefficient is zero. Divide the inverse transform by 32 to recover the original ones within 10⁻⁵.
+
+[C99 prototype](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_science_real_fft_roundtrip.c&lang=en&ref=main#line-1) · [LMX source](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_science_real_fft_roundtrip.lm3&lang=en&ref=main#line-1)
 
 
 <a id="method-capi_7a606ef8e29c59c0"></a>

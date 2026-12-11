@@ -21,6 +21,10 @@ A gap of 1 separates the cubes along the first axis. The intersection test retur
 
 [`ccdGJKIntersect`](#method-capi_6bc0a889cada71cd)
 
+## Practical examples
+
+- [Clearance from a point to a segment](#scenario-more_science_point_segment_clearance)
+
 ## Function examples
 
 [`ccdGJKSeparate`](#worked-capi_0eed090aaae55860) · [`ccdQuatLen2`](#worked-capi_e203008ee5d99d0c)
@@ -1067,6 +1071,38 @@ geo\collision\libccd\ccdVec3PointSegmentDist2(input_P input_a input_b input_witn
 Source: [vec3.h:183](https://github.com/danfis/libccd/blob/7931e764a19ef6b21b443376c699bbc9c6d4fba8/src/ccd/vec3.h#L183) · [vec3.h:188](https://github.com/danfis/libccd/blob/7931e764a19ef6b21b443376c699bbc9c6d4fba8/src/ccd/vec3.h#L188)
 
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Collision detection](https://en.wikipedia.org/wiki/Collision_detection) · [Repository: libccd: ccdVec3PointSegmentDist2](https://github.com/danfis/libccd/blob/7931e764a19ef6b21b443376c699bbc9c6d4fba8/src/ccd/vec3.h#L188)
+
+<a id="scenario-more_science_point_segment_clearance"></a>
+**Clearance from a point to a segment**
+
+Find the closest point on the segment from (0,0,0) to (4,0,0) for point (2,3,0). The function returns both squared distance and the closest point.
+
+```lm3
+include: "../bindings/standard.lm2"
+include: "../bindings/geo.lm2"
+include: "../bindings/math.lm2"
+
+PointSegmentClearance:
+    return: int
+    run:
+        geo\collision\libccd\ccd_vec3_t: a
+        geo\collision\libccd\ccd_vec3_t: b
+        geo\collision\libccd\ccd_vec3_t: point
+        geo\collision\libccd\ccd_vec3_t: nearest
+        geo\collision\ccdVec3Set(@a 0 0 0)
+        geo\collision\ccdVec3Set(@b 4 0 0)
+        geo\collision\ccdVec3Set(@point 2 3 0)
+        double: squared geo\collision\ccdVec3PointSegmentDist2(@point @a @b @nearest)
+        Standard\assert(math\fabs(squared - 9) < 1e-12)
+        Standard\assert(math\fabs(geo\collision\ccdVec3X(@nearest) - 2) < 1e-12)
+        Standard\assert(geo\collision\ccdVec3Y(@nearest) = 0 && geo\collision\ccdVec3Z(@nearest) = 0)
+        Standard\puts("nearest point = (2, 0, 0); squared clearance = 9")
+        return: 0
+```
+
+The closest point is (2,0,0), and squared distance is 9, corresponding to clearance 3. Check the geometric result without an unnecessary square root.
+
+[C99 prototype](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_science_point_segment_clearance.c&lang=en&ref=main#line-1) · [LMX source](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_science_point_segment_clearance.lm3&lang=en&ref=main#line-1)
 
 
 <a id="method-capi_ebb5b32ca7e38679"></a>

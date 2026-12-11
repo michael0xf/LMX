@@ -21,6 +21,10 @@ The comparison returns −1, so the first value is smaller.
 
 [`bf_cmp`](#method-capi_da0b7b16007e4fd2)
 
+## Practical examples
+
+- [Preserving a tiny increment](#scenario-more_science_retain_tiny_increment)
+
 ## Function examples
 
 [`bf_get_fft_size`](#worked-capi_191ddf7f12270312) · [`bf_is_nan`](#worked-capi_b7b6b7def5381422) · [`bf_resize`](#worked-capi_0817dbcfc406c738) · [`bfdec_get_int32`](#worked-capi_bbefd6dc01cb1250)
@@ -100,6 +104,46 @@ number\real\libbf\add(input_r input_a input_b input_prec input_flags)
 Source: [libbf.h:282](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.h#L282)
 
 **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Author's source: libbf](https://bellard.org/libbf/)
+
+<a id="scenario-more_science_retain_tiny_increment"></a>
+**Preserving a tiny increment**
+
+At 256-bit precision, compute (1+2⁻¹⁰⁰)−1. The increment is too small to survive addition to 1 in ordinary binary64.
+
+```lm3
+include: "../bindings/standard.lm2"
+include: "../bindings/extensions/numeric_extra_libbf.lm2"
+
+RetainTinyIncrement:
+    return: int
+    run:
+        number\real\libbf\bf_context_t: context
+        number\real\libbf\bf_t: one
+        number\real\libbf\bf_t: epsilon
+        number\real\libbf\bf_t: sum
+        number\real\libbf\bf_t: difference
+        number\real\context_init(@context LibBfNative\reallocator() 0)
+        number\real\init(@context @one)
+        number\real\init(@context @epsilon)
+        number\real\init(@context @sum)
+        number\real\init(@context @difference)
+        Standard\assert(number\real\set_ui(@one 1) = 0 && number\real\set_ui(@epsilon 1) = 0)
+        Standard\assert(number\real\mul_2exp(@epsilon, -100, 256, LibBfNative\roundToNearest()) = 0)
+        Standard\assert(number\real\add(@sum @one @epsilon 256 LibBfNative\roundToNearest()) = 0)
+        Standard\assert(number\real\sub(@difference @sum @one 256 LibBfNative\roundToNearest()) = 0)
+        Standard\assert(! number\real\is_zero(@difference) && number\real\cmp_eq(@difference @epsilon))
+        number\real\delete(@difference)
+        number\real\delete(@sum)
+        number\real\delete(@epsilon)
+        number\real\delete(@one)
+        number\real\context_end(@context)
+        Standard\puts("256-bit real: (1 + 2^-100) - 1 = 2^-100")
+        return: 0
+```
+
+LibBF returns a nonzero value exactly equal to 2⁻¹⁰⁰. Check operation statuses, then delete the numbers and their allocation context.
+
+[C99 prototype](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_science_retain_tiny_increment.c&lang=en&ref=main#line-1) · [LMX source](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_science_retain_tiny_increment.lm3&lang=en&ref=main#line-1)
 
 
 <a id="method-capi_11151dd089183532"></a>

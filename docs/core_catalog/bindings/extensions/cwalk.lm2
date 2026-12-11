@@ -1,0 +1,10 @@
+include: "cwalk.h"
+
+CwalkNative:
+    CWK_STYLE_UNIXValue:
+        return: int
+        get:
+            return: c.CWK_STYLE_UNIX
+    ---
+    CWK_STYLE_UNIXValueSignature :: CWK_STYLE_UNIXValue
+    @CWK_STYLE_UNIXValueSignature: CWK_STYLE_UNIX CWK_STYLE_UNIXValue\get

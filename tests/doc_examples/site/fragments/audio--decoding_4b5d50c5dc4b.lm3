@@ -1,0 +1,13 @@
+  include: "../bindings/audio.lm2"
+  include: "../bindings/standard.lm2"
+
+  MoreSystemsMp3PcmQuantize:
+      return: int
+      run:
+          []float: samples [-1.0, -0.5, 0.0, 0.5, 1.0]
+          [5]short: pcm
+          audio\dr_mp3\drmp3dec_f32_to_s16(@samples[0] @pcm[0] 5)
+          Standard\assert(pcm[0] = -32768 && pcm[1] = -16384 && pcm[2] = 0)
+          Standard\assert(pcm[3] = 16384 && pcm[4] = 32767)
+          Standard\puts("PCM16 = -32768, -16384, 0, 16384, 32767")
+          return: 0

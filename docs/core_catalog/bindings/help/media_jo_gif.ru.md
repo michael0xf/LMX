@@ -23,6 +23,10 @@ CreateSmallGif:
 
 [`jo_gif_start`](#method-capi_004a3b6330597532)
 
+## Практические примеры
+
+- [Записать кадр GIF с локальной палитрой](#scenario-more_systems_jo_gif_file)
+
 ## Как читать справку
 
 В форме вызова `input_` обозначает значение из таблицы аргументов. До вызова подготовьте объекты и буферы. Сохраняйте их, пока библиотека ими пользуется.
@@ -122,3 +126,47 @@ image\jo_gif\jo_gif_start(input_filename input_width input_height input_repeat i
 Источник: [jo_gif.cpp:35](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/jo_gif/jo_gif.cpp#L35) · [jo_gif.cpp:38](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/jo_gif/jo_gif.cpp#L38)
 
 **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: GIF](https://ru.wikipedia.org/wiki/GIF) · [Исходники автора: jo_gif](https://www.jonolick.com/code.html)
+
+<a id="scenario-more_systems_jo_gif_file"></a>
+**Записать кадр GIF с локальной палитрой**
+
+Создадим красный кадр 4 × 4 и передадим его jo_gif. Палитра — таблица цветов, к которой обращаются пиксели GIF.
+
+```lm3
+include: "../bindings/image.lm2"
+include: "../bindings/standard.lm2"
+
+MoreSystemsJoGifFile:
+    return: int
+    run:
+        [64]uchar: pixels
+        int: i 0
+        while: i < 16
+            pixels[4 * i] := 255
+            pixels[4 * i + 1] := 0
+            pixels[4 * i + 2] := 0
+            pixels[4 * i + 3] := 255
+            i += 1
+        image\jo_gif\jo_gif_t: writer image\jo_gif\jo_gif_start("palette.gif" 4 4 0 255)
+        Standard\assert(writer\fp != 0)
+        image\jo_gif\jo_gif_frame(@writer @pixels[0] 5 0)
+        image\jo_gif\jo_gif_end(@writer)
+        @image\gifdec\gd_GIF: reader image\gifdec\gd_open_gif("palette.gif")
+        Standard\assert(reader != 0 && reader\width = 4 && reader\height = 4)
+        Standard\assert(image\gifdec\gd_get_frame(reader) = 1 && reader\gce\delay = 5)
+        [48]uchar: rgb
+        image\gifdec\gd_render_frame(reader @rgb[0])
+        i := 0
+        while: i < 16
+            Standard\assert(rgb[3 * i] >= 240 && rgb[3 * i + 1] <= 16 && rgb[3 * i + 2] <= 16)
+            i += 1
+        Standard\assert(image\gifdec\gd_get_frame(reader) = 0)
+        image\gifdec\gd_close_gif(reader)
+        Standard\assert(Standard\remove("palette.gif") = 0)
+        Standard\puts("jo_gif: red 4x4 frame, delay = 5 cs")
+        return: 0
+```
+
+После закрытия файла gifdec читает красный кадр 4 × 4 с задержкой 5 сотых секунды. Цвет проверяется с учётом округления при подборе палитры.
+
+[Прототип C99](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_jo_gif_file.c&lang=ru&ref=main#line-1) · [Пример LMX](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_jo_gif_file.lm3&lang=ru&ref=main#line-1)

@@ -1,0 +1,24 @@
+include: "../bindings/os.lm2"
+include: "../bindings/seq.lm2"
+include: "../bindings/standard.lm2"
+include: "../bindings/extensions/platform_extra_apr.lm2"
+
+MoreSystemsAprHashPool:
+    return: int
+    run:
+        Standard\assert(os\apr\initialize() = AprNative\APR_SUCCESS())
+        @os\memory\apr\apr_pool_t: pool 0
+        Standard\assert(os\memory\apr\pool_create_ex(@pool 0 0 0) = AprNative\APR_SUCCESS())
+        @seq\apr\apr_hash_t: settings seq\apr\hash_make(pool)
+        Standard\assert(settings != 0)
+        seq\apr\hash_set(settings "host" AprNative\APR_HASH_KEY_STRING() "localhost")
+        seq\apr\hash_set(settings "port" AprNative\APR_HASH_KEY_STRING() "8080")
+        Standard\assert(seq\apr\hash_count(settings) = 2)
+        @char: port seq\apr\hash_get(settings "port" AprNative\APR_HASH_KEY_STRING())
+        Standard\assert(port != 0 && Standard\strcmp(port "8080") = 0)
+        seq\apr\hash_set(settings "host" AprNative\APR_HASH_KEY_STRING() 0)
+        Standard\assert(seq\apr\hash_count(settings) = 1 && seq\apr\hash_get(settings "host" AprNative\APR_HASH_KEY_STRING()) = 0)
+        os\memory\apr\pool_destroy(pool)
+        os\apr\terminate()
+        Standard\puts("APR settings: port=8080; host removed")
+        return: 0

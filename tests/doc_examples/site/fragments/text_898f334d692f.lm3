@@ -1,0 +1,20 @@
+  include: "../bindings/standard.lm2"
+  include: "../bindings/text.lm2"
+
+  RegexReusePattern:
+      return: int
+      run:
+          []char: codePattern "^[A-Z][A-Z]-[0-9][0-9][0-9]$\0"
+          []char: firstCode "AB-123\0"
+          []char: secondCode "ZX-009\0"
+          []char: lowercaseCode "ab-123\0"
+          []char: extendedCode "AB-123x\0"
+          text\tiny_regex_c\re_t: pattern text\re_compile(@codePattern[0])
+          int: length 0
+          Standard\assert(pattern != 0)
+          Standard\assert(text\re_matchp(pattern, @firstCode[0], @length) = 0 && length = 6)
+          Standard\assert(text\re_matchp(pattern, @secondCode[0], @length) = 0 && length = 6)
+          Standard\assert(text\re_matchp(pattern, @lowercaseCode[0], @length) = -1)
+          Standard\assert(text\re_matchp(pattern, @extendedCode[0], @length) = -1)
+          Standard\puts("codes: 2 accepted, 2 rejected")
+          return: 0

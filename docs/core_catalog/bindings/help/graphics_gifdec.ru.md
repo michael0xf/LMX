@@ -20,6 +20,10 @@ IsBackground:
 
 [`gd_is_bgcolor`](#method-capi_f3edcc8f2606fd75)
 
+## Практические примеры
+
+- [Прочитать кадр GIF и вернуться к началу](#scenario-more_systems_gif_single_frame)
+
 ## Как читать справку
 
 В форме вызова `input_` обозначает значение из таблицы аргументов. До вызова подготовьте объекты и буферы. Сохраняйте их, пока библиотека ими пользуется.
@@ -147,6 +151,41 @@ image\gifdec\gd_open_gif(input_fname)
 Источник: [gifdec.h:45](https://github.com/lecram/gifdec/blob/1dcbae19363597314f6623010cc80abad4e47f7c/gifdec.h#L45) · [gifdec.h:45](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/gifdec/gifdec.h#L45)
 
 **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: GIF](https://ru.wikipedia.org/wiki/GIF) · [Репозиторий: gifdec: gd_open_gif](https://github.com/lecram/gifdec/blob/1dcbae19363597314f6623010cc80abad4e47f7c/gifdec.h#L45)
+
+<a id="scenario-more_systems_gif_single_frame"></a>
+**Прочитать кадр GIF и вернуться к началу**
+
+Запишем минимальный GIF с красным пикселем во временный файл. gifdec читает кадры последовательно; палитра преобразуется в RGB.
+
+```lm3
+include: "../bindings/image.lm2"
+include: "../bindings/standard.lm2"
+include: "fixtures/more_systems_media.lm3"
+
+MoreSystemsGifSingleFrame:
+    return: int
+    run:
+        @Standard\File: file Standard\fopen("pixel.gif" "wb")
+        Standard\assert(file != 0 && Standard\fwrite(@SystemsFixtures\gif[0] 1 length(SystemsFixtures\gif) file) = length(SystemsFixtures\gif))
+        Standard\assert(Standard\fclose(file) = 0)
+        @image\gifdec\gd_GIF: gif image\gifdec\gd_open_gif("pixel.gif")
+        Standard\assert(gif != 0 && gif\width = 1 && gif\height = 1)
+        [3]uchar: rgb
+        Standard\assert(image\gifdec\gd_get_frame(gif) = 1)
+        image\gifdec\gd_render_frame(gif @rgb[0])
+        Standard\assert(rgb[0] = 255 && rgb[1] = 0 && rgb[2] = 0)
+        Standard\assert(image\gifdec\gd_get_frame(gif) = 0)
+        image\gifdec\gd_rewind(gif)
+        Standard\assert(image\gifdec\gd_get_frame(gif) = 1)
+        image\gifdec\gd_close_gif(gif)
+        Standard\assert(Standard\remove("pixel.gif") = 0)
+        Standard\puts("GIF: red frame, end, rewind")
+        return: 0
+```
+
+Первый кадр даёт (255, 0, 0), затем наступает конец. После перемотки тот же кадр снова доступен.
+
+[Прототип C99](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_gif_single_frame.c&lang=ru&ref=main#line-1) · [Пример LMX](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_gif_single_frame.lm3&lang=ru&ref=main#line-1)
 
 
 <a id="method-capi_7201a249ce2ea2f3"></a>

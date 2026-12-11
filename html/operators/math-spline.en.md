@@ -131,6 +131,36 @@ Evaluation uses a parameter within the spline's domain. A single point, a parame
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: B-spline](https://en.wikipedia.org/wiki/B-spline) · [Repository: tinyspline](https://github.com/msteinbeck/tinyspline)
 
+  <a id="scenario-more_science_linear_spline_point"></a>
+  **A point on a linear spline**
+
+  Create a two-dimensional degree-one spline with control points (0,0) and (4,8). CLAMPED knots anchor its endpoints at those points.
+
+  ```lm3
+  include: "../bindings/standard.lm2"
+  include: "../bindings/extensions/base_tinyspline.lm2"
+
+  LinearSplinePoint:
+      return: int
+      run:
+          math\spline\tinyspline\tsBSpline: spline math\spline\ts_bspline_init()
+          math\spline\tinyspline\tsDeBoorNet: net math\spline\ts_deboornet_init()
+          [4]double: control [0, 0, 4, 8]
+          Standard\assert(math\spline\ts_bspline_new(2 2 1 TinySplineNative\clampedSpline() @spline 0) = TinySplineNative\success())
+          Standard\assert(math\spline\ts_bspline_set_control_points(@spline @control[0] 0) = TinySplineNative\success())
+          Standard\assert(math\spline\ts_bspline_eval(@spline 0.25 @net 0) = TinySplineNative\success())
+          const_double_ptr: point math\spline\ts_deboornet_result_ptr(@net)
+          Standard\assert(math\fabs(point[0] - 1) < 1e-12 && math\fabs(point[1] - 2) < 1e-12)
+          math\spline\ts_deboornet_free(@net)
+          math\spline\ts_bspline_free(@spline)
+          Standard\puts("spline(0.25) = (1, 2)")
+          return: 0
+  ```
+
+  Parameter 0.25 gives (1,2) within 10⁻¹². The result belongs to the De Boor net, so read it before freeing the net and spline.
+
+  [C99 prototype](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_science_linear_spline_point.c&lang=en&ref=main#line-1) · [LMX source](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_science_linear_spline_point.lm3&lang=en&ref=main#line-1)
+
 - [`math\spline\ts_bspline_eval_all`](../../docs/core_catalog/bindings/math.lm2#L38566)
 
   Evaluates `spline` at each knot in `knots` and stores the evaluated points (see ::ts_deboornet_result) in `points.` If `knots` contains one or more knots where `spline` is discontinuous at, only the first point of the corresponding evaluation result is taken. After calling this function \p points contains exactly \code num * ts_bspline_dimension(spline) \endcode values.
@@ -1975,6 +2005,10 @@ SplineOrder:
 A cubic spline has degree 3. The order is one greater, giving 4.
 
 [`ts_bspline_degree`](../../docs/core_catalog/bindings/help/base_tinyspline.md#method-capi_b9568333041150bd) · [Reference inputs](../../docs/core_catalog/bindings/base_tinyspline.help.lm2#L47) · [Call check](../../docs/core_catalog/bindings/base_tinyspline.help.lm2#L60)
+
+**Practical examples**
+
+- [A point on a linear spline](../../docs/core_catalog/bindings/help/base_tinyspline.md#scenario-more_science_linear_spline_point)
 
 <a id="family-numeric-helper-2"></a>
 ### Numeric supporting operations

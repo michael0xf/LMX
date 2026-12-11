@@ -121,9 +121,9 @@ wrapper's service actual is not inserted into the source positional arguments.
 
 ### One VALUE adapter and the exact dependent result
 
-The actual DATA selects the operator: check bilateral `left`, `depth`, `right` before unilateral `depth`, `right` or `left`, `depth`. `right` is one argument, including a whole group. Grouping selects occurrences without execution; the operation consumes a value, place or unevaluated source under its own contract. `\left` and `\right` read demanded values; `sys\eval` explicitly evaluates a source occurrence. `PRIORITY` remains a ready property and the concrete operation owns its result declaration. [Current contract](../../EXPRESSION_GROUPING.md).
+The VALUE adapter uses the prepared operand fields described [above](#prepared-operand-data). Without a depth modifier, the selected method keeps its ordinary argument contract. With an admitted depth modifier, the common Map profile selects an outer traversal frame and passes the remaining cells to the base operation. The result keeps that operation’s complete declared requirement.
 
-Zero takes the latter route and selects maximum scalar traversal. Plain
+An explicit depth of zero selects maximum scalar traversal in this Map profile. Plain
 arithmetic without a modifier already has complete elementwise Array behavior.
 But absent depth is still distinct: a whole `[op]`, reducer or text consumer
 retains its own ordinary contract rather than receiving an explicit maximum map.

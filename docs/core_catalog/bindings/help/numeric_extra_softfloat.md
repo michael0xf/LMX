@@ -20,6 +20,10 @@ The result is true. Their sign bits differ but both values are zero.
 
 [`f32_eq`](#method-capi_fd52152f1afd7d6e)
 
+## Practical examples
+
+- [Exact addition and IEEE 754 rounding flags](#scenario-more_science_ieee_addition_flags)
+
 ## Function examples
 
 [`extF80_add`](#worked-capi_2c57de8a60a96b38) · [`extF80_isSignalingNaN`](#worked-capi_e7f3d13c0dab62a7) · [`extF80_to_f16`](#worked-capi_ee6225fb6690d562) · [`f128_add`](#worked-capi_e70e656bfc1fd2cc)
@@ -5322,6 +5326,42 @@ Calling `run` yields a `float64_t` value that another method of the same input t
 Source: [softfloat.h:227](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/softfloat/source/include/softfloat.h#L227) · [f64_add.c:43](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/softfloat/source/f64_add.c#L43)
 
 **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: IEEE 754](https://en.wikipedia.org/wiki/IEEE_754) · [Author's source: softfloat](https://www.jhauser.us/arithmetic/SoftFloat.html)
+
+<a id="scenario-more_science_ieee_addition_flags"></a>
+**Exact addition and IEEE 754 rounding flags**
+
+Add 1.5 and 2.25 in software binary64. Then add 1 and 2⁻⁵³ with nearest-even rounding: this is exactly halfway between adjacent values.
+
+```lm3
+include: "../bindings/standard.lm2"
+include: "../bindings/extensions/numeric_extra_softfloat.lm2"
+
+IeeeAdditionFlags:
+    return: int
+    run:
+        uint_fast8_t: old_mode SoftFloatNative\roundingMode()
+        uint_fast8_t: old_flags SoftFloatNative\exceptionFlags()
+        SoftFloatNative\setRoundingMode(SoftFloatNative\roundToNearestEven())
+        SoftFloatNative\setExceptionFlags(0)
+        number\float\softfloat\float64_t: a
+        number\float\softfloat\float64_t: b
+        a\v := 0x3ff8000000000000
+        b\v := 0x4002000000000000
+        number\float\softfloat\float64_t: sum number\float\f64_add(a b)
+        Standard\assert(sum\v = 0x400e000000000000 && SoftFloatNative\exceptionFlags() = 0)
+        a\v := 0x3ff0000000000000
+        b\v := 0x3ca0000000000000
+        sum := number\float\f64_add(a b)
+        Standard\assert(sum\v = a\v && SoftFloatNative\exceptionFlags() = SoftFloatNative\inexactFlag())
+        SoftFloatNative\setRoundingMode(old_mode)
+        SoftFloatNative\setExceptionFlags(old_flags)
+        Standard\puts("binary64: 1.5 + 2.25 = 3.75; 1 + 2^-53 rounds to 1 with Inexact")
+        return: 0
+```
+
+The first sum is 3.75 with no exceptions. The second rounds to 1 and sets Inexact; restore the previous rounding mode and flags afterward.
+
+[C99 prototype](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_science_ieee_addition_flags.c&lang=en&ref=main#line-1) · [LMX source](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_science_ieee_addition_flags.lm3&lang=en&ref=main#line-1)
 
 
 <a id="method-capi_d4957181f28596f8"></a>

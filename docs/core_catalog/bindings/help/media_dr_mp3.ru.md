@@ -23,6 +23,10 @@ ReadMp3Frame:
 
 [`drmp3dec_decode_frame`](#method-capi_decf731eafcbadf0)
 
+## Практические примеры
+
+- [Перевести звуковые отсчёты в 16-битный PCM](#scenario-more_systems_mp3_pcm_quantize)
+
 ## Примеры вызовов
 
 [`drmp3_get_mp3_frame_count`](#worked-capi_3af2fcdadc405762)
@@ -1075,6 +1079,31 @@ audio\dr_mp3\drmp3dec_f32_to_s16(input_in input_out input_num_samples)
 Источник: [dr_mp3.h:311](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_mp3.h#L311) · [dr_mp3.h:312](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_mp3.h#L312)
 
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Импульсно-кодовая модуляция](https://ru.wikipedia.org/wiki/%D0%98%D0%BC%D0%BF%D1%83%D0%BB%D1%8C%D1%81%D0%BD%D0%BE-%D0%BA%D0%BE%D0%B4%D0%BE%D0%B2%D0%B0%D1%8F_%D0%BC%D0%BE%D0%B4%D1%83%D0%BB%D1%8F%D1%86%D0%B8%D1%8F) · [Википедия: MP3](https://ru.wikipedia.org/wiki/MP3) · [Репозиторий: dr_mp3: drmp3dec_f32_to_s16](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_mp3.h#L312)
+
+<a id="scenario-more_systems_mp3_pcm_quantize"></a>
+**Перевести звуковые отсчёты в 16-битный PCM**
+
+Преобразуем плавающие отсчёты от −1 до 1 в целые отсчёты PCM. PCM хранит амплитуду каждого момента времени без сжатия.
+
+```lm3
+include: "../bindings/audio.lm2"
+include: "../bindings/standard.lm2"
+
+MoreSystemsMp3PcmQuantize:
+    return: int
+    run:
+        []float: samples [-1.0, -0.5, 0.0, 0.5, 1.0]
+        [5]short: pcm
+        audio\dr_mp3\drmp3dec_f32_to_s16(@samples[0] @pcm[0] 5)
+        Standard\assert(pcm[0] = -32768 && pcm[1] = -16384 && pcm[2] = 0)
+        Standard\assert(pcm[3] = 16384 && pcm[4] = 32767)
+        Standard\puts("PCM16 = -32768, -16384, 0, 16384, 32767")
+        return: 0
+```
+
+Ноль остаётся нулём, крайние значения становятся −32768 и 32767, а половинные амплитуды — −16384 и 16384.
+
+[Прототип C99](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_mp3_pcm_quantize.c&lang=ru&ref=main#line-1) · [Пример LMX](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_mp3_pcm_quantize.lm3&lang=ru&ref=main#line-1)
 
 
 <a id="method-capi_bd4b77ae672c761d"></a>

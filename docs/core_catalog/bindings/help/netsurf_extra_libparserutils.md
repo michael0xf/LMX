@@ -20,6 +20,10 @@ The character set registry assigns 106 to UTF-8. Programs can compare identifier
 
 [`parserutils_charset_mibenum_from_name`](#method-capi_3cad491b1a01facf)
 
+## Practical examples
+
+- [Convert a UTF-8 code point](#scenario-more_data_parserutils_utf8)
+
 ## Function examples
 
 [`parserutils_charset_mibenum_to_name`](#worked-capi_6840abf2d887854c) · [`parserutils_vector_get_length`](#worked-capi_8c0aae38811a975b) · [`parserutils_vector_iterate`](#worked-capi_0682add936719ca5)
@@ -1136,6 +1140,39 @@ RFC3629. This function conforms to RFC2279, however.
 Source: [utf8.c:39](https://github.com/netsurf-browser/libparserutils/blob/c9971265064b194505c6cd398dbdef8788725de7/src/charset/encodings/utf8.c#L39) · [utf8.h:24](https://github.com/netsurf-browser/libparserutils/blob/c9971265064b194505c6cd398dbdef8788725de7/include/parserutils/charset/utf8.h#L24)
 
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: UTF-8](https://en.wikipedia.org/wiki/UTF-8) · [Wikipedia: Unicode](https://en.wikipedia.org/wiki/Unicode) · [Repository: libparserutils](https://github.com/netsurf-browser/libparserutils)
+
+<a id="scenario-more_data_parserutils_utf8"></a>
+**Convert a UTF-8 code point**
+
+Decode the two-byte letter λ to Unicode code point U+03BB and encode it back as UTF-8. Its byte length differs from its character count.
+
+```lm3
+include: "../bindings/text.lm2"
+include: "../bindings/standard.lm2"
+include: "../bindings/extensions/netsurf_extra_libparserutils.lm2"
+
+ParserutilsUtf8:
+    return: int
+    run:
+        [2]uint8_t: input [0xce, 0xbb]
+        [4]uint8_t: output
+        uint32_t: codepoint 0
+        size_t: length 0
+        Standard\assert(text\unicode\parserutils_charset_utf8_to_ucs4(@input[0], 2, @codepoint, @length) = ParserutilsNative\PARSERUTILS_OK())
+        Standard\assert(codepoint = 0x03bb && length = 2)
+        @uint8_t: cursor @output[0]
+        length := 4
+        Standard\assert(text\unicode\parserutils_charset_utf8_from_ucs4(codepoint, @cursor, @length) = ParserutilsNative\PARSERUTILS_OK())
+        Standard\assert(cursor = @output[2])
+        Standard\assert(length = 2 && Standard\memcmp(@input[0], @output[0], 2) = 0)
+        Standard\assert(text\unicode\parserutils_charset_utf8_to_ucs4(@input[0], 1, @codepoint, @length) = ParserutilsNative\PARSERUTILS_NEEDDATA())
+        Standard\puts("UTF-8 lambda: U+03BB, 2 bytes; truncation detected")
+        return: 0
+```
+
+Both conversions consume two bytes. A truncated one-byte sequence returns NEEDDATA because the parser needs its remaining byte.
+
+[C99 prototype](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_data_parserutils_utf8.c&lang=en&ref=main#line-1) · [LMX source](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_data_parserutils_utf8.lm3&lang=en&ref=main#line-1)
 
 
 <a id="method-capi_99e3cf4a3252993f"></a>

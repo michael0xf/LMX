@@ -20,6 +20,10 @@ EncodedBytes:
 
 [`cbor_encoder_get_buffer_size`](#method-capi_b4614a8ac8da2f6c)
 
+## Практические примеры
+
+- [Пройти элементы массива TinyCBOR](#scenario-more_data_tinycbor_array)
+
 ## Примеры вызовов
 
 [`cbor_encoder_get_extra_bytes_needed`](#worked-capi_a902960495df5f9d)
@@ -773,6 +777,48 @@ document\binary\tinycbor\cbor_encoder_create_array(input_parentEncoder input_arr
 Источник: [cborencoder.c:523](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cborencoder.c#L523) · [cbor.h:270](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L270) · [cborencoder.c:523](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/tinycbor/src/cborencoder.c#L523)
 
 **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Массив (тип данных)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%81%D1%81%D0%B8%D0%B2_%28%D1%82%D0%B8%D0%BF_%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D1%85%29) · [Википедия: CBOR (англ.)](https://en.wikipedia.org/wiki/CBOR) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: tinycbor: cbor_encoder_create_array](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L270)
+
+<a id="scenario-more_data_tinycbor_array"></a>
+**Пройти элементы массива TinyCBOR**
+
+Запишем два целых числа в массив заданной длины. Проверяемое закрытие контейнера обнаруживает несоответствие между обещанным и фактическим числом элементов.
+
+```lm3
+include: "../bindings/document.lm2"
+include: "../bindings/standard.lm2"
+include: "../bindings/extensions/storage_extra_tinycbor.lm2"
+
+TinycborArray:
+    return: int
+    run:
+        [32]uint8_t: bytes
+        document\binary\tinycbor\CborEncoder: encoder
+        document\binary\tinycbor\CborEncoder: array
+        document\binary\tinycbor\CborParser: parser
+        document\binary\tinycbor\CborValue: root
+        document\binary\tinycbor\CborValue: item
+        int: first
+        int: second
+        document\binary\cbor_encoder_init(@encoder, @bytes[0], 32, 0)
+        Standard\assert(document\binary\cbor_encoder_create_array(@encoder, @array, 2) = TinyCborNative\CborNoError())
+        Standard\assert(document\binary\cbor_encode_int(@array, 7) = TinyCborNative\CborNoError() && document\binary\cbor_encode_int(@array, -2) = TinyCborNative\CborNoError())
+        Standard\assert(document\binary\cbor_encoder_close_container_checked(@encoder, @array) = TinyCborNative\CborNoError())
+        size_t: length document\binary\cbor_encoder_get_buffer_size(@encoder, @bytes[0])
+        Standard\assert(length = 3 && bytes[0] = 0x82 && bytes[1] = 7 && bytes[2] = 0x21)
+        Standard\assert(document\binary\cbor_parser_init(@bytes[0], length, 0, @parser, @root) = TinyCborNative\CborNoError())
+        Standard\assert(document\binary\cbor_value_enter_container(@root, @item) = TinyCborNative\CborNoError())
+        Standard\assert(document\binary\cbor_value_get_int(@item, @first) = TinyCborNative\CborNoError() && first = 7)
+        Standard\assert(document\binary\cbor_value_advance(@item) = TinyCborNative\CborNoError())
+        Standard\assert(document\binary\cbor_value_get_int(@item, @second) = TinyCborNative\CborNoError() && second = -2)
+        Standard\assert(document\binary\cbor_value_advance(@item) = TinyCborNative\CborNoError() && document\binary\cbor_value_at_end(@item))
+        Standard\assert(document\binary\cbor_value_leave_container(@root, @item) = TinyCborNative\CborNoError() && document\binary\cbor_value_at_end(@root))
+        Standard\puts("TinyCBOR array: 7, -2; 3 bytes")
+        return: 0
+```
+
+Прочитаем 7 и -2 последовательным продвижением итератора и убедимся, что массив и весь вход закончились. Выход занимает те же три канонических байта 82 07 21.
+
+[Прототип C99](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_data_tinycbor_array.c&lang=ru&ref=main#line-1) · [Пример LMX](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_data_tinycbor_array.lm3&lang=ru&ref=main#line-1)
 
 
 <a id="method-capi_51dca7d4afcb8b06"></a>

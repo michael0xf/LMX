@@ -22,6 +22,10 @@ The result is 3, the actual length read. The buffer holds the letters L, M and X
 
 [`SPIFFS_read`](#method-capi_5066c634cb8c45e1)
 
+## Practical examples
+
+- [Persist a SPIFFS file in a flash model](#scenario-more_data_spiffs_remount)
+
 ## Function examples
 
 [`SPIFFS_bytes_to_ix_map_entries`](#worked-capi_faad740fc7c28d8f)
@@ -1533,3 +1537,59 @@ fs\spiffs\SPIFFS_write(input_fs input_fh input_buf input_len)
 Source: [spiffs.h:463](https://github.com/pellepl/spiffs/blob/3a4cf8ba5ed241867fdaeb6291bef17d2960d689/src/spiffs.h#L463) · [spiffs.h:471](https://github.com/pellepl/spiffs/blob/3a4cf8ba5ed241867fdaeb6291bef17d2960d689/src/spiffs.h#L471)
 
 **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Computer file](https://en.wikipedia.org/wiki/Computer_file) · [Wikipedia: Flash file system](https://en.wikipedia.org/wiki/Flash_file_system) · [Wikipedia: File system](https://en.wikipedia.org/wiki/File_system) · [Repository: spiffs: SPIFFS_write](https://github.com/pellepl/spiffs/blob/3a4cf8ba5ed241867fdaeb6291bef17d2960d689/src/spiffs.h#L471)
+
+<a id="scenario-more_data_spiffs_remount"></a>
+**Persist a SPIFFS file in a flash model**
+
+Connect SPIFFS to a memory array through read, program and erase callbacks. The first mount reports an unformatted device, which can then be formatted.
+
+```lm3
+include: "../bindings/fs.lm2"
+include: "../bindings/standard.lm2"
+include: "../bindings/extensions/storage_extra_spiffs.lm2"
+
+SpiffsRemount:
+    return: int
+    run:
+        fs\spiffs\spiffs: filesystem
+        fs\spiffs\spiffs_config: options
+        fs\spiffs\spiffs_file: file
+        [512]uint8_t: work
+        [6]char: output
+        Standard\memset(@output[0], 0, 6)
+        @: descriptors Standard\malloc(4096)
+        @: cache Standard\malloc(4096)
+        Standard\assert(descriptors != 0 && cache != 0)
+        Standard\memset(@filesystem, 0, sizeof(filesystem))
+        Standard\memset(@options, 0, sizeof(options))
+        SpiffsNative\resetMemoryDevice()
+        options\phys_size := SpiffsNative\memoryDeviceSize()
+        options\phys_erase_block := 4096
+        options\log_block_size := 4096
+        options\log_page_size := 256
+        options\hal_read_f := SpiffsNative\readCallback()
+        options\hal_write_f := SpiffsNative\writeCallback()
+        options\hal_erase_f := SpiffsNative\eraseCallback()
+        Standard\assert(fs\SPIFFS_mount(@filesystem, @options, @work[0], descriptors, 4096, cache, 4096, 0) = SpiffsNative\SPIFFS_ERR_NOT_A_FS())
+        Standard\assert(fs\SPIFFS_format(@filesystem) = SpiffsNative\SPIFFS_OK())
+        Standard\assert(fs\SPIFFS_mount(@filesystem, @options, @work[0], descriptors, 4096, cache, 4096, 0) = SpiffsNative\SPIFFS_OK())
+        file := fs\SPIFFS_open(@filesystem, "sample", SpiffsNative\SPIFFS_CREAT() | SpiffsNative\SPIFFS_RDWR(), 0)
+        Standard\assert(file >= 0)
+        Standard\assert(fs\SPIFFS_write(@filesystem, file, "flash", 5) = 5)
+        Standard\assert(fs\SPIFFS_close(@filesystem, file) = SpiffsNative\SPIFFS_OK())
+        fs\SPIFFS_unmount(@filesystem)
+        Standard\assert(fs\SPIFFS_mount(@filesystem, @options, @work[0], descriptors, 4096, cache, 4096, 0) = SpiffsNative\SPIFFS_OK())
+        file := fs\SPIFFS_open(@filesystem, "sample", SpiffsNative\SPIFFS_RDONLY(), 0)
+        Standard\assert(file >= 0)
+        Standard\assert(fs\SPIFFS_read(@filesystem, file, @output[0], 5) = 5 && Standard\strcmp(@output[0], "flash") = 0)
+        Standard\assert(fs\SPIFFS_close(@filesystem, file) = SpiffsNative\SPIFFS_OK())
+        fs\SPIFFS_unmount(@filesystem)
+        Standard\free(cache)
+        Standard\free(descriptors)
+        Standard\puts("SPIFFS after remount: flash")
+        return: 0
+```
+
+Write flash, unmount and recover the value after mounting again. Allocate descriptor and cache buffers with malloc for suitable alignment and release them after unmounting.
+
+[C99 prototype](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_data_spiffs_remount.c&lang=en&ref=main#line-1) · [LMX source](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_data_spiffs_remount.lm3&lang=en&ref=main#line-1)

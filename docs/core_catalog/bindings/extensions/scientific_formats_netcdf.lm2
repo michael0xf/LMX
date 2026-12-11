@@ -1,0 +1,32 @@
+include: "../document.lm2"
+include: "<assert.h>" "<stdio.h>" "<string.h>" "<netcdf.h>"
+
+NetcdfNative:
+    NC_CLOBBERCall:
+        return: int
+        run:
+            return: c.NC_CLOBBER
+    ---
+    NC_CLOBBERCallSignature :: NC_CLOBBERCall
+    @NC_CLOBBERCallSignature: NC_CLOBBER NC_CLOBBERCall\run
+    NC_INTCall:
+        return: int
+        run:
+            return: c.NC_INT
+    ---
+    NC_INTCallSignature :: NC_INTCall
+    @NC_INTCallSignature: NC_INT NC_INTCall\run
+    NC_NOERRCall:
+        return: int
+        run:
+            return: c.NC_NOERR
+    ---
+    NC_NOERRCallSignature :: NC_NOERRCall
+    @NC_NOERRCallSignature: NC_NOERR NC_NOERRCall\run
+    NC_NOWRITECall:
+        return: int
+        run:
+            return: c.NC_NOWRITE
+    ---
+    NC_NOWRITECallSignature :: NC_NOWRITECall
+    @NC_NOWRITECallSignature: NC_NOWRITE NC_NOWRITECall\run

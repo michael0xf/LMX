@@ -1,0 +1,17 @@
+  include: "../bindings/archive.lm2"
+  include: "../bindings/standard.lm2"
+
+  LzmaDelta:
+      return: int
+      run:
+          [256]uint8_t: state
+          [4]uint8_t: samples [10, 13, 16, 19]
+          [4]uint8_t: original [10, 13, 16, 19]
+          archive\Delta_Init(@state[0])
+          archive\Delta_Encode(@state[0], 1, @samples[0], 4)
+          Standard\assert(samples[0] = 10 && samples[1] = 3 && samples[2] = 3 && samples[3] = 3)
+          archive\Delta_Init(@state[0])
+          archive\Delta_Decode(@state[0], 1, @samples[0], 4)
+          Standard\assert(Standard\memcmp(@samples[0], @original[0], 4) = 0)
+          Standard\puts("delta: 10, 3, 3, 3; restored 4 samples")
+          return: 0

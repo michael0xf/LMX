@@ -1138,6 +1138,40 @@ Pixels:
 
   **По теме:** [DevDocs: Структуры: представление данных в C](https://devdocs.io/c/language/struct) · [Википедия: Растеризация](https://ru.wikipedia.org/wiki/%D0%A0%D0%B0%D1%81%D1%82%D0%B5%D1%80%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: olive: olivec_canvas](https://github.com/tsoding/olive.c/blob/e2a3edb585ea643717f4f0d7f927ee83c9ec472c/olive.c#L415)
 
+  <a id="scenario-more_systems_olive_clipped_rect"></a>
+  **Обрезать прямоугольник по краю изображения**
+
+  Создадим изображение 4 × 3 из 32-битных пикселей и нарисуем непрозрачный прямоугольник, начинающийся за левым краем.
+
+  ```lm3
+  include: "../bindings/image.lm2"
+  include: "../bindings/standard.lm2"
+
+  MoreSystemsOliveClippedRect:
+      return: int
+      run:
+          [12]uint: pixels
+          image\olive\Olivec_Canvas: canvas image\olive\olivec_canvas(@pixels[0] 4 3 4)
+          image\olive\olivec_fill(canvas 0xff000000)
+          image\olive\olivec_rect(canvas, -1, 1, 3, 2, 0xff0000ff)
+          int: y 0
+          while: y < 3
+              int: x 0
+              while: x < 4
+                  uint: expected 0xff000000
+                  if: y >= 1 && x < 2
+                      expected := 0xff0000ff
+                  Standard\assert(pixels[y * 4 + x] = expected)
+                  x += 1
+              y += 1
+          Standard\puts("clipped rectangle: 4 pixels")
+          return: 0
+  ```
+
+  Закрашены ровно четыре видимых пикселя в двух нижних строках. Остальные сохраняют цвет фона.
+
+  [Прототип C99](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_olive_clipped_rect.c&lang=ru&ref=main#line-1) · [Пример LMX](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_olive_clipped_rect.lm3&lang=ru&ref=main#line-1)
+
 - [`image\olivec_sprite_blend`](../../docs/core_catalog/bindings/image.lm2#L73400)
 
   **Форма вызова [`olivec_sprite_blend`](../../docs/core_catalog/bindings/image.lm2#L73400):**
@@ -1505,6 +1539,42 @@ Pixels:
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_82ef3dccbbe72076).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_GetRectIntersection](https://wiki.libsdl.org/SDL3/SDL_GetRectIntersection) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
+
+  <a id="scenario-more_systems_sdl_rect_intersection"></a>
+  **Найти область пересечения прямоугольников**
+
+  Два прямоугольника описывают области изображения. Найдём их общую часть средствами SDL без создания окна или инициализации видеосистемы.
+
+  ```lm3
+  include: "../bindings/image.lm2"
+  include: "../bindings/standard.lm2"
+
+  MoreSystemsSdlRectIntersection:
+      return: int
+      run:
+          image\sdl\SDL_Rect: first
+          image\sdl\SDL_Rect: second
+          image\sdl\SDL_Rect: overlap
+          first\x := 0
+          first\y := 0
+          first\w := 10
+          first\h := 8
+          second\x := 6
+          second\y := 3
+          second\w := 10
+          second\h := 10
+          Standard\assert(image\sdl\GetRectIntersection(@first @second @overlap))
+          Standard\assert(overlap\x = 6 && overlap\y = 3 && overlap\w = 4 && overlap\h = 5)
+          second\x := 20
+          Standard\assert(image\sdl\HasRectIntersection(@first @second) = 0)
+          Standard\assert(image\sdl\GetRectIntersection(@first @second @overlap) = 0)
+          Standard\puts("SDL rectangle intersection = (6,3), 4x5")
+          return: 0
+  ```
+
+  Пересечение начинается в (6, 3) и имеет размер 4 × 5. После переноса второго прямоугольника вправо общей области нет.
+
+  [Прототип C99](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_sdl_rect_intersection.c&lang=ru&ref=main#line-1) · [Пример LMX](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_sdl_rect_intersection.lm3&lang=ru&ref=main#line-1)
 
 - [`image\GetRectIntersectionFloat`](../../docs/core_catalog/bindings/image.lm2#L76161)
 
@@ -2066,9 +2136,9 @@ Pixels:
 
   Уложим два квадрата 4×4 и два прямоугольника 8×2 в атлас 8×8. Для работы упаковщику предоставим восемь узлов временного состояния.
 
-  ```lm2
+  ```lm3
+  include: "../bindings/standard.lm2"
   include: "../bindings/image.lm2"
-  include: "<stdio.h>"
 
   StbPackAtlas:
       return: int
@@ -2099,13 +2169,13 @@ Pixels:
                       return: 1
                   j += 1
               i += 1
-          c.puts("stb-pack-atlas: ok")
+          Standard\puts("stb-pack-atlas: ok")
           return: 0
   ```
 
   Все четыре элемента получают координаты внутри атласа. Проверка каждой пары подтверждает, что их области не пересекаются.
 
-  [Прототип C99](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fstb-pack-atlas.c&lang=ru&ref=main#line-1) · [Пример LMX](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fstb-pack-atlas.lm2&lang=ru&ref=main#line-1)
+  [Прототип C99](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fstb-pack-atlas.c&lang=ru&ref=main#line-1) · [Пример LMX](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fstb-pack-atlas.lm3&lang=ru&ref=main#line-1)
 
 <a id="family-geometry-drawing"></a>
 ### Рисование фигур
@@ -2459,6 +2529,10 @@ LastPixel:
 Нумерация начинается с нуля. Метод подтверждает, что это последняя допустимая позиция в обеих координатах.
 
 [`olivec_in_bounds`](../../docs/core_catalog/bindings/help/graphics_olive.ru.md#method-capi_72a92ba9e6bc5650) · [Исходные данные](../../docs/core_catalog/bindings/graphics_olive.help.lm2#L56) · [Проверка вызова](../../docs/core_catalog/bindings/graphics_olive.help.lm2#L71)
+
+**Практические примеры**
+
+- [Обрезать прямоугольник по краю изображения](../../docs/core_catalog/bindings/help/graphics_olive.ru.md#scenario-more_systems_olive_clipped_rect)
 
 <a id="family-geometry-packing"></a>
 ### Настройка упаковки прямоугольников

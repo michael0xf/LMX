@@ -19,6 +19,10 @@ Two distinct keys give two entries. Replacing a value at an existing key will le
 
 [`apr_hash_count`](#method-capi_3abbbeae1e474cb4)
 
+## Practical examples
+
+- [Store settings in an APR pool hash table](#scenario-more_systems_apr_hash_pool)
+
 ## Function examples
 
 [`apr_file_flags_get`](#worked-capi_1046752e221e8a0b) · [`apr_fnmatch_test`](#worked-capi_02268407ea42fabc) · [`apr_generate_random_bytes`](#worked-capi_83f41cb3509e3af4) · [`apr_gid_compare`](#worked-capi_af828884b3263df4)
@@ -7393,6 +7397,42 @@ os\apr\initialize()
 Source: [apr_general.h:177](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_general.h#L177) · [apr_general.h:184](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_general.h#L184)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+
+<a id="scenario-more_systems_apr_hash_pool"></a>
+**Store settings in an APR pool hash table**
+
+Create an APR pool and a hash table containing host and port settings. The pool groups the lifetime of the table’s internal allocations.
+
+```lm3
+include: "../bindings/os.lm2"
+include: "../bindings/seq.lm2"
+include: "../bindings/standard.lm2"
+include: "../bindings/extensions/platform_extra_apr.lm2"
+
+MoreSystemsAprHashPool:
+    return: int
+    run:
+        Standard\assert(os\apr\initialize() = AprNative\APR_SUCCESS())
+        @os\memory\apr\apr_pool_t: pool 0
+        Standard\assert(os\memory\apr\pool_create_ex(@pool 0 0 0) = AprNative\APR_SUCCESS())
+        @seq\apr\apr_hash_t: settings seq\apr\hash_make(pool)
+        Standard\assert(settings != 0)
+        seq\apr\hash_set(settings "host" AprNative\APR_HASH_KEY_STRING() "localhost")
+        seq\apr\hash_set(settings "port" AprNative\APR_HASH_KEY_STRING() "8080")
+        Standard\assert(seq\apr\hash_count(settings) = 2)
+        @char: port seq\apr\hash_get(settings "port" AprNative\APR_HASH_KEY_STRING())
+        Standard\assert(port != 0 && Standard\strcmp(port "8080") = 0)
+        seq\apr\hash_set(settings "host" AprNative\APR_HASH_KEY_STRING() 0)
+        Standard\assert(seq\apr\hash_count(settings) = 1 && seq\apr\hash_get(settings "host" AprNative\APR_HASH_KEY_STRING()) = 0)
+        os\memory\apr\pool_destroy(pool)
+        os\apr\terminate()
+        Standard\puts("APR settings: port=8080; host removed")
+        return: 0
+```
+
+Lookup returns port=8080; setting host to NULL removes that key. Destroying the pool releases the table and its associated allocations.
+
+[C99 prototype](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_apr_hash_pool.c&lang=en&ref=main#line-1) · [LMX source](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_apr_hash_pool.lm3&lang=en&ref=main#line-1)
 
 
 <a id="method-capi_ca6dfa9394dae105"></a>

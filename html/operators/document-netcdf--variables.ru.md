@@ -603,6 +603,10 @@ MissingVariable:
 
 [`nc_inq_varid`](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.ru.md#method-capi_f5aee3a7923cf9c6) · [Исходные данные](../../docs/core_catalog/bindings/scientific_formats_netcdf.help.lm2#L60) · [Проверка вызова](../../docs/core_catalog/bindings/scientific_formats_netcdf.help.lm2#L75)
 
+**Практические примеры**
+
+- [Сохранить измерения в классическом netCDF](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.ru.md#scenario-more_data_netcdf_values)
+
 <a id="example-capi_8896a1fa5c62cfff"></a>
 #### Пример на LMX · `ncmpi_inq_varid`
 
@@ -621,6 +625,10 @@ ParallelLookup:
 Код −49 соответствует `NC_ENOTVAR`. Прежде чем читать данные, нужно выбрать имя из существующих переменных.
 
 [`ncmpi_inq_varid`](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.ru.md#method-capi_8896a1fa5c62cfff) · [Исходные данные](../../docs/core_catalog/bindings/scientific_formats_pnetcdf.help.lm2#L57) · [Проверка вызова](../../docs/core_catalog/bindings/scientific_formats_pnetcdf.help.lm2#L72)
+
+**Практические примеры**
+
+- [Выполнить коллективный ввод-вывод PnetCDF](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.ru.md#scenario-more_data_pnetcdf_collective)
 
 ### Размещение, заполнение и фильтры
 

@@ -61,6 +61,38 @@ Arithmetic uses the selected precision and rounding mode. Division, integer divi
 
   **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal](https://en.wikipedia.org/wiki/Decimal) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: decnumber](https://speleotrove.com/decimal/decnumber.html)
 
+  <a id="scenario-more_science_decimal_invoice"></a>
+  **An exact sum of decimal prices**
+
+  Add prices 0.10 and 0.20 in the decDouble decimal format. The context supplies precision and rounding rules.
+
+  ```lm3
+  include: "../bindings/standard.lm2"
+  include: "../bindings/extensions/base_decnumber.lm2"
+
+  DecimalInvoice:
+      return: int
+      run:
+          number\decimal\decnumber\decContext: ctx
+          number\decimal\decnumber\decDouble: a
+          number\decimal\decnumber\decDouble: b
+          number\decimal\decnumber\decDouble: total
+          [25]char: text
+          number\decimal\decContextDefault(@ctx DecNumberNative\decimal64Context())
+          number\decimal\decDoubleFromString(@a "0.10" @ctx)
+          number\decimal\decDoubleFromString(@b "0.20" @ctx)
+          number\decimal\decDoubleAdd(@total @a @b @ctx)
+          number\decimal\decDoubleToString(@total @text[0])
+          Standard\assert(Standard\strcmp(@text[0] "0.30") = 0)
+          Standard\assert(ctx\status = 0)
+          Standard\puts("decimal total = 0.30")
+          return: 0
+  ```
+
+  The result is the string 0.30, without binary representation error for tenths; the context flags confirm an exact calculation.
+
+  [C99 prototype](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_science_decimal_invoice.c&lang=en&ref=main#line-1) · [LMX source](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_science_decimal_invoice.lm3&lang=en&ref=main#line-1)
+
 - [`number\decimal\decDoubleDivide`](../../docs/core_catalog/bindings/number.lm2#L4567)
 
   **Call shape [`decDoubleDivide`](../../docs/core_catalog/bindings/number.lm2#L4567):**

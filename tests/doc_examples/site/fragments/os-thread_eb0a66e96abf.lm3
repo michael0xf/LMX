@@ -1,0 +1,16 @@
+  include: "../bindings/os.lm2"
+  include: "../bindings/standard.lm2"
+
+  MoreSystemsCuteSemaphore:
+      return: int
+      run:
+          os\thread\cute_sync\cute_semaphore_t: slots os\thread\cute_sync\cute_semaphore_create(2)
+          Standard\assert(os\thread\cute_sync\cute_semaphore_try(@slots))
+          Standard\assert(os\thread\cute_sync\cute_semaphore_try(@slots))
+          Standard\assert(os\thread\cute_sync\cute_semaphore_try(@slots) = 0)
+          Standard\assert(os\thread\cute_sync\cute_semaphore_post(@slots))
+          Standard\assert(os\thread\cute_sync\cute_semaphore_try(@slots))
+          Standard\assert(os\thread\cute_sync\cute_semaphore_try(@slots) = 0)
+          os\thread\cute_sync\cute_semaphore_destroy(@slots)
+          Standard\puts("semaphore: 2 permits consumed, 1 returned and consumed")
+          return: 0

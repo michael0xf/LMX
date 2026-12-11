@@ -19,6 +19,10 @@ DomTextBytes:
 
 [`dom_string_byte_length`](#method-capi_faf6f2a2f9a6c60e)
 
+## Практические примеры
+
+- [Соединить строки DOM с Unicode](#scenario-more_data_dom_unicode_string)
+
 ## Примеры вызовов
 
 [`dom_attr_get_type`](#worked-capi_122ba09db486eb7e) · [`dom_characterdata_get_length`](#worked-capi_1194f2b573e84593) · [`dom_document_create_document_fragment`](#worked-capi_9b60990a77d2353f) · [`dom_document_get_xml_version`](#worked-capi_67077679e279ca23)
@@ -24255,6 +24259,38 @@ document\dom\libdom\dom_string_concat(input_s1 input_s2 input_result)
 Источник: [string.c:533](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/src/core/string.c#L533) · [string.h:87](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/string.h#L87) · [string.h:88](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/string.h#L88)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
+
+<a id="scenario-more_data_dom_unicode_string"></a>
+**Соединить строки DOM с Unicode**
+
+Создадим строки α и beta, затем соединим их в одну строку DOM. Эти строки владеют своей копией данных и считают символы отдельно от байтов UTF-8.
+
+```lm3
+include: "../bindings/document.lm2"
+include: "../bindings/standard.lm2"
+include: "../bindings/extensions/netsurf_extra_libdom.lm2"
+
+DomUnicodeString:
+    return: int
+    run:
+        @document\dom\libdom\dom_string: first
+        @document\dom\libdom\dom_string: second
+        @document\dom\libdom\dom_string: joined
+        Standard\assert(document\dom\dom_string_create((cast: (const_uint8_t_ptr) "α"), 2, @first) = DomNative\DOM_NO_ERR())
+        Standard\assert(document\dom\dom_string_create((cast: (const_uint8_t_ptr) "beta"), 4, @second) = DomNative\DOM_NO_ERR())
+        Standard\assert(document\dom\dom_string_concat(first, second, @joined) = DomNative\DOM_NO_ERR())
+        Standard\assert(document\dom\dom_string_length(joined) = 5 && document\dom\dom_string_byte_length(joined) = 6)
+        Standard\assert(Standard\memcmp(document\dom\dom_string_data(joined), "αbeta", 6) = 0)
+        document\dom\dom_string_unref(joined)
+        document\dom\dom_string_unref(second)
+        document\dom\dom_string_unref(first)
+        Standard\puts("DOM string: 5 characters, 6 UTF-8 bytes")
+        return: 0
+```
+
+Результат αbeta содержит пять символов и шесть байтов. Проверим содержимое по длине, не предполагая завершающего нуля, затем освободим все три ссылки.
+
+[Прототип C99](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_data_dom_unicode_string.c&lang=ru&ref=main#line-1) · [Пример LMX](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_data_dom_unicode_string.lm3&lang=ru&ref=main#line-1)
 
 
 <a id="method-capi_cc2e0c17fd035f7c"></a>

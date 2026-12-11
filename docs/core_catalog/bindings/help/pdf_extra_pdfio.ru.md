@@ -19,6 +19,10 @@ PdfArraySize:
 
 [`pdfioArrayGetSize`](#method-capi_98004f45defe6c26)
 
+## Практические примеры
+
+- [Сохранить PDF и прочитать его метаданные](#scenario-more_data_pdfio_metadata)
+
 ## Примеры вызовов
 
 [`pdfioContentSave`](#worked-capi_4f83d7353c43eb0f) · [`pdfioContentStroke`](#worked-capi_67d88a5d3f4d66eb) · [`pdfioDictGetNumPairs`](#worked-capi_2a874837a6573db7) · [`pdfioImageGetBytesPerLine`](#worked-capi_663a1ea8da87e7af)
@@ -4270,6 +4274,45 @@ document\pdf\pdfio\pdfioFileCreatePage(input_pdf input_dict)
 Источник: [pdfio.h:193](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio.h#L193) · [pdfio.h:194](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio.h#L194) · [pdfio-file.c:514](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pdfio/pdfio-file.c#L514) · [pdfio-file.c:513](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pdfio/pdfio-file.c#L513)
 
 **По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Portable Document Format](https://ru.wikipedia.org/wiki/Portable_Document_Format) · [Репозиторий: pdfio: pdfioFileCreatePage](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio.h#L194)
+
+<a id="scenario-more_data_pdfio_metadata"></a>
+**Сохранить PDF и прочитать его метаданные**
+
+Создадим одностраничный PDF с заголовком Field notes и явно заданным размером страницы. Пустой поток страницы тоже нужно закрыть перед закрытием документа.
+
+```lm3
+include: "../bindings/document.lm2"
+include: "../bindings/standard.lm2"
+
+PdfioMetadata:
+    return: int
+    run:
+        document\pdf\pdfio\pdfio_rect_t: box
+        box\x1 := 0
+        box\y1 := 0
+        box\x2 := 200
+        box\y2 := 100
+        @document\pdf\pdfio\pdfio_file_t: file document\pdf\pdfioFileCreate("notes.pdf", "1.7", @box, @box, 0, 0)
+        Standard\assert(file != 0)
+        document\pdf\pdfioFileSetTitle(file, "Field notes")
+        @document\pdf\pdfio\pdfio_dict_t: page document\pdf\pdfioDictCreate(file)
+        Standard\assert(page != 0)
+        @document\pdf\pdfio\pdfio_stream_t: stream document\pdf\pdfioFileCreatePage(file, page)
+        Standard\assert(stream != 0)
+        Standard\assert(document\pdf\pdfioStreamClose(stream))
+        Standard\assert(document\pdf\pdfioFileClose(file))
+        file := document\pdf\pdfioFileOpen("notes.pdf", 0, 0, 0, 0)
+        Standard\assert(file != 0)
+        Standard\assert(document\pdf\pdfioFileGetNumPages(file) = 1 && Standard\strcmp(document\pdf\pdfioFileGetTitle(file), "Field notes") = 0)
+        Standard\assert(document\pdf\pdfioFileClose(file))
+        Standard\assert(Standard\remove("notes.pdf") = 0)
+        Standard\puts("PDF title: Field notes; pages: 1")
+        return: 0
+```
+
+После повторного открытия проверим заголовок и число страниц. Строку заголовка использует сам файл, поэтому сравним её до закрытия и удаления PDF.
+
+[Прототип C99](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_data_pdfio_metadata.c&lang=ru&ref=main#line-1) · [Пример LMX](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_data_pdfio_metadata.lm3&lang=ru&ref=main#line-1)
 
 
 <a id="method-capi_abf103b33629f376"></a>

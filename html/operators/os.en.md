@@ -5201,6 +5201,42 @@ Creation and initialization prepare working state; reset returns it to the start
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
 
+  <a id="scenario-more_systems_apr_hash_pool"></a>
+  **Store settings in an APR pool hash table**
+
+  Create an APR pool and a hash table containing host and port settings. The pool groups the lifetime of the table’s internal allocations.
+
+  ```lm3
+  include: "../bindings/os.lm2"
+  include: "../bindings/seq.lm2"
+  include: "../bindings/standard.lm2"
+  include: "../bindings/extensions/platform_extra_apr.lm2"
+
+  MoreSystemsAprHashPool:
+      return: int
+      run:
+          Standard\assert(os\apr\initialize() = AprNative\APR_SUCCESS())
+          @os\memory\apr\apr_pool_t: pool 0
+          Standard\assert(os\memory\apr\pool_create_ex(@pool 0 0 0) = AprNative\APR_SUCCESS())
+          @seq\apr\apr_hash_t: settings seq\apr\hash_make(pool)
+          Standard\assert(settings != 0)
+          seq\apr\hash_set(settings "host" AprNative\APR_HASH_KEY_STRING() "localhost")
+          seq\apr\hash_set(settings "port" AprNative\APR_HASH_KEY_STRING() "8080")
+          Standard\assert(seq\apr\hash_count(settings) = 2)
+          @char: port seq\apr\hash_get(settings "port" AprNative\APR_HASH_KEY_STRING())
+          Standard\assert(port != 0 && Standard\strcmp(port "8080") = 0)
+          seq\apr\hash_set(settings "host" AprNative\APR_HASH_KEY_STRING() 0)
+          Standard\assert(seq\apr\hash_count(settings) = 1 && seq\apr\hash_get(settings "host" AprNative\APR_HASH_KEY_STRING()) = 0)
+          os\memory\apr\pool_destroy(pool)
+          os\apr\terminate()
+          Standard\puts("APR settings: port=8080; host removed")
+          return: 0
+  ```
+
+  Lookup returns port=8080; setting host to NULL removes that key. Destroying the pool releases the table and its associated allocations.
+
+  [C99 prototype](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_apr_hash_pool.c&lang=en&ref=main#line-1) · [LMX source](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_apr_hash_pool.lm3&lang=en&ref=main#line-1)
+
 - [`os\terminate`](../../docs/core_catalog/bindings/os.lm2#L1446)
 
   Tear down any APR internal data structures which aren't torn down automatically. apr_terminate must be called once for every call to apr_initialize() or apr_app_initialize(). An APR program must call this function at termination once it has stopped using APR services. The APR developers suggest using atexit(apr_terminate) to ensure this is called. When using APR from a language other than C that has problems with the calling convention, use apr_terminate2() instead.
@@ -8690,6 +8726,10 @@ LowercaseLetter:
 The result is 97, the code for a. This operation works on a single ASCII character.
 
 [`gb_char_to_lower`](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_c74dca6e262e96e0) · [Reference inputs](../../docs/core_catalog/bindings/bundles_extra_gb.help.lm2#L48) · [Call check](../../docs/core_catalog/bindings/bundles_extra_gb.help.lm2#L61)
+
+**Practical examples**
+
+- [Grow a string that owns its storage](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#scenario-more_systems_gb_string_growth)
 
 ### Allocation and resizing
 

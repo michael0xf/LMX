@@ -3845,9 +3845,9 @@ This is the 32-bit xxHash variant with one-shot and streaming interfaces.
 
   Use the four bytes a, b, zero and c. Pass an explicit length to XXH32 so the zero does not truncate the message as a string terminator.
 
-  ```lm2
+  ```lm3
+  include: "../bindings/standard.lm2"
   include: "../bindings/hash.lm2"
-  include: "<stdio.h>"
 
   XxhashBinaryLength:
       return: int
@@ -3860,13 +3860,13 @@ This is the 32-bit xxHash variant with one-shot and streaming interfaces.
               return: 1
           if: hash\XXH32(@bytes[0] 4 42) = whole
               return: 1
-          c.puts("xxhash-binary-length: ok")
+          Standard\puts("xxhash-binary-length: ok")
           return: 0
   ```
 
   The four-byte hash differs from the two-byte prefix hash. The known “abc” vector also gives 0x32D153FF with seed zero.
 
-  [C99 prototype](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fxxhash-binary-length.c&lang=en&ref=main#line-1) · [LMX source](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fxxhash-binary-length.lm2&lang=en&ref=main#line-1)
+  [C99 prototype](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fxxhash-binary-length.c&lang=en&ref=main#line-1) · [LMX source](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fxxhash-binary-length.lm3&lang=en&ref=main#line-1)
 
 - [`hash\XXH32_consumeLong`](../../docs/core_catalog/bindings/hash.lm2#L2578)
 
@@ -4113,9 +4113,9 @@ This is the 64-bit xxHash variant; the seed and byte sequence determine the resu
 
   Feed “first-” into XXH64, read an intermediate digest, then append “second”. Create the state once and use seed 42.
 
-  ```lm2
+  ```lm3
+  include: "../bindings/standard.lm2"
   include: "../bindings/hash.lm2"
-  include: "<stdio.h>"
 
   XxhashStreamSnapshot:
       return: int
@@ -4137,13 +4137,13 @@ This is the 64-bit xxHash variant; the seed and byte sequence determine the resu
               failed := hash\XXH64_digest(state) != hash\XXH64(@whole[0] 12 42)
           if: hash\XXH64_freeState(state) != 0 || failed != 0
               return: 1
-          c.puts("xxhash-stream-snapshot: ok")
+          Standard\puts("xxhash-stream-snapshot: ok")
           return: 0
   ```
 
   The intermediate digest matches the prefix; the final digest matches the entire message. Reading a digest does not reset accumulated state.
 
-  [C99 prototype](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fxxhash-stream-snapshot.c&lang=en&ref=main#line-1) · [LMX source](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fxxhash-stream-snapshot.lm2&lang=en&ref=main#line-1)
+  [C99 prototype](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fxxhash-stream-snapshot.c&lang=en&ref=main#line-1) · [LMX source](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fxxhash-stream-snapshot.lm3&lang=en&ref=main#line-1)
 
 - [`hash\XXH64_endian_align`](../../docs/core_catalog/bindings/hash.lm2#L2326)
 
@@ -4226,16 +4226,17 @@ An existing hash is converted to a stable byte representation or compared with a
 
   Hash asset/texture.png with XXH3 and convert the 128-bit result into 16 canonical bytes.
 
-  ```lm2
+  ```lm3
+  include: "../bindings/standard.lm2"
   include: "../bindings/hash.lm2"
-  include: "<stdio.h>"
+  include: "../bindings/extensions/xxhash_modern.lm2"
 
   XxhashCanonical128:
       return: int
       run:
           []char: name "asset/texture.png"
           hash\xxhash_modern\XXH128_hash_t: value hash\XXH3_128bits(@name[0] 17)
-          hash\xxhash_modern\XXH128_canonical_t: bytes
+          XxhashNative\Canonical128: bytes
           hash\XXH128_canonicalFromHash(@bytes value)
           hash\xxhash_modern\XXH128_hash_t: restored hash\XXH128_hashFromCanonical(@bytes)
           if: restored\low64 != value\low64 || restored\high64 != value\high64
@@ -4244,13 +4245,13 @@ An existing hash is converted to a stable byte representation or compared with a
               return: 1
           if: bytes\digest[15] != (value\low64 & 255)
               return: 1
-          c.puts("xxhash-canonical-128: ok")
+          Standard\puts("xxhash-canonical-128: ok")
           return: 0
   ```
 
   Decoding restores both 64-bit halves. The first byte is the most significant byte of the high half, making the saved representation independent of CPU byte order.
 
-  [C99 prototype](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fxxhash-canonical-128.c&lang=en&ref=main#line-1) · [LMX source](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fxxhash-canonical-128.lm2&lang=en&ref=main#line-1)
+  [C99 prototype](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fxxhash-canonical-128.c&lang=en&ref=main#line-1) · [LMX source](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fxxhash-canonical-128.lm3&lang=en&ref=main#line-1)
 
 - [`hash\XXH128_cmp`](../../docs/core_catalog/bindings/hash.lm2#L2856)
 

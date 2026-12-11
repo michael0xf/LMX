@@ -20,6 +20,10 @@ FoundQr:
 
 [`quirc_count`](#method-capi_ec93b02db9ed6c17)
 
+## Практические примеры
+
+- [Прочитать QR-код из изображения в памяти](#scenario-more_systems_quirc_read_code)
+
 ## Примеры вызовов
 
 [`quirc_version`](#worked-capi_8f7438bdf0f21bf5)
@@ -286,6 +290,63 @@ image\code\quirc\quirc_new()
 Источник: [quirc.h:31](https://github.com/dlbeer/quirc/blob/542848dd6b9b0eaa9587bbf25b9bc67bd8a71fca/lib/quirc.h#L31) · [quirc.h:34](https://github.com/dlbeer/quirc/blob/542848dd6b9b0eaa9587bbf25b9bc67bd8a71fca/lib/quirc.h#L34)
 
 **По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: QR-код](https://ru.wikipedia.org/wiki/QR-%D0%BA%D0%BE%D0%B4) · [Репозиторий: quirc: quirc_new](https://github.com/dlbeer/quirc/blob/542848dd6b9b0eaa9587bbf25b9bc67bd8a71fca/lib/quirc.h#L34)
+
+<a id="scenario-more_systems_quirc_read_code"></a>
+**Прочитать QR-код из изображения в памяти**
+
+Построим QR-код строки «LMX» и нарисуем его чёрными квадратами с белой рамкой. quirc получает обычное серое изображение, по одному байту на пиксель.
+
+```lm3
+include: "../bindings/image.lm2"
+include: "../bindings/standard.lm2"
+include: "../bindings/extensions/extras_quirc.lm2"
+include: "../bindings/extensions/qrcodegen.lm2"
+
+MoreSystemsQuircReadCode:
+    return: int
+    run:
+        @image\code\quirc\struct_quirc: reader image\code\quirc\quirc_new()
+        Standard\assert(reader != 0)
+        [QrcodeNative\qrcodegen_BUFFER_LEN_MAX()]uchar: temporary
+        [QrcodeNative\qrcodegen_BUFFER_LEN_MAX()]uchar: qr
+        Standard\assert(image\code\qrcodegen\qrcodegen_encodeText("LMX" @temporary[0] @qr[0] QrcodeNative\qrcodegen_Ecc_LOW() 1 1 QrcodeNative\qrcodegen_Mask_0() 0))
+        int: modules image\code\qrcodegen\qrcodegen_getSize(@qr[0])
+        int: side (modules + 8) * 4
+        Standard\assert(image\code\quirc\quirc_resize(reader side side) = 0)
+        int: width 0
+        int: height 0
+        @uchar: pixels image\code\quirc\quirc_begin(reader @width @height)
+        Standard\assert(pixels != 0 && width = side && height = side)
+        Standard\memset(pixels 255 side * side)
+        int: y 0
+        while: y < modules
+            int: x 0
+            while: x < modules
+                if: image\code\qrcodegen\qrcodegen_getModule(@qr[0] x y)
+                    int: dy 0
+                    while: dy < 4
+                        int: dx 0
+                        while: dx < 4
+                            pixels[((y + 4) * 4 + dy) * side + (x + 4) * 4 + dx] := 0
+                            dx += 1
+                        dy += 1
+                x += 1
+            y += 1
+        image\code\quirc\quirc_end(reader)
+        Standard\assert(image\code\quirc\quirc_count(reader) = 1)
+        image\code\quirc\struct_quirc_code: code
+        image\code\quirc\struct_quirc_data: data
+        image\code\quirc\quirc_extract(reader 0 @code)
+        Standard\assert(image\code\quirc\quirc_decode(@code @data) = QuircNative\QUIRC_SUCCESS())
+        Standard\assert(data\payload_len = 3 && Standard\memcmp(data\payload "LMX" 3) = 0)
+        image\code\quirc\quirc_destroy(reader)
+        Standard\puts("QR decoded text = LMX")
+        return: 0
+```
+
+Детектор находит один QR-код; декодирование возвращает три исходных байта LMX. Масштаб 4 × 4 делает каждый модуль хорошо различимым.
+
+[Прототип C99](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_quirc_read_code.c&lang=ru&ref=main#line-1) · [Пример LMX](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_quirc_read_code.lm3&lang=ru&ref=main#line-1)
 
 
 <a id="method-capi_b1a990fe277e9878"></a>

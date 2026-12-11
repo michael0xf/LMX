@@ -20,6 +20,10 @@ DotProduct:
 
 [`v2d_dot`](#method-capi_0200870c1a405c7c)
 
+## Практические примеры
+
+- [Масштабирование точки матрицей](#scenario-more_science_fixed_matrix_scale)
+
 ## Примеры вызовов
 
 [`fa16_norm`](#worked-capi_c894517d45a4f507) · [`mf16_fill`](#worked-capi_d47daf5b099cb261) · [`v2d_norm`](#worked-capi_116d8407d7e2e312)
@@ -440,6 +444,44 @@ math\linear\libfixmatrix\mf16_mul(input_dest input_a input_b)
 Источник: [fixmatrix.c:35](https://github.com/PetteriAimonen/libfixmatrix/blob/a8d583e4fe1fa27ba2e0ec55970f73a1b1e6928b/fixmatrix.c#L35) · [fixmatrix.h:71](https://github.com/PetteriAimonen/libfixmatrix/blob/a8d583e4fe1fa27ba2e0ec55970f73a1b1e6928b/fixmatrix.h#L71) · [fixmatrix.h:72](https://github.com/PetteriAimonen/libfixmatrix/blob/a8d583e4fe1fa27ba2e0ec55970f73a1b1e6928b/fixmatrix.h#L72)
 
 **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Матрица (математика)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%82%D1%80%D0%B8%D1%86%D0%B0_%28%D0%BC%D0%B0%D1%82%D0%B5%D0%BC%D0%B0%D1%82%D0%B8%D0%BA%D0%B0%29) · [Репозиторий: libfixmatrix: mf16_mul](https://github.com/PetteriAimonen/libfixmatrix/blob/a8d583e4fe1fa27ba2e0ec55970f73a1b1e6928b/fixmatrix.h#L72)
+
+<a id="scenario-more_science_fixed_matrix_scale"></a>
+**Масштабирование точки матрицей**
+
+Матрица diag(2,3) масштабирует две координаты независимо. Умножим её на столбец [4,5] в формате фиксированной точки Q16.16.
+
+```lm3
+include: "../bindings/standard.lm2"
+include: "../bindings/math.lm2"
+include: "../bindings/extensions/numeric_extra_libfixmath.lm2"
+
+FixedMatrixScale:
+    return: int
+    run:
+        math\linear\libfixmatrix\mf16: a
+        math\linear\libfixmatrix\mf16: b
+        math\linear\libfixmatrix\mf16: out
+        Standard\memset(@a 0 sizeof(a))
+        Standard\memset(@b 0 sizeof(b))
+        Standard\memset(@out 0 sizeof(out))
+        a\rows := 2
+        a\columns := 2
+        b\rows := 2
+        b\columns := 1
+        a\data[0][0] := 2 * LibFixMathNative\one()
+        a\data[1][1] := 3 * LibFixMathNative\one()
+        b\data[0][0] := 4 * LibFixMathNative\one()
+        b\data[1][0] := 5 * LibFixMathNative\one()
+        math\linear\mf16_mul(@out @a @b)
+        Standard\assert(out\rows = 2 && out\columns = 1 && out\errors = 0)
+        Standard\assert(out\data[0][0] = 8 * LibFixMathNative\one() && out\data[1][0] = 15 * LibFixMathNative\one())
+        Standard\puts("Q16.16 matrix result = [8, 15]; shape = 2x1")
+        return: 0
+```
+
+Результат — столбец [8,15] размером 2×1. Проверим также отсутствие флагов переполнения и несовместимых размеров.
+
+[Прототип C99](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_science_fixed_matrix_scale.c&lang=ru&ref=main#line-1) · [Пример LMX](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_science_fixed_matrix_scale.lm3&lang=ru&ref=main#line-1)
 
 
 <a id="method-capi_1b658dde67f7005f"></a>

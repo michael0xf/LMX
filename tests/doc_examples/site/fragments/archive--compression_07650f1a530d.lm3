@@ -1,0 +1,43 @@
+  include: "../bindings/archive.lm2"
+  include: "../bindings/standard.lm2"
+  include: "../bindings/extensions/storage_extra_heatshrink.lm2"
+
+  HeatshrinkRoundtrip:
+      return: int
+      run:
+          []char: input "abababababababababababababababab\0"
+          [64]uint8_t: compressed
+          [64]uint8_t: restored
+          @archive\heatshrink\heatshrink_encoder: encoder archive\heatshrink_encoder_alloc(8, 4)
+          @archive\heatshrink\heatshrink_decoder: decoder archive\heatshrink_decoder_alloc(64, 8, 4)
+          size_t: accepted
+          size_t: produced
+          size_t: encoded 0
+          size_t: decoded 0
+          int: finished 0
+          Standard\assert(encoder != 0 && decoder != 0)
+          Standard\assert(archive\heatshrink_encoder_sink(encoder, (cast: (@uint8_t) @input[0]), 32, @accepted) = HeatshrinkNative\HSER_SINK_OK() && accepted = 32)
+          while: !finished
+              archive\heatshrink\HSE_finish_res: finish archive\heatshrink_encoder_finish(encoder)
+              Standard\assert(finish >= 0)
+              archive\heatshrink\HSE_poll_res: poll HeatshrinkNative\HSER_POLL_MORE()
+              while: poll = HeatshrinkNative\HSER_POLL_MORE()
+                  Standard\assert(encoded < 64)
+                  poll := archive\heatshrink_encoder_poll(encoder, @compressed[encoded], 64 - encoded, @produced)
+                  Standard\assert(poll >= 0)
+                  encoded := encoded + produced
+              finished := finish = HeatshrinkNative\HSER_FINISH_DONE()
+          Standard\assert(encoded < 32)
+          Standard\assert(archive\heatshrink_decoder_sink(decoder, @compressed[0], encoded, @accepted) = HeatshrinkNative\HSDR_SINK_OK() && accepted = encoded)
+          archive\heatshrink\HSD_poll_res: decodePoll HeatshrinkNative\HSDR_POLL_MORE()
+          while: decodePoll = HeatshrinkNative\HSDR_POLL_MORE()
+              Standard\assert(decoded < 64)
+              decodePoll := archive\heatshrink_decoder_poll(decoder, @restored[decoded], 64 - decoded, @produced)
+              Standard\assert(decodePoll >= 0)
+              decoded := decoded + produced
+          Standard\assert(archive\heatshrink_decoder_finish(decoder) = HeatshrinkNative\HSDR_FINISH_DONE())
+          Standard\assert(decoded = 32 && Standard\memcmp(@input[0], @restored[0], 32) = 0)
+          archive\heatshrink_decoder_free(decoder)
+          archive\heatshrink_encoder_free(encoder)
+          Standard\puts("heatshrink: compressed and restored 32 bytes")
+          return: 0

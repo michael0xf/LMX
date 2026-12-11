@@ -20,6 +20,10 @@ JobsLeft:
 
 [`cute_atomic_get`](#method-capi_1485a27592554898)
 
+## Практические примеры
+
+- [Учитывать свободные места семафором](#scenario-more_systems_cute_semaphore)
+
 ## Примеры вызовов
 
 [`cute_cacheline_size`](#worked-capi_093da2395376c214) · [`cute_core_count`](#worked-capi_1e5cf3e629de3a08) · [`cute_ram_size`](#worked-capi_60b26145a6d4b5f6)
@@ -760,6 +764,34 @@ os\thread\cute_sync\cute_semaphore_create(input_initial_count)
 Источник: [cute_sync.h:123](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_sync.h#L123) · [cute_sync.h:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_sync.h#L127)
 
 **По теме:** [DevDocs: Синхронизация и потоки C: по теме](https://devdocs.io/c/thread) · [Википедия: Семафор (программирование)](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D0%BC%D0%B0%D1%84%D0%BE%D1%80_%28%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%29) · [Википедия: Synchronization (computer science) (англ.)](https://en.wikipedia.org/wiki/Synchronization_%28computer_science%29) · [Википедия: Параллельные вычисления](https://ru.wikipedia.org/wiki/%D0%9F%D0%B0%D1%80%D0%B0%D0%BB%D0%BB%D0%B5%D0%BB%D1%8C%D0%BD%D1%8B%D0%B5_%D0%B2%D1%8B%D1%87%D0%B8%D1%81%D0%BB%D0%B5%D0%BD%D0%B8%D1%8F) · [Репозиторий: cute_sync](https://github.com/RandyGaul/cute_headers)
+
+<a id="scenario-more_systems_cute_semaphore"></a>
+**Учитывать свободные места семафором**
+
+Семафор хранит число доступных разрешений. Создадим два разрешения и будем забирать их неблокирующим вызовом try.
+
+```lm3
+include: "../bindings/os.lm2"
+include: "../bindings/standard.lm2"
+
+MoreSystemsCuteSemaphore:
+    return: int
+    run:
+        os\thread\cute_sync\cute_semaphore_t: slots os\thread\cute_sync\cute_semaphore_create(2)
+        Standard\assert(os\thread\cute_sync\cute_semaphore_try(@slots))
+        Standard\assert(os\thread\cute_sync\cute_semaphore_try(@slots))
+        Standard\assert(os\thread\cute_sync\cute_semaphore_try(@slots) = 0)
+        Standard\assert(os\thread\cute_sync\cute_semaphore_post(@slots))
+        Standard\assert(os\thread\cute_sync\cute_semaphore_try(@slots))
+        Standard\assert(os\thread\cute_sync\cute_semaphore_try(@slots) = 0)
+        os\thread\cute_sync\cute_semaphore_destroy(@slots)
+        Standard\puts("semaphore: 2 permits consumed, 1 returned and consumed")
+        return: 0
+```
+
+Первые две попытки успешны, третья сообщает отсутствие места. Возврат одного разрешения делает следующую попытку успешной.
+
+[Прототип C99](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_cute_semaphore.c&lang=ru&ref=main#line-1) · [Пример LMX](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_cute_semaphore.lm3&lang=ru&ref=main#line-1)
 
 
 <a id="method-capi_68cf45f9d492a2f7"></a>

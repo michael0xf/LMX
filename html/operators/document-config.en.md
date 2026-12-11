@@ -189,6 +189,32 @@ INI delivers key–value pairs to a handler. TOML returns a table tree, while YA
 
   **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: INI file](https://en.wikipedia.org/wiki/INI_file) · [Repository: inih: ini_parse_string](https://github.com/benhoyt/inih/blob/18d8e283993c752731d31176241f9da136454789/ini.h#L97)
 
+  <a id="scenario-more_data_ini_settings"></a>
+  **Read INI settings and locate an invalid line**
+
+  Parse a sensor section containing a name and sample rate. The handler receives section, key and value and copies recognized settings into a structure.
+
+  ```lm3
+  include: "../bindings/document.lm2"
+  include: "../bindings/standard.lm2"
+  include: "../bindings/extensions/text_hash_extra_inih.lm2"
+
+  IniSettings:
+      return: int
+      run:
+          InihNative\Settings: settings
+          Standard\memset(@settings, 0, sizeof(settings))
+          Standard\assert(document\config\ini_parse_string("[sensor]\nname=north\nrate=42\n", InihNative\settingsCallback(), @settings) = 0)
+          Standard\assert(settings\rate = 42 && Standard\strcmp(@settings\name[0], "north") = 0 && settings\fields = 2)
+          Standard\assert(document\config\ini_parse_string("[sensor]\ninvalid\n", InihNative\settingsCallback(), @settings) = 2)
+          Standard\puts("INI sensor north: rate 42; invalid line 2")
+          return: 0
+  ```
+
+  Check name north, rate 42 and two accepted fields. A second document containing a line without an equals sign reports error line 2.
+
+  [C99 prototype](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_data_ini_settings.c&lang=en&ref=main#line-1) · [LMX source](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_data_ini_settings.lm3&lang=en&ref=main#line-1)
+
 - [`document\config\ini_parse_string_length`](../../docs/core_catalog/bindings/document.lm2#L22762)
 
   Same as ini_parse_string(), but takes a string and its length, avoiding strlen(). Useful for parsing INI data from a network socket or which is already in memory, or interfacing with C++ std::string_view.
@@ -372,6 +398,43 @@ INI delivers key–value pairs to a handler. TOML returns a table tree, while YA
 
   **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: YAML](https://en.wikipedia.org/wiki/YAML) · [Repository: libyaml: yaml_parser_load](https://github.com/yaml/libyaml/blob/1ebd83d894d4fc476a23977e85a2164c28aadf6b/include/yaml.h#L1457)
 
+  <a id="scenario-more_data_yaml_sequence"></a>
+  **Read a YAML sequence**
+
+  Load a YAML sequence containing two scalar values. Sequence items hold node numbers; retrieve each node with yaml_document_get_node.
+
+  ```lm3
+  include: "../bindings/document.lm2"
+  include: "../bindings/standard.lm2"
+  include: "../bindings/extensions/documents_libyaml.lm2"
+
+  YamlSequence:
+      return: int
+      run:
+          []char: input "- red\n- blue\n\0"
+          document\config\libyaml\yaml_parser_t: parser
+          document\config\libyaml\yaml_document_t: yamlDocument
+          Standard\assert(document\config\yaml_parser_initialize(@parser))
+          document\config\yaml_parser_set_input_string(@parser, (cast: (const_uchar_ptr) @input[0]), 13)
+          Standard\assert(document\config\yaml_parser_load(@parser, @yamlDocument))
+          @document\config\libyaml\yaml_node_t: root document\config\yaml_document_get_root_node(@yamlDocument)
+          Standard\assert(root != 0 && root\type = YamlNative\YAML_SEQUENCE_NODE())
+          Standard\assert(YamlNative\sequenceLength(root) = 2)
+          @document\config\libyaml\yaml_node_t: first document\config\yaml_document_get_node(@yamlDocument, root\data\sequence\items\start[0])
+          @document\config\libyaml\yaml_node_t: second document\config\yaml_document_get_node(@yamlDocument, root\data\sequence\items\start[1])
+          Standard\assert(first\type = YamlNative\YAML_SCALAR_NODE() && second\type = YamlNative\YAML_SCALAR_NODE())
+          Standard\assert(Standard\strcmp((cast: (const_char_ptr) first\data\scalar\value), "red") = 0)
+          Standard\assert(Standard\strcmp((cast: (const_char_ptr) second\data\scalar\value), "blue") = 0)
+          document\config\yaml_document_delete(@yamlDocument)
+          document\config\yaml_parser_delete(@parser)
+          Standard\puts("YAML colors: red, blue")
+          return: 0
+  ```
+
+  Verify two items and the strings red and blue. Delete the document that owns the nodes, then release the parser state.
+
+  [C99 prototype](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_data_yaml_sequence.c&lang=en&ref=main#line-1) · [LMX source](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_data_yaml_sequence.lm3&lang=en&ref=main#line-1)
+
 - [`document\config\yaml_parser_parse`](../../docs/core_catalog/bindings/document.lm2#L23222)
 
   **Upstream usage excerpt:**
@@ -526,6 +589,10 @@ ErrorLine:
 The second header lacks a closing bracket. The parser returns 2, the first erroneous line number.
 
 [`ini_parse_string`](../../docs/core_catalog/bindings/help/text_hash_extra_inih.md#method-capi_1117ef09b39579e4) · [Reference inputs](../../docs/core_catalog/bindings/text_hash_extra_inih.help.lm2#L57) · [Call check](../../docs/core_catalog/bindings/text_hash_extra_inih.help.lm2#L72)
+
+**Practical examples**
+
+- [Read INI settings and locate an invalid line](../../docs/core_catalog/bindings/help/text_hash_extra_inih.md#scenario-more_data_ini_settings)
 
 <a id="purpose-lookup"></a>
 ## Value lookup and conversion
@@ -760,9 +827,9 @@ TOML distinguishes table-key lookup from array-index access. Typed queries check
 
   Retrieve the weights array and read each value as a 64-bit integer. Use the array size as the loop bound and check every conversion.
 
-  ```lm2
+  ```lm3
+  include: "../bindings/standard.lm2"
   include: "../bindings/document.lm2"
-  include: "<assert.h>" "<stdint.h>" "<stdio.h>" "<stdlib.h>" "<string.h>"
 
   TomlArray:
       return: int
@@ -770,33 +837,34 @@ TOML distinguishes table-key lookup from array-index access. Typed queries check
           []char: weightsKey "weights\0"
           []char: sourceBytes "weights = [3, 5, 8]\n\0"
           const_char_ptr: source @sourceBytes[0]
-          @char: configuration c.malloc(c.strlen(source) + 1)
-          @char: error c.malloc(200)
-          c.assert(configuration != 0 && error != 0)
-          c.strcpy(configuration, source)
+          @char: configuration Standard\malloc(Standard\strlen(source) + 1)
+          @char: error Standard\malloc(200)
+          Standard\assert(configuration != 0 && error != 0)
+          Standard\strcpy(configuration, source)
           @document\config\tomlc99\toml_table_t: root document\config\toml_parse(configuration, error, 200)
-          c.assert(root != 0)
+          Standard\assert(root != 0)
           @document\config\tomlc99\toml_array_t: weights document\config\toml_array_in(root, @weightsKey[0])
-          c.assert(weights != 0)
+          Standard\assert(weights != 0)
           int: count document\config\toml_array_nelem(weights)
           int64_t: total 0
           int64_t: value 0
           int: i 0
           while: i < count
-              c.assert(document\config\toml_rtoi(document\config\toml_raw_at(weights, i), @value) = 0)
+              Standard\assert(document\config\toml_rtoi(document\config\toml_raw_at(weights, i), @value) = 0)
               total := total + value
               i := i + 1
-          c.assert(count = 3 && total = 16)
-          c.printf("weights: %d, total: %d\n", count, (cast: (int) total))
+          Standard\assert(count = 3 && total = 16)
+          Standard\assert(count = 3 && total = 16)
+          Standard\puts("weights: 3, total: 16")
           document\config\toml_free(root)
-          c.free(error)
-          c.free(configuration)
+          Standard\free(error)
+          Standard\free(configuration)
           return: 0
   ```
 
   The three weights 3, 5 and 8 sum to 16. The array belongs to the TOML tree and is released with its root.
 
-  [C99 prototype](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fdata_toml_array.c&lang=en&ref=main#line-1) · [LMX source](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fdata_toml_array.lm2&lang=en&ref=main#line-1)
+  [C99 prototype](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fdata_toml_array.c&lang=en&ref=main#line-1) · [LMX source](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fdata_toml_array.lm3&lang=en&ref=main#line-1)
 
 - [`document\config\toml_string_at`](../../docs/core_catalog/bindings/document.lm2#L23785)
 
@@ -1032,6 +1100,10 @@ DepthWithinLimit:
 The default limit of 1000 levels leaves ample room. The parser checks the document syntax separately.
 
 [`yaml_get_max_nest_level`](../../docs/core_catalog/bindings/help/documents_libyaml.md#method-capi_1a91736824a0826b) · [Reference inputs](../../docs/core_catalog/bindings/documents_libyaml.help.lm2#L43) · [Call check](../../docs/core_catalog/bindings/documents_libyaml.help.lm2#L55)
+
+**Practical examples**
+
+- [Read a YAML sequence](../../docs/core_catalog/bindings/help/documents_libyaml.md#scenario-more_data_yaml_sequence)
 
 <a id="purpose-update"></a>
 ## Updating and writing
@@ -1986,9 +2058,9 @@ Traverse TOML tables and arrays within their parsed document. YAML sequence item
 
   Convert a TOML string containing the escape \n into a string with an actual newline. toml_rtos allocates an independent buffer that can outlive the configuration tree.
 
-  ```lm2
+  ```lm3
+  include: "../bindings/standard.lm2"
   include: "../bindings/document.lm2"
-  include: "<assert.h>" "<stdio.h>" "<stdlib.h>" "<string.h>"
 
   TomlOwnedString:
       return: int
@@ -1996,27 +2068,28 @@ Traverse TOML tables and arrays within their parsed document. YAML sequence item
           []char: titleKey "title\0"
           []char: sourceBytes "title = \"Line\\nTwo\"\n\0"
           const_char_ptr: source @sourceBytes[0]
-          @char: configuration c.malloc(c.strlen(source) + 1)
-          @char: error c.malloc(200)
+          @char: configuration Standard\malloc(Standard\strlen(source) + 1)
+          @char: error Standard\malloc(200)
           @char: title 0
-          c.assert(configuration != 0 && error != 0)
-          c.strcpy(configuration, source)
+          Standard\assert(configuration != 0 && error != 0)
+          Standard\strcpy(configuration, source)
           @document\config\tomlc99\toml_table_t: root document\config\toml_parse(configuration, error, 200)
-          c.assert(root != 0)
-          c.assert(document\config\toml_rtos(document\config\toml_raw_in(root, @titleKey[0]), @title) = 0)
-          c.assert(title != 0)
+          Standard\assert(root != 0)
+          Standard\assert(document\config\toml_rtos(document\config\toml_raw_in(root, @titleKey[0]), @title) = 0)
+          Standard\assert(title != 0)
           document\config\toml_free(root)
-          c.free(error)
-          c.free(configuration)
-          c.assert(c.strcmp(title, "Line\nTwo") = 0)
-          c.printf("title bytes: %zu\n", c.strlen(title))
-          c.free(title)
+          Standard\free(error)
+          Standard\free(configuration)
+          Standard\assert(Standard\strcmp(title, "Line\nTwo") = 0)
+          Standard\assert(Standard\strlen(title) = 8)
+          Standard\puts("title bytes: 8")
+          Standard\free(title)
           return: 0
   ```
 
   After freeing the tree, the value still contains Line, a newline and Two: eight bytes in total. Free its own buffer last.
 
-  [C99 prototype](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fdata_toml_owned_string.c&lang=en&ref=main#line-1) · [LMX source](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fdata_toml_owned_string.lm2&lang=en&ref=main#line-1)
+  [C99 prototype](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fdata_toml_owned_string.c&lang=en&ref=main#line-1) · [LMX source](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fdata_toml_owned_string.lm3&lang=en&ref=main#line-1)
 
 - [`document\config\toml_rtots`](../../docs/core_catalog/bindings/document.lm2#L23976)
 
@@ -2133,9 +2206,9 @@ Traverse TOML tables and arrays within their parsed document. YAML sequence item
 
   Parse the server section and convert its fields to an integer and a boolean. Checking each conversion distinguishes a valid value from a missing field or an incompatible type.
 
-  ```lm2
+  ```lm3
+  include: "../bindings/standard.lm2"
   include: "../bindings/document.lm2"
-  include: "<assert.h>" "<stdint.h>" "<stdio.h>" "<stdlib.h>" "<string.h>"
 
   TomlServer:
       return: int
@@ -2145,29 +2218,30 @@ Traverse TOML tables and arrays within their parsed document. YAML sequence item
           []char: enabledKey "enabled\0"
           []char: sourceBytes "[server]\nport = 8080\nenabled = true\n\0"
           const_char_ptr: source @sourceBytes[0]
-          @char: configuration c.malloc(c.strlen(source) + 1)
-          @char: error c.malloc(200)
-          c.assert(configuration != 0 && error != 0)
-          c.strcpy(configuration, source)
+          @char: configuration Standard\malloc(Standard\strlen(source) + 1)
+          @char: error Standard\malloc(200)
+          Standard\assert(configuration != 0 && error != 0)
+          Standard\strcpy(configuration, source)
           @document\config\tomlc99\toml_table_t: root document\config\toml_parse(configuration, error, 200)
-          c.assert(root != 0)
+          Standard\assert(root != 0)
           @document\config\tomlc99\toml_table_t: server document\config\toml_table_in(root, @sectionName[0])
-          c.assert(server != 0)
+          Standard\assert(server != 0)
           int64_t: port 0
           int: enabled 0
-          c.assert(document\config\toml_rtoi(document\config\toml_raw_in(server, @portKey[0]), @port) = 0)
-          c.assert(document\config\toml_rtob(document\config\toml_raw_in(server, @enabledKey[0]), @enabled) = 0)
-          c.assert(port = 8080 && enabled = 1)
-          c.printf("server port: %d, enabled: %d\n", (cast: (int) port), enabled)
+          Standard\assert(document\config\toml_rtoi(document\config\toml_raw_in(server, @portKey[0]), @port) = 0)
+          Standard\assert(document\config\toml_rtob(document\config\toml_raw_in(server, @enabledKey[0]), @enabled) = 0)
+          Standard\assert(port = 8080 && enabled = 1)
+          Standard\assert(port = 8080 && enabled = 1)
+          Standard\puts("server port: 8080, enabled: 1")
           document\config\toml_free(root)
-          c.free(error)
-          c.free(configuration)
+          Standard\free(error)
+          Standard\free(configuration)
           return: 0
   ```
 
   The port is 8080 and enabled is true. Release the configuration tree and its working buffers after reading the settings.
 
-  [C99 prototype](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fdata_toml_server.c&lang=en&ref=main#line-1) · [LMX source](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fdata_toml_server.lm2&lang=en&ref=main#line-1)
+  [C99 prototype](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fdata_toml_server.c&lang=en&ref=main#line-1) · [LMX source](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fdata_toml_server.lm3&lang=en&ref=main#line-1)
 
 - [`document\config\toml_table_key`](../../docs/core_catalog/bindings/document.lm2#L24025)
 

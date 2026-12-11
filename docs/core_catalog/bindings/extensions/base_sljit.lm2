@@ -1,0 +1,63 @@
+include: "../code.lm2"
+include: "../../examples/more_systems_jit_call.h"
+
+SljitNative:
+    callSumCall:
+        @: address
+        code\jit\sljit\sljit_sw: left
+        code\jit\sljit\sljit_sw: right
+        return: code\jit\sljit\sljit_sw
+        run:
+            return: c.more_systems_call_sum(address left right)
+    ---
+    callSumCallSignature :: callSumCall
+    @callSumCallSignature: callSum callSumCall\run
+    MORE_SYSTEMS_SUM_SIGNATURECall:
+        return: int
+        run:
+            return: c.MORE_SYSTEMS_SUM_SIGNATURE
+    ---
+    MORE_SYSTEMS_SUM_SIGNATURECallSignature :: MORE_SYSTEMS_SUM_SIGNATURECall
+    @MORE_SYSTEMS_SUM_SIGNATURECallSignature: MORE_SYSTEMS_SUM_SIGNATURE MORE_SYSTEMS_SUM_SIGNATURECall\run
+    SLJIT_SUCCESSCall:
+        return: int
+        run:
+            return: c.SLJIT_SUCCESS
+    ---
+    SLJIT_SUCCESSCallSignature :: SLJIT_SUCCESSCall
+    @SLJIT_SUCCESSCallSignature: SLJIT_SUCCESS SLJIT_SUCCESSCall\run
+    SLJIT_ADDCall:
+        return: int
+        run:
+            return: c.SLJIT_ADD
+    ---
+    SLJIT_ADDCallSignature :: SLJIT_ADDCall
+    @SLJIT_ADDCallSignature: SLJIT_ADD SLJIT_ADDCall\run
+    SLJIT_R0Call:
+        return: int
+        run:
+            return: c.SLJIT_R0
+    ---
+    SLJIT_R0CallSignature :: SLJIT_R0Call
+    @SLJIT_R0CallSignature: SLJIT_R0 SLJIT_R0Call\run
+    SLJIT_S0Call:
+        return: int
+        run:
+            return: c.SLJIT_S0
+    ---
+    SLJIT_S0CallSignature :: SLJIT_S0Call
+    @SLJIT_S0CallSignature: SLJIT_S0 SLJIT_S0Call\run
+    SLJIT_S1Call:
+        return: int
+        run:
+            return: c.SLJIT_S1
+    ---
+    SLJIT_S1CallSignature :: SLJIT_S1Call
+    @SLJIT_S1CallSignature: SLJIT_S1 SLJIT_S1Call\run
+    SLJIT_MOVCall:
+        return: int
+        run:
+            return: c.SLJIT_MOV
+    ---
+    SLJIT_MOVCallSignature :: SLJIT_MOVCall
+    @SLJIT_MOVCallSignature: SLJIT_MOV SLJIT_MOVCall\run

@@ -1,0 +1,24 @@
+  include: "../bindings/document.lm2"
+  include: "../bindings/standard.lm2"
+  include: "../bindings/extensions/documents_pdfgen.lm2"
+
+  PdfgenPage:
+      return: int
+      run:
+          @document\pdf\pdfgen\struct_pdf_doc: pdfDocument document\pdf\pdf_create(200, 100, 0)
+          float: width
+          [5]char: signature
+          @Standard\File: file Standard\tmpfile()
+          Standard\assert(pdfDocument != 0 && file != 0)
+          Standard\assert(document\pdf\pdf_set_font(pdfDocument, "Courier") = 0)
+          @document\pdf\pdfgen\struct_pdf_object: page document\pdf\pdf_append_page(pdfDocument)
+          Standard\assert(page != 0)
+          Standard\assert(document\pdf\pdf_add_text(pdfDocument, page, "Hello", 10, 20, 50, PdfgenNative\PDF_BLACK()) = 0)
+          Standard\assert(document\pdf\pdf_get_font_text_width(pdfDocument, "Courier", "Hello", 10, @width) = 0 && width > 29.95 && width < 29.97)
+          Standard\assert(document\pdf\pdf_save_file(pdfDocument, file) = 0)
+          Standard\rewind(file)
+          Standard\assert(Standard\fread(@signature[0], 1, 5, file) = 5 && Standard\memcmp(@signature[0], "%PDF-", 5) = 0)
+          Standard\assert(Standard\fclose(file) = 0)
+          document\pdf\pdf_destroy(pdfDocument)
+          Standard\puts("PDF page: 200 x 100; text width: 29.96")
+          return: 0

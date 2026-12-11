@@ -487,10 +487,10 @@ Coordinate conversion, navigation-message parsing and grid-cell selection take d
 
   On the WGS84 ellipsoid, take equatorial points at longitudes 0° and 1°. The inverse geodesic problem finds their distance and initial direction. Feed both into the direct problem to reconstruct the second point.
 
-  ```lm2
+  ```lm3
+  include: "../bindings/standard.lm2"
   include: "../bindings/geo.lm2"
-  include: "<assert.h>" "<stdio.h>" "<math.h>"
-  include: "geodesic.h"
+  include: "../bindings/math.lm2"
 
   GeodesicEquatorRoundtrip:
       return: int
@@ -503,18 +503,18 @@ Coordinate conversion, navigation-message parsing and grid-cell selection take d
           double: longitude 0.0
           geo\geod_init(@earth 6378137.0 1.0 / 298.257223563)
           geo\geod_inverse(@earth 0.0 0.0 0.0 1.0 @distance @bearing @endBearing)
-          c.assert(c.fabs(distance - 111319.49079327357) < 1e-6)
-          c.assert(c.fabs(bearing - 90.0) < 1e-12)
+          Standard\assert(math\fabs(distance - 111319.49079327357) < 1e-6)
+          Standard\assert(math\fabs(bearing - 90.0) < 1e-12)
           geo\geod_direct(@earth 0.0 0.0 bearing distance @latitude @longitude @endBearing)
-          c.assert(c.fabs(latitude) < 1e-12)
-          c.assert(c.fabs(longitude - 1.0) < 1e-12)
-          c.puts("equatorial distance = 111319.491 m; endpoint = (0, 1)")
+          Standard\assert(math\fabs(latitude) < 1e-12)
+          Standard\assert(math\fabs(longitude - 1.0) < 1e-12)
+          Standard\puts("equatorial distance = 111319.491 m; endpoint = (0, 1)")
           return: 0
   ```
 
   The distance is approximately 111,319.491 m and the initial direction is 90°, due east. The direct calculation returns latitude 0° and longitude 1°.
 
-  [C99 prototype](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fgeodesic-equator-roundtrip.c&lang=en&ref=main#line-1) · [LMX source](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fgeodesic-equator-roundtrip.lm2&lang=en&ref=main#line-1)
+  [C99 prototype](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fgeodesic-equator-roundtrip.c&lang=en&ref=main#line-1) · [LMX source](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fgeodesic-equator-roundtrip.lm3&lang=en&ref=main#line-1)
 
 - [`geo\geod_inverseline`](../../docs/core_catalog/bindings/geo.lm2#L2446)
 
@@ -743,10 +743,10 @@ Coordinate conversion, navigation-message parsing and grid-cell selection take d
 
   On a sphere of radius 6,371 km, form a triangle from equatorial longitudes 0° and 90° and the North Pole. Add its vertices to a polygon; geod_polygon_compute closes the contour and computes its surface area and perimeter.
 
-  ```lm2
+  ```lm3
+  include: "../bindings/standard.lm2"
   include: "../bindings/geo.lm2"
-  include: "<assert.h>" "<stdio.h>" "<math.h>"
-  include: "geodesic.h"
+  include: "../bindings/math.lm2"
 
   GeodesicSphericalTriangle:
       return: int
@@ -763,16 +763,16 @@ Coordinate conversion, navigation-message parsing and grid-cell selection take d
           geo\geod_polygon_addpoint(@sphere @triangle 0.0 90.0)
           geo\geod_polygon_addpoint(@sphere @triangle 90.0 0.0)
           geo\geodesic\unsigned_GEOD_DLL: vertices geo\geod_polygon_compute(@sphere @triangle 0 1 @area @perimeter)
-          c.assert(vertices = 3)
-          c.assert(c.fabs(area / (0.5 * pi * radius * radius) - 1.0) < 1e-12)
-          c.assert(c.fabs(perimeter / (1.5 * pi * radius) - 1.0) < 1e-12)
-          c.puts("vertices = 3; area = pi*R^2/2; perimeter = 3*pi*R/2")
+          Standard\assert(vertices = 3)
+          Standard\assert(math\fabs(area / (0.5 * pi * radius * radius) - 1.0) < 1e-12)
+          Standard\assert(math\fabs(perimeter / (1.5 * pi * radius) - 1.0) < 1e-12)
+          Standard\puts("vertices = 3; area = pi*R^2/2; perimeter = 3*pi*R/2")
           return: 0
   ```
 
   The contour has three vertices and covers one eighth of the sphere, with area πR²/2. Each side is a quarter of a great circle, so the perimeter is 3πR/2.
 
-  [C99 prototype](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fgeodesic-spherical-triangle.c&lang=en&ref=main#line-1) · [LMX source](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fgeodesic-spherical-triangle.lm2&lang=en&ref=main#line-1)
+  [C99 prototype](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fgeodesic-spherical-triangle.c&lang=en&ref=main#line-1) · [LMX source](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fgeodesic-spherical-triangle.lm3&lang=en&ref=main#line-1)
 
 - [`geo\geod_polygon_init`](../../docs/core_catalog/bindings/geo.lm2#L2539)
 
@@ -1083,6 +1083,10 @@ A latitude of zero stays zero. Apply the same conversion to longitude when prepa
 
 [`degsToRads`](../../docs/core_catalog/bindings/help/geospatial_h3.md#method-capi_3932e2695b69a859) · [Reference inputs](../../docs/core_catalog/bindings/geospatial_h3.help.lm2#L47) · [Call check](../../docs/core_catalog/bindings/geospatial_h3.help.lm2#L60)
 
+**Practical examples**
+
+- [Aggregating an H3 cell to its parent](../../docs/core_catalog/bindings/help/geospatial_h3.md#scenario-more_science_cell_parent_aggregation)
+
 <a id="example-capi_526003efb9fc7595"></a>
 ### LMX example · `geod_geninverse`
 
@@ -1212,6 +1216,43 @@ An R-tree selects objects by intersection of their bounding rectangles. Applicat
   [Full method reference](../../docs/core_catalog/bindings/help/geospatial_rtree.md#method-capi_56aedb6d5e9b2e25).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: R-tree](https://en.wikipedia.org/wiki/R-tree) · [Repository: rtree: rtree_search](https://github.com/tidwall/rtree.c/blob/eebc774929f89fd5f4095f7c8835a87f2d2fb73f/rtree.h#L66)
+
+  <a id="scenario-more_science_rectangle_search"></a>
+  **Finding objects in a rectangle**
+
+  Insert two rectangles with IDs 7 and 9 into an R-tree. Query [0.5,0.5]–[1.5,1.5] intersects only the first; a callback counts matches and their IDs.
+
+  ```lm3
+  include: "../bindings/standard.lm2"
+  include: "../bindings/extensions/geospatial_rtree.lm2"
+
+  RectangleSearch:
+      return: int
+      run:
+          @geo\rtree\struct_rtree: tree geo\rtree_new()
+          Standard\assert(tree != 0)
+          [2]double: amin [0, 0]
+          [2]double: amax [1, 1]
+          [2]double: bmin [3, 3]
+          [2]double: bmax [4, 4]
+          [2]double: qmin [0.5, 0.5]
+          [2]double: qmax [1.5, 1.5]
+          int: first 7
+          int: second 9
+          [2]int: result [0, 0]
+          Standard\assert(geo\rtree_insert(tree @amin[0] @amax[0] @first))
+          Standard\assert(geo\rtree_insert(tree @bmin[0] @bmax[0] @second))
+          Standard\assert(geo\rtree_count(tree) = 2)
+          geo\rtree_search(tree @qmin[0] @qmax[0] RtreeNative\collectMatchedIds() @result[0])
+          Standard\assert(result[0] = 1 && result[1] = 7)
+          geo\rtree_free(tree)
+          Standard\puts("R-tree: 2 objects; query matched ID 7")
+          return: 0
+  ```
+
+  The tree contains two objects and the query returns one object with ID 7. It stores pointers to application data, so the local IDs remain alive until the tree is freed.
+
+  [C99 prototype](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_science_rectangle_search.c&lang=en&ref=main#line-1) · [LMX source](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_science_rectangle_search.lm3&lang=en&ref=main#line-1)
 
 - [`geo\SHPCheckBoundsOverlap`](../../docs/core_catalog/bindings/geo.lm2#L5266)
 
@@ -2335,6 +2376,10 @@ The count is 2. Each object contributes one entry regardless of its area.
 
 [`rtree_count`](../../docs/core_catalog/bindings/help/geospatial_rtree.md#method-capi_d9aef1298360f406) · [Reference inputs](../../docs/core_catalog/bindings/geospatial_rtree.help.lm2#L48) · [Call check](../../docs/core_catalog/bindings/geospatial_rtree.help.lm2#L61)
 
+**Practical examples**
+
+- [Finding objects in a rectangle](../../docs/core_catalog/bindings/help/geospatial_rtree.md#scenario-more_science_rectangle_search)
+
 <a id="family-attributes"></a>
 ### Attribute tables
 
@@ -3191,6 +3236,37 @@ The count is 2. Each object contributes one entry regardless of its area.
 
   **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Shapefile](https://en.wikipedia.org/wiki/Shapefile) · [Repository: shapelib: DBFWriteDoubleAttribute](https://github.com/OSGeo/shapelib/blob/d9052c867616295d1bdf1b8a413fedd03a8a9ee0/shapefil.h#L542)
 
+  <a id="scenario-more_science_attribute_table_roundtrip"></a>
+  **Writing a Shapefile attribute table**
+
+  Create a DBF attribute table with a numeric HEIGHT field and write 31.25. Close the table and reopen it for reading.
+
+  ```lm3
+  include: "../bindings/standard.lm2"
+  include: "../bindings/extensions/geospatial_shapelib.lm2"
+
+  AttributeTableRoundtrip:
+      return: int
+      run:
+          geo\shapelib\DBFHandle: table geo\DBFCreate("attributes.dbf")
+          Standard\assert(table != 0)
+          Standard\assert(geo\DBFAddField(table "HEIGHT" ShapelibNative\doubleField() 10 2) = 0)
+          Standard\assert(geo\DBFWriteDoubleAttribute(table 0 0 31.25))
+          geo\DBFClose(table)
+          table := geo\DBFOpen("attributes.dbf" "rb")
+          Standard\assert(table != 0)
+          Standard\assert(geo\DBFGetRecordCount(table) = 1 && geo\DBFGetFieldCount(table) = 1)
+          Standard\assert(geo\DBFReadDoubleAttribute(table 0 0) = 31.25)
+          geo\DBFClose(table)
+          Standard\assert(Standard\remove("attributes.dbf") = 0)
+          Standard\puts("DBF: one record; HEIGHT = 31.25")
+          return: 0
+  ```
+
+  The table has one record and one field, and the value reads back as 31.25. Close it and remove the temporary .dbf file.
+
+  [C99 prototype](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_science_attribute_table_roundtrip.c&lang=en&ref=main#line-1) · [LMX source](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_science_attribute_table_roundtrip.lm3&lang=en&ref=main#line-1)
+
 - [`geo\DBFWriteIntegerAttribute`](../../docs/core_catalog/bindings/geo.lm2#L4967)
 
   **Call shape [`DBFWriteIntegerAttribute`](../../docs/core_catalog/bindings/geo.lm2#L4967):**
@@ -3347,6 +3423,10 @@ ColumnCount:
 The result is 2. Adding rows does not change the number of fields.
 
 [`DBFGetFieldCount`](../../docs/core_catalog/bindings/help/geospatial_shapelib.md#method-capi_cf7b23ed3f7790a9) · [Reference inputs](../../docs/core_catalog/bindings/geospatial_shapelib.help.lm2#L47) · [Call check](../../docs/core_catalog/bindings/geospatial_shapelib.help.lm2#L60)
+
+**Practical examples**
+
+- [Writing a Shapefile attribute table](../../docs/core_catalog/bindings/help/geospatial_shapelib.md#scenario-more_science_attribute_table_roundtrip)
 
 <a id="family-geometry-files"></a>
 ### Geometry files and spatial trees
@@ -4209,6 +4289,35 @@ The result is 2. Adding rows does not change the number of fields.
   [Full method reference](../../docs/core_catalog/bindings/help/geospatial_h3.md#method-capi_bd4a8e78ad46336b).
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Discrete global grid](https://en.wikipedia.org/wiki/Discrete_global_grid) · [Wikipedia: Geographic information system](https://en.wikipedia.org/wiki/Geographic_information_system) · [Repository: h3: cellToParent](https://github.com/uber/h3/blob/33ec62807261311a26eb59f8a1c95163c988efff/src/h3lib/include/h3api.h.in#L592)
+
+  <a id="scenario-more_science_cell_parent_aggregation"></a>
+  **Aggregating an H3 cell to its parent**
+
+  The identifier 8928308280fffff denotes an H3 cell at resolution 9. Find its resolution-7 parent to group data into larger areas.
+
+  ```lm3
+  include: "../bindings/standard.lm2"
+  include: "../bindings/extensions/geospatial_h3.lm2"
+
+  CellParentAggregation:
+      return: int
+      run:
+          geo\h3\H3Index: cell
+          geo\h3\H3Index: parent
+          [17]char: text
+          Standard\assert(geo\stringToH3("8928308280fffff" @cell) = H3Native\success())
+          Standard\assert(geo\isValidCell(cell) && geo\getResolution(cell) = 9)
+          Standard\assert(geo\cellToParent(cell 7 @parent) = H3Native\success())
+          Standard\assert(geo\isValidCell(parent) && geo\getResolution(parent) = 7)
+          Standard\assert(geo\h3ToString(parent @text[0] 17) = H3Native\success())
+          Standard\assert(Standard\strcmp(@text[0] "872830828ffffff") = 0)
+          Standard\puts("H3 resolution 9 -> 7: 8928308280fffff -> 872830828ffffff")
+          return: 0
+  ```
+
+  The parent identifier is 872830828ffffff. Check both cells’ validity, their resolutions, and the result’s string representation.
+
+  [C99 prototype](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_science_cell_parent_aggregation.c&lang=en&ref=main#line-1) · [LMX source](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_science_cell_parent_aggregation.lm3&lang=en&ref=main#line-1)
 
 - [`geo\childPosToCell`](../../docs/core_catalog/bindings/geo.lm2#L3310)
 
@@ -5163,6 +5272,34 @@ The result is 2. Adding rows does not change the number of fields.
 
   **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: NMEA 0183](https://en.wikipedia.org/wiki/NMEA_0183) · [Repository: minmea: minmea_parse_rmc](https://github.com/kosma/minmea/blob/a8745af0462870c1297fa4b8ee1ce13192485c3c/minmea.h#L244)
 
+  <a id="scenario-more_science_gps_position"></a>
+  **Coordinates from a GPS message**
+
+  Parse an RMC sentence whose coordinates use degrees and minutes. Check its checksum and valid-fix flag, then convert the coordinates to decimal degrees.
+
+  ```lm3
+  include: "../bindings/standard.lm2"
+  include: "../bindings/geo.lm2"
+  include: "../bindings/math.lm2"
+
+  GpsPosition:
+      return: int
+      run:
+          const_char_ptr: sentence "$GPRMC,123519,A,4807.038,N,01131.000,E,022.4,084.4,230394,003.1,W*6A"
+          geo\minmea\struct_minmea_sentence_rmc: fix
+          Standard\assert(geo\minmea_check(sentence 1))
+          Standard\assert(geo\minmea_parse_rmc(@fix sentence) && fix\valid)
+          Standard\assert(math\fabs(geo\minmea_tocoord(@fix\latitude) - 48.1173) < 1e-5)
+          Standard\assert(math\fabs(geo\minmea_tocoord(@fix\longitude) - 11.5166666667) < 1e-5)
+          Standard\assert(fix\time\hours = 12 && fix\time\minutes = 35 && fix\time\seconds = 19)
+          Standard\puts("GPS = 48.117300, 11.516667; time = 12:35:19")
+          return: 0
+  ```
+
+  The result is latitude 48.1173° and longitude 11.5166667° within 0.00001°. Its time fields contain 12:35:19.
+
+  [C99 prototype](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_science_gps_position.c&lang=en&ref=main#line-1) · [LMX source](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_science_gps_position.lm3&lang=en&ref=main#line-1)
+
 - [`geo\minmea_parse_vtg`](../../docs/core_catalog/bindings/geo.lm2#L3969)
 
   **Upstream usage excerpt:**
@@ -5415,3 +5552,7 @@ ReadDecimal:
 Dividing by the scale gives 2.5. The source field determines the unit.
 
 [`minmea_tofloat`](../../docs/core_catalog/bindings/help/geospatial_minmea.md#method-capi_5c12e8e371fabc52) · [Reference inputs](../../docs/core_catalog/bindings/geospatial_minmea.help.lm2#L46) · [Call check](../../docs/core_catalog/bindings/geospatial_minmea.help.lm2#L59)
+
+**Practical examples**
+
+- [Coordinates from a GPS message](../../docs/core_catalog/bindings/help/geospatial_minmea.md#scenario-more_science_gps_position)

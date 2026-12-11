@@ -19,6 +19,10 @@ Four letters take 5 bytes because é occupies two. The terminating zero is exclu
 
 [`xmlStrlen`](#method-capi_de52a96810e94fae)
 
+## Practical examples
+
+- [Read an XML attribute from memory](#scenario-more_data_libxml_attribute)
+
 ## Function examples
 
 [`htmlEntityValueLookup`](#worked-capi_2e79d9d41fda12bb) · [`htmlGetMetaEncoding`](#worked-capi_988e44ca2edb0836) · [`htmlParseFile`](#worked-capi_63fb2f2c9da20a24) · [`htmlSaveFile`](#worked-capi_ed6778065df8e8b0)
@@ -29045,6 +29049,36 @@ See #xmlCtxtReadMemory for details.
 Source: [parser.c:13475](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/parser.c#L13475) · [parser.h:1993](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/parser.h#L1993)
 
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Libxml2](https://en.wikipedia.org/wiki/Libxml2) · [Repository: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
+
+<a id="scenario-more_data_libxml_attribute"></a>
+**Read an XML attribute from memory**
+
+Parse a bounded XML buffer and read the rate attribute of its sensor root. XML_PARSE_NONET disables network loading of external resources during parsing.
+
+```lm3
+include: "../bindings/document.lm2"
+include: "../bindings/standard.lm2"
+include: "../bindings/extensions/scientific_formats_libxml2.lm2"
+
+LibxmlAttribute:
+    return: int
+    run:
+        []char: input "<sensor rate='42'/>\0"
+        @document\xml\libxml2\xmlDoc: xmlDocument document\xml\xmlReadMemory(@input[0], (cast: (int) Standard\strlen(@input[0])), "sensor.xml", 0, LibxmlNative\XML_PARSE_NONET())
+        Standard\assert(xmlDocument != 0)
+        @document\xml\libxml2\xmlNode: root document\xml\xmlDocGetRootElement(xmlDocument)
+        Standard\assert(root != 0 && document\xml\xmlStrEqual(root\name, (cast: (@document\xml\libxml2\const_xmlChar) "sensor")))
+        @document\xml\libxml2\xmlChar: rate document\xml\xmlGetProp(root, (cast: (@document\xml\libxml2\const_xmlChar) "rate"))
+        Standard\assert(rate != 0 && document\xml\xmlStrEqual(rate, (cast: (@document\xml\libxml2\const_xmlChar) "42")))
+        LibxmlNative\freeString(rate)
+        document\xml\xmlFreeDoc(xmlDocument)
+        Standard\puts("XML sensor rate: 42")
+        return: 0
+```
+
+Verify the root name and value 42. xmlGetProp returns a separately allocated string; release it before the document tree.
+
+[C99 prototype](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_data_libxml_attribute.c&lang=en&ref=main#line-1) · [LMX source](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_data_libxml_attribute.lm3&lang=en&ref=main#line-1)
 
 
 <a id="method-capi_e1edad4c3f53f728"></a>

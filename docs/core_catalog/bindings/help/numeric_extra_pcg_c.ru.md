@@ -5789,10 +5789,9 @@ random\pcg_c\pcg_setseq_64_xsh_rr_32_boundedrand_r(input_rng input_bound)
 
 Сымитируем шесть бросков кости генератором PCG с начальным состоянием 42 и номером последовательности 54. boundedrand_r выбирает число от 0 до 5, отбрасывая лишнюю часть исходного диапазона; прибавление единицы даёт грани от 1 до 6.
 
-```lm2
+```lm3
+include: "../bindings/standard.lm2"
 include: "../bindings/random.lm2"
-include: "<assert.h>" "<stdio.h>" "<math.h>"
-include: "pcg_variants.h"
 
 PcgSixSidedDie:
     return: int
@@ -5803,17 +5802,17 @@ PcgSixSidedDie:
         int: i 0
         while: i < 6
             uint32_t: face 1 + random\pcg_setseq_64_xsh_rr_32_boundedrand_r(@generator 6)
-            c.assert(face >= 1)
-            c.assert(face <= 6)
-            c.assert(face = expected[i])
+            Standard\assert(face >= 1)
+            Standard\assert(face <= 6)
+            Standard\assert(face = expected[i])
             i := i + 1
-        c.puts("die rolls = 4, 4, 3, 2, 2, 5")
+        Standard\puts("die rolls = 4, 4, 3, 2, 2, 5")
         return: 0
 ```
 
 В этом воспроизводимом опыте выпадают 4,4,3,2,2,5. Проверка фиксирует последовательность и одновременно подтверждает, что все значения лежат в пределах кости.
 
-[Прототип C99](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fpcg-six-sided-die.c&lang=ru&ref=main#line-1) · [Пример LMX](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fpcg-six-sided-die.lm2&lang=ru&ref=main#line-1)
+[Прототип C99](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fpcg-six-sided-die.c&lang=ru&ref=main#line-1) · [Пример LMX](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fpcg-six-sided-die.lm3&lang=ru&ref=main#line-1)
 
 
 <a id="method-capi_7f3ece29f5af3379"></a>
@@ -5850,10 +5849,9 @@ random\pcg_c\pcg_setseq_64_xsh_rr_32_random_r(input_rng)
 
 Два генератора PCG получают одинаковое начальное состояние 42 и номер последовательности 54. Получим по шесть 32-битных чисел от каждого и проверим совпадение. Отдельно сверим первые два числа с фиксированными эталонами.
 
-```lm2
+```lm3
+include: "../bindings/standard.lm2"
 include: "../bindings/random.lm2"
-include: "<assert.h>" "<stdio.h>" "<math.h>"
-include: "pcg_variants.h"
 
 PcgRepeatableSequence:
     return: int
@@ -5866,17 +5864,17 @@ PcgRepeatableSequence:
         int: i 0
         while: i < 6
             sequence[i] := random\pcg_setseq_64_xsh_rr_32_random_r(@first)
-            c.assert(sequence[i] = random\pcg_setseq_64_xsh_rr_32_random_r(@second))
+            Standard\assert(sequence[i] = random\pcg_setseq_64_xsh_rr_32_random_r(@second))
             i := i + 1
-        c.assert(sequence[0] = 2707161783)
-        c.assert(sequence[1] = 2068313097)
-        c.puts("repeatable prefix = 2707161783, 2068313097")
+        Standard\assert(sequence[0] = 2707161783)
+        Standard\assert(sequence[1] = 2068313097)
+        Standard\puts("repeatable prefix = 2707161783, 2068313097")
         return: 0
 ```
 
 Оба генератора выдают одну последовательность, начинающуюся с 2 707 161 783 и 2 068 313 097. Сохранённая пара начальных параметров позволяет повторить случайный эксперимент.
 
-[Прототип C99](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fpcg-repeatable-sequence.c&lang=ru&ref=main#line-1) · [Пример LMX](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fpcg-repeatable-sequence.lm2&lang=ru&ref=main#line-1)
+[Прототип C99](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fpcg-repeatable-sequence.c&lang=ru&ref=main#line-1) · [Пример LMX](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fpcg-repeatable-sequence.lm3&lang=ru&ref=main#line-1)
 
 
 <a id="method-capi_9ecd49ff11f185a4"></a>

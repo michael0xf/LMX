@@ -1,0 +1,21 @@
+  include: "../bindings/os.lm2"
+  include: "../bindings/standard.lm2"
+
+  MoreSystemsExecutableDirectory:
+      return: int
+      run:
+          int: length os\path\whereami\wai_getExecutablePath(0 0 0)
+          int: directoryEnd 0
+          Standard\assert(length > 0)
+          @char: path Standard\malloc(length + 1)
+          Standard\assert(path != 0)
+          Standard\assert(os\path\whereami\wai_getExecutablePath(path length @directoryEnd) = length)
+          path[length] := 0
+          Standard\assert(path[0] = 47 && directoryEnd > 0 && directoryEnd < length)
+          Standard\assert(path[directoryEnd] = 47)
+          @Standard\File: file Standard\fopen(path "rb")
+          Standard\assert(file != 0)
+          Standard\assert(Standard\fclose(file) = 0)
+          Standard\free(path)
+          Standard\puts("executable path and directory boundary found")
+          return: 0

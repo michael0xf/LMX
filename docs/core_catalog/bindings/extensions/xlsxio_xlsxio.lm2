@@ -1,0 +1,11 @@
+include: "../document.lm2"
+include: "<assert.h>" "<stdio.h>" "<stdint.h>" "<xlsxio_write.h>" "<xlsxio_read.h>"
+
+XlsxioNative:
+    XLSXIOREAD_SKIP_EMPTY_ROWSCall:
+        return: uint
+        run:
+            return: c.XLSXIOREAD_SKIP_EMPTY_ROWS
+    ---
+    XLSXIOREAD_SKIP_EMPTY_ROWSCallSignature :: XLSXIOREAD_SKIP_EMPTY_ROWSCall
+    @XLSXIOREAD_SKIP_EMPTY_ROWSCallSignature: XLSXIOREAD_SKIP_EMPTY_ROWS XLSXIOREAD_SKIP_EMPTY_ROWSCall\run

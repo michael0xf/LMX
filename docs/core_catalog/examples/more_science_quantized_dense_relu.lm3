@@ -1,0 +1,16 @@
+include: "../bindings/standard.lm2"
+include: "../bindings/ml.lm2"
+
+QuantizedDenseRelu:
+    return: int
+    run:
+        [2]int8_t: input [2, 4]
+        [4]int8_t: weights [3, 1, -3, -1]
+        [2]int8_t: bias [0, 0]
+        [2]int8_t: output
+        ml\local_fully_connected_q7(@input[0] @weights[0] 2 2 0 1 @bias[0] @output[0] 0)
+        Standard\assert(output[0] = 5 && output[1] = -5)
+        ml\local_relu_q7(@output[0] 2)
+        Standard\assert(output[0] = 5 && output[1] = 0)
+        Standard\puts("quantized dense = [5, -5]; ReLU = [5, 0]")
+        return: 0

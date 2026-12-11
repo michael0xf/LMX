@@ -18,6 +18,10 @@ The function returns 5. This is the format revision. CMP releases have their own
 
 [`cmp_mp_version`](#method-capi_08f8746b69de6589)
 
+## Practical examples
+
+- [Write and read a MessagePack array](#scenario-more_data_cmp_messagepack)
+
 ## Function examples
 
 [`cmp_object_is_long`](#worked-capi_46221a274e9be8e1) · [`cmp_write_bool`](#worked-capi_b784a2e284b05fc3) · [`cmp_write_integer`](#worked-capi_c92bc0c0b3b53402) · [`cmp_write_map`](#worked-capi_587d1535266d2638)
@@ -3304,6 +3308,45 @@ document\binary\cmp\cmp_write_array(input_ctx input_size)
 Source: [cmp.h:220](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L220) · [cmp.h:221](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L221)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Array (data structure)](https://en.wikipedia.org/wiki/Array_%28data_structure%29) · [Wikipedia: MessagePack](https://en.wikipedia.org/wiki/MessagePack) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [Repository: cmp: cmp_write_array](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L221)
+
+<a id="scenario-more_data_cmp_messagepack"></a>
+**Write and read a MessagePack array**
+
+Store an array containing integer -7 and string ok in MessagePack’s compact format. Three small callbacks connect cmp to an ordinary C file stream.
+
+```lm3
+include: "../bindings/document.lm2"
+include: "../bindings/standard.lm2"
+include: "../bindings/extensions/archives_cmp.lm2"
+
+CmpMessagepack:
+    return: int
+    run:
+        @Standard\File: file Standard\tmpfile()
+        document\binary\cmp\cmp_ctx_t: writer
+        document\binary\cmp\cmp_ctx_t: reader
+        uint32_t: count 0
+        uint32_t: capacity 8
+        int32_t: number 0
+        [8]char: text
+        Standard\assert(file != 0)
+        document\binary\cmp_init(@writer, file, CmpNative\readerCallback(), CmpNative\skipCallback(), CmpNative\writerCallback())
+        Standard\assert(document\binary\cmp_write_array(@writer, 2))
+        Standard\assert(document\binary\cmp_write_integer(@writer, -7))
+        Standard\assert(document\binary\cmp_write_str(@writer, "ok", 2))
+        Standard\rewind(file)
+        document\binary\cmp_init(@reader, file, CmpNative\readerCallback(), CmpNative\skipCallback(), CmpNative\writerCallback())
+        Standard\assert(document\binary\cmp_read_array(@reader, @count) && count = 2)
+        Standard\assert(document\binary\cmp_read_int(@reader, @number) && number = -7)
+        Standard\assert(document\binary\cmp_read_str(@reader, @text[0], @capacity) && capacity = 2 && Standard\strcmp(@text[0], "ok") = 0)
+        Standard\assert(Standard\fclose(file) = 0)
+        Standard\puts("MessagePack: [-7, ok]")
+        return: 0
+```
+
+Reading back checks the array length, integer and string. The string read accepts buffer capacity and replaces it with the actual length excluding the terminating zero.
+
+[C99 prototype](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_data_cmp_messagepack.c&lang=en&ref=main#line-1) · [LMX source](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_data_cmp_messagepack.lm3&lang=en&ref=main#line-1)
 
 
 <a id="method-capi_aa08e38259e058c3"></a>

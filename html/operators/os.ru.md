@@ -4874,6 +4874,42 @@
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr](https://svn.apache.org/repos/asf/apr/apr/)
 
+  <a id="scenario-more_systems_apr_hash_pool"></a>
+  **Хранить настройки в хеш-таблице пула APR**
+
+  Создадим пул APR и хеш-таблицу с настройками host и port. Пул объединяет время жизни служебных выделений таблицы.
+
+  ```lm3
+  include: "../bindings/os.lm2"
+  include: "../bindings/seq.lm2"
+  include: "../bindings/standard.lm2"
+  include: "../bindings/extensions/platform_extra_apr.lm2"
+
+  MoreSystemsAprHashPool:
+      return: int
+      run:
+          Standard\assert(os\apr\initialize() = AprNative\APR_SUCCESS())
+          @os\memory\apr\apr_pool_t: pool 0
+          Standard\assert(os\memory\apr\pool_create_ex(@pool 0 0 0) = AprNative\APR_SUCCESS())
+          @seq\apr\apr_hash_t: settings seq\apr\hash_make(pool)
+          Standard\assert(settings != 0)
+          seq\apr\hash_set(settings "host" AprNative\APR_HASH_KEY_STRING() "localhost")
+          seq\apr\hash_set(settings "port" AprNative\APR_HASH_KEY_STRING() "8080")
+          Standard\assert(seq\apr\hash_count(settings) = 2)
+          @char: port seq\apr\hash_get(settings "port" AprNative\APR_HASH_KEY_STRING())
+          Standard\assert(port != 0 && Standard\strcmp(port "8080") = 0)
+          seq\apr\hash_set(settings "host" AprNative\APR_HASH_KEY_STRING() 0)
+          Standard\assert(seq\apr\hash_count(settings) = 1 && seq\apr\hash_get(settings "host" AprNative\APR_HASH_KEY_STRING()) = 0)
+          os\memory\apr\pool_destroy(pool)
+          os\apr\terminate()
+          Standard\puts("APR settings: port=8080; host removed")
+          return: 0
+  ```
+
+  Поиск возвращает port=8080; запись NULL удаляет ключ host. Уничтожение пула освобождает саму таблицу и связанные с ней выделения.
+
+  [Прототип C99](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_apr_hash_pool.c&lang=ru&ref=main#line-1) · [Пример LMX](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_apr_hash_pool.lm3&lang=ru&ref=main#line-1)
+
 - [`os\terminate`](../../docs/core_catalog/bindings/os.lm2#L1446)
 
   Уничтожьте все внутренние structure данных APR, которые не были удалены автоматически. apr_terminate необходимо вызывать один раз для каждого вызова apr_initialize() или apr_app_initialize(). Программа APR должна вызвать эту function при завершении работы после прекращения использования служб APR. Разработчики APR предлагают использовать atexit(apr_terminate) для обеспечения этого вызова. При использовании APR из языка, отличного от C, который имеет проблемы с calling convention, вместо этого используйте apr_terminate2().
@@ -8331,6 +8367,10 @@ LowercaseLetter:
 Получим код 97, то есть букву a. Этот приём подходит для одиночных букв ASCII.
 
 [`gb_char_to_lower`](../../docs/core_catalog/bindings/help/bundles_extra_gb.ru.md#method-capi_c74dca6e262e96e0) · [Исходные данные](../../docs/core_catalog/bindings/bundles_extra_gb.help.lm2#L48) · [Проверка вызова](../../docs/core_catalog/bindings/bundles_extra_gb.help.lm2#L61)
+
+**Практические примеры**
+
+- [Нарастить строку с принадлежащей ей памятью](../../docs/core_catalog/bindings/help/bundles_extra_gb.ru.md#scenario-more_systems_gb_string_growth)
 
 ### Выделение и изменение размера
 

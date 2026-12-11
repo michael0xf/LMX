@@ -1,0 +1,13 @@
+include: "../bindings/net.lm2"
+include: "../bindings/standard.lm2"
+
+MoreSystemsModbusCrc:
+    return: int
+    run:
+        []uchar: request [1 3 0 0 0 10]
+        ushort: crc net\modbus\nanomodbus\nmbs_crc_calc(@request[0] 6 0)
+        Standard\assert(crc = 0xc5cd)
+        request[5] := 11
+        Standard\assert(net\modbus\nanomodbus\nmbs_crc_calc(@request[0] 6 0) != crc)
+        Standard\puts("Modbus request CRC = C5 CD")
+        return: 0

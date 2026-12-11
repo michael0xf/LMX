@@ -19,6 +19,10 @@ WaveSample:
 
 [`drwav_bytes_to_s16`](#method-capi_019ad58396e9b129)
 
+## Практические примеры
+
+- [Записать и прочитать четыре отсчёта WAV](#scenario-more_systems_wav_memory)
+
 ## Примеры вызовов
 
 [`drwav_bytes_to_u16`](#worked-capi_2a94760335a88863) · [`drwav_target_write_size_bytes`](#worked-capi_e05e581e04562fc8)
@@ -1387,6 +1391,48 @@ buffer останется выделенным даже после вызова 
 Источник: [dr_wav.h:1282](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1282) · [dr_wav.h:1290](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1290) · [dr_wav.h:1287](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/dr_libs/dr_wav.h#L1287)
 
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: WAV](https://ru.wikipedia.org/wiki/WAV) · [Репозиторий: dr_wav: drwav_init_memory_write](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1290)
+
+<a id="scenario-more_systems_wav_memory"></a>
+**Записать и прочитать четыре отсчёта WAV**
+
+Создадим монофонический WAV в памяти: 8000 отсчётов в секунду, по 16 бит на отсчёт. Закрытие записи завершает заголовок контейнера.
+
+```lm3
+include: "../bindings/audio.lm2"
+include: "../bindings/standard.lm2"
+include: "../bindings/extensions/media_dr_wav.lm2"
+
+MoreSystemsWavMemory:
+    return: int
+    run:
+        audio\dr_wav\drwav: writer
+        audio\dr_wav\drwav: reader
+        DrWavNative\Format: format
+        format\container := DrWavNative\drwav_container_riff()
+        format\format := DrWavNative\DR_WAVE_FORMAT_PCM()
+        format\channels := 1
+        format\sampleRate := 8000
+        format\bitsPerSample := 16
+        []short: samples [-1000 0 1000 2000]
+        [4]short: restored
+        @: bytes 0
+        size_t: size 0
+        Standard\assert(audio\dr_wav\drwav_init_memory_write(@writer @bytes @size @format 0))
+        Standard\assert(audio\dr_wav\drwav_write_pcm_frames(@writer 4 @samples[0]) = 4)
+        Standard\assert(audio\dr_wav\drwav_uninit(@writer) = DrWavNative\DRWAV_SUCCESS())
+        Standard\assert(audio\dr_wav\drwav_init_memory(@reader bytes size 0))
+        Standard\assert(reader\channels = 1 && reader\sampleRate = 8000 && reader\totalPCMFrameCount = 4)
+        Standard\assert(audio\dr_wav\drwav_read_pcm_frames_s16(@reader 4 @restored[0]) = 4)
+        Standard\assert(Standard\memcmp(@samples[0] @restored[0] 8) = 0)
+        Standard\assert(audio\dr_wav\drwav_uninit(@reader) = DrWavNative\DRWAV_SUCCESS())
+        audio\dr_wav\drwav_free(bytes 0)
+        Standard\puts("WAV: 8000 Hz mono, 4 samples preserved")
+        return: 0
+```
+
+Читатель видит один канал и четыре отсчёта; значения −1000, 0, 1000 и 2000 сохраняются точно. Контекст и буфер освобождаются отдельно.
+
+[Прототип C99](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_wav_memory.c&lang=ru&ref=main#line-1) · [Пример LMX](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_wav_memory.lm3&lang=ru&ref=main#line-1)
 
 
 <a id="method-capi_73d71d2acb2d9525"></a>

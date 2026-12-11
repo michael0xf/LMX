@@ -1,0 +1,11 @@
+include: "../image.lm2"
+include: "../../examples/more_systems_nanojpeg.h"
+
+NanojpegNative:
+    NJ_OKCall:
+        return: int
+        run:
+            return: c.NJ_OK
+    ---
+    NJ_OKCallSignature :: NJ_OKCall
+    @NJ_OKCallSignature: NJ_OK NJ_OKCall\run

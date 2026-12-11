@@ -1,0 +1,24 @@
+  include: "../bindings/standard.lm2"
+  include: "../bindings/extensions/numeric_extra_softfloat.lm2"
+
+  IeeeAdditionFlags:
+      return: int
+      run:
+          uint_fast8_t: old_mode SoftFloatNative\roundingMode()
+          uint_fast8_t: old_flags SoftFloatNative\exceptionFlags()
+          SoftFloatNative\setRoundingMode(SoftFloatNative\roundToNearestEven())
+          SoftFloatNative\setExceptionFlags(0)
+          number\float\softfloat\float64_t: a
+          number\float\softfloat\float64_t: b
+          a\v := 0x3ff8000000000000
+          b\v := 0x4002000000000000
+          number\float\softfloat\float64_t: sum number\float\f64_add(a b)
+          Standard\assert(sum\v = 0x400e000000000000 && SoftFloatNative\exceptionFlags() = 0)
+          a\v := 0x3ff0000000000000
+          b\v := 0x3ca0000000000000
+          sum := number\float\f64_add(a b)
+          Standard\assert(sum\v = a\v && SoftFloatNative\exceptionFlags() = SoftFloatNative\inexactFlag())
+          SoftFloatNative\setRoundingMode(old_mode)
+          SoftFloatNative\setExceptionFlags(old_flags)
+          Standard\puts("binary64: 1.5 + 2.25 = 3.75; 1 + 2^-53 rounds to 1 with Inexact")
+          return: 0

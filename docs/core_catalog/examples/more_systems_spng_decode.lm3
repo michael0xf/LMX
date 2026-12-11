@@ -1,0 +1,20 @@
+include: "../bindings/image.lm2"
+include: "../bindings/standard.lm2"
+include: "../bindings/extensions/graphics_libspng.lm2"
+include: "fixtures/more_systems_media.lm3"
+
+MoreSystemsSpngDecode:
+    return: int
+    run:
+        @image\libspng\spng_ctx: context image\libspng\spng_ctx_new(0)
+        Standard\assert(context != 0)
+        Standard\assert(image\libspng\spng_set_png_buffer(context @SystemsFixtures\png[0] length(SystemsFixtures\png)) = 0)
+        size_t: size 0
+        Standard\assert(image\libspng\spng_decoded_image_size(context SpngNative\SPNG_FMT_RGBA8() @size) = 0 && size = 8)
+        [8]uchar: pixels
+        []uchar: expected [255 0 0 255 0 255 0 128]
+        Standard\assert(image\libspng\spng_decode_image(context @pixels[0] 8 SpngNative\SPNG_FMT_RGBA8() 0) = 0)
+        Standard\assert(Standard\memcmp(@pixels[0] @expected[0] 8) = 0)
+        image\libspng\spng_ctx_free(context)
+        Standard\puts("libspng: 8 RGBA bytes decoded")
+        return: 0

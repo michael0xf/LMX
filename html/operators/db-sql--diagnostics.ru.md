@@ -2711,6 +2711,10 @@ FirstCharacter:
 
 [`PQmblen`](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.ru.md#method-capi_167abcbd36f69441) · [Исходные данные](../../docs/core_catalog/bindings/postgresql_postgresql_libpq.help.lm2#L53) · [Проверка вызова](../../docs/core_catalog/bindings/postgresql_postgresql_libpq.help.lm2#L67)
 
+**Практические примеры**
+
+- [Проверить параметры PostgreSQL без соединения](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.ru.md#scenario-more_data_libpq_conninfo)
+
 ### Обработчики, пользовательские данные и tracing
 
 | Аргументы | Назначение и использование |

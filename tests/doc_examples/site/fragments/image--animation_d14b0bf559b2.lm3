@@ -1,0 +1,26 @@
+  include: "../bindings/image.lm2"
+  include: "../bindings/standard.lm2"
+
+  MoreSystemsMsfGifMemory:
+      return: int
+      run:
+          []uchar: pixels [255 0 0 255 255 0 0 255 255 0 0 255 255 0 0 255]
+          image\msf_gif\MsfGifState: state
+          Standard\memset(@state 0 sizeof(state))
+          Standard\assert(image\msf_gif\msf_gif_begin(@state 2 2))
+          Standard\assert(image\msf_gif\msf_gif_frame(@state @pixels[0] 10 16 8))
+          image\msf_gif\MsfGifResult: result image\msf_gif\msf_gif_end(@state)
+          Standard\assert(result\data != 0 && result\dataSize > 0)
+          int: width 0
+          int: height 0
+          int: channels 0
+          @uchar: rgb image\stb\stbi_load_from_memory(result\data result\dataSize @width @height @channels 3)
+          Standard\assert(rgb != 0 && width = 2 && height = 2)
+          int: i 0
+          while: i < 4
+              Standard\assert(rgb[3 * i] >= 248 && rgb[3 * i + 1] <= 7 && rgb[3 * i + 2] <= 7)
+              i += 1
+          image\stb\stbi_image_free(rgb)
+          image\msf_gif\msf_gif_free(result)
+          Standard\puts("GIF memory encode: 2x2 red, delay = 10 cs")
+          return: 0

@@ -19,6 +19,10 @@ BallOfRadiusTwo:
 
 [`lmx_stroud_ball_unit_volume_3d`](#method-capi_2b4c9c5c84be171a)
 
+## Практические примеры
+
+- [Интеграл квадрата расстояния по квадрату](#scenario-more_science_square_energy_integral)
+
 ## Примеры вызовов
 
 [`lmx_stroud_ball_volume_3d`](#worked-capi_cf2e9df10c3e64ab) · [`lmx_stroud_circle_area_2d`](#worked-capi_a3dc068ea23ecc18) · [`lmx_stroud_gw_02_xiu_size`](#worked-capi_f4de8928e99cfac6) · [`lmx_stroud_hexagon_area_2d`](#worked-capi_c76c47c23ddadf36)
@@ -1723,6 +1727,41 @@ math\integrate\stroud_rule\lmx_stroud_cn_leg_03_1(input_n input_o input_x input_
 Источник: [lmx_stroud.h:76](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_stroud.h#L76) · [stroud_rule.c:5167](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stroud_rule/stroud_rule.c#L5167) · [Quadrature.cmake:42](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Quadrature.cmake#L42) · [QuadratureSymbols.cmake:2](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/QuadratureSymbols.cmake#L2) · [stroud_rule.c:5169](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stroud_rule/stroud_rule.c#L5169) · [stroud_rule.c:5175](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stroud_rule/stroud_rule.c#L5175) · [stroud_rule.c:5173](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stroud_rule/stroud_rule.c#L5173)
 
 **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Численное интегрирование](https://ru.wikipedia.org/wiki/%D0%A7%D0%B8%D1%81%D0%BB%D0%B5%D0%BD%D0%BD%D0%BE%D0%B5_%D0%B8%D0%BD%D1%82%D0%B5%D0%B3%D1%80%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5) · [Исходники автора: stroud_rule](https://people.sc.fsu.edu/~jburkardt/c_src/stroud_rule/stroud_rule.html)
+
+<a id="scenario-more_science_square_energy_integral"></a>
+**Интеграл квадрата расстояния по квадрату**
+
+Четырёхточечное правило Страуда интегрирует полиномы до третьей степени на квадрате [−1,1]². Вычислим интеграл x²+y², сохраняя порядок координат: сначала обе координаты первого узла, затем следующего.
+
+```lm3
+include: "../bindings/standard.lm2"
+include: "../bindings/math.lm2"
+
+SquareEnergyIntegral:
+    return: int
+    run:
+        [8]double: nodes
+        [4]double: weights
+        double: integral 0
+        double: mass 0
+        Standard\assert(math\integrate\lmx_stroud_cn_leg_03_1_size(2) = 4)
+        math\integrate\lmx_stroud_cn_leg_03_1(2 4 @nodes[0] @weights[0])
+        int: i 0
+        while: i < 4
+            double: x nodes[2 * i]
+            double: y nodes[2 * i + 1]
+            integral := integral + weights[i] * (x * x + y * y)
+            mass := mass + weights[i]
+            i := i + 1
+        Standard\assert(math\fabs(mass - 4) < 1e-12)
+        Standard\assert(math\fabs(integral - 8.0 / 3.0) < 1e-12)
+        Standard\puts("square area = 4; integral (x^2+y^2) = 8/3")
+        return: 0
+```
+
+Сумма весов равна площади 4, а интеграл — 8/3 с допуском 10⁻¹². Проверка площади защищает от ошибочной нормировки весов.
+
+[Прототип C99](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_science_square_energy_integral.c&lang=ru&ref=main#line-1) · [Пример LMX](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_science_square_energy_integral.lm3&lang=ru&ref=main#line-1)
 
 
 <a id="method-capi_9ab55009c97ace03"></a>

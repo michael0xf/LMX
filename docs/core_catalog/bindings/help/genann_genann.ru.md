@@ -259,40 +259,40 @@ ml\genann\genann_copy(input_ann)
 
 Сеть без скрытых слоёв вычисляет y=2x+1: зададим линейную активацию, входной вес 2 и вес смещения −1, поскольку genann умножает его на −1. Скопируем сеть, а у копии заменим входной вес на 3. Проверим обе на x=3.
 
-```lm2
+```lm3
 include: "../bindings/ml.lm2"
-include: "<assert.h>" "<stdio.h>" "<math.h>"
-include: "genann.h"
+include: "../bindings/standard.lm2"
+include: "../bindings/extensions/genann.lm2"
 
 GenannIndependentCopy:
     return: int
     run:
         @ml\genann\genann: original ml\genann_init(1 0 0 1)
-        c.assert(original != 0)
-        original\activation_output := c.genann_act_linear
+        Standard\assert(original != 0)
+        GenannNative\useLinearOutput(original)
         original\weight[0] := -1.0
         original\weight[1] := 2.0
         @ml\genann\genann: copied ml\genann_copy(original)
-        c.assert(copied != 0)
-        c.assert(copied\weight != original\weight)
+        Standard\assert(copied != 0)
+        Standard\assert(copied\weight != original\weight)
         copied\weight[1] := 3.0
         [1]double: input [3.0]
         const_double_ptr: originalResult ml\genann_run(original @input[0])
         double: first originalResult[0]
         const_double_ptr: copiedResult ml\genann_run(copied @input[0])
         double: second copiedResult[0]
-        c.assert(first = 7.0)
-        c.assert(second = 10.0)
-        c.assert(original\weight[1] = 2.0)
+        Standard\assert(first = 7.0)
+        Standard\assert(second = 10.0)
+        Standard\assert(original\weight[1] = 2.0)
         ml\genann_free(copied)
         ml\genann_free(original)
-        c.puts("original = 7; independent copy = 10")
+        Standard\puts("original = 7; independent copy = 10")
         return: 0
 ```
 
 Исходная сеть возвращает 7, копия — 10. Изменение копии не затрагивает веса оригинала; обе сети освобождаются по отдельности.
 
-[Прототип C99](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fgenann-independent-copy.c&lang=ru&ref=main#line-1) · [Пример LMX](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fgenann-independent-copy.lm2&lang=ru&ref=main#line-1)
+[Прототип C99](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fgenann-independent-copy.c&lang=ru&ref=main#line-1) · [Пример LMX](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fgenann-independent-copy.lm3&lang=ru&ref=main#line-1)
 
 
 <a id="method-capi_beec36282fb8680b"></a>
@@ -545,17 +545,18 @@ ml\genann\genann_train(input_ann input_inputs input_desired_outputs input_learni
 
 Создадим нейрон с одним входом и одним выходом, без скрытых слоёв. Линейная активация возвращает взвешенную сумму без дополнительного преобразования. Начнём с нулевых весов и обучим его на паре x=2, y=4 с шагом 0,1.
 
-```lm2
+```lm3
+include: "../bindings/standard.lm2"
 include: "../bindings/ml.lm2"
-include: "<assert.h>" "<stdio.h>" "<math.h>"
-include: "genann.h"
+include: "../bindings/math.lm2"
+include: "../bindings/extensions/genann.lm2"
 
 GenannOneLearningStep:
     return: int
     run:
         @ml\genann\genann: network ml\genann_init(1 0 0 1)
-        c.assert(network != 0)
-        network\activation_output := c.genann_act_linear
+        Standard\assert(network != 0)
+        GenannNative\useLinearOutput(network)
         network\weight[0] := 0.0
         network\weight[1] := 0.0
         [1]double: input [2.0]
@@ -565,17 +566,17 @@ GenannOneLearningStep:
         ml\genann_train(network @input[0] @desired[0] 0.1)
         prediction := ml\genann_run(network @input[0])
         double: after prediction[0]
-        c.assert(before = 0.0)
-        c.assert(c.fabs(after - 2.0) < 1e-12)
-        c.assert(c.fabs(desired[0] - after) < c.fabs(desired[0] - before))
+        Standard\assert(before = 0.0)
+        Standard\assert(math\fabs(after - 2.0) < 1e-12)
+        Standard\assert(math\fabs(desired[0] - after) < math\fabs(desired[0] - before))
         ml\genann_free(network)
-        c.puts("prediction: 0 -> 2; absolute error: 4 -> 2")
+        Standard\puts("prediction: 0 -> 2; absolute error: 4 -> 2")
         return: 0
 ```
 
 До обучения ответ равен 0, после одного шага — 2: абсолютная ошибка уменьшается с 4 до 2. Веса заданы явно, поэтому результат не зависит от случайной инициализации; после проверки сеть освобождается.
 
-[Прототип C99](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fgenann-one-learning-step.c&lang=ru&ref=main#line-1) · [Пример LMX](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fgenann-one-learning-step.lm2&lang=ru&ref=main#line-1)
+[Прототип C99](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fgenann-one-learning-step.c&lang=ru&ref=main#line-1) · [Пример LMX](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fgenann-one-learning-step.lm3&lang=ru&ref=main#line-1)
 
 
 <a id="method-capi_00abdf2bd40c96b0"></a>

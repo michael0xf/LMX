@@ -13,7 +13,7 @@ Go illustrates channels and goroutines; Erlang illustrates isolated processes, m
 
 ## Catalog
 
-### 058. [Thread Pool](058_thread_pool_comparision.md)
+### 058. [Thread Pool](058_thread_pool_comparision.en.md)
 
 A bounded set of workers is reused for a sequence of jobs.
 
@@ -23,7 +23,7 @@ A bounded set of workers is reused for a sequence of jobs.
 
 LMX bounds logical workers; the ordinary Thread scheduler determines OS-thread mapping. Go goroutines and Erlang processes likewise are not dedicated OS threads.
 
-### 059. [Producer-Consumer](059_producer_consumer_comparision.md)
+### 059. [Producer-Consumer](059_producer_consumer_comparision.en.md)
 
 A producer and consumer communicate through a queue while preserving one sender order.
 
@@ -33,7 +33,7 @@ A producer and consumer communicate through a queue while preserving one sender 
 
 LMX and Erlang make the consumer an owner of state; Go uses a channel between producer and caller goroutines. The Go buffer is bounded at two; the base mailbox does not acquire that limit automatically.
 
-### 060. [Actor Model](060_actor_model_comparision.md)
+### 060. [Actor Model](060_actor_model_comparision.en.md)
 
 An isolated state owner receives complete operations through messages.
 
@@ -43,7 +43,7 @@ An isolated state owner receives complete operations through messages.
 
 Message directly realizes this actor model: one mutable-graph owner and serial execution. Structural callables and transport do not create a shared mutable heap across owners.
 
-### 061. [Active Object](061_active_object_comparision.md)
+### 061. [Active Object](061_active_object_comparision.en.md)
 
 Invocation queues an operation for its owner and is separated from execution.
 
@@ -53,7 +53,7 @@ Invocation queues an operation for its owner and is separated from execution.
 
 LMX already specifies transport of ordinary calls through post. Go uses a request/reply object; Erlang uses an envelope with Ref. Result destinations are not rediscovered through listener enumeration.
 
-### 062. [Reactor](062_reactor_comparision.md)
+### 062. [Reactor](062_reactor_comparision.en.md)
 
 Descriptor readiness triggers a handler that performs a nonblocking read itself.
 
@@ -63,7 +63,7 @@ Descriptor readiness triggers a handler that performs a nonblocking read itself.
 
 An LMX readiness notification becomes a Message. The Reactor distinction is preserved: the handler reads actual bytes after notification. Go/Erlang loops show the same adapter boundary.
 
-### 063. [Proactor](063_proactor_comparision.md)
+### 063. [Proactor](063_proactor_comparision.en.md)
 
 Reading is initiated in advance; the handler receives an already completed result.
 
@@ -73,7 +73,7 @@ Reading is initiated in advance; the handler receives an already completed resul
 
 It differs from Reactor in when I/O happens and what the notification contains. An LMX Message does not itself turn a readiness provider into a completion provider.
 
-### 064. [Future / Promise](064_future_promise_comparision.md)
+### 064. [Future / Promise](064_future_promise_comparision.en.md)
 
 A once-completed result is available to current waiters and later readers.
 
@@ -83,7 +83,7 @@ A once-completed result is available to current waiters and later readers.
 
 LMX/Erlang retain waiters at the owner. Go close(done) publishes the value and releases readers under channel synchronization; it is not polling.
 
-### 071. [Half-Sync / Half-Async](071_half_sync_half_async_comparision.md)
+### 071. [Half-Sync / Half-Async](071_half_sync_half_async_comparision.en.md)
 
 Asynchronous ingress is separated by a queue from synchronous processing and response delivery.
 
@@ -93,7 +93,7 @@ Asynchronous ingress is separated by a queue from synchronous processing and res
 
 Independent Messages and mail express the role separation. A Go channel connects the async-facing layer to a synchronous worker; Erlang separates the worker process from the sender.
 
-### 088. [Structured Concurrency](088_structured_concurrency_comparision.md)
+### 088. [Structured Concurrency](088_structured_concurrency_comparision.en.md)
 
 A parent bounds two child tasks to its scope and waits for both even after a failure.
 
@@ -103,7 +103,7 @@ A parent bounds two child tasks to its scope and waits for both even after a fai
 
 LMX uses its existing Message hierarchy and adds an explicit result barrier. Go shows cooperative cancellation; Erlang uses monitors and shutdown signals. These cancellation mechanisms are not identical.
 
-### 089. [Supervision Tree](089_supervision_tree_comparision.md)
+### 089. [Supervision Tree](089_supervision_tree_comparision.en.md)
 
 A parent monitors its direct child and restarts it after failure under a bounded policy.
 
@@ -113,7 +113,7 @@ A parent monitors its direct child and restarts it after failure under a bounded
 
 LMX uses ordinary direct parenthood; restart strategy remains application policy. Erlang OTP supplies a supervisor; the Go example implements a small bounded controller.
 
-### 090. [MapReduce](090_map_reduce_comparision.md)
+### 090. [MapReduce](090_map_reduce_comparision.en.md)
 
 Map emits keys, shuffle routes them to owners, and reduce combines values per key.
 

@@ -2064,6 +2064,10 @@ AscendingPair:
 
 [`bf_cmp`](../../docs/core_catalog/bindings/help/numeric_extra_libbf.ru.md#method-capi_da0b7b16007e4fd2) · [Исходные данные](../../docs/core_catalog/bindings/numeric_extra_libbf.help.lm2#L52) · [Проверка вызова](../../docs/core_catalog/bindings/numeric_extra_libbf.help.lm2#L66)
 
+**Практические примеры**
+
+- [Сохранение малого приращения](../../docs/core_catalog/bindings/help/numeric_extra_libbf.ru.md#scenario-more_science_retain_tiny_increment)
+
 <a id="example-capi_48095c3c0ba9665c"></a>
 ### Пример на LMX · `mpf_cmp`
 
@@ -2081,6 +2085,10 @@ ComparePrecise:
 Отрицательный результат −1 ставит первое число перед вторым при сортировке по возрастанию.
 
 [`mpf_cmp`](../../docs/core_catalog/bindings/help/numeric_extra_libtomfloat.ru.md#method-capi_48095c3c0ba9665c) · [Исходные данные](../../docs/core_catalog/bindings/numeric_extra_libtomfloat.help.lm2#L52) · [Проверка вызова](../../docs/core_catalog/bindings/numeric_extra_libtomfloat.help.lm2#L66)
+
+**Практические примеры**
+
+- [Приращение в расширенной точности](../../docs/core_catalog/bindings/help/numeric_extra_libtomfloat.ru.md#scenario-more_science_extended_precision_increment)
 
 <a id="purpose-arithmetic"></a>
 ## Арифметика
@@ -2113,6 +2121,46 @@ ComparePrecise:
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_libbf.ru.md#method-capi_40fbf3b4bdad0bea).
 
   **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Длинная арифметика](https://ru.wikipedia.org/wiki/%D0%94%D0%BB%D0%B8%D0%BD%D0%BD%D0%B0%D1%8F_%D0%B0%D1%80%D0%B8%D1%84%D0%BC%D0%B5%D1%82%D0%B8%D0%BA%D0%B0) · [Исходники автора: libbf](https://bellard.org/libbf/)
+
+  <a id="scenario-more_science_retain_tiny_increment"></a>
+  **Сохранение малого приращения**
+
+  При точности 256 бит вычислим (1+2⁻¹⁰⁰)−1. Приращение слишком мало, чтобы сохраняться при сложении с 1 в обычном binary64.
+
+  ```lm3
+  include: "../bindings/standard.lm2"
+  include: "../bindings/extensions/numeric_extra_libbf.lm2"
+
+  RetainTinyIncrement:
+      return: int
+      run:
+          number\real\libbf\bf_context_t: context
+          number\real\libbf\bf_t: one
+          number\real\libbf\bf_t: epsilon
+          number\real\libbf\bf_t: sum
+          number\real\libbf\bf_t: difference
+          number\real\context_init(@context LibBfNative\reallocator() 0)
+          number\real\init(@context @one)
+          number\real\init(@context @epsilon)
+          number\real\init(@context @sum)
+          number\real\init(@context @difference)
+          Standard\assert(number\real\set_ui(@one 1) = 0 && number\real\set_ui(@epsilon 1) = 0)
+          Standard\assert(number\real\mul_2exp(@epsilon, -100, 256, LibBfNative\roundToNearest()) = 0)
+          Standard\assert(number\real\add(@sum @one @epsilon 256 LibBfNative\roundToNearest()) = 0)
+          Standard\assert(number\real\sub(@difference @sum @one 256 LibBfNative\roundToNearest()) = 0)
+          Standard\assert(! number\real\is_zero(@difference) && number\real\cmp_eq(@difference @epsilon))
+          number\real\delete(@difference)
+          number\real\delete(@sum)
+          number\real\delete(@epsilon)
+          number\real\delete(@one)
+          number\real\context_end(@context)
+          Standard\puts("256-bit real: (1 + 2^-100) - 1 = 2^-100")
+          return: 0
+  ```
+
+  LibBF возвращает ненулевое значение, точно равное 2⁻¹⁰⁰. Проверим статусы операций, затем удалим числа и контекст выделения памяти.
+
+  [Прототип C99](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_science_retain_tiny_increment.c&lang=ru&ref=main#line-1) · [Пример LMX](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_science_retain_tiny_increment.lm3&lang=ru&ref=main#line-1)
 
 - [`number\real\add_si`](../../docs/core_catalog/bindings/number.lm2#L16414)
 
@@ -2491,6 +2539,42 @@ ComparePrecise:
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_libtomfloat.ru.md#method-capi_ffcea5ccf6129986).
 
   **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Длинная арифметика](https://ru.wikipedia.org/wiki/%D0%94%D0%BB%D0%B8%D0%BD%D0%BD%D0%B0%D1%8F_%D0%B0%D1%80%D0%B8%D1%84%D0%BC%D0%B5%D1%82%D0%B8%D0%BA%D0%B0) · [Репозиторий: libtomfloat: mpf_add](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/tomfloat.h#L69)
+
+  <a id="scenario-more_science_extended_precision_increment"></a>
+  **Приращение в расширенной точности**
+
+  В LibTomFloat зададим 256 бит мантиссы и представим 2⁻¹⁰⁰ уменьшением двоичного показателя единицы. Прибавим это число к 1, затем вычтем 1.
+
+  ```lm3
+  include: "../bindings/standard.lm2"
+  include: "../bindings/extensions/numeric_extra_libtomfloat.lm2"
+
+  ExtendedPrecisionIncrement:
+      return: int
+      run:
+          number\real\libtomfloat\mp_float: one
+          number\real\libtomfloat\mp_float: epsilon
+          number\real\libtomfloat\mp_float: sum
+          number\real\libtomfloat\mp_float: difference
+          Standard\assert(number\real\mpf_init(@one 256) = LibTomFloatNative\okay() && number\real\mpf_init(@epsilon 256) = LibTomFloatNative\okay())
+          Standard\assert(number\real\mpf_init(@sum 256) = LibTomFloatNative\okay() && number\real\mpf_init(@difference 256) = LibTomFloatNative\okay())
+          Standard\assert(number\real\mpf_const_d(@one 1) = LibTomFloatNative\okay() && number\real\mpf_const_d(@epsilon 1) = LibTomFloatNative\okay())
+          epsilon\exp := epsilon\exp - 100
+          Standard\assert(number\real\mpf_add(@one @epsilon @sum) = LibTomFloatNative\okay())
+          Standard\assert(number\real\mpf_sub(@sum @one @difference) = LibTomFloatNative\okay())
+          Standard\assert(number\real\mpf_cmp(@difference @epsilon) = LibTomFloatNative\equal())
+          Standard\assert(LibTomFloatNative\isZero(@difference) = LibTomFloatNative\no())
+          number\real\mpf_clear(@difference)
+          number\real\mpf_clear(@sum)
+          number\real\mpf_clear(@epsilon)
+          number\real\mpf_clear(@one)
+          Standard\puts("LibTomFloat: 2^-100 survives addition to and subtraction from 1")
+          return: 0
+  ```
+
+  Восстановленное приращение точно совпадает с исходным ненулевым числом. Такой опыт проверяет сохранение разрядов, которые потерялись бы при binary64; все четыре числа освобождаются.
+
+  [Прототип C99](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_science_extended_precision_increment.c&lang=ru&ref=main#line-1) · [Пример LMX](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_science_extended_precision_increment.lm3&lang=ru&ref=main#line-1)
 
 - [`number\real\mpf_add_d`](../../docs/core_catalog/bindings/number.lm2#L17942)
 

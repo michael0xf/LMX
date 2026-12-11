@@ -3278,10 +3278,9 @@ TODO: pArchive_name  — это ужасное имя!
 
 Создадим ZIP без файлов на диске и положим в него запись config.txt с текстом «mode=offline». Затем откроем готовый архив как читатель и найдём запись по имени.
 
-```lm2
+```lm3
+include: "../bindings/standard.lm2"
 include: "../bindings/archive.lm2"
-include: "<stdio.h>"
-include: "<string.h>"
 
 MinizMemoryZip:
     return: int
@@ -3291,8 +3290,8 @@ MinizMemoryZip:
         []char: missingName "missing.txt\0"
         archive\miniz\mz_zip_archive: writer
         archive\miniz\mz_zip_archive: reader
-        c.memset(@writer 0 sizeof(writer))
-        c.memset(@reader 0 sizeof(reader))
+        Standard\memset(@writer 0 sizeof(writer))
+        Standard\memset(@reader 0 sizeof(reader))
         @: zipData 0
         size_t: zipSize 0
         if: archive\mz_zip_writer_init_heap(@writer 0 0) = 0
@@ -3313,20 +3312,20 @@ MinizMemoryZip:
         if: ok != 0
             ok := archive\mz_zip_reader_extract_to_mem(@reader index @restored[0] 12 0)
         if: ok != 0
-            ok := c.memcmp(@restored[0] @payload[0] 12) = 0
+            ok := Standard\memcmp(@restored[0] @payload[0] 12) = 0
         if: archive\mz_zip_reader_locate_file(@reader @missingName[0] 0 0) >= 0
             ok := 0
         closed := archive\mz_zip_reader_end(@reader)
         archive\mz_free(zipData)
         if: ok = 0 || closed = 0
             return: 1
-        c.puts("miniz-memory-zip: ok")
+        Standard\puts("miniz-memory-zip: ok")
         return: 0
 ```
 
 Прочитанные 12 байтов совпадают с исходным текстом; поиск отсутствующего имени возвращает отказ. Писатель, читатель и буфер архива освобождаются отдельно.
 
-[Прототип C99](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fminiz-memory-zip.c&lang=ru&ref=main#line-1) · [Пример LMX](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fminiz-memory-zip.lm2&lang=ru&ref=main#line-1)
+[Прототип C99](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fminiz-memory-zip.c&lang=ru&ref=main#line-1) · [Пример LMX](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fminiz-memory-zip.lm3&lang=ru&ref=main#line-1)
 
 
 <a id="method-capi_ef1b429c0f61b7f1"></a>
@@ -3987,10 +3986,9 @@ archive\miniz\tdefl_compress_mem_to_heap(input_pSrc_buf input_src_buf_len input_
 
 Сожмём 256 байтов чередующегося узора в сырой поток DEFLATE: без заголовка zlib и без ZIP-каталога.
 
-```lm2
+```lm3
+include: "../bindings/standard.lm2"
 include: "../bindings/archive.lm2"
-include: "<stdio.h>"
-include: "<string.h>"
 
 MinizRawDeflate:
     return: int
@@ -4009,15 +4007,15 @@ MinizRawDeflate:
             return: 1
         size_t: decoded archive\tinfl_decompress_mem_to_mem(@restored[0] 256 packed packedSize 0)
         archive\mz_free(packed)
-        if: decoded != 256 || c.memcmp(@input[0] @restored[0] 256) != 0
+        if: decoded != 256 || Standard\memcmp(@input[0] @restored[0] 256) != 0
             return: 1
-        c.puts("miniz-raw-deflate: ok")
+        Standard\puts("miniz-raw-deflate: ok")
         return: 0
 ```
 
 Низкоуровневый декодер восстанавливает ровно 256 исходных байтов. Выделенный кодировщиком буфер освобождается через mz_free.
 
-[Прототип C99](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fminiz-raw-deflate.c&lang=ru&ref=main#line-1) · [Пример LMX](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fminiz-raw-deflate.lm2&lang=ru&ref=main#line-1)
+[Прототип C99](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fminiz-raw-deflate.c&lang=ru&ref=main#line-1) · [Пример LMX](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fminiz-raw-deflate.lm3&lang=ru&ref=main#line-1)
 
 
 <a id="method-capi_ac070b74ea31a6c0"></a>

@@ -2061,3 +2061,7 @@ MonoSource:
 A mono recording reports one channel. The method identifies sources suitable for single-channel processing.
 
 [`cs_get_channel_count`](../../docs/core_catalog/bindings/help/bundles_extra_cute_sound.md#method-capi_148441c4effa8003) · [Reference inputs](../../docs/core_catalog/bindings/bundles_extra_cute_sound.help.lm2#L47) · [Call check](../../docs/core_catalog/bindings/bundles_extra_cute_sound.help.lm2#L60)
+
+**Practical examples**
+
+- [Load a WAV source without an audio device](../../docs/core_catalog/bindings/help/bundles_extra_cute_sound.md#scenario-more_systems_cute_sound_wav)

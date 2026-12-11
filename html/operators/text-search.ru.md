@@ -202,6 +202,10 @@ CountOccurrences:
 
 [`sa_search`](../../docs/core_catalog/bindings/help/text_hash_extra_libdivsufsort.ru.md#method-capi_c8c7c525f1a33517) · [Исходные данные](../../docs/core_catalog/bindings/text_hash_extra_libdivsufsort.help.lm2#L80) · [Проверка вызова](../../docs/core_catalog/bindings/text_hash_extra_libdivsufsort.help.lm2#L105)
 
+**Практические примеры**
+
+- [Найти повторения через суффиксный массив](../../docs/core_catalog/bindings/help/text_hash_extra_libdivsufsort.ru.md#scenario-more_data_divsufsort_search)
+
 <a id="purpose-resources"></a>
 ## Результаты и ресурсы
 
@@ -324,6 +328,35 @@ CountOccurrences:
   [Полная справка](../../docs/core_catalog/bindings/help/text_hash_extra_libdivsufsort.ru.md#method-capi_f6d85bd795f8a2c5).
 
   **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Суффиксный массив](https://ru.wikipedia.org/wiki/%D0%A1%D1%83%D1%84%D1%84%D0%B8%D0%BA%D1%81%D0%BD%D1%8B%D0%B9_%D0%BC%D0%B0%D1%81%D1%81%D0%B8%D0%B2) · [Репозиторий: libdivsufsort](https://github.com/y-256/libdivsufsort)
+
+  <a id="scenario-more_data_divsufsort_search"></a>
+  **Найти повторения через суффиксный массив**
+
+  Суффиксный массив сортирует все окончания строки по алфавиту и хранит их начальные позиции. Построим его для banana и найдём диапазон окончаний, начинающихся с ana.
+
+  ```lm3
+  include: "../bindings/text.lm2"
+  include: "../bindings/standard.lm2"
+
+  DivsufsortSearch:
+      return: int
+      run:
+          []char: sourceText "banana\0"
+          [6]int32_t: expected [5, 3, 1, 0, 4, 2]
+          [6]int32_t: suffixes
+          int32_t: first -1
+          Standard\assert(text\search\divsufsort((cast: (@text\search\libdivsufsort\const_sauchar_t) @sourceText[0]), @suffixes[0], 6) = 0)
+          Standard\assert(text\search\sufcheck((cast: (@text\search\libdivsufsort\const_sauchar_t) @sourceText[0]), @suffixes[0], 6, 0) = 0)
+          Standard\assert(Standard\memcmp(@suffixes[0], @expected[0], 6 * sizeof(expected[0])) = 0)
+          Standard\assert(text\search\sa_search((cast: (@text\search\libdivsufsort\const_sauchar_t) @sourceText[0]), 6, (cast: (@text\search\libdivsufsort\const_sauchar_t) "ana"), 3, @suffixes[0], 6, @first) = 2)
+          Standard\assert(first = 1 && suffixes[first] = 3 && suffixes[first + 1] = 1)
+          Standard\puts("banana: ana occurs at positions 1 and 3")
+          return: 0
+  ```
+
+  Проверим полный порядок 5, 3, 1, 0, 4, 2 и два совпадения ana на позициях 1 и 3 исходной строки. Поиск возвращает диапазон внутри суффиксного массива.
+
+  [Прототип C99](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_data_divsufsort_search.c&lang=ru&ref=main#line-1) · [Пример LMX](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_data_divsufsort_search.lm3&lang=ru&ref=main#line-1)
 
 - [`text\search\divsufsort64`](../../docs/core_catalog/bindings/text.lm2#L9153)
 

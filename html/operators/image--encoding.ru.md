@@ -909,6 +909,37 @@
 
   **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: WebP](https://ru.wikipedia.org/wiki/WebP) · [Репозиторий: libwebp](https://github.com/webmproject/libwebp)
 
+  <a id="scenario-more_systems_webp_lossless"></a>
+  **Сохранить RGBA без потерь в WebP**
+
+  Закодируем два RGBA-пикселя через WebPEncodeLosslessRGBA. Передадим шаг строки 8 байтов — расстояние от начала одной строки до следующей.
+
+  ```lm3
+  include: "../bindings/image.lm2"
+  include: "../bindings/standard.lm2"
+
+  MoreSystemsWebpLossless:
+      return: int
+      run:
+          []uchar: pixels [20 40 60 255 90 120 150 128]
+          @uchar: encoded 0
+          size_t: size image\libwebp\WebPEncodeLosslessRGBA(@pixels[0] 2 1 8 @encoded)
+          Standard\assert(size > 0 && encoded != 0)
+          int: width 0
+          int: height 0
+          @uchar: restored image\libwebp\WebPDecodeRGBA(encoded size @width @height)
+          Standard\assert(restored != 0 && width = 2 && height = 1)
+          Standard\assert(Standard\memcmp(restored @pixels[0] 8) = 0)
+          image\libwebp\WebPFree(restored)
+          image\libwebp\WebPFree(encoded)
+          Standard\puts("WebP lossless: 2 RGBA pixels preserved")
+          return: 0
+  ```
+
+  Декодирование восстанавливает размеры 2 × 1 и все восемь байтов. Оба выделенных буфера освобождаются через WebPFree.
+
+  [Прототип C99](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_webp_lossless.c&lang=ru&ref=main#line-1) · [Пример LMX](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_webp_lossless.lm3&lang=ru&ref=main#line-1)
+
 - [`image\WebPEncodeRGB`](../../docs/core_catalog/bindings/image.lm2#L69363)
 
   ------------------------------------------------------------------------------ Звонок из одного окна! Без вопросов:
@@ -1105,11 +1136,9 @@
 
   Создадим изображение 2×2 из четырёх RGBA-пикселей: у каждого по три цветовых канала и канал прозрачности. Сохраним PNG в память и прочитаем его обратно.
 
-  ```lm2
+  ```lm3
+  include: "../bindings/standard.lm2"
   include: "../bindings/image.lm2"
-  include: "<stdio.h>"
-  include: "<stdlib.h>"
-  include: "<string.h>"
 
   PngRgbaRoundtrip:
       return: int
@@ -1122,24 +1151,24 @@
           uint: height 0
           uint: error image\lodepng_encode32(@png @size @pixels[0] 2 2)
           if: error != 0
-              c.free(png)
+              Standard\free(png)
               return: 1
           error := image\lodepng_decode32(@restored @width @height png size)
-          c.free(png)
+          Standard\free(png)
           if: error != 0
-              c.free(restored)
+              Standard\free(restored)
               return: 1
-          int: ok width = 2 && height = 2 && c.memcmp(restored @pixels[0] 16) = 0
-          c.free(restored)
+          int: ok width = 2 && height = 2 && Standard\memcmp(restored @pixels[0] 16) = 0
+          Standard\free(restored)
           if: ok = 0
               return: 1
-          c.puts("png-rgba-roundtrip: ok")
+          Standard\puts("png-rgba-roundtrip: ok")
           return: 0
   ```
 
   Восстанавливаются размеры 2×2 и все 16 байтов, включая полупрозрачный пиксель. Оба буфера, выделенные LodePNG, освобождаются.
 
-  [Прототип C99](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fpng-rgba-roundtrip.c&lang=ru&ref=main#line-1) · [Пример LMX](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fpng-rgba-roundtrip.lm2&lang=ru&ref=main#line-1)
+  [Прототип C99](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fpng-rgba-roundtrip.c&lang=ru&ref=main#line-1) · [Пример LMX](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fpng-rgba-roundtrip.lm3&lang=ru&ref=main#line-1)
 
 - [`image\lodepng_encode32_file`](../../docs/core_catalog/bindings/image.lm2#L72032)
 
@@ -1238,11 +1267,10 @@
 
   Сохраним четыре уровня серого: 0, 85, 170 и 255. Сначала прочитаем только размеры PNG из заголовка, затем запросим полное изображение RGBA.
 
-  ```lm2
+  ```lm3
+  include: "../bindings/standard.lm2"
   include: "../bindings/image.lm2"
-  include: "<stdio.h>"
-  include: "<stdlib.h>"
-  include: "<lodepng.h>"
+  include: "../bindings/extensions/lodepng.lm2"
 
   PngGrayToRgba:
       return: int
@@ -1253,21 +1281,21 @@
           size_t: size 0
           uint: width 0
           uint: height 0
-          uint: error image\lodepng_encode_memory(@png @size @gray[0] 4 1 c.LCT_GREY 8)
+          uint: error image\lodepng_encode_memory(@png @size @gray[0] 4 1 LodepngNative\LCT_GREY() 8)
           if: error != 0
-              c.free(png)
+              Standard\free(png)
               return: 1
           image\lodepng\LodePNGState: state
           image\lodepng_state_init(@state)
           error := image\lodepng_inspect(@width @height @state png size)
           image\lodepng_state_cleanup(@state)
           if: error != 0 || width != 4 || height != 1
-              c.free(png)
+              Standard\free(png)
               return: 1
           error := image\lodepng_decode32(@rgba @width @height png size)
-          c.free(png)
+          Standard\free(png)
           if: error != 0
-              c.free(rgba)
+              Standard\free(rgba)
               return: 1
           int: ok width = 4 && height = 1
           uint: i 0
@@ -1275,16 +1303,16 @@
               if: rgba[4 * i] != gray[i] || rgba[4 * i + 1] != gray[i] || rgba[4 * i + 2] != gray[i] || rgba[4 * i + 3] != 255
                   ok := 0
               i += 1
-          c.free(rgba)
+          Standard\free(rgba)
           if: ok = 0
               return: 1
-          c.puts("png-gray-to-rgba: ok")
+          Standard\puts("png-gray-to-rgba: ok")
           return: 0
   ```
 
   Размер равен 4×1. Каждый серый уровень повторяется в красном, зелёном и синем каналах; добавленный альфа-канал равен 255.
 
-  [Прототип C99](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fpng-gray-to-rgba.c&lang=ru&ref=main#line-1) · [Пример LMX](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fpng-gray-to-rgba.lm2&lang=ru&ref=main#line-1)
+  [Прототип C99](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fpng-gray-to-rgba.c&lang=ru&ref=main#line-1) · [Пример LMX](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fpng-gray-to-rgba.lm3&lang=ru&ref=main#line-1)
 
 - [`image\lodepng_zlib_compress`](../../docs/core_catalog/bindings/image.lm2#L72338)
 
@@ -1348,6 +1376,42 @@
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_qoi.ru.md#method-capi_de18374fa8b80584).
 
   **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: QOI (image format) (англ.)](https://en.wikipedia.org/wiki/QOI_%28image_format%29) · [Википедия: Сжатие изображений](https://ru.wikipedia.org/wiki/%D0%A1%D0%B6%D0%B0%D1%82%D0%B8%D0%B5_%D0%B8%D0%B7%D0%BE%D0%B1%D1%80%D0%B0%D0%B6%D0%B5%D0%BD%D0%B8%D0%B9) · [Репозиторий: qoi: qoi_encode](https://github.com/phoboslab/qoi/blob/ffb2d2cb74a1de60819b21b939f7209aa53e91c1/qoi.h#L278)
+
+  <a id="scenario-more_systems_qoi_pixels"></a>
+  **Сохранить прозрачные пиксели в QOI**
+
+  Закодируем три пикселя RGBA в памяти. RGBA хранит красный, зелёный, синий каналы и прозрачность отдельными байтами.
+
+  ```lm3
+  include: "../bindings/image.lm2"
+  include: "../bindings/standard.lm2"
+  include: "../bindings/extensions/graphics_qoi.lm2"
+
+  MoreSystemsQoiPixels:
+      return: int
+      run:
+          []uchar: pixels [255 0 0 255 0 255 0 128 0 0 255 0]
+          image\qoi\qoi_desc: format
+          image\qoi\qoi_desc: restored
+          format\width := 3
+          format\height := 1
+          format\channels := 4
+          format\colorspace := QoiNative\QOI_SRGB()
+          int: size 0
+          @: encoded image\qoi\qoi_encode(@pixels[0] @format @size)
+          Standard\assert(encoded != 0 && size > 0)
+          @: decoded image\qoi\qoi_decode(encoded size @restored 4)
+          Standard\assert(decoded != 0 && restored\width = 3 && restored\height = 1 && restored\channels = 4)
+          Standard\assert(Standard\memcmp(decoded @pixels[0] 12) = 0)
+          Standard\free(decoded)
+          Standard\free(encoded)
+          Standard\puts("QOI: 3 RGBA pixels preserved")
+          return: 0
+  ```
+
+  После декодирования размеры, число каналов и все 12 байтов совпадают. Освободим оба выделенных библиотекой буфера.
+
+  [Прототип C99](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_qoi_pixels.c&lang=ru&ref=main#line-1) · [Пример LMX](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_qoi_pixels.lm3&lang=ru&ref=main#line-1)
 
 - [`image\spng_encode_chunks`](../../docs/core_catalog/bindings/image.lm2#L68309)
 

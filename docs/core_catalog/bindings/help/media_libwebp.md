@@ -19,6 +19,10 @@ Shifting right by two bytes leaves 1, identifying the major decoder series.
 
 [`WebPGetDecoderVersion`](#method-capi_b4fa37c89c11a23d)
 
+## Practical examples
+
+- [Preserve RGBA losslessly in WebP](#scenario-more_systems_webp_lossless)
+
 ## Function examples
 
 [`SharpYuvGetConversionMatrix`](#worked-capi_5306b2a0a522c21d) · [`WebPAnimDecoderGetInfo`](#worked-capi_02dde58c9e069586) · [`WebPAnimDecoderHasMoreFrames`](#worked-capi_dfcac8f66bb386c1) · [`WebPAnimEncoderGetError`](#worked-capi_32e7b163ed690ccb)
@@ -2596,6 +2600,37 @@ image\libwebp\WebPEncodeLosslessRGBA(input_rgba input_width input_height input_s
 Source: [encode.h:77](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/encode.h#L77)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: WebP](https://en.wikipedia.org/wiki/WebP) · [Repository: libwebp](https://github.com/webmproject/libwebp)
+
+<a id="scenario-more_systems_webp_lossless"></a>
+**Preserve RGBA losslessly in WebP**
+
+Encode two RGBA pixels with WebPEncodeLosslessRGBA. Supply an eight-byte stride: the distance between the starts of consecutive rows.
+
+```lm3
+include: "../bindings/image.lm2"
+include: "../bindings/standard.lm2"
+
+MoreSystemsWebpLossless:
+    return: int
+    run:
+        []uchar: pixels [20 40 60 255 90 120 150 128]
+        @uchar: encoded 0
+        size_t: size image\libwebp\WebPEncodeLosslessRGBA(@pixels[0] 2 1 8 @encoded)
+        Standard\assert(size > 0 && encoded != 0)
+        int: width 0
+        int: height 0
+        @uchar: restored image\libwebp\WebPDecodeRGBA(encoded size @width @height)
+        Standard\assert(restored != 0 && width = 2 && height = 1)
+        Standard\assert(Standard\memcmp(restored @pixels[0] 8) = 0)
+        image\libwebp\WebPFree(restored)
+        image\libwebp\WebPFree(encoded)
+        Standard\puts("WebP lossless: 2 RGBA pixels preserved")
+        return: 0
+```
+
+Decoding restores the 2 × 1 dimensions and all eight bytes. Release both allocated buffers with WebPFree.
+
+[C99 prototype](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_webp_lossless.c&lang=en&ref=main#line-1) · [LMX source](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_webp_lossless.lm3&lang=en&ref=main#line-1)
 
 
 <a id="method-capi_4e3a9aecffd47348"></a>

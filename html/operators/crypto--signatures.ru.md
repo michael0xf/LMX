@@ -469,9 +469,9 @@
 
   Из заданного seed получим пару ключей Monocypher EdDSA и подпишем четыре байта «pay:». Проверка использует только открытый ключ.
 
-  ```lm2
+  ```lm3
+  include: "../bindings/standard.lm2"
   include: "../bindings/crypto.lm2"
-  include: "<stdio.h>"
 
   MonocypherSignedMessage:
       return: int
@@ -499,13 +499,13 @@
           crypto\crypto_wipe(@seed[0] 32)
           if: ok = 0
               return: 1
-          c.puts("monocypher-signed-message: ok")
+          Standard\puts("monocypher-signed-message: ok")
           return: 0
   ```
 
   Исходное сообщение принимается, а изменение сообщения или подписи отвергается. Секретный ключ удаляется из временного буфера после работы.
 
-  [Прототип C99](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmonocypher-signed-message.c&lang=ru&ref=main#line-1) · [Пример LMX](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmonocypher-signed-message.lm2&lang=ru&ref=main#line-1)
+  [Прототип C99](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmonocypher-signed-message.c&lang=ru&ref=main#line-1) · [Пример LMX](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmonocypher-signed-message.lm3&lang=ru&ref=main#line-1)
 
 - [`crypto\crypto_eddsa_check_equation`](../../docs/core_catalog/bindings/crypto.lm2#L27166)
 

@@ -20,6 +20,10 @@ RestartFlac:
 
 [`drflac_seek_to_pcm_frame`](#method-capi_f08afdc52770e901)
 
+## Практические примеры
+
+- [Восстановить четыре отсчёта FLAC](#scenario-more_systems_flac_samples)
+
 ## Примеры вызовов
 
 [`drflac_version_string`](#worked-capi_c0e6c38a3e9ff2aa)
@@ -807,6 +811,34 @@ drflac_close()
 Источник: [dr_flac.h:1089](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_flac.h#L1089) · [dr_flac.h:1120](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_flac.h#L1120) · [dr_flac.h:1098](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/dr_libs/dr_flac.h#L1098) · [dr_flac.h:1101](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/dr_libs/dr_flac.h#L1101) · [dr_flac.h:1095](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/dr_libs/dr_flac.h#L1095)
 
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: FLAC](https://ru.wikipedia.org/wiki/FLAC) · [Репозиторий: dr_flac: drflac_open_memory](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_flac.h#L1120)
+
+<a id="scenario-more_systems_flac_samples"></a>
+**Восстановить четыре отсчёта FLAC**
+
+Декодируем из памяти короткий FLAC с монофоническим звуком 8000 Гц. FLAC сохраняет целые звуковые отсчёты без потерь.
+
+```lm3
+include: "../bindings/audio.lm2"
+include: "../bindings/standard.lm2"
+include: "fixtures/more_systems_media.lm3"
+
+MoreSystemsFlacSamples:
+    return: int
+    run:
+        @audio\dr_flac\drflac: decoder audio\dr_flac\drflac_open_memory(@SystemsFixtures\flac[0] length(SystemsFixtures\flac) 0)
+        Standard\assert(decoder != 0 && decoder\channels = 1 && decoder\sampleRate = 8000)
+        [4]short: pcm
+        Standard\assert(audio\dr_flac\drflac_read_pcm_frames_s16(decoder 4 @pcm[0]) = 4)
+        Standard\assert(pcm[0] = -1000 && pcm[1] = 0 && pcm[2] = 1000 && pcm[3] = 2000)
+        Standard\assert(audio\dr_flac\drflac_read_pcm_frames_s16(decoder 1 @pcm[0]) = 0)
+        audio\dr_flac\drflac_close(decoder)
+        Standard\puts("FLAC samples = -1000, 0, 1000, 2000")
+        return: 0
+```
+
+Чтение выдаёт −1000, 0, 1000 и 2000; следующее чтение возвращает ноль кадров. Закроем декодер после проверки конца потока.
+
+[Прототип C99](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_flac_samples.c&lang=ru&ref=main#line-1) · [Пример LMX](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_flac_samples.lm3&lang=ru&ref=main#line-1)
 
 
 <a id="method-capi_0aaa806ba95cd1a4"></a>

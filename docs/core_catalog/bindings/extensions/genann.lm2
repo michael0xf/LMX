@@ -1,0 +1,11 @@
+include: "../ml.lm2"
+include: "genann.h"
+
+GenannNative:
+    LinearOutput:
+        @ml\genann\genann: network
+        select:
+            network\activation_output := c.genann_act_linear
+    ---
+    LinearOutputSignature :: LinearOutput
+    @LinearOutputSignature: useLinearOutput LinearOutput\select

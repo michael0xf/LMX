@@ -14127,10 +14127,9 @@ math\linear\cglm\percentc(input_from input_to input_current)
 
 Рабочий интервал датчика — от 20 до 80. Показания 10, 35 и 90 переведём в долю заполнения шкалы. percentc ограничивает её диапазоном от нуля до единицы, а lerpc переводит долю в длину полосы от 0 до 200 пикселей.
 
-```lm2
+```lm3
+include: "../bindings/standard.lm2"
 include: "../bindings/math.lm2"
-include: "<assert.h>" "<stdio.h>" "<math.h>"
-include: "cglm/cglm.h"
 
 CglmBoundedProgress:
     return: int
@@ -14141,15 +14140,15 @@ CglmBoundedProgress:
         while: i < 3
             float: fraction math\linear\percentc(20.0 80.0 readings[i])
             float: pixels math\linear\lerpc(0.0 200.0 fraction)
-            c.assert(pixels = expected[i])
+            Standard\assert(pixels = expected[i])
             i := i + 1
-        c.puts("progress bars = 0, 50, 200 pixels")
+        Standard\puts("progress bars = 0, 50, 200 pixels")
         return: 0
 ```
 
 Получаются доли 0, 0,25 и 1; соответствующие длины — 0, 50 и 200 пикселей. Выход за рабочий интервал не выводит индикатор за его границы.
 
-[Прототип C99](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fcglm-bounded-progress.c&lang=ru&ref=main#line-1) · [Пример LMX](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fcglm-bounded-progress.lm2&lang=ru&ref=main#line-1)
+[Прототип C99](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fcglm-bounded-progress.c&lang=ru&ref=main#line-1) · [Пример LMX](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fcglm-bounded-progress.lm3&lang=ru&ref=main#line-1)
 
 
 <a id="method-capi_7ff83dca358632db"></a>
@@ -19947,9 +19946,9 @@ math\linear\cglm\smoothstep(input_edge0 input_edge1 input_x)
 
 Перемещаем объект от отметки 10 к отметке 30 за четыре секунды. В первую секунду пройдена четверть времени. Функция smoothstep преобразует эту долю так, чтобы движение начиналось и заканчивалось плавно; lerp переносит полученную долю на координаты.
 
-```lm2
+```lm3
+include: "../bindings/standard.lm2"
 include: "../bindings/math.lm2"
-include: "<assert.h>" "<stdio.h>"
 
 SmoothMotion:
     return: int
@@ -19958,17 +19957,17 @@ SmoothMotion:
         float: duration 4.0
         float: fraction math\linear\smoothstep(0.0 1.0 elapsed / duration)
         float: position math\linear\lerp(10.0 30.0 fraction)
-        c.assert(fraction = 0.15625)
-        c.assert(position = 13.125)
-        c.assert(math\linear\lerp(10.0 30.0 math\linear\smoothstep(0.0 1.0 0.0)) = 10.0)
-        c.assert(math\linear\lerp(10.0 30.0 math\linear\smoothstep(0.0 1.0 1.0)) = 30.0)
-        c.puts("fraction = 0.15625; position = 13.125")
+        Standard\assert(fraction = 0.15625)
+        Standard\assert(position = 13.125)
+        Standard\assert(math\linear\lerp(10.0 30.0 math\linear\smoothstep(0.0 1.0 0.0)) = 10.0)
+        Standard\assert(math\linear\lerp(10.0 30.0 math\linear\smoothstep(0.0 1.0 1.0)) = 30.0)
+        Standard\puts("fraction = 0.15625; position = 13.125")
         return: 0
 ```
 
 Через секунду доля пути равна 0,15625, а координата — 13,125. Начало и конец интервала дают ровно 10 и 30.
 
-[Прототип C99](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fcglm-smooth-motion.c&lang=ru&ref=main#line-1) · [Пример LMX](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fcglm-smooth-motion.lm2&lang=ru&ref=main#line-1)
+[Прототип C99](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fcglm-smooth-motion.c&lang=ru&ref=main#line-1) · [Пример LMX](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fcglm-smooth-motion.lm3&lang=ru&ref=main#line-1)
 
 
 <a id="method-capi_7fadeea9b2968fd6"></a>

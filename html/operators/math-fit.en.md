@@ -115,6 +115,33 @@ Provide an initial estimate and a residual method for parameter fitting. `lmdif`
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Levenberg–Marquardt algorithm](https://en.wikipedia.org/wiki/Levenberg%E2%80%93Marquardt_algorithm) · [Repository: cminpack: hybrd1](https://github.com/devernay/cminpack/blob/49a7ea4e6edf5c7cd4850a163d8530c3f7d8638c/include/cminpack.h#L215)
 
+  <a id="scenario-more_science_nonlinear_square_root"></a>
+  **A root of a nonlinear equation**
+
+  Find the positive root of x²−2=0 with MINPACK’s hybrid method. Initial guess 1 selects the desired branch; one variable requires eight workspace elements.
+
+  ```lm3
+  include: "../bindings/standard.lm2"
+  include: "../bindings/extensions/numeric_extra_cminpack.lm2"
+
+  NonlinearSquareRoot:
+      return: int
+      run:
+          [1]double: x [1]
+          [1]double: residual
+          [8]double: work
+          int: status math\fit\hybrd1(CminpackNative\squareRootResidual() 0 1 @x[0] @residual[0] 1e-10 @work[0] 8)
+          Standard\assert(status = 1)
+          Standard\assert(math\fabs(x[0] - math\sqrt(2.0)) < 1e-10)
+          Standard\assert(math\fabs(residual[0]) < 1e-12)
+          Standard\puts("root of x^2 - 2 = sqrt(2); residual < 1e-12")
+          return: 0
+  ```
+
+  The result is √2 with absolute error below 10⁻¹⁰. Check convergence and a residual below 10⁻¹².
+
+  [C99 prototype](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_science_nonlinear_square_root.c&lang=en&ref=main#line-1) · [LMX source](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_science_nonlinear_square_root.lm3&lang=en&ref=main#line-1)
+
 - [`math\fit\hybrd`](../../docs/core_catalog/bindings/math.lm2#L2274)
 
   **Call shape [`hybrd`](../../docs/core_catalog/bindings/math.lm2#L2274):**
@@ -416,6 +443,33 @@ Provide an initial estimate and a residual method for parameter fitting. `lmdif`
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Levenberg–Marquardt algorithm](https://en.wikipedia.org/wiki/Levenberg%E2%80%93Marquardt_algorithm) · [Author's source: cmpfit](https://pages.physics.wisc.edu/~craigm/idl/cmpfit.html)
 
+  <a id="scenario-more_science_fit_calibration_line"></a>
+  **Fitting a calibration line**
+
+  Fit intercept and slope to (0,1), (1,3), (2,5), and (3,7), starting from zero parameters. The residual callback returns model minus measurement at each point.
+
+  ```lm3
+  include: "../bindings/standard.lm2"
+  include: "../bindings/extensions/base_cmpfit.lm2"
+
+  FitCalibrationLine:
+      return: int
+      run:
+          [2]double: parameters [0, 0]
+          math\fit\cmpfit\mp_result: result
+          Standard\memset(@result 0 sizeof(result))
+          int: status math\fit\mpfit(CmpfitNative\calibrationResidual() 4 2 @parameters[0] 0 0 0 @result)
+          Standard\assert(status >= CmpfitNative\chiConverged() && status <= CmpfitNative\directionConverged())
+          Standard\assert(math\fabs(parameters[0] - 1) < 1e-9 && math\fabs(parameters[1] - 2) < 1e-9)
+          Standard\assert(result\bestnorm < 1e-18)
+          Standard\puts("fitted calibration: y = 1 + 2*x")
+          return: 0
+  ```
+
+  Least squares finds y=1+2x. Check both parameters within 10⁻⁹, a converged status, and a sum of squared residuals below 10⁻¹⁸.
+
+  [C99 prototype](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_science_fit_calibration_line.c&lang=en&ref=main#line-1) · [LMX source](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_science_fit_calibration_line.lm3&lang=en&ref=main#line-1)
+
 <a id="example-capi_093ab4309a828439"></a>
 ### LMX example · `mpfit`
 
@@ -439,6 +493,10 @@ MissingResidualFunction:
 The code `MP_ERR_FUNC` (−17) identifies the missing callback before fitting starts.
 
 [`mpfit`](../../docs/core_catalog/bindings/help/base_cmpfit.md#method-capi_093ab4309a828439) · [Reference inputs](../../docs/core_catalog/bindings/base_cmpfit.help.lm2#L83) · [Call check](../../docs/core_catalog/bindings/base_cmpfit.help.lm2#L103)
+
+**Practical examples**
+
+- [Fitting a calibration line](../../docs/core_catalog/bindings/help/base_cmpfit.md#scenario-more_science_fit_calibration_line)
 
 <a id="purpose-configuration"></a>
 ## Parameters and workspace
@@ -718,3 +776,7 @@ ResidualLength:
 The squared residuals sum to 25, giving Euclidean norm 5.
 
 [`enorm`](../../docs/core_catalog/bindings/help/numeric_extra_cminpack.md#method-capi_a3b86c2a6774e584) · [Reference inputs](../../docs/core_catalog/bindings/numeric_extra_cminpack.help.lm2#L53) · [Call check](../../docs/core_catalog/bindings/numeric_extra_cminpack.help.lm2#L67)
+
+**Practical examples**
+
+- [A root of a nonlinear equation](../../docs/core_catalog/bindings/help/numeric_extra_cminpack.md#scenario-more_science_nonlinear_square_root)

@@ -21,6 +21,10 @@ IntersectingCubes:
 
 [`ccdGJKIntersect`](#method-capi_6bc0a889cada71cd)
 
+## Практические примеры
+
+- [Расстояние от точки до отрезка](#scenario-more_science_point_segment_clearance)
+
 ## Примеры вызовов
 
 [`ccdGJKSeparate`](#worked-capi_0eed090aaae55860) · [`ccdQuatLen2`](#worked-capi_e203008ee5d99d0c)
@@ -1065,6 +1069,38 @@ geo\collision\libccd\ccdVec3PointSegmentDist2(input_P input_a input_b input_witn
 Источник: [vec3.h:183](https://github.com/danfis/libccd/blob/7931e764a19ef6b21b443376c699bbc9c6d4fba8/src/ccd/vec3.h#L183) · [vec3.h:188](https://github.com/danfis/libccd/blob/7931e764a19ef6b21b443376c699bbc9c6d4fba8/src/ccd/vec3.h#L188)
 
 **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Обнаружение столкновений](https://ru.wikipedia.org/wiki/%D0%9E%D0%B1%D0%BD%D0%B0%D1%80%D1%83%D0%B6%D0%B5%D0%BD%D0%B8%D0%B5_%D1%81%D1%82%D0%BE%D0%BB%D0%BA%D0%BD%D0%BE%D0%B2%D0%B5%D0%BD%D0%B8%D0%B9) · [Репозиторий: libccd: ccdVec3PointSegmentDist2](https://github.com/danfis/libccd/blob/7931e764a19ef6b21b443376c699bbc9c6d4fba8/src/ccd/vec3.h#L188)
+
+<a id="scenario-more_science_point_segment_clearance"></a>
+**Расстояние от точки до отрезка**
+
+Найдём ближайшую точку отрезка от (0,0,0) до (4,0,0) для точки (2,3,0). Функция возвращает квадрат расстояния и саму ближайшую точку.
+
+```lm3
+include: "../bindings/standard.lm2"
+include: "../bindings/geo.lm2"
+include: "../bindings/math.lm2"
+
+PointSegmentClearance:
+    return: int
+    run:
+        geo\collision\libccd\ccd_vec3_t: a
+        geo\collision\libccd\ccd_vec3_t: b
+        geo\collision\libccd\ccd_vec3_t: point
+        geo\collision\libccd\ccd_vec3_t: nearest
+        geo\collision\ccdVec3Set(@a 0 0 0)
+        geo\collision\ccdVec3Set(@b 4 0 0)
+        geo\collision\ccdVec3Set(@point 2 3 0)
+        double: squared geo\collision\ccdVec3PointSegmentDist2(@point @a @b @nearest)
+        Standard\assert(math\fabs(squared - 9) < 1e-12)
+        Standard\assert(math\fabs(geo\collision\ccdVec3X(@nearest) - 2) < 1e-12)
+        Standard\assert(geo\collision\ccdVec3Y(@nearest) = 0 && geo\collision\ccdVec3Z(@nearest) = 0)
+        Standard\puts("nearest point = (2, 0, 0); squared clearance = 9")
+        return: 0
+```
+
+Ближайшая точка равна (2,0,0), квадрат расстояния — 9, то есть зазор равен 3. Проверяем геометрический результат без вычисления лишнего квадратного корня.
+
+[Прототип C99](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_science_point_segment_clearance.c&lang=ru&ref=main#line-1) · [Пример LMX](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_science_point_segment_clearance.lm3&lang=ru&ref=main#line-1)
 
 
 <a id="method-capi_ebb5b32ca7e38679"></a>

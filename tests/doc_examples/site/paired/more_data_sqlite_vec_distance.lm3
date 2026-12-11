@@ -1,0 +1,17 @@
+include: "../bindings/db.lm2"
+include: "../bindings/standard.lm2"
+include: "../bindings/extensions/sqlite3.lm2"
+
+SqliteVecDistance:
+    return: int
+    run:
+        @db\sql\sqlite3\sqlite3: database 0
+        @db\sql\sqlite3\sqlite3_stmt: query 0
+        Standard\assert(db\sql\open(":memory:", @database) = SqliteNative\SQLITE_OK())
+        Standard\assert(db\sql\vector\sqlite3_vec_init(database, 0, 0) = SqliteNative\SQLITE_OK())
+        Standard\assert(db\sql\prepare_v2(database, "SELECT vec_distance_L2('[1,2]', '[4,6]')", -1, @query, 0) = SqliteNative\SQLITE_OK())
+        Standard\assert(db\sql\step(query) = SqliteNative\SQLITE_ROW() && db\sql\column_double(query, 0) = 5.0)
+        Standard\assert(db\sql\step(query) = SqliteNative\SQLITE_DONE())
+        Standard\assert(db\sql\finalize(query) = SqliteNative\SQLITE_OK() && db\sql\close(database) = SqliteNative\SQLITE_OK())
+        Standard\puts("SQLite vector L2 distance: 5")
+        return: 0

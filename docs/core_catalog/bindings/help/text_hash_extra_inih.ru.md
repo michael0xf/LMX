@@ -21,6 +21,10 @@ ErrorLine:
 
 [`ini_parse_string`](#method-capi_1117ef09b39579e4)
 
+## Практические примеры
+
+- [Прочитать настройки INI и найти ошибочную строку](#scenario-more_data_ini_settings)
+
 ## Примеры вызовов
 
 [`ini_parse_string_length`](#worked-capi_9e33c6ee265ffd85)
@@ -200,6 +204,32 @@ document\config\inih\ini_parse_string(input_string input_handler input_user)
 Источник: [ini.c:320](https://github.com/benhoyt/inih/blob/18d8e283993c752731d31176241f9da136454789/ini.c#L320) · [ini.h:94](https://github.com/benhoyt/inih/blob/18d8e283993c752731d31176241f9da136454789/ini.h#L94) · [ini.h:97](https://github.com/benhoyt/inih/blob/18d8e283993c752731d31176241f9da136454789/ini.h#L97)
 
 **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: INI](https://ru.wikipedia.org/wiki/INI) · [Репозиторий: inih: ini_parse_string](https://github.com/benhoyt/inih/blob/18d8e283993c752731d31176241f9da136454789/ini.h#L97)
+
+<a id="scenario-more_data_ini_settings"></a>
+**Прочитать настройки INI и найти ошибочную строку**
+
+Разберём секцию sensor с именем и частотой измерений. Обработчик получает секцию, ключ и значение и записывает только известные настройки в структуру.
+
+```lm3
+include: "../bindings/document.lm2"
+include: "../bindings/standard.lm2"
+include: "../bindings/extensions/text_hash_extra_inih.lm2"
+
+IniSettings:
+    return: int
+    run:
+        InihNative\Settings: settings
+        Standard\memset(@settings, 0, sizeof(settings))
+        Standard\assert(document\config\ini_parse_string("[sensor]\nname=north\nrate=42\n", InihNative\settingsCallback(), @settings) = 0)
+        Standard\assert(settings\rate = 42 && Standard\strcmp(@settings\name[0], "north") = 0 && settings\fields = 2)
+        Standard\assert(document\config\ini_parse_string("[sensor]\ninvalid\n", InihNative\settingsCallback(), @settings) = 2)
+        Standard\puts("INI sensor north: rate 42; invalid line 2")
+        return: 0
+```
+
+Проверим имя north, частоту 42 и два принятых поля. Во втором документе строка без знака равенства возвращает номер ошибочной строки 2.
+
+[Прототип C99](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_data_ini_settings.c&lang=ru&ref=main#line-1) · [Пример LMX](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_data_ini_settings.lm3&lang=ru&ref=main#line-1)
 
 
 <a id="method-capi_9e33c6ee265ffd85"></a>

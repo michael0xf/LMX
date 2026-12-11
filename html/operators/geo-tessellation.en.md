@@ -252,6 +252,51 @@ Tessellation turns contours into vertices and element indexes. Create a tessella
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Polygon triangulation](https://en.wikipedia.org/wiki/Polygon_triangulation) · [Repository: libtess2: tessTesselate](https://github.com/memononen/libtess2/blob/8dbd6483e920311a58c9af10a10beb278efebc36/Include/tesselator.h#L227)
 
+  <a id="scenario-more_science_square_triangulation"></a>
+  **Triangulating a square**
+
+  Pass the contour of a square of area 4 to the tessellator and request triangles. Tessellation converts a contour into simple faces for rendering or calculation.
+
+  ```lm3
+  include: "../bindings/standard.lm2"
+  include: "../bindings/math.lm2"
+  include: "../bindings/extensions/text_hash_extra_libtess2.lm2"
+
+  SquareTriangulation:
+      return: int
+      run:
+          [8]float: contour [0, 0, 2, 0, 2, 2, 0, 2]
+          @geo\tessellation\libtess2\TESStesselator: tess geo\tessellation\tessNewTess(0)
+          Standard\assert(tess != 0)
+          geo\tessellation\tessAddContour(tess 2 @contour[0] 2 * sizeof(float) 4)
+          Standard\assert(geo\tessellation\tessTesselate(tess LibTess2Native\oddWinding() LibTess2Native\polygonElements() 3 2 0))
+          int: count geo\tessellation\tessGetElementCount(tess)
+          Standard\assert(count = 2)
+          const_float_ptr: vertices geo\tessellation\tessGetVertices(tess)
+          const_int_ptr: indices geo\tessellation\tessGetElements(tess)
+          double: area 0
+          int: i 0
+          while: i < count
+              int: a indices[3 * i]
+              int: b indices[3 * i + 1]
+              int: third indices[3 * i + 2]
+              Standard\assert(a != LibTess2Native\undefinedIndex() && b != LibTess2Native\undefinedIndex() && third != LibTess2Native\undefinedIndex())
+              double: ux vertices[2 * b] - vertices[2 * a]
+              double: uy vertices[2 * b + 1] - vertices[2 * a + 1]
+              double: vx vertices[2 * third] - vertices[2 * a]
+              double: vy vertices[2 * third + 1] - vertices[2 * a + 1]
+              area := area + 0.5 * math\fabs(ux * vy - uy * vx)
+              i := i + 1
+          Standard\assert(math\fabs(area - 4) < 1e-6)
+          geo\tessellation\tessDeleteTess(tess)
+          Standard\puts("square triangulation = 2 triangles; total area = 4")
+          return: 0
+  ```
+
+  The output contains two triangles. Compute their areas independently from their vertices and verify that the total is 4, then free the tessellator.
+
+  [C99 prototype](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_science_square_triangulation.c&lang=en&ref=main#line-1) · [LMX source](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_science_square_triangulation.lm3&lang=en&ref=main#line-1)
+
 <a id="example-capi_91d3e09bf582cb8b"></a>
 ### LMX example · `tessGetElementCount`
 
@@ -268,3 +313,7 @@ TriangleCount:
 The contour is already triangular. Three vertices produce one element.
 
 [`tessGetElementCount`](../../docs/core_catalog/bindings/help/text_hash_extra_libtess2.md#method-capi_91d3e09bf582cb8b) · [Reference inputs](../../docs/core_catalog/bindings/text_hash_extra_libtess2.help.lm2#L48) · [Call check](../../docs/core_catalog/bindings/text_hash_extra_libtess2.help.lm2#L61)
+
+**Practical examples**
+
+- [Triangulating a square](../../docs/core_catalog/bindings/help/text_hash_extra_libtess2.md#scenario-more_science_square_triangulation)

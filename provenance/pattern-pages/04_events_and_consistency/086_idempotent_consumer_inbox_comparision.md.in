@@ -1,0 +1,47 @@
+# 086. Idempotent Consumer / Transactional Inbox
+
+Если сообщение доставили повторно, его устойчивый идентификатор помогает распознать уже выполненную операцию.
+
+## Пример
+
+Дважды доставить subscriber=7,event=51,delta=5 при исходном balance=100. Первый commit проходит, но ACK теряется, поэтому broker повторяет доставку.
+
+**Результат** — после обеих доставок balance=105 и ровно одна inbox-запись (7,51). Обе успешные обработки могут ACK. При сбое транзакции ни метка, ни изменение не остаются, ACK не посылается.
+
+Добавленный пункт 86. Инвариант ограничен одной транзакционной БД; внешний платёж не становится exactly-once от записи inbox. Retention ключей, повтор с тем же id и другим payload, poison messages и retries требуют явного контракта.
+
+## LMX
+
+{{listing:LMX}}
+
+InboxMessage — единственный владелец обработчика, но дедупликация хранится в БД. tryInsert(subscriber,event) использует unique key и возвращает false при уже committed записи; изменение баланса и вставка входят в один db.atomic. ack — явный broker-порт после commit. Имена формалов этих портов закреплены в примере: atomic(body: @), save(account: @), publish(event: @) или publish(ticket: @), consume(payload: @) по соответствующему листингу. Явное `@Struct` сохраняет структуру или метод целиком; именованный actual выбирает уже определённое место DATA и не меняет правило раскрытия `lmx`.
+
+[Отдельный листинг](examples/lmx/086_idempotent_consumer_inbox.lm3)
+
+## Java
+
+{{listing:Java}}
+
+[Отдельный листинг](examples/java/086_idempotent_consumer_inbox.java)
+
+## Go
+
+{{listing:Go}}
+
+[Отдельный листинг](examples/go/086_idempotent_consumer_inbox.go)
+
+## Сопоставление
+
+Все варианты связывают durable marker с бизнес-изменением одной транзакцией. Обычный set в памяти годится для окна жизни одного процесса, но не эквивалентен transactional inbox после рестарта.
+
+## Размер исходного кода
+
+{{metrics}}
+
+В таблице указано число непробельных символов, включая комментарии. [Методика подсчёта](../COMPARISON_METHODOLOGY.ru.md).
+
+## Источники
+
+- [Chris Richardson — Idempotent Consumer](https://microservices.io/patterns/communication-style/idempotent-consumer.html) — Определение, механизм и границы гарантий.
+
+[Вызовы и связывание](../../LMX_semantics.ru.md#binding-places) · [Семантика на примерах](../../LMX_semantics_guide.ru.md)

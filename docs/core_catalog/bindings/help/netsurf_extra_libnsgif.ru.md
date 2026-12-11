@@ -22,6 +22,10 @@ HasLocalPalette:
 
 [`nsgif_local_palette`](#method-capi_7824027916fd19fc)
 
+## Практические примеры
+
+- [Декодировать кадр GIF](#scenario-more_data_nsgif_frame)
+
 ## Как читать справку
 
 В форме вызова `input_` обозначает значение из таблицы аргументов. До вызова подготовьте объекты и буферы. Сохраняйте их, пока библиотека ими пользуется.
@@ -241,6 +245,40 @@ image\libnsgif\nsgif_frame_decode(input_gif input_frame input_bitmap)
 Источник: [gif.c:1950](https://github.com/netsurf-browser/libnsgif/blob/b9e3b0aadce374cce45c34feb55ad73a3381ff98/src/gif.c#L1950) · [nsgif.h:348](https://github.com/netsurf-browser/libnsgif/blob/b9e3b0aadce374cce45c34feb55ad73a3381ff98/include/nsgif.h#L348) · [nsgif.h:358](https://github.com/netsurf-browser/libnsgif/blob/b9e3b0aadce374cce45c34feb55ad73a3381ff98/include/nsgif.h#L358)
 
 **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: GIF](https://ru.wikipedia.org/wiki/GIF) · [Репозиторий: libnsgif: nsgif_frame_decode](https://github.com/netsurf-browser/libnsgif/blob/b9e3b0aadce374cce45c34feb55ad73a3381ff98/include/nsgif.h#L358)
+
+<a id="scenario-more_data_nsgif_frame"></a>
+**Декодировать кадр GIF**
+
+Передадим декодеру встроенный GIF и явно отметим окончание данных. После сканирования можно проверить размеры и число кадров, прежде чем выделять изображение кадра.
+
+```lm3
+include: "../bindings/image.lm2"
+include: "../bindings/standard.lm2"
+include: "../bindings/extensions/netsurf_extra_libnsgif.lm2"
+include: "fixtures/more_data_nsgif_frame.lm3"
+
+NsgifFrame:
+    return: int
+    run:
+        NsGifNative\BitmapCallbacks: callbacks NsGifNative\bitmapCallbacks()
+        @image\libnsgif\nsgif_t: decoder
+        @image\libnsgif\nsgif_bitmap_t: bitmap
+        Standard\assert(image\nsgif_create(@callbacks, NsGifNative\NSGIF_BITMAP_FMT_R8G8B8A8(), @decoder) = NsGifNative\NSGIF_OK())
+        Standard\assert(image\nsgif_data_scan(decoder, 35, @GifFrameFixture\bytes[0]) = NsGifNative\NSGIF_OK())
+        image\nsgif_data_complete(decoder)
+        @image\libnsgif\const_nsgif_info_t: info image\nsgif_get_info(decoder)
+        Standard\assert(info != 0 && info\width = 1 && info\height = 1 && info\frame_count = 1)
+        Standard\assert(image\nsgif_frame_decode(decoder, 0, @bitmap) = NsGifNative\NSGIF_OK())
+        @uint8_t: pixel NsGifNative\pixelBuffer(bitmap)
+        Standard\assert(pixel[0] = 255 && pixel[1] = 0 && pixel[2] = 0 && pixel[3] = 255)
+        image\nsgif_destroy(decoder)
+        Standard\puts("GIF frame 0: RGBA 255, 0, 0, 255")
+        return: 0
+```
+
+GIF содержит один кадр размером 1×1 с непрозрачным красным пикселем. Декодер владеет буфером кадра и освобождает его через переданные обработчики.
+
+[Прототип C99](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_data_nsgif_frame.c&lang=ru&ref=main#line-1) · [Пример LMX](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_data_nsgif_frame.lm3&lang=ru&ref=main#line-1)
 
 
 <a id="method-capi_f79d51bb6df6f93e"></a>

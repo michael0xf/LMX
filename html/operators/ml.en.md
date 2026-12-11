@@ -112,40 +112,40 @@ For input `a` equal to 3.25, the result is 3.25. The `@` in the type of `ann` sp
 
   A network with no hidden layers computes y=2x+1. Select linear activation, input weight 2, and bias weight −1, because genann multiplies that weight by −1. Copy the network and change only the copy’s input weight to 3. Evaluate both at x=3.
 
-  ```lm2
+  ```lm3
   include: "../bindings/ml.lm2"
-  include: "<assert.h>" "<stdio.h>" "<math.h>"
-  include: "genann.h"
+  include: "../bindings/standard.lm2"
+  include: "../bindings/extensions/genann.lm2"
 
   GenannIndependentCopy:
       return: int
       run:
           @ml\genann\genann: original ml\genann_init(1 0 0 1)
-          c.assert(original != 0)
-          original\activation_output := c.genann_act_linear
+          Standard\assert(original != 0)
+          GenannNative\useLinearOutput(original)
           original\weight[0] := -1.0
           original\weight[1] := 2.0
           @ml\genann\genann: copied ml\genann_copy(original)
-          c.assert(copied != 0)
-          c.assert(copied\weight != original\weight)
+          Standard\assert(copied != 0)
+          Standard\assert(copied\weight != original\weight)
           copied\weight[1] := 3.0
           [1]double: input [3.0]
           const_double_ptr: originalResult ml\genann_run(original @input[0])
           double: first originalResult[0]
           const_double_ptr: copiedResult ml\genann_run(copied @input[0])
           double: second copiedResult[0]
-          c.assert(first = 7.0)
-          c.assert(second = 10.0)
-          c.assert(original\weight[1] = 2.0)
+          Standard\assert(first = 7.0)
+          Standard\assert(second = 10.0)
+          Standard\assert(original\weight[1] = 2.0)
           ml\genann_free(copied)
           ml\genann_free(original)
-          c.puts("original = 7; independent copy = 10")
+          Standard\puts("original = 7; independent copy = 10")
           return: 0
   ```
 
   The original returns 7 and the copy returns 10. Modifying the copy leaves the original weights unchanged; free the two networks separately.
 
-  [C99 prototype](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fgenann-independent-copy.c&lang=en&ref=main#line-1) · [LMX source](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fgenann-independent-copy.lm2&lang=en&ref=main#line-1)
+  [C99 prototype](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fgenann-independent-copy.c&lang=en&ref=main#line-1) · [LMX source](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fgenann-independent-copy.lm3&lang=en&ref=main#line-1)
 
 - [`ml\genann_init`](../../docs/core_catalog/bindings/ml.lm2#L312)
 
@@ -4657,6 +4657,35 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: afan_neural_network](https://github.com/afan0918/Neural-Network)
 
+  <a id="scenario-more_science_linear_neuron"></a>
+  **A neuron with an explicit weight and bias**
+
+  Create input and output layers with one neuron each. With linear activation, set weight 2 and bias 1 so the network computes y=2x+1.
+
+  ```lm3
+  include: "../bindings/standard.lm2"
+  include: "../bindings/extensions/micro_mlp_afan_neural_network.lm2"
+
+  LinearNeuron:
+      return: int
+      run:
+          [2]int: sizes [1, 1]
+          [1]double: input [3]
+          @ml\afan_neural_network\NeuralNetwork: net ml\create_network(2 @sizes[0] AfanNeuralNetworkNative\linearActivation() AfanNeuralNetworkNative\meanSquaredError())
+          Standard\assert(net != 0)
+          net\layers[1]\neurons[0]\weights[0] := 2
+          net\layers[1]\neurons[0]\bias := 1
+          ml\forward_propagation(net @input[0])
+          Standard\assert(net\layers[1]\neurons[0]\output = 7)
+          ml\free_network(net)
+          Standard\puts("linear neuron: 2 * 3 + 1 = 7")
+          return: 0
+  ```
+
+  Input 3 produces output 7. Explicit parameters remove dependence on random initialization; release the network afterward.
+
+  [C99 prototype](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_science_linear_neuron.c&lang=en&ref=main#line-1) · [LMX source](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_science_linear_neuron.lm3&lang=en&ref=main#line-1)
+
 - [`ml\input_build`](../../docs/core_catalog/bindings/ml.lm2#L6940)
 
   method
@@ -5117,6 +5146,40 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: tinn: xtpredict](https://github.com/glouw/tinn/blob/815225a8f11c7aff2f3d008cb19980f40dc60de6/Tinn.h#L28)
 
+  <a id="scenario-more_science_two_stage_sigmoid"></a>
+  **Two successive sigmoid neurons**
+
+  A Tinn network has one input, one hidden neuron, and one output. Set weights 0.5 and 2, and biases 0 and −1; each neuron applies the sigmoid 1/(1+exp(−x)).
+
+  ```lm3
+  include: "../bindings/standard.lm2"
+  include: "../bindings/ml.lm2"
+  include: "../bindings/math.lm2"
+
+  TwoStageSigmoid:
+      return: int
+      run:
+          ml\tinn\Tinn: net ml\xtbuild(1 1 1)
+          Standard\assert(net\w != 0 && net\b != 0 && net\h != 0 && net\o != 0)
+          net\w[0] := 0.5
+          net\x[0] := 2
+          net\b[0] := 0
+          net\b[1] := -1
+          [1]float: input [2]
+          const_float_ptr: out ml\xtpredict(net @input[0])
+          double: hidden 1 / (1 + math\exp(-1.0))
+          double: expected 1 / (1 + math\exp(-(2 * hidden - 1)))
+          Standard\assert(math\fabs(net\h[0] - hidden) < 1e-6)
+          Standard\assert(math\fabs(out[0] - expected) < 1e-6)
+          ml\xtfree(net)
+          Standard\puts("hidden = 0.731059; output = 0.613516")
+          return: 0
+  ```
+
+  Input 2 gives a hidden value of about 0.731059 and output 0.613516. An independent formula checks both values within 10⁻⁶.
+
+  [C99 prototype](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_science_two_stage_sigmoid.c&lang=en&ref=main#line-1) · [LMX source](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_science_two_stage_sigmoid.lm3&lang=en&ref=main#line-1)
+
 <a id="family-nn-pointwise-5"></a>
 ### Element-wise operations
 
@@ -5396,6 +5459,34 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: nnom: local_fully_connected_q7](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L363)
 
+  <a id="scenario-more_science_quantized_dense_relu"></a>
+  **A quantized dense layer and ReLU**
+
+  For input [2,4], use integer weight rows [3,1] and [−3,−1]. A one-bit output shift divides the accumulated sums by 2; ReLU then replaces negative values with zero.
+
+  ```lm3
+  include: "../bindings/standard.lm2"
+  include: "../bindings/ml.lm2"
+
+  QuantizedDenseRelu:
+      return: int
+      run:
+          [2]int8_t: input [2, 4]
+          [4]int8_t: weights [3, 1, -3, -1]
+          [2]int8_t: bias [0, 0]
+          [2]int8_t: output
+          ml\local_fully_connected_q7(@input[0] @weights[0] 2 2 0 1 @bias[0] @output[0] 0)
+          Standard\assert(output[0] = 5 && output[1] = -5)
+          ml\local_relu_q7(@output[0] 2)
+          Standard\assert(output[0] = 5 && output[1] = 0)
+          Standard\puts("quantized dense = [5, -5]; ReLU = [5, 0]")
+          return: 0
+  ```
+
+  The dense layer returns [5,−5], and ReLU leaves [5,0]. This example operates on integer codes without loading a model.
+
+  [C99 prototype](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_science_quantized_dense_relu.c&lang=en&ref=main#line-1) · [LMX source](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_science_quantized_dense_relu.lm3&lang=en&ref=main#line-1)
+
 - [`ml\local_fully_connected_q7_opt`](../../docs/core_catalog/bindings/ml.lm2#L5591)
 
   **Call shape [`local_fully_connected_q7_opt`](../../docs/core_catalog/bindings/ml.lm2#L5591):**
@@ -5538,6 +5629,10 @@ PredictionLoss:
 The difference is 2 and half its square is also 2. An exact prediction would give zero loss.
 
 [`compute_error`](../../docs/core_catalog/bindings/help/micro_mlp_afan_neural_network.md#method-capi_c55981e6d1e00d43) · [Reference inputs](../../docs/core_catalog/bindings/micro_mlp_afan_neural_network.help.lm2#L51) · [Call check](../../docs/core_catalog/bindings/micro_mlp_afan_neural_network.help.lm2#L63)
+
+**Practical examples**
+
+- [A neuron with an explicit weight and bias](../../docs/core_catalog/bindings/help/micro_mlp_afan_neural_network.md#scenario-more_science_linear_neuron)
 
 <a id="family-allocate-4"></a>
 ### Storage preparation and release
@@ -5771,6 +5866,10 @@ The product 2 × 3 × 4 gives 24 elements. Byte capacity also depends on the siz
 
 [`shape_size`](../../docs/core_catalog/bindings/help/nnom_nnom.md#method-capi_dc6db9b05e593795) · [Reference inputs](../../docs/core_catalog/bindings/nnom_nnom.help.lm2#L48) · [Call check](../../docs/core_catalog/bindings/nnom_nnom.help.lm2#L61)
 
+**Practical examples**
+
+- [A quantized dense layer and ReLU](../../docs/core_catalog/bindings/help/nnom_nnom.md#scenario-more_science_quantized_dense_relu)
+
 <a id="purpose-training"></a>
 ## Training and gradients
 
@@ -5871,17 +5970,18 @@ A forward pass evaluates the model, a loss function compares it with the target,
 
   Create a neuron with one input, one output, and no hidden layers. Linear activation returns the weighted sum unchanged. Start with zero weights and train once on x=2, y=4 with learning rate 0.1.
 
-  ```lm2
+  ```lm3
+  include: "../bindings/standard.lm2"
   include: "../bindings/ml.lm2"
-  include: "<assert.h>" "<stdio.h>" "<math.h>"
-  include: "genann.h"
+  include: "../bindings/math.lm2"
+  include: "../bindings/extensions/genann.lm2"
 
   GenannOneLearningStep:
       return: int
       run:
           @ml\genann\genann: network ml\genann_init(1 0 0 1)
-          c.assert(network != 0)
-          network\activation_output := c.genann_act_linear
+          Standard\assert(network != 0)
+          GenannNative\useLinearOutput(network)
           network\weight[0] := 0.0
           network\weight[1] := 0.0
           [1]double: input [2.0]
@@ -5891,17 +5991,17 @@ A forward pass evaluates the model, a loss function compares it with the target,
           ml\genann_train(network @input[0] @desired[0] 0.1)
           prediction := ml\genann_run(network @input[0])
           double: after prediction[0]
-          c.assert(before = 0.0)
-          c.assert(c.fabs(after - 2.0) < 1e-12)
-          c.assert(c.fabs(desired[0] - after) < c.fabs(desired[0] - before))
+          Standard\assert(before = 0.0)
+          Standard\assert(math\fabs(after - 2.0) < 1e-12)
+          Standard\assert(math\fabs(desired[0] - after) < math\fabs(desired[0] - before))
           ml\genann_free(network)
-          c.puts("prediction: 0 -> 2; absolute error: 4 -> 2")
+          Standard\puts("prediction: 0 -> 2; absolute error: 4 -> 2")
           return: 0
   ```
 
   The output changes from 0 to 2 after one update, reducing absolute error from 4 to 2. Explicit weights make the result independent of random initialization; the network is freed after checking.
 
-  [C99 prototype](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fgenann-one-learning-step.c&lang=en&ref=main#line-1) · [LMX source](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fgenann-one-learning-step.lm2&lang=en&ref=main#line-1)
+  [C99 prototype](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fgenann-one-learning-step.c&lang=en&ref=main#line-1) · [LMX source](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fgenann-one-learning-step.lm3&lang=en&ref=main#line-1)
 
 - [`ml\kann_train_fnn1`](../../docs/core_catalog/bindings/ml.lm2#L1348)
 
@@ -5981,6 +6081,10 @@ FixedPrediction:
 The prediction is 0.5 and the resulting loss is zero.
 
 [`xttrain`](../../docs/core_catalog/bindings/help/micro_mlp_tinn.md#method-capi_4fb2d4d5251fa733) · [Reference inputs](../../docs/core_catalog/bindings/micro_mlp_tinn.help.lm2#L66) · [Call check](../../docs/core_catalog/bindings/micro_mlp_tinn.help.lm2#L88)
+
+**Practical examples**
+
+- [Two successive sigmoid neurons](../../docs/core_catalog/bindings/help/micro_mlp_tinn.md#scenario-more_science_two_stage_sigmoid)
 
 <a id="family-graph"></a>
 ### Building a computation graph
@@ -6446,6 +6550,41 @@ The prediction is 0.5 and the resulting loss is zero.
   [Full method reference](../../docs/core_catalog/bindings/help/kann_kann.md#method-capi_bf54fd4d9e028445).
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Backpropagation](https://en.wikipedia.org/wiki/Backpropagation) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: kann: kad_grad](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kautodiff.h#L125)
+
+  <a id="scenario-more_science_square_gradient"></a>
+  **A derivative from a computation graph**
+
+  Create variable x=3 and the graph y=x·x. A forward pass evaluates the value; a backward pass accumulates the derivative with respect to the input variable.
+
+  ```lm3
+  include: "../bindings/standard.lm2"
+  include: "../bindings/extensions/kann_kann.lm2"
+
+  SquareGradient:
+      return: int
+      run:
+          @ml\kann\kad_node_t: x ml\kann_new_scalar(KannNative\variableFlag() 3)
+          Standard\assert(x != 0)
+          float: gradient 0
+          x\g := @gradient
+          @ml\kann\kad_node_t: y ml\kad_mul(x x)
+          [1]@ml\kann\kad_node_t: roots [y]
+          int: count
+          @@ml\kann\kad_node_t: graph ml\kad_compile_array(@count 1 @roots[0])
+          Standard\assert(graph != 0)
+          const_float_ptr: value ml\kad_eval_at(count graph count - 1)
+          Standard\assert(value[0] = 9)
+          ml\kad_grad(count graph count - 1)
+          Standard\assert(x\g[0] = 6)
+          Standard\free(x\x)
+          ml\kad_delete(count graph)
+          Standard\puts("y = 9; dy/dx = 6")
+          return: 0
+  ```
+
+  The results are y=9 and dy/dx=6. Free the external node’s value separately; its gradient remains in a local variable until the graph is deleted.
+
+  [C99 prototype](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_science_square_gradient.c&lang=en&ref=main#line-1) · [LMX source](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_science_square_gradient.lm3&lang=en&ref=main#line-1)
 
 - [`ml\kad_len`](../../docs/core_catalog/bindings/ml.lm2#L1604)
 
@@ -7040,6 +7179,10 @@ NodeElements:
 Multiplying the dimensions gives 6, the number of values needed in a flat buffer.
 
 [`kad_len`](../../docs/core_catalog/bindings/help/kann_kann.md#method-capi_7ad113e4ebee4519) · [Reference inputs](../../docs/core_catalog/bindings/kann_kann.help.lm2#L50) · [Call check](../../docs/core_catalog/bindings/kann_kann.help.lm2#L63)
+
+**Practical examples**
+
+- [A derivative from a computation graph](../../docs/core_catalog/bindings/help/kann_kann.md#scenario-more_science_square_gradient)
 
 <a id="family-nn-shape-3"></a>
 ### Shape transformations

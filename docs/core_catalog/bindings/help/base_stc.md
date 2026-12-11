@@ -20,6 +20,10 @@ Two groups plus the entire match require three slots.
 
 [`cregex_captures`](#method-capi_db858b3d4647e394)
 
+## Practical examples
+
+- [Extract a value through a string view](#scenario-more_data_stc_string_view)
+
 ## Function examples
 
 [`c_popcount`](#worked-capi_661e888bfe3d7e20) · [`cbits_size`](#worked-capi_19dd638b323e7de6) · [`cco_time`](#worked-capi_5dce750745df44fd) · [`crand32_real`](#worked-capi_69c44d1a57682945)
@@ -3240,6 +3244,33 @@ seq\stc\csview_trim(input_sv)
 Source: [csview.h:102](https://github.com/stclib/STC/blob/0ccf9c3d6e114d99fc698a0200b7ecec995d5ad2/include/stc/csview.h#L102)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Generic programming](https://en.wikipedia.org/wiki/Generic_programming) · [Repository: stc: csview_trim](https://github.com/stclib/STC/blob/0ccf9c3d6e114d99fc698a0200b7ecec995d5ad2/include/stc/csview.h#L102)
+
+<a id="scenario-more_data_stc_string_view"></a>
+**Extract a value through a string view**
+
+A csview stores a text address and length without copying. Trim surrounding spaces and select the value after the equals sign.
+
+```lm3
+include: "../bindings/seq.lm2"
+include: "../bindings/standard.lm2"
+
+StcStringView:
+    return: int
+    run:
+        []char: input "  color=blue  \0"
+        seq\stc\csview: text seq\csview_trim(seq\csview_from(@input[0]))
+        seq\stc\isize: split seq\csview_find(text, "=")
+        Standard\assert(split = 5)
+        seq\stc\csview: value seq\csview_subview(text, split + 1, text\size - split - 1)
+        Standard\assert(value\size = 4 && seq\csview_equals(value, "blue"))
+        Standard\assert(Standard\strcmp(@input[0], "  color=blue  ") = 0)
+        Standard\puts("color: blue")
+        return: 0
+```
+
+The original text is unchanged; the value view equals blue and spans four bytes. Each view remains valid while its source text is alive.
+
+[C99 prototype](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_data_stc_string_view.c&lang=en&ref=main#line-1) · [LMX source](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_data_stc_string_view.lm3&lang=en&ref=main#line-1)
 
 
 <a id="method-capi_213874c493ba56e7"></a>

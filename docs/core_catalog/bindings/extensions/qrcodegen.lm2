@@ -1,0 +1,38 @@
+include: "qrcodegen.h"
+
+QrcodeNative:
+    qrcodegen_BUFFER_LEN_MAXValue:
+        return: int
+        get:
+            return: c.qrcodegen_BUFFER_LEN_MAX
+    ---
+    qrcodegen_BUFFER_LEN_MAXValueSignature :: qrcodegen_BUFFER_LEN_MAXValue
+    @qrcodegen_BUFFER_LEN_MAXValueSignature: qrcodegen_BUFFER_LEN_MAX qrcodegen_BUFFER_LEN_MAXValue\get
+    qrcodegen_Ecc_LOWValue:
+        return: int
+        get:
+            return: c.qrcodegen_Ecc_LOW
+    ---
+    qrcodegen_Ecc_LOWValueSignature :: qrcodegen_Ecc_LOWValue
+    @qrcodegen_Ecc_LOWValueSignature: qrcodegen_Ecc_LOW qrcodegen_Ecc_LOWValue\get
+    qrcodegen_Ecc_MEDIUMValue:
+        return: int
+        get:
+            return: c.qrcodegen_Ecc_MEDIUM
+    ---
+    qrcodegen_Ecc_MEDIUMValueSignature :: qrcodegen_Ecc_MEDIUMValue
+    @qrcodegen_Ecc_MEDIUMValueSignature: qrcodegen_Ecc_MEDIUM qrcodegen_Ecc_MEDIUMValue\get
+    qrcodegen_Mask_0Value:
+        return: int
+        get:
+            return: c.qrcodegen_Mask_0
+    ---
+    qrcodegen_Mask_0ValueSignature :: qrcodegen_Mask_0Value
+    @qrcodegen_Mask_0ValueSignature: qrcodegen_Mask_0 qrcodegen_Mask_0Value\get
+    qrcodegen_Mask_1Value:
+        return: int
+        get:
+            return: c.qrcodegen_Mask_1
+    ---
+    qrcodegen_Mask_1ValueSignature :: qrcodegen_Mask_1Value
+    @qrcodegen_Mask_1ValueSignature: qrcodegen_Mask_1 qrcodegen_Mask_1Value\get

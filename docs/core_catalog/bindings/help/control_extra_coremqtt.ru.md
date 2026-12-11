@@ -19,6 +19,10 @@ PacketNumber:
 
 [`MQTT_GetPacketId`](#method-capi_587391547ed397fb)
 
+## Практические примеры
+
+- [Проверить фильтры подписки MQTT](#scenario-more_systems_mqtt_topic_filter)
+
 ## Примеры вызовов
 
 [`MQTTPropAdd_AuthData`](#worked-capi_9590823e0c0b715a) · [`MQTTPropAdd_MaxPacketSize`](#worked-capi_8ff26d4df14604b6) · [`MQTTPropertyBuilder_Init`](#worked-capi_496dc9102fa575a2) · [`MQTT_CancelCallback`](#worked-capi_199a2d89cd1ea87e)
@@ -2691,6 +2695,32 @@ net\mqtt\coremqtt\MQTT_MatchTopic(input_pTopicName input_topicNameLength input_p
 Источник: [core_mqtt.h:1383](https://github.com/FreeRTOS/coreMQTT/blob/1d2a3eac563466663454ccabd15facb2ec29ebb8/source/include/core_mqtt.h#L1383) · [core_mqtt.h:1431](https://github.com/FreeRTOS/coreMQTT/blob/1d2a3eac563466663454ccabd15facb2ec29ebb8/source/include/core_mqtt.h#L1431)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: MQTT](https://ru.wikipedia.org/wiki/MQTT) · [Репозиторий: coremqtt: MQTT_MatchTopic](https://github.com/FreeRTOS/coreMQTT/blob/1d2a3eac563466663454ccabd15facb2ec29ebb8/source/include/core_mqtt.h#L1431)
+
+<a id="scenario-more_systems_mqtt_topic_filter"></a>
+**Проверить фильтры подписки MQTT**
+
+Сравним тему home/kitchen/temp с фильтрами подписки. Знак + заменяет один уровень темы, а # — оставшуюся часть пути.
+
+```lm3
+include: "../bindings/net.lm2"
+include: "../bindings/standard.lm2"
+include: "../bindings/extensions/control_extra_coremqtt.lm2"
+
+MoreSystemsMqttTopicFilter:
+    return: int
+    run:
+        native_bool: matches 0
+        Standard\assert(net\mqtt\coremqtt\MQTT_MatchTopic("home/kitchen/temp" 17 "home/+/temp" 11 @matches) = MqttNative\MQTTSuccess() && matches)
+        Standard\assert(net\mqtt\coremqtt\MQTT_MatchTopic("home/kitchen/temp" 17 "home/#" 6 @matches) = MqttNative\MQTTSuccess() && matches)
+        Standard\assert(net\mqtt\coremqtt\MQTT_MatchTopic("home/kitchen/temp" 17 "home/+/humidity" 15 @matches) = MqttNative\MQTTSuccess() && matches = 0)
+        Standard\assert(net\mqtt\coremqtt\MQTT_MatchTopic("office/kitchen/temp" 19 "home/#" 6 @matches) = MqttNative\MQTTSuccess() && matches = 0)
+        Standard\puts("MQTT filters: 2 matches, 2 nonmatches")
+        return: 0
+```
+
+Фильтры home/+/temp и home/# подходят. home/+/humidity и другой корневой уровень не подходят.
+
+[Прототип C99](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_mqtt_topic_filter.c&lang=ru&ref=main#line-1) · [Пример LMX](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_mqtt_topic_filter.lm3&lang=ru&ref=main#line-1)
 
 
 <a id="method-capi_a331a14a130a92ab"></a>

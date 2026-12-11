@@ -1,0 +1,12 @@
+include: "../bindings/standard.lm2"
+include: "../bindings/math.lm2"
+
+CephesPoissonCapacity:
+    return: int
+    run:
+        double: overload math\pdtrc(4 2.0)
+        double: withinCapacity math\pdtr(4 2.0)
+        Standard\assert(math\fabs(overload - 0.05265301734371116) < 1e-12)
+        Standard\assert(math\fabs(overload + withinCapacity - 1.0) < 1e-12)
+        Standard\puts("overload probability = 0.0526530173")
+        return: 0

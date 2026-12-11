@@ -1627,9 +1627,10 @@ Pass parameters separately from SQL text. Escaping functions help construct text
 
   Create an in-memory database and insert two order lines. Bind the quantity and price as parameters, reusing one prepared statement for both lines.
 
-  ```lm2
+  ```lm3
+  include: "../bindings/standard.lm2"
   include: "../bindings/db.lm2"
-  include: "<assert.h>" "<stdio.h>"
+  include: "../bindings/extensions/sqlite3.lm2"
 
   SqliteBoundTotal:
       return: int
@@ -1640,32 +1641,33 @@ Pass parameters separately from SQL text. Escaping functions help construct text
           []char: selectTotalSql "SELECT sum(quantity * price) FROM item\0"
           @db\sql\sqlite3\sqlite3: connection 0
           @db\sql\sqlite3\sqlite3_stmt: statement 0
-          c.assert(db\sql\open(@databasePath[0], @connection) = c.SQLITE_OK)
-          c.assert(db\sql\exec(connection, @createItemsSql[0], 0, 0, 0) = c.SQLITE_OK)
-          c.assert(db\sql\prepare_v2(connection, @insertItemSql[0], -1, @statement, 0) = c.SQLITE_OK)
-          c.assert(db\sql\bind_int(statement, 1, 3) = c.SQLITE_OK)
-          c.assert(db\sql\bind_int(statement, 2, 8) = c.SQLITE_OK)
-          c.assert(db\sql\step(statement) = c.SQLITE_DONE)
-          c.assert(db\sql\reset(statement) = c.SQLITE_OK)
-          c.assert(db\sql\bind_int(statement, 1, 2) = c.SQLITE_OK)
-          c.assert(db\sql\bind_int(statement, 2, 9) = c.SQLITE_OK)
-          c.assert(db\sql\step(statement) = c.SQLITE_DONE)
-          c.assert(db\sql\finalize(statement) = c.SQLITE_OK)
+          Standard\assert(db\sql\open(@databasePath[0], @connection) = SqliteNative\SQLITE_OK())
+          Standard\assert(db\sql\exec(connection, @createItemsSql[0], 0, 0, 0) = SqliteNative\SQLITE_OK())
+          Standard\assert(db\sql\prepare_v2(connection, @insertItemSql[0], -1, @statement, 0) = SqliteNative\SQLITE_OK())
+          Standard\assert(db\sql\bind_int(statement, 1, 3) = SqliteNative\SQLITE_OK())
+          Standard\assert(db\sql\bind_int(statement, 2, 8) = SqliteNative\SQLITE_OK())
+          Standard\assert(db\sql\step(statement) = SqliteNative\SQLITE_DONE())
+          Standard\assert(db\sql\reset(statement) = SqliteNative\SQLITE_OK())
+          Standard\assert(db\sql\bind_int(statement, 1, 2) = SqliteNative\SQLITE_OK())
+          Standard\assert(db\sql\bind_int(statement, 2, 9) = SqliteNative\SQLITE_OK())
+          Standard\assert(db\sql\step(statement) = SqliteNative\SQLITE_DONE())
+          Standard\assert(db\sql\finalize(statement) = SqliteNative\SQLITE_OK())
           statement := 0
-          c.assert(db\sql\prepare_v2(connection, @selectTotalSql[0], -1, @statement, 0) = c.SQLITE_OK)
-          c.assert(db\sql\step(statement) = c.SQLITE_ROW)
+          Standard\assert(db\sql\prepare_v2(connection, @selectTotalSql[0], -1, @statement, 0) = SqliteNative\SQLITE_OK())
+          Standard\assert(db\sql\step(statement) = SqliteNative\SQLITE_ROW())
           int: total db\sql\column_int(statement, 0)
-          c.assert(total = 42)
-          c.assert(db\sql\step(statement) = c.SQLITE_DONE)
-          c.assert(db\sql\finalize(statement) = c.SQLITE_OK)
-          c.assert(db\sql\close(connection) = c.SQLITE_OK)
-          c.printf("invoice total: %d\n", total)
+          Standard\assert(total = 42)
+          Standard\assert(db\sql\step(statement) = SqliteNative\SQLITE_DONE())
+          Standard\assert(db\sql\finalize(statement) = SqliteNative\SQLITE_OK())
+          Standard\assert(db\sql\close(connection) = SqliteNative\SQLITE_OK())
+          Standard\assert(total = 42)
+          Standard\puts("invoice total: 42")
           return: 0
   ```
 
   Three items at 8 and two at 9 total 42. Finalize the query and close the database after reading the result; the program prints invoice total: 42.
 
-  [C99 prototype](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fdata_sqlite_bound_total.c&lang=en&ref=main#line-1) · [LMX source](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fdata_sqlite_bound_total.lm2&lang=en&ref=main#line-1)
+  [C99 prototype](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fdata_sqlite_bound_total.c&lang=en&ref=main#line-1) · [LMX source](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fdata_sqlite_bound_total.lm3&lang=en&ref=main#line-1)
 
 - [`db\sql\bind_int64`](../../docs/core_catalog/bindings/db.lm2#L28288)
 

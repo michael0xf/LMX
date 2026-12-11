@@ -25,6 +25,10 @@ WeightedValue:
 
 [`lmx_quadpack_dqwgtc`](#method-capi_1ac1cfcc2ebda39f)
 
+## Практические примеры
+
+- [Интеграл на бесконечном интервале](#scenario-more_science_infinite_decay_integral)
+
 ## Примеры вызовов
 
 [`c99_quad_qmc_sobol`](#worked-capi_bfe184924f58ef50)
@@ -616,6 +620,32 @@ math\integrate\cquadpack\lmx_quadpack_dqagi(input_f input_bound input_inf input_
 Источник: [lmx_quadpack.h:37](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_quadpack.h#L37)
 
 **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: QUADPACK (англ.)](https://en.wikipedia.org/wiki/QUADPACK) · [Википедия: Численное интегрирование](https://ru.wikipedia.org/wiki/%D0%A7%D0%B8%D1%81%D0%BB%D0%B5%D0%BD%D0%BD%D0%BE%D0%B5_%D0%B8%D0%BD%D1%82%D0%B5%D0%B3%D1%80%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5) · [Репозиторий: cquadpack](https://github.com/ESSS/cquadpack)
+
+<a id="scenario-more_science_infinite_decay_integral"></a>
+**Интеграл на бесконечном интервале**
+
+Интегрируем exp(−x) от 0 до +∞. Параметр inf=1 выбирает правый бесконечный интервал, абсолютный и относительный допуски равны 10⁻¹⁰.
+
+```lm3
+include: "../bindings/standard.lm2"
+include: "../bindings/extensions/base_cquadpack.lm2"
+
+InfiniteDecayIntegral:
+    return: int
+    run:
+        double: error
+        int: evaluations
+        int: status
+        double: integral math\integrate\lmx_quadpack_dqagi(QuadpackNative\exponentialIntegrand() 0 1 1e-10 1e-10 @error @evaluations @status 0)
+        Standard\assert(status = 0 && evaluations > 0)
+        Standard\assert(math\fabs(integral - 1) < 1e-9 && error < 1e-9)
+        Standard\puts("integral exp(-x) on [0,+infinity) = 1 within 1e-9")
+        return: 0
+```
+
+Точное значение равно 1. Проверим ошибку результата меньше 10⁻⁹, оценку ошибки меньше 10⁻⁹ и успешный статус адаптивного интегратора.
+
+[Прототип C99](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_science_infinite_decay_integral.c&lang=ru&ref=main#line-1) · [Пример LMX](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_science_infinite_decay_integral.lm3&lang=ru&ref=main#line-1)
 
 
 <a id="method-capi_72153020ea6b03ef"></a>

@@ -19,6 +19,10 @@ Since 1024 is two to the tenth power, the highest set bit is in position 11. Zer
 
 [`lmx_sobol_i4_bit_hi1`](#method-capi_e2f2b23ce8df5e52)
 
+## Practical examples
+
+- [The first Sobol sampling points](#scenario-more_science_sobol_square_samples)
+
 ## Function examples
 
 [`lmx_sobol_i4_sobol_generate`](#worked-capi_eaecd999e5c8238f)
@@ -127,6 +131,35 @@ random\sobol\lmx_sobol_i4_sobol(input_dim_num input_seed input_quasi)
 Source: [lmx_sobol.h:10](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_sobol.h#L10)
 
 **Further reading:** [DevDocs: Pseudo-random numbers (related C reference)](https://devdocs.io/c/numeric/random) · [Wikipedia: Sobol sequence](https://en.wikipedia.org/wiki/Sobol_sequence) · [Wikipedia: Low-discrepancy sequence](https://en.wikipedia.org/wiki/Low-discrepancy_sequence) · [Author's source: sobol](https://people.sc.fsu.edu/~jburkardt/cpp_src/sobol/sobol.html)
+
+<a id="scenario-more_science_sobol_square_samples"></a>
+**The first Sobol sampling points**
+
+Generate four two-dimensional Sobol points for reproducible sampling of the unit square. Starting at index 0 includes the origin.
+
+```lm3
+include: "../bindings/standard.lm2"
+include: "../bindings/random.lm2"
+
+SobolSquareSamples:
+    return: int
+    run:
+        int: seed 0
+        [2]float: point
+        [8]float: expected [0, 0, 0.5, 0.5, 0.75, 0.25, 0.25, 0.75]
+        int: i 0
+        while: i < 4
+            random\lmx_sobol_i4_sobol(2 @seed @point[0])
+            Standard\assert(point[0] = expected[2 * i] && point[1] = expected[2 * i + 1])
+            i := i + 1
+        Standard\assert(seed = 4)
+        Standard\puts("Sobol points = (0,0), (0.5,0.5), (0.75,0.25), (0.25,0.75)")
+        return: 0
+```
+
+The sequence starts at (0,0), (0.5,0.5), (0.75,0.25), and (0.25,0.75); the next point index is 4.
+
+[C99 prototype](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_science_sobol_square_samples.c&lang=en&ref=main#line-1) · [LMX source](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_science_sobol_square_samples.lm3&lang=en&ref=main#line-1)
 
 
 <a id="method-capi_eaecd999e5c8238f"></a>

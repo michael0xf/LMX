@@ -977,6 +977,10 @@ MbedMajorVersion:
 
 [`mbedtls_version_get_number`](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_b30b8cb798a1ae9c) · [Исходные данные](../../docs/core_catalog/bindings/base_mbedtls.help.lm2#L45) · [Проверка вызова](../../docs/core_catalog/bindings/base_mbedtls.help.lm2#L57)
 
+**Практические примеры**
+
+- [Передать двоичные байты в тексте Base64](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#scenario-more_systems_mbedtls_base64)
+
 ### Подготовка и сброс состояния
 
 Создание и инициализация подготавливают рабочее состояние; reset возвращает его к исходной точке выбранного протокола.
@@ -1091,6 +1095,44 @@ MbedMajorVersion:
   [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_868b576cb986a044).
 
   **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+
+  <a id="scenario-more_systems_sodium_authentication"></a>
+  **Проверить сообщение по ключевой контрольной метке**
+
+  Создадим HMAC-SHA-256 для сообщения amount=10 и фиксированного учебного ключа. HMAC связывает метку с сообщением и секретным ключом.
+
+  ```lm3
+  include: "../bindings/crypto.lm2"
+  include: "../bindings/standard.lm2"
+  include: "../bindings/extensions/base_libsodium.lm2"
+
+  MoreSystemsSodiumAuthentication:
+      return: int
+      run:
+          [SodiumNative\crypto_auth_hmacsha256_KEYBYTES()]uchar: key
+          [SodiumNative\crypto_auth_hmacsha256_BYTES()]uchar: tag
+          []uchar: message [97 109 111 117 110 116 61 49 48 0]
+          Standard\assert(crypto\libsodium\init() >= 0)
+          uint: i 0
+          while: i < SodiumNative\crypto_auth_hmacsha256_KEYBYTES()
+              key[i] := i
+              i += 1
+          Standard\assert(crypto\libsodium\crypto_auth_hmacsha256(@tag[0] @message[0] 9 @key[0]) = 0)
+          Standard\assert(crypto\libsodium\crypto_auth_hmacsha256_verify(@tag[0] @message[0] 9 @key[0]) = 0)
+          message[8] := 57
+          Standard\assert(crypto\libsodium\crypto_auth_hmacsha256_verify(@tag[0] @message[0] 9 @key[0]) != 0)
+          crypto\libsodium\memzero(@key[0] SodiumNative\crypto_auth_hmacsha256_KEYBYTES())
+          i := 0
+          while: i < SodiumNative\crypto_auth_hmacsha256_KEYBYTES()
+              Standard\assert(key[i] = 0)
+              i += 1
+          Standard\puts("HMAC: original accepted, changed amount rejected")
+          return: 0
+  ```
+
+  Проверка исходного сообщения успешна, изменение последней цифры отвергается. После проверки байты ключа очищаются через sodium_memzero.
+
+  [Прототип C99](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_sodium_authentication.c&lang=ru&ref=main#line-1) · [Пример LMX](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_sodium_authentication.lm3&lang=ru&ref=main#line-1)
 
 ### Настройки и обработчики
 

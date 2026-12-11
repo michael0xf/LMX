@@ -1,0 +1,23 @@
+  include: "../bindings/archive.lm2"
+  include: "../bindings/standard.lm2"
+
+  KubaZipEntry:
+      return: int
+      run:
+          @archive\kuba_zip\struct_zip_t: zipArchive archive\zip_open("notes.zip", 6, 'w')
+          [6]char: text
+          Standard\memset(@text[0], 0, 6)
+          Standard\assert(zipArchive != 0)
+          Standard\assert(archive\zip_entry_open(zipArchive, "notes.txt") = 0)
+          Standard\assert(archive\zip_entry_write(zipArchive, "hello", 5) = 0)
+          Standard\assert(archive\zip_entry_close(zipArchive) = 0)
+          archive\zip_close(zipArchive)
+          zipArchive := archive\zip_open("notes.zip", 0, 'r')
+          Standard\assert(zipArchive != 0 && archive\zip_entry_open(zipArchive, "notes.txt") = 0)
+          Standard\assert(archive\zip_entry_size(zipArchive) = 5)
+          Standard\assert(archive\zip_entry_noallocread(zipArchive, @text[0], 5) = 5 && Standard\strcmp(@text[0], "hello") = 0)
+          Standard\assert(archive\zip_entry_close(zipArchive) = 0)
+          archive\zip_close(zipArchive)
+          Standard\assert(Standard\remove("notes.zip") = 0)
+          Standard\puts("ZIP notes.txt: hello")
+          return: 0

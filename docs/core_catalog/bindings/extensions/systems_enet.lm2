@@ -1,0 +1,11 @@
+include: "../net.lm2"
+include: "enet/enet.h"
+
+EnetNative:
+    ENET_PACKET_FLAG_RELIABLECall:
+        return: uint
+        run:
+            return: c.ENET_PACKET_FLAG_RELIABLE
+    ---
+    ENET_PACKET_FLAG_RELIABLECallSignature :: ENET_PACKET_FLAG_RELIABLECall
+    @ENET_PACKET_FLAG_RELIABLECallSignature: ENET_PACKET_FLAG_RELIABLE ENET_PACKET_FLAG_RELIABLECall\run

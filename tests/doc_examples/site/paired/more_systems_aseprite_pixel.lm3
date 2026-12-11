@@ -1,0 +1,16 @@
+include: "../bindings/image.lm2"
+include: "../bindings/standard.lm2"
+include: "fixtures/more_systems_media.lm3"
+
+MoreSystemsAsepritePixel:
+    return: int
+    run:
+        @image\sprite\cute_aseprite\ase_t: sprite image\sprite\cute_aseprite\cute_aseprite_load_from_memory(@SystemsFixtures\aseprite[0] length(SystemsFixtures\aseprite) 0)
+        Standard\assert(sprite != 0 && sprite\w = 1 && sprite\h = 1)
+        Standard\assert(sprite\frame_count = 1 && sprite\layer_count = 1)
+        Standard\assert(sprite\frames[0]\duration_milliseconds = 100)
+        Standard\assert(sprite\frames[0]\pixels[0]\r = 23 && sprite\frames[0]\pixels[0]\g = 67)
+        Standard\assert(sprite\frames[0]\pixels[0]\b = 101 && sprite\frames[0]\pixels[0]\a = 255)
+        image\sprite\cute_aseprite\cute_aseprite_free(sprite)
+        Standard\puts("Aseprite: 1 frame, 100 ms, RGBA (23,67,101,255)")
+        return: 0

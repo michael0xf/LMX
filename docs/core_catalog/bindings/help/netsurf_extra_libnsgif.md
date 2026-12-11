@@ -22,6 +22,10 @@ The method returns false. The frame has no local palette, so use the global pale
 
 [`nsgif_local_palette`](#method-capi_7824027916fd19fc)
 
+## Practical examples
+
+- [Decode a GIF frame](#scenario-more_data_nsgif_frame)
+
 ## Reading the reference
 
 In a call shape, a name starting with `input_` stands for a value in the argument table. Prepare objects and buffers before calling and keep them alive while the library uses them.
@@ -253,6 +257,40 @@ exported function documented in nsgif.h
 Source: [gif.c:1950](https://github.com/netsurf-browser/libnsgif/blob/b9e3b0aadce374cce45c34feb55ad73a3381ff98/src/gif.c#L1950) · [nsgif.h:348](https://github.com/netsurf-browser/libnsgif/blob/b9e3b0aadce374cce45c34feb55ad73a3381ff98/include/nsgif.h#L348) · [nsgif.h:358](https://github.com/netsurf-browser/libnsgif/blob/b9e3b0aadce374cce45c34feb55ad73a3381ff98/include/nsgif.h#L358)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: GIF](https://en.wikipedia.org/wiki/GIF) · [Repository: libnsgif: nsgif_frame_decode](https://github.com/netsurf-browser/libnsgif/blob/b9e3b0aadce374cce45c34feb55ad73a3381ff98/include/nsgif.h#L358)
+
+<a id="scenario-more_data_nsgif_frame"></a>
+**Decode a GIF frame**
+
+Give the decoder an embedded GIF and explicitly mark the end of input. Scanning exposes dimensions and frame count before a frame bitmap is decoded.
+
+```lm3
+include: "../bindings/image.lm2"
+include: "../bindings/standard.lm2"
+include: "../bindings/extensions/netsurf_extra_libnsgif.lm2"
+include: "fixtures/more_data_nsgif_frame.lm3"
+
+NsgifFrame:
+    return: int
+    run:
+        NsGifNative\BitmapCallbacks: callbacks NsGifNative\bitmapCallbacks()
+        @image\libnsgif\nsgif_t: decoder
+        @image\libnsgif\nsgif_bitmap_t: bitmap
+        Standard\assert(image\nsgif_create(@callbacks, NsGifNative\NSGIF_BITMAP_FMT_R8G8B8A8(), @decoder) = NsGifNative\NSGIF_OK())
+        Standard\assert(image\nsgif_data_scan(decoder, 35, @GifFrameFixture\bytes[0]) = NsGifNative\NSGIF_OK())
+        image\nsgif_data_complete(decoder)
+        @image\libnsgif\const_nsgif_info_t: info image\nsgif_get_info(decoder)
+        Standard\assert(info != 0 && info\width = 1 && info\height = 1 && info\frame_count = 1)
+        Standard\assert(image\nsgif_frame_decode(decoder, 0, @bitmap) = NsGifNative\NSGIF_OK())
+        @uint8_t: pixel NsGifNative\pixelBuffer(bitmap)
+        Standard\assert(pixel[0] = 255 && pixel[1] = 0 && pixel[2] = 0 && pixel[3] = 255)
+        image\nsgif_destroy(decoder)
+        Standard\puts("GIF frame 0: RGBA 255, 0, 0, 255")
+        return: 0
+```
+
+The GIF has one 1×1 frame containing an opaque red pixel. The decoder owns its frame buffer and releases it through the supplied callbacks.
+
+[C99 prototype](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_data_nsgif_frame.c&lang=en&ref=main#line-1) · [LMX source](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_data_nsgif_frame.lm3&lang=en&ref=main#line-1)
 
 
 <a id="method-capi_f79d51bb6df6f93e"></a>

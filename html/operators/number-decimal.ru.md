@@ -1175,6 +1175,48 @@
 
   **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Округление](https://ru.wikipedia.org/wiki/%D0%9E%D0%BA%D1%80%D1%83%D0%B3%D0%BB%D0%B5%D0%BD%D0%B8%D0%B5) · [Википедия: Десятичное число с плавающей запятой](https://ru.wikipedia.org/wiki/%D0%94%D0%B5%D1%81%D1%8F%D1%82%D0%B8%D1%87%D0%BD%D0%BE%D0%B5_%D1%87%D0%B8%D1%81%D0%BB%D0%BE_%D1%81_%D0%BF%D0%BB%D0%B0%D0%B2%D0%B0%D1%8E%D1%89%D0%B5%D0%B9_%D0%B7%D0%B0%D0%BF%D1%8F%D1%82%D0%BE%D0%B9) · [Исходники автора: mpdecimal](https://www.bytereef.org/mpdecimal/download.html)
 
+  <a id="scenario-more_science_round_money_to_cents"></a>
+  **Округление денежной суммы до сотых**
+
+  Округлим десятичное 1.005 до двух знаков после точки. Режим HALF_EVEN округляет точную середину к ближайшему значению с чётной последней цифрой.
+
+  ```lm3
+  include: "../bindings/standard.lm2"
+  include: "../bindings/extensions/base_mpdecimal.lm2"
+
+  RoundMoneyToCents:
+      return: int
+      run:
+          number\decimal\mpdecimal\mpd_context_t: context
+          uint32_t: status 0
+          number\decimal\defaultcontext(@context)
+          context\prec := 28
+          context\round := MpDecimalNative\roundHalfEven()
+          context\traps := 0
+          @number\decimal\mpdecimal\mpd_t: amount number\decimal\qnew()
+          @number\decimal\mpdecimal\mpd_t: quantum number\decimal\qnew()
+          @number\decimal\mpdecimal\mpd_t: rounded number\decimal\qnew()
+          Standard\assert(amount != 0 && quantum != 0 && rounded != 0)
+          number\decimal\qset_string(amount "1.005" @context @status)
+          number\decimal\qset_string(quantum "0.01" @context @status)
+          Standard\assert(status = 0)
+          number\decimal\qquantize(rounded amount quantum @context @status)
+          Standard\assert(status = (MpDecimalNative\roundedFlag() | MpDecimalNative\inexactFlag()))
+          @char: text number\decimal\to_sci(rounded 1)
+          Standard\assert(text != 0)
+          Standard\assert(Standard\strcmp(text "1.00") = 0)
+          MpDecimalNative\freeText(text)
+          number\decimal\del(rounded)
+          number\decimal\del(quantum)
+          number\decimal\del(amount)
+          Standard\puts("HALF_EVEN: 1.005 -> 1.00; Rounded + Inexact")
+          return: 0
+  ```
+
+  Получаем 1.00. Флаги Rounded и Inexact показывают, что округление выполнено и исходное значение изменилось; строки и десятичные объекты освобождаются.
+
+  [Прототип C99](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_science_round_money_to_cents.c&lang=ru&ref=main#line-1) · [Пример LMX](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_science_round_money_to_cents.lm3&lang=ru&ref=main#line-1)
+
 - [`number\decimal\qreduce`](../../docs/core_catalog/bindings/number.lm2#L8720)
 
   **Форма вызова [`mpd_qreduce`](../../docs/core_catalog/bindings/number.lm2#L8720):**

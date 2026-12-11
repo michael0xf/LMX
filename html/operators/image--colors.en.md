@@ -1580,6 +1580,34 @@ A pixel requires 32 bits, or four bytes before compression.
 
   **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: PNG](https://en.wikipedia.org/wiki/PNG) · [Repository: tpng: tpng_get_rgba](https://github.com/jcorks/tPNG/blob/6fed937e35b17fb888f9b14461a55641dac972be/tpng.h#L45)
 
+  <a id="scenario-more_systems_tpng_rgba"></a>
+  **Read PNG opacity**
+
+  Give tPNG a two-pixel PNG: opaque red and half-transparent green. The result contains RGBA pixels independently of the PNG storage layout.
+
+  ```lm3
+  include: "../bindings/image.lm2"
+  include: "../bindings/standard.lm2"
+  include: "fixtures/more_systems_media.lm3"
+
+  MoreSystemsTpngRgba:
+      return: int
+      run:
+          uint: width 0
+          uint: height 0
+          []uchar: expected [255 0 0 255 0 255 0 128]
+          @uchar: rgba image\tpng\tpng_get_rgba(@SystemsFixtures\png[0] length(SystemsFixtures\png) @width @height)
+          Standard\assert(rgba != 0 && width = 2 && height = 1)
+          Standard\assert(Standard\memcmp(rgba @expected[0] 8) = 0)
+          Standard\free(rgba)
+          Standard\puts("PNG: opaque red and translucent green")
+          return: 0
+  ```
+
+  The dimensions are 2 × 1. The pixels are (255, 0, 0, 255) and (0, 255, 0, 128). The application frees the output buffer.
+
+  [C99 prototype](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_tpng_rgba.c&lang=en&ref=main#line-1) · [LMX source](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_tpng_rgba.lm3&lang=en&ref=main#line-1)
+
 - [`image\stbi_convert_iphone_png_to_rgb_thread`](../../docs/core_catalog/bindings/image.lm2#L77249)
 
   **Call shape [`stbi_convert_iphone_png_to_rgb_thread`](../../docs/core_catalog/bindings/image.lm2#L77249):**
@@ -1615,6 +1643,10 @@ TryPng:
 The decoder returns a null pointer and clears both dimensions. Sizes from an earlier image cannot leak into the result.
 
 [`tpng_get_rgba`](../../docs/core_catalog/bindings/help/graphics_tpng.md#method-capi_fccffc9fb2add23b) · [Reference inputs](../../docs/core_catalog/bindings/graphics_tpng.help.lm2#L65) · [Call check](../../docs/core_catalog/bindings/graphics_tpng.help.lm2#L93)
+
+**Practical examples**
+
+- [Read PNG opacity](../../docs/core_catalog/bindings/help/graphics_tpng.md#scenario-more_systems_tpng_rgba)
 
 <a id="family-colors-surface-color"></a>
 ### Surface color keys and settings

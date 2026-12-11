@@ -688,6 +688,41 @@
 
   **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: SoundFont (англ.)](https://en.wikipedia.org/wiki/SoundFont) · [Википедия: MIDI](https://ru.wikipedia.org/wiki/MIDI) · [Репозиторий: TinySoundFont](https://github.com/schellingb/TinySoundFont)
 
+  <a id="scenario-more_systems_midi_note_duration"></a>
+  **Прочитать длительность ноты из MIDI**
+
+  MIDI хранит события нот, а не звуковую волну. Загрузим одну ноту C4: включение в момент 0 и выключение через 96 делений при 96 делениях на четверть.
+
+  ```lm3
+  include: "../bindings/audio.lm2"
+  include: "../bindings/standard.lm2"
+  include: "../bindings/extensions/media_TinySoundFont.lm2"
+  include: "fixtures/more_systems_media.lm3"
+
+  MoreSystemsMidiNoteDuration:
+      return: int
+      run:
+          @audio\TinySoundFont\tml_message: first audio\TinySoundFont\tml_load_memory(@SystemsFixtures\midi[0] length(SystemsFixtures\midi))
+          Standard\assert(first != 0 && first\type = TinySoundFontNative\TML_NOTE_ON() && first\time = 0)
+          Standard\assert(first\data\bytes\first\key = 60 && first\data\bytes\second\velocity = 100)
+          Standard\assert(first\next != 0 && first\next\type = TinySoundFontNative\TML_NOTE_OFF() && first\next\time = 500)
+          Standard\assert(first\next\data\bytes\first\key = 60 && first\next\next = 0)
+          int: channels 0
+          int: programs 0
+          int: notes 0
+          uint: start 99
+          uint: duration 0
+          Standard\assert(audio\TinySoundFont\tml_get_info(first @channels @programs @notes @start @duration) = 1)
+          Standard\assert(channels = 1 && notes = 1 && start = 0 && duration = 500)
+          audio\TinySoundFont\tml_free(first)
+          Standard\puts("MIDI: note 60 lasts 500 ms")
+          return: 0
+  ```
+
+  При стандартном темпе длительность равна 500 мс. Список содержит включение и выключение ноты 60; освобождается весь исходный список.
+
+  [Прототип C99](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_midi_note_duration.c&lang=ru&ref=main#line-1) · [Пример LMX](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_midi_note_duration.lm3&lang=ru&ref=main#line-1)
+
 - [`audio\tml_load_tsf_stream`](../../docs/core_catalog/bindings/audio.lm2#L693)
 
   **Форма вызова [`tml_load_tsf_stream`](../../docs/core_catalog/bindings/audio.lm2#L693):**
@@ -721,6 +756,10 @@ ReadMidiHeader:
 Без начальной метки `MThd` загрузчик возвращает пустой указатель. Событий для воспроизведения нет.
 
 [`tml_load_memory`](../../docs/core_catalog/bindings/help/media_TinySoundFont.ru.md#method-capi_8f224458342e90f4) · [Исходные данные](../../docs/core_catalog/bindings/media_TinySoundFont.help.lm2#L52) · [Проверка вызова](../../docs/core_catalog/bindings/media_TinySoundFont.help.lm2#L66)
+
+**Практические примеры**
+
+- [Прочитать длительность ноты из MIDI](../../docs/core_catalog/bindings/help/media_TinySoundFont.ru.md#scenario-more_systems_midi_note_duration)
 
 <a id="family-audio-soundfont"></a>
 ### Инструменты SoundFont

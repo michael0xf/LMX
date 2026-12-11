@@ -19,6 +19,10 @@ A latitude of zero stays zero. Apply the same conversion to longitude when prepa
 
 [`degsToRads`](#method-capi_3932e2695b69a859)
 
+## Practical examples
+
+- [Aggregating an H3 cell to its parent](#scenario-more_science_cell_parent_aggregation)
+
 ## Function examples
 
 [`getBaseCellNumber`](#worked-capi_31873a8f9b583c71) · [`getHexagonEdgeLengthAvgM`](#worked-capi_aea13d36c02cf902) · [`isValidVertex`](#worked-capi_503af3039c6f7c7a) · [`maxPolygonToCellsSize`](#worked-capi_184917989a2e6a8e)
@@ -450,6 +454,35 @@ geo\h3\cellToParent(input_h input_parentRes input_parent)
 Source: [h3api.h.in:592](https://github.com/uber/h3/blob/33ec62807261311a26eb59f8a1c95163c988efff/src/h3lib/include/h3api.h.in#L592)
 
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Discrete global grid](https://en.wikipedia.org/wiki/Discrete_global_grid) · [Wikipedia: Geographic information system](https://en.wikipedia.org/wiki/Geographic_information_system) · [Repository: h3: cellToParent](https://github.com/uber/h3/blob/33ec62807261311a26eb59f8a1c95163c988efff/src/h3lib/include/h3api.h.in#L592)
+
+<a id="scenario-more_science_cell_parent_aggregation"></a>
+**Aggregating an H3 cell to its parent**
+
+The identifier 8928308280fffff denotes an H3 cell at resolution 9. Find its resolution-7 parent to group data into larger areas.
+
+```lm3
+include: "../bindings/standard.lm2"
+include: "../bindings/extensions/geospatial_h3.lm2"
+
+CellParentAggregation:
+    return: int
+    run:
+        geo\h3\H3Index: cell
+        geo\h3\H3Index: parent
+        [17]char: text
+        Standard\assert(geo\stringToH3("8928308280fffff" @cell) = H3Native\success())
+        Standard\assert(geo\isValidCell(cell) && geo\getResolution(cell) = 9)
+        Standard\assert(geo\cellToParent(cell 7 @parent) = H3Native\success())
+        Standard\assert(geo\isValidCell(parent) && geo\getResolution(parent) = 7)
+        Standard\assert(geo\h3ToString(parent @text[0] 17) = H3Native\success())
+        Standard\assert(Standard\strcmp(@text[0] "872830828ffffff") = 0)
+        Standard\puts("H3 resolution 9 -> 7: 8928308280fffff -> 872830828ffffff")
+        return: 0
+```
+
+The parent identifier is 872830828ffffff. Check both cells’ validity, their resolutions, and the result’s string representation.
+
+[C99 prototype](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_science_cell_parent_aggregation.c&lang=en&ref=main#line-1) · [LMX source](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_science_cell_parent_aggregation.lm3&lang=en&ref=main#line-1)
 
 
 <a id="method-capi_3afc2e979db3e655"></a>

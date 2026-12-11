@@ -1,0 +1,23 @@
+include: "../bindings/fs.lm2"
+include: "../bindings/standard.lm2"
+include: "../bindings/extensions/storage_extra_littlefs.lm2"
+
+LittlefsRemount:
+    return: int
+    run:
+        fs\littlefs\lfs_t: filesystem
+        fs\littlefs\lfs_file_t: file
+        [7]char: output
+        Standard\memset(@output[0], 0, 7)
+        LittlefsNative\resetMemoryDevice()
+        Standard\assert(fs\lfs_format(@filesystem, LittlefsNative\memoryDeviceConfig()) = 0)
+        Standard\assert(fs\lfs_mount(@filesystem, LittlefsNative\memoryDeviceConfig()) = 0)
+        Standard\assert(fs\lfs_file_open(@filesystem, @file, "sample", LittlefsNative\LFS_O_CREAT() | LittlefsNative\LFS_O_WRONLY()) = 0)
+        Standard\assert(fs\lfs_file_write(@filesystem, @file, "abc123", 6) = 6)
+        Standard\assert(fs\lfs_file_close(@filesystem, @file) = 0 && fs\lfs_unmount(@filesystem) = 0)
+        Standard\assert(fs\lfs_mount(@filesystem, LittlefsNative\memoryDeviceConfig()) = 0)
+        Standard\assert(fs\lfs_file_open(@filesystem, @file, "sample", LittlefsNative\LFS_O_RDONLY()) = 0)
+        Standard\assert(fs\lfs_file_read(@filesystem, @file, @output[0], 6) = 6 && Standard\strcmp(@output[0], "abc123") = 0)
+        Standard\assert(fs\lfs_file_close(@filesystem, @file) = 0 && fs\lfs_unmount(@filesystem) = 0)
+        Standard\puts("littlefs after remount: abc123")
+        return: 0

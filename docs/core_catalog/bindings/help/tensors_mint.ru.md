@@ -19,6 +19,10 @@ TensorElements:
 
 [`mt_tensor_count_element`](#method-capi_8ec8ab463f0558b0)
 
+## Практические примеры
+
+- [Произведение матриц Mint](#scenario-more_science_mint_matrix_product)
+
 ## Примеры вызовов
 
 [`mt_exp`](#worked-capi_4587ad6c4485d03e) · [`mt_image_resize`](#worked-capi_790bfbde82b171bc) · [`mt_layer_kind_to_string`](#worked-capi_6d1b16293d2ef2f6) · [`mt_matmul`](#worked-capi_0a4443a4477ca02f)
@@ -718,6 +722,43 @@ int: hasAddress address != 0
 Источник: [mint.h:255](https://github.com/ariaghora/mint/blob/8002e1adf8cfbe3b1886b8b69b924a768e3a9705/mint.h#L255) · [mint.h:256](https://github.com/ariaghora/mint/blob/8002e1adf8cfbe3b1886b8b69b924a768e3a9705/mint.h#L256) · [mint.h:2171](https://github.com/ariaghora/mint/blob/8002e1adf8cfbe3b1886b8b69b924a768e3a9705/mint.h#L2171)
 
 **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Tensor (machine learning) (англ.)](https://en.wikipedia.org/wiki/Tensor_%28machine_learning%29) · [Википедия: Нейронная сеть](https://ru.wikipedia.org/wiki/%D0%9D%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Репозиторий: mint: mt_matmul](https://github.com/ariaghora/mint/blob/8002e1adf8cfbe3b1886b8b69b924a768e3a9705/mint.h#L256)
+
+<a id="scenario-more_science_mint_matrix_product"></a>
+**Произведение матриц Mint**
+
+Перемножим матрицы [[1,2],[3,4]] и [[2,0],[1,2]], обе размером 2×2. Их элементы записаны по строкам.
+
+```lm3
+include: "../bindings/standard.lm2"
+include: "../bindings/tensor.lm2"
+
+MintMatrixProduct:
+    return: int
+    run:
+        [2]int: shape [2, 2]
+        [4]float: av [1, 2, 3, 4]
+        [4]float: bv [2, 0, 1, 2]
+        [4]float: expected [4, 4, 10, 8]
+        @tensor\mint\mt_tensor: a tensor\mt_tensor_alloc_values(@shape[0] 2 @av[0])
+        @tensor\mint\mt_tensor: b tensor\mt_tensor_alloc_values(@shape[0] 2 @bv[0])
+        Standard\assert(a != 0 && b != 0)
+        @tensor\mint\mt_tensor: out tensor\mt_matmul(a b)
+        Standard\assert(out != 0)
+        Standard\assert(out\ndim = 2 && out\shape[0] = 2 && out\shape[1] = 2)
+        int: i 0
+        while: i < 4
+            Standard\assert(out\data[i] = expected[i])
+            i := i + 1
+        tensor\mt_tensor_free(out)
+        tensor\mt_tensor_free(b)
+        tensor\mt_tensor_free(a)
+        Standard\puts("matrix product = [[4, 4], [10, 8]]")
+        return: 0
+```
+
+Получаем [[4,4],[10,8]]. Проверим каждую координату и освободим оба входных тензора и отдельный результат.
+
+[Прототип C99](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_science_mint_matrix_product.c&lang=ru&ref=main#line-1) · [Пример LMX](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_science_mint_matrix_product.lm3&lang=ru&ref=main#line-1)
 
 
 <a id="method-capi_e14346718031e20b"></a>

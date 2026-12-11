@@ -786,6 +786,10 @@ IsBackground:
 
 [`gd_is_bgcolor`](../../docs/core_catalog/bindings/help/graphics_gifdec.ru.md#method-capi_f3edcc8f2606fd75) · [Исходные данные](../../docs/core_catalog/bindings/graphics_gifdec.help.lm2#L51) · [Проверка вызова](../../docs/core_catalog/bindings/graphics_gifdec.help.lm2#L65)
 
+**Практические примеры**
+
+- [Прочитать кадр GIF и вернуться к началу](../../docs/core_catalog/bindings/help/graphics_gifdec.ru.md#scenario-more_systems_gif_single_frame)
+
 <a id="example-capi_7824027916fd19fc"></a>
 #### Пример на LMX · `nsgif_local_palette`
 
@@ -805,6 +809,10 @@ HasLocalPalette:
 Метод вернёт ложь. Отдельной палитры у кадра нет, поэтому нужно взять общую палитру файла.
 
 [`nsgif_local_palette`](../../docs/core_catalog/bindings/help/netsurf_extra_libnsgif.ru.md#method-capi_7824027916fd19fc) · [Исходные данные](../../docs/core_catalog/bindings/netsurf_extra_libnsgif.help.lm2#L65) · [Проверка вызова](../../docs/core_catalog/bindings/netsurf_extra_libnsgif.help.lm2#L87)
+
+**Практические примеры**
+
+- [Декодировать кадр GIF](../../docs/core_catalog/bindings/help/netsurf_extra_libnsgif.ru.md#scenario-more_data_nsgif_frame)
 
 <a id="family-animation-write"></a>
 ### Создание анимации
@@ -868,6 +876,50 @@ HasLocalPalette:
 
   **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: GIF](https://ru.wikipedia.org/wiki/GIF) · [Исходники автора: jo_gif](https://www.jonolick.com/code.html)
 
+  <a id="scenario-more_systems_jo_gif_file"></a>
+  **Записать кадр GIF с локальной палитрой**
+
+  Создадим красный кадр 4 × 4 и передадим его jo_gif. Палитра — таблица цветов, к которой обращаются пиксели GIF.
+
+  ```lm3
+  include: "../bindings/image.lm2"
+  include: "../bindings/standard.lm2"
+
+  MoreSystemsJoGifFile:
+      return: int
+      run:
+          [64]uchar: pixels
+          int: i 0
+          while: i < 16
+              pixels[4 * i] := 255
+              pixels[4 * i + 1] := 0
+              pixels[4 * i + 2] := 0
+              pixels[4 * i + 3] := 255
+              i += 1
+          image\jo_gif\jo_gif_t: writer image\jo_gif\jo_gif_start("palette.gif" 4 4 0 255)
+          Standard\assert(writer\fp != 0)
+          image\jo_gif\jo_gif_frame(@writer @pixels[0] 5 0)
+          image\jo_gif\jo_gif_end(@writer)
+          @image\gifdec\gd_GIF: reader image\gifdec\gd_open_gif("palette.gif")
+          Standard\assert(reader != 0 && reader\width = 4 && reader\height = 4)
+          Standard\assert(image\gifdec\gd_get_frame(reader) = 1 && reader\gce\delay = 5)
+          [48]uchar: rgb
+          image\gifdec\gd_render_frame(reader @rgb[0])
+          i := 0
+          while: i < 16
+              Standard\assert(rgb[3 * i] >= 240 && rgb[3 * i + 1] <= 16 && rgb[3 * i + 2] <= 16)
+              i += 1
+          Standard\assert(image\gifdec\gd_get_frame(reader) = 0)
+          image\gifdec\gd_close_gif(reader)
+          Standard\assert(Standard\remove("palette.gif") = 0)
+          Standard\puts("jo_gif: red 4x4 frame, delay = 5 cs")
+          return: 0
+  ```
+
+  После закрытия файла gifdec читает красный кадр 4 × 4 с задержкой 5 сотых секунды. Цвет проверяется с учётом округления при подборе палитры.
+
+  [Прототип C99](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_jo_gif_file.c&lang=ru&ref=main#line-1) · [Пример LMX](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_jo_gif_file.lm3&lang=ru&ref=main#line-1)
+
 - [`image\msf_gif_begin`](../../docs/core_catalog/bindings/image.lm2#L73087)
 
   **Результат:** Ненулевое значение в случае успеха, 0 в случае ошибки.
@@ -885,6 +937,44 @@ HasLocalPalette:
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_msf_gif.ru.md#method-capi_a98b7ab22c3a203c).
 
   **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: GIF](https://ru.wikipedia.org/wiki/GIF) · [Репозиторий: msf_gif: msf_gif_begin](https://github.com/notnullnotvoid/msf_gif/blob/f56d744e0962fdf66f89a8c2e1188c69579d1845/msf_gif.h#L119)
+
+  <a id="scenario-more_systems_msf_gif_memory"></a>
+  **Собрать GIF в памяти и прочитать его кадр**
+
+  Закодируем красное изображение 2 × 2 в GIF с задержкой 10 сотых секунды. Готовый буфер прочитаем через stb_image, который поддерживает локальную палитру GIF.
+
+  ```lm3
+  include: "../bindings/image.lm2"
+  include: "../bindings/standard.lm2"
+
+  MoreSystemsMsfGifMemory:
+      return: int
+      run:
+          []uchar: pixels [255 0 0 255 255 0 0 255 255 0 0 255 255 0 0 255]
+          image\msf_gif\MsfGifState: state
+          Standard\memset(@state 0 sizeof(state))
+          Standard\assert(image\msf_gif\msf_gif_begin(@state 2 2))
+          Standard\assert(image\msf_gif\msf_gif_frame(@state @pixels[0] 10 16 8))
+          image\msf_gif\MsfGifResult: result image\msf_gif\msf_gif_end(@state)
+          Standard\assert(result\data != 0 && result\dataSize > 0)
+          int: width 0
+          int: height 0
+          int: channels 0
+          @uchar: rgb image\stb\stbi_load_from_memory(result\data result\dataSize @width @height @channels 3)
+          Standard\assert(rgb != 0 && width = 2 && height = 2)
+          int: i 0
+          while: i < 4
+              Standard\assert(rgb[3 * i] >= 248 && rgb[3 * i + 1] <= 7 && rgb[3 * i + 2] <= 7)
+              i += 1
+          image\stb\stbi_image_free(rgb)
+          image\msf_gif\msf_gif_free(result)
+          Standard\puts("GIF memory encode: 2x2 red, delay = 10 cs")
+          return: 0
+  ```
+
+  Читатель восстанавливает красный кадр нужного размера. Освободим GIF-буфер специальной функцией msf_gif_free.
+
+  [Прототип C99](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_msf_gif_memory.c&lang=ru&ref=main#line-1) · [Пример LMX](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_msf_gif_memory.lm3&lang=ru&ref=main#line-1)
 
 - [`image\msf_gif_begin_to_file`](../../docs/core_catalog/bindings/image.lm2#L73109)
 
@@ -1036,6 +1126,10 @@ CreateSmallGif:
 
 [`jo_gif_start`](../../docs/core_catalog/bindings/help/media_jo_gif.ru.md#method-capi_004a3b6330597532) · [Исходные данные](../../docs/core_catalog/bindings/media_jo_gif.help.lm2#L78) · [Проверка вызова](../../docs/core_catalog/bindings/media_jo_gif.help.lm2#L119)
 
+**Практические примеры**
+
+- [Записать кадр GIF с локальной палитрой](../../docs/core_catalog/bindings/help/media_jo_gif.ru.md#scenario-more_systems_jo_gif_file)
+
 <a id="example-capi_a98b7ab22c3a203c"></a>
 #### Пример на LMX · `msf_gif_begin`
 
@@ -1054,6 +1148,10 @@ StartAnimation:
 Результат 1 разрешает добавлять кадры. Завершите запись через `msf_gif_end`, а после использования освободите полученный буфер через `msf_gif_free`.
 
 [`msf_gif_begin`](../../docs/core_catalog/bindings/help/graphics_msf_gif.ru.md#method-capi_a98b7ab22c3a203c) · [Исходные данные](../../docs/core_catalog/bindings/graphics_msf_gif.help.lm2#L65) · [Проверка вызова](../../docs/core_catalog/bindings/graphics_msf_gif.help.lm2#L98)
+
+**Практические примеры**
+
+- [Собрать GIF в памяти и прочитать его кадр](../../docs/core_catalog/bindings/help/graphics_msf_gif.ru.md#scenario-more_systems_msf_gif_memory)
 
 <a id="family-animation-data"></a>
 ### Память анимационных данных

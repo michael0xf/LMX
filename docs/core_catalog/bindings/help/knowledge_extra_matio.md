@@ -21,6 +21,10 @@ The linear offset starts at zero, so the sixth element has offset 5.
 
 [`Mat_CalcSingleSubscript`](#method-capi_4b7870784a51d670)
 
+## Practical examples
+
+- [Save a matrix in a MAT file](#scenario-more_data_matio_matrix)
+
 ## Function examples
 
 [`Mat_SizeOf`](#worked-capi_3ded817195ca9354) · [`Mat_VarGetSize`](#worked-capi_566426dd470ad09a)
@@ -2527,6 +2531,43 @@ The variable will be written to the end of the file.
 Source: [mat.c:3088](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/matio/src/mat.c#L3088) · [matio.h:335](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/matio/src/matio.h#L335)
 
 **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: MATLAB](https://en.wikipedia.org/wiki/MATLAB) · [Repository: matio](https://github.com/tbeu/matio)
+
+<a id="scenario-more_data_matio_matrix"></a>
+**Save a matrix in a MAT file**
+
+Create a MAT file containing a 2×2 double matrix. Values use MAT’s column order: [1, 2] forms the first column and [3, 4] the second.
+
+```lm3
+include: "../bindings/document.lm2"
+include: "../bindings/standard.lm2"
+include: "../bindings/extensions/knowledge_extra_matio.lm2"
+
+MatioMatrix:
+    return: int
+    run:
+        [2]size_t: dimensions [2, 2]
+        [4]double: values [1, 2, 3, 4]
+        @document\matrix\matio\mat_t: file document\matrix\Mat_CreateVer("matrix.mat", "Example matrix", MatioNative\MAT_FT_MAT5())
+        Standard\assert(file != 0)
+        @document\matrix\matio\matvar_t: variable document\matrix\Mat_VarCreate("samples", MatioNative\MAT_C_DOUBLE(), MatioNative\MAT_T_DOUBLE(), 2, @dimensions[0], @values[0], 0)
+        Standard\assert(variable != 0 && document\matrix\Mat_VarWrite(file, variable, MatioNative\MAT_COMPRESSION_NONE()) = 0)
+        document\matrix\Mat_VarFree(variable)
+        Standard\assert(document\matrix\Mat_Close(file) = 0)
+        file := document\matrix\Mat_Open("matrix.mat", MatioNative\MAT_ACC_RDONLY())
+        Standard\assert(file != 0)
+        variable := document\matrix\Mat_VarRead(file, "samples")
+        Standard\assert(variable != 0 && variable\rank = 2 && variable\dims[0] = 2 && variable\dims[1] = 2)
+        Standard\assert(variable\class_type = MatioNative\MAT_C_DOUBLE() && Standard\memcmp(variable\data, @values[0], 4 * sizeof(values[0])) = 0)
+        document\matrix\Mat_VarFree(variable)
+        Standard\assert(document\matrix\Mat_Close(file) = 0)
+        Standard\assert(Standard\remove("matrix.mat") = 0)
+        Standard\puts("MAT samples: 2 x 2 matrix restored")
+        return: 0
+```
+
+Reopen it and verify the variable, type, dimensions and all four values. The variable owns a data copy and is released separately from the file.
+
+[C99 prototype](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_data_matio_matrix.c&lang=en&ref=main#line-1) · [LMX source](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_data_matio_matrix.lm3&lang=en&ref=main#line-1)
 
 
 <a id="method-capi_f8f3ed7c2c0ac8c4"></a>

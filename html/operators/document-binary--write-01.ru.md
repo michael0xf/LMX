@@ -2007,6 +2007,49 @@
 
   **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Массив (тип данных)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%81%D1%81%D0%B8%D0%B2_%28%D1%82%D0%B8%D0%BF_%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D1%85%29) · [Википедия: CBOR (англ.)](https://en.wikipedia.org/wiki/CBOR) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: qcbor: QCBOREncode_OpenArray](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L1672)
 
+  <a id="scenario-more_data_qcbor_array"></a>
+  **Записать и прочитать массив CBOR через QCBOR**
+
+  CBOR — двоичный формат структурированных данных. Закодируем массив [7, -2] в буфер вызывающей стороны и передадим полученный диапазон декодеру.
+
+  ```lm3
+  include: "../bindings/document.lm2"
+  include: "../bindings/standard.lm2"
+  include: "../bindings/extensions/storage_extra_qcbor.lm2"
+
+  QcborArray:
+      return: int
+      run:
+          [32]uint8_t: bytes
+          document\binary\qcbor\UsefulBuf: storage
+          storage\ptr := @bytes[0]
+          storage\len := 32
+          document\binary\qcbor\UsefulBufC: encoded
+          document\binary\qcbor\QCBOREncodeContext: encoder
+          document\binary\qcbor\QCBORDecodeContext: decoder
+          int64_t: first 0
+          int64_t: second 0
+          document\binary\QCBOREncode_Init(@encoder, storage)
+          document\binary\QCBOREncode_OpenArray(@encoder)
+          document\binary\QCBOREncode_AddInt64(@encoder, 7)
+          document\binary\QCBOREncode_AddInt64(@encoder, -2)
+          document\binary\QCBOREncode_CloseArray(@encoder)
+          Standard\assert(document\binary\QCBOREncode_Finish(@encoder, @encoded) = QcborNative\QCBOR_SUCCESS())
+          Standard\assert(encoded\len = 3 && bytes[0] = 0x82 && bytes[1] = 7 && bytes[2] = 0x21)
+          document\binary\QCBORDecode_Init(@decoder, encoded, QcborNative\QCBOR_DECODE_MODE_NORMAL())
+          document\binary\QCBORDecode_EnterArray(@decoder, 0)
+          document\binary\QCBORDecode_GetInt64(@decoder, @first)
+          document\binary\QCBORDecode_GetInt64(@decoder, @second)
+          document\binary\QCBORDecode_ExitArray(@decoder)
+          Standard\assert(document\binary\QCBORDecode_Finish(@decoder) = QcborNative\QCBOR_SUCCESS() && first = 7 && second = -2)
+          Standard\puts("QCBOR array: 7, -2; 3 bytes")
+          return: 0
+  ```
+
+  Каноническая запись занимает три байта: 82 07 21. Проверим оба числа и успешное завершение декодирования после закрытия массива.
+
+  [Прототип C99](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_data_qcbor_array.c&lang=ru&ref=main#line-1) · [Пример LMX](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_data_qcbor_array.lm3&lang=ru&ref=main#line-1)
+
 - [`document\binary\QCBOREncode_OpenArrayInMap`](../../docs/core_catalog/bindings/document.lm2#L11193)
 
   Вместо этого используйте QCBOREncode_OpenArrayInMapSZ().
@@ -2490,6 +2533,45 @@
   [Полная справка](../../docs/core_catalog/bindings/help/archives_cmp.ru.md#method-capi_798f82f9d92ebb39).
 
   **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Массив (тип данных)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%81%D1%81%D0%B8%D0%B2_%28%D1%82%D0%B8%D0%BF_%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D1%85%29) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: cmp: cmp_write_array](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L221)
+
+  <a id="scenario-more_data_cmp_messagepack"></a>
+  **Записать и прочитать массив MessagePack**
+
+  Сохраним массив из целого -7 и строки ok в компактном формате MessagePack. Три небольших обработчика связывают cmp с обычным файловым потоком C.
+
+  ```lm3
+  include: "../bindings/document.lm2"
+  include: "../bindings/standard.lm2"
+  include: "../bindings/extensions/archives_cmp.lm2"
+
+  CmpMessagepack:
+      return: int
+      run:
+          @Standard\File: file Standard\tmpfile()
+          document\binary\cmp\cmp_ctx_t: writer
+          document\binary\cmp\cmp_ctx_t: reader
+          uint32_t: count 0
+          uint32_t: capacity 8
+          int32_t: number 0
+          [8]char: text
+          Standard\assert(file != 0)
+          document\binary\cmp_init(@writer, file, CmpNative\readerCallback(), CmpNative\skipCallback(), CmpNative\writerCallback())
+          Standard\assert(document\binary\cmp_write_array(@writer, 2))
+          Standard\assert(document\binary\cmp_write_integer(@writer, -7))
+          Standard\assert(document\binary\cmp_write_str(@writer, "ok", 2))
+          Standard\rewind(file)
+          document\binary\cmp_init(@reader, file, CmpNative\readerCallback(), CmpNative\skipCallback(), CmpNative\writerCallback())
+          Standard\assert(document\binary\cmp_read_array(@reader, @count) && count = 2)
+          Standard\assert(document\binary\cmp_read_int(@reader, @number) && number = -7)
+          Standard\assert(document\binary\cmp_read_str(@reader, @text[0], @capacity) && capacity = 2 && Standard\strcmp(@text[0], "ok") = 0)
+          Standard\assert(Standard\fclose(file) = 0)
+          Standard\puts("MessagePack: [-7, ok]")
+          return: 0
+  ```
+
+  Повторное чтение проверяет длину массива, целое и строку. При чтении строки размер буфера передаётся на вход и заменяется фактической длиной без завершающего нуля.
+
+  [Прототип C99](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_data_cmp_messagepack.c&lang=ru&ref=main#line-1) · [Пример LMX](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_data_cmp_messagepack.lm3&lang=ru&ref=main#line-1)
 
 - [`document\binary\cmp_write_array16`](../../docs/core_catalog/bindings/document.lm2#L1766)
 
@@ -5758,6 +5840,48 @@
 
   **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Массив (тип данных)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%81%D1%81%D0%B8%D0%B2_%28%D1%82%D0%B8%D0%BF_%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D1%85%29) · [Википедия: CBOR (англ.)](https://en.wikipedia.org/wiki/CBOR) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: tinycbor: cbor_encoder_create_array](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L270)
 
+  <a id="scenario-more_data_tinycbor_array"></a>
+  **Пройти элементы массива TinyCBOR**
+
+  Запишем два целых числа в массив заданной длины. Проверяемое закрытие контейнера обнаруживает несоответствие между обещанным и фактическим числом элементов.
+
+  ```lm3
+  include: "../bindings/document.lm2"
+  include: "../bindings/standard.lm2"
+  include: "../bindings/extensions/storage_extra_tinycbor.lm2"
+
+  TinycborArray:
+      return: int
+      run:
+          [32]uint8_t: bytes
+          document\binary\tinycbor\CborEncoder: encoder
+          document\binary\tinycbor\CborEncoder: array
+          document\binary\tinycbor\CborParser: parser
+          document\binary\tinycbor\CborValue: root
+          document\binary\tinycbor\CborValue: item
+          int: first
+          int: second
+          document\binary\cbor_encoder_init(@encoder, @bytes[0], 32, 0)
+          Standard\assert(document\binary\cbor_encoder_create_array(@encoder, @array, 2) = TinyCborNative\CborNoError())
+          Standard\assert(document\binary\cbor_encode_int(@array, 7) = TinyCborNative\CborNoError() && document\binary\cbor_encode_int(@array, -2) = TinyCborNative\CborNoError())
+          Standard\assert(document\binary\cbor_encoder_close_container_checked(@encoder, @array) = TinyCborNative\CborNoError())
+          size_t: length document\binary\cbor_encoder_get_buffer_size(@encoder, @bytes[0])
+          Standard\assert(length = 3 && bytes[0] = 0x82 && bytes[1] = 7 && bytes[2] = 0x21)
+          Standard\assert(document\binary\cbor_parser_init(@bytes[0], length, 0, @parser, @root) = TinyCborNative\CborNoError())
+          Standard\assert(document\binary\cbor_value_enter_container(@root, @item) = TinyCborNative\CborNoError())
+          Standard\assert(document\binary\cbor_value_get_int(@item, @first) = TinyCborNative\CborNoError() && first = 7)
+          Standard\assert(document\binary\cbor_value_advance(@item) = TinyCborNative\CborNoError())
+          Standard\assert(document\binary\cbor_value_get_int(@item, @second) = TinyCborNative\CborNoError() && second = -2)
+          Standard\assert(document\binary\cbor_value_advance(@item) = TinyCborNative\CborNoError() && document\binary\cbor_value_at_end(@item))
+          Standard\assert(document\binary\cbor_value_leave_container(@root, @item) = TinyCborNative\CborNoError() && document\binary\cbor_value_at_end(@root))
+          Standard\puts("TinyCBOR array: 7, -2; 3 bytes")
+          return: 0
+  ```
+
+  Прочитаем 7 и -2 последовательным продвижением итератора и убедимся, что массив и весь вход закончились. Выход занимает те же три канонических байта 82 07 21.
+
+  [Прототип C99](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_data_tinycbor_array.c&lang=ru&ref=main#line-1) · [Пример LMX](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_data_tinycbor_array.lm3&lang=ru&ref=main#line-1)
+
 - [`document\binary\cbor_encoder_create_map`](../../docs/core_catalog/bindings/document.lm2#L15477)
 
   Создает карту CBOR в stream CBOR, предоставленном `parentEncoder`, и инициализирует `mapEncoder`, чтобы элементы можно было добавлять на карту с помощью function CborEncoder. Сопоставление должно быть завершено путем вызова cbor_encoder_close_container() или cbor_encoder_close_container_checked() с теми же parameter `encoder` и `mapEncoder`.
@@ -5889,6 +6013,10 @@ Base64Capacity:
 
 [`apr_base64_encode_len`](../../docs/core_catalog/bindings/help/platform_extra_apr_util.ru.md#method-capi_4995926417c4fdcd) · [Исходные данные](../../docs/core_catalog/bindings/platform_extra_apr_util.help.lm2#L48) · [Проверка вызова](../../docs/core_catalog/bindings/platform_extra_apr_util.help.lm2#L61)
 
+**Практические примеры**
+
+- [Собрать публичный URL из разобранных частей](../../docs/core_catalog/bindings/help/platform_extra_apr_util.ru.md#scenario-more_systems_apu_uri_components)
+
 <a id="example-capi_b4614a8ac8da2f6c"></a>
 #### Пример на LMX · `cbor_encoder_get_buffer_size`
 
@@ -5906,3 +6034,7 @@ EncodedBytes:
 Длина равна 2. Первый байт CBOR указывает способ записи, второй содержит число 24.
 
 [`cbor_encoder_get_buffer_size`](../../docs/core_catalog/bindings/help/storage_extra_tinycbor.ru.md#method-capi_b4614a8ac8da2f6c) · [Исходные данные](../../docs/core_catalog/bindings/storage_extra_tinycbor.help.lm2#L57) · [Проверка вызова](../../docs/core_catalog/bindings/storage_extra_tinycbor.help.lm2#L77)
+
+**Практические примеры**
+
+- [Пройти элементы массива TinyCBOR](../../docs/core_catalog/bindings/help/storage_extra_tinycbor.ru.md#scenario-more_data_tinycbor_array)

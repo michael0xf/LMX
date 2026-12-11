@@ -2554,9 +2554,10 @@
 
   Запишем имя и число попыток как бинарную таблицу MessagePack. После завершения записи построим дерево чтения и найдём значения по тем же строковым ключам.
 
-  ```lm2
+  ```lm3
+  include: "../bindings/standard.lm2"
   include: "../bindings/document.lm2"
-  include: "<assert.h>" "<stdio.h>" "<stdlib.h>" "<string.h>"
+  include: "../bindings/extensions/mpack.lm2"
 
   MpackRecord:
       return: int
@@ -2575,25 +2576,25 @@
           document\binary\mpack_write_cstr(@writer, @retriesKey[0])
           document\binary\mpack_write_u32(@writer, 4)
           document\binary\mpack_finish_map(@writer)
-          c.assert(document\binary\mpack_writer_destroy(@writer) = c.mpack_ok)
-          c.assert(data != 0 && bytes > 0)
+          Standard\assert(document\binary\mpack_writer_destroy(@writer) = MpackNative\mpack_ok())
+          Standard\assert(data != 0 && bytes > 0)
           document\binary\mpack_tree_init_data(@tree, data, bytes)
           document\binary\mpack_tree_parse(@tree)
-          c.assert(document\binary\mpack_tree_error(@tree) = c.mpack_ok)
+          Standard\assert(document\binary\mpack_tree_error(@tree) = MpackNative\mpack_ok())
           document\binary\mpack\mpack_node_t: root document\binary\mpack_tree_root(@tree)
           document\binary\mpack\mpack_node_t: name document\binary\mpack_node_map_cstr(root, @nameKey[0])
-          c.assert(document\binary\mpack_node_strlen(name) = 3)
-          c.assert(c.memcmp(document\binary\mpack_node_str(name), "Ada", 3) = 0)
-          c.assert(document\binary\mpack_node_u32(document\binary\mpack_node_map_cstr(root, @retriesKey[0])) = 4)
-          c.assert(document\binary\mpack_tree_destroy(@tree) = c.mpack_ok)
-          c.free(data)
-          c.puts("record: Ada, retries: 4")
+          Standard\assert(document\binary\mpack_node_strlen(name) = 3)
+          Standard\assert(Standard\memcmp(document\binary\mpack_node_str(name), "Ada", 3) = 0)
+          Standard\assert(document\binary\mpack_node_u32(document\binary\mpack_node_map_cstr(root, @retriesKey[0])) = 4)
+          Standard\assert(document\binary\mpack_tree_destroy(@tree) = MpackNative\mpack_ok())
+          Standard\free(data)
+          Standard\puts("record: Ada, retries: 4")
           return: 0
   ```
 
   Из восстановленной записи получаем имя Ada и число попыток 4. Сначала удаляем дерево, использующее исходный бинарный буфер, затем освобождаем сам буфер.
 
-  [Прототип C99](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fdata_mpack_record.c&lang=ru&ref=main#line-1) · [Пример LMX](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fdata_mpack_record.lm2&lang=ru&ref=main#line-1)
+  [Прототип C99](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fdata_mpack_record.c&lang=ru&ref=main#line-1) · [Пример LMX](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fdata_mpack_record.lm3&lang=ru&ref=main#line-1)
 
 - [`document\binary\mpack_node_map_cstr_optional`](../../docs/core_catalog/bindings/document.lm2#L2925)
 

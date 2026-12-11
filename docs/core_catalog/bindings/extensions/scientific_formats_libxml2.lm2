@@ -1,0 +1,19 @@
+include: "../document.lm2"
+include: "<assert.h>" "<stdio.h>" "<string.h>" "<libxml/parser.h>" "<libxml/tree.h>"
+
+LibxmlNative:
+    FreeStringCall:
+        @document\xml\libxml2\xmlChar: value
+        return: void
+        run:
+            c.xmlFree(value)
+    ---
+    FreeStringCallSignature :: FreeStringCall
+    @FreeStringCallSignature: freeString FreeStringCall\run
+    XML_PARSE_NONETCall:
+        return: int
+        run:
+            return: c.XML_PARSE_NONET
+    ---
+    XML_PARSE_NONETCallSignature :: XML_PARSE_NONETCall
+    @XML_PARSE_NONETCallSignature: XML_PARSE_NONET XML_PARSE_NONETCall\run

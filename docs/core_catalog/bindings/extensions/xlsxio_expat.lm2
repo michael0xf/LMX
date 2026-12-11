@@ -1,0 +1,56 @@
+include: "../document.lm2"
+include: "<assert.h>" "<stdio.h>" "../../examples/more_data_expat_events.h"
+
+ExpatNative:
+    Events:
+        []char: lmxType "Events"
+        []char: cType "more_data_xml_events"
+        []char: cRole "any"
+        []char: header "../../examples/more_data_expat_events.h"
+        []char: binding "native_alias"
+        []char: component "xlsxio:expat"
+        []char: target "LMX::expat"
+        []char: source "docs/core_catalog/examples/more_data_expat_events.h"
+        []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+    StartCallbackCall:
+        return: document\markup\expat\XML_StartElementHandler
+        run:
+            return: c.more_data_xml_start
+    ---
+    StartCallbackCallSignature :: StartCallbackCall
+    @StartCallbackCallSignature: startCallback StartCallbackCall\run
+    EndCallbackCall:
+        return: document\markup\expat\XML_EndElementHandler
+        run:
+            return: c.more_data_xml_end
+    ---
+    EndCallbackCallSignature :: EndCallbackCall
+    @EndCallbackCallSignature: endCallback EndCallbackCall\run
+    TextCallbackCall:
+        return: document\markup\expat\XML_CharacterDataHandler
+        run:
+            return: c.more_data_xml_text
+    ---
+    TextCallbackCallSignature :: TextCallbackCall
+    @TextCallbackCallSignature: textCallback TextCallbackCall\run
+    XML_FALSECall:
+        return: int
+        run:
+            return: c.XML_FALSE
+    ---
+    XML_FALSECallSignature :: XML_FALSECall
+    @XML_FALSECallSignature: XML_FALSE XML_FALSECall\run
+    XML_STATUS_OKCall:
+        return: document\markup\expat\enum_XML_Status
+        run:
+            return: c.XML_STATUS_OK
+    ---
+    XML_STATUS_OKCallSignature :: XML_STATUS_OKCall
+    @XML_STATUS_OKCallSignature: XML_STATUS_OK XML_STATUS_OKCall\run
+    XML_TRUECall:
+        return: int
+        run:
+            return: c.XML_TRUE
+    ---
+    XML_TRUECallSignature :: XML_TRUECall
+    @XML_TRUECallSignature: XML_TRUE XML_TRUECall\run

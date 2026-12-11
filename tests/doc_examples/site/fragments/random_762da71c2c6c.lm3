@@ -1,0 +1,20 @@
+  include: "../bindings/standard.lm2"
+  include: "../bindings/random.lm2"
+
+  PcgRepeatableSequence:
+      return: int
+      run:
+          random\pcg_c\struct_pcg_state_setseq_64: first
+          random\pcg_c\struct_pcg_state_setseq_64: second
+          [6]uint32_t: sequence
+          random\pcg_setseq_64_srandom_r(@first 42 54)
+          random\pcg_setseq_64_srandom_r(@second 42 54)
+          int: i 0
+          while: i < 6
+              sequence[i] := random\pcg_setseq_64_xsh_rr_32_random_r(@first)
+              Standard\assert(sequence[i] = random\pcg_setseq_64_xsh_rr_32_random_r(@second))
+              i := i + 1
+          Standard\assert(sequence[0] = 2707161783)
+          Standard\assert(sequence[1] = 2068313097)
+          Standard\puts("repeatable prefix = 2707161783, 2068313097")
+          return: 0

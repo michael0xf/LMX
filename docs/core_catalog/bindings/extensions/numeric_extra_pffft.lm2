@@ -1,0 +1,25 @@
+# Native additions for numeric_extra:pffft.
+include: "../math.lm2"
+
+PffftNative:
+    RealTransformCall:
+        return: math\transform\pffft\pffft_transform_t
+        run:
+            return: c.PFFFT_REAL
+    ---
+    RealTransformCallSignature :: RealTransformCall
+    @RealTransformCallSignature: realTransform RealTransformCall\run
+    ForwardCall:
+        return: math\transform\pffft\pffft_direction_t
+        run:
+            return: c.PFFFT_FORWARD
+    ---
+    ForwardCallSignature :: ForwardCall
+    @ForwardCallSignature: forward ForwardCall\run
+    BackwardCall:
+        return: math\transform\pffft\pffft_direction_t
+        run:
+            return: c.PFFFT_BACKWARD
+    ---
+    BackwardCallSignature :: BackwardCall
+    @BackwardCallSignature: backward BackwardCall\run

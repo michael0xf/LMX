@@ -516,6 +516,33 @@
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Обобщённое программирование](https://ru.wikipedia.org/wiki/%D0%9E%D0%B1%D0%BE%D0%B1%D1%89%D1%91%D0%BD%D0%BD%D0%BE%D0%B5_%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5) · [Репозиторий: stc: csview_trim](https://github.com/stclib/STC/blob/0ccf9c3d6e114d99fc698a0200b7ecec995d5ad2/include/stc/csview.h#L102)
 
+  <a id="scenario-more_data_stc_string_view"></a>
+  **Выделить значение из представления строки**
+
+  Представление csview хранит адрес и длину текста без копирования. Уберём пробелы по краям и выделим значение после знака равенства.
+
+  ```lm3
+  include: "../bindings/seq.lm2"
+  include: "../bindings/standard.lm2"
+
+  StcStringView:
+      return: int
+      run:
+          []char: input "  color=blue  \0"
+          seq\stc\csview: text seq\csview_trim(seq\csview_from(@input[0]))
+          seq\stc\isize: split seq\csview_find(text, "=")
+          Standard\assert(split = 5)
+          seq\stc\csview: value seq\csview_subview(text, split + 1, text\size - split - 1)
+          Standard\assert(value\size = 4 && seq\csview_equals(value, "blue"))
+          Standard\assert(Standard\strcmp(@input[0], "  color=blue  ") = 0)
+          Standard\puts("color: blue")
+          return: 0
+  ```
+
+  Исходная строка остаётся прежней, а представление значения равно blue и занимает четыре байта. Все представления действительны, пока жив исходный текст.
+
+  [Прототип C99](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_data_stc_string_view.c&lang=ru&ref=main#line-1) · [Пример LMX](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_data_stc_string_view.lm3&lang=ru&ref=main#line-1)
+
 - [`seq\csview_trim_end`](../../docs/core_catalog/bindings/seq.lm2#L6075)
 
   **Форма вызова [`csview_trim_end`](../../docs/core_catalog/bindings/seq.lm2#L6075):**
@@ -1485,6 +1512,10 @@ MatchSlots:
 
 [`cregex_captures`](../../docs/core_catalog/bindings/help/base_stc.ru.md#method-capi_db858b3d4647e394) · [Исходные данные](../../docs/core_catalog/bindings/base_stc.help.lm2#L47) · [Проверка вызова](../../docs/core_catalog/bindings/base_stc.help.lm2#L60)
 
+**Практические примеры**
+
+- [Выделить значение из представления строки](../../docs/core_catalog/bindings/help/base_stc.ru.md#scenario-more_data_stc_string_view)
+
 ### Изменяемые строки и объединение
 
 | Аргументы | Назначение и использование |
@@ -1643,6 +1674,36 @@ MatchSlots:
   [Полная справка](../../docs/core_catalog/bindings/help/base_klib.ru.md#method-capi_1c72c7eb93234261).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Структура данных](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D1%80%D1%83%D0%BA%D1%82%D1%83%D1%80%D0%B0_%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D1%85) · [Репозиторий: klib: kputs](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b9e5da8994f4671021fec036f19/kstring.h#L149)
+
+  <a id="scenario-more_data_klib_string"></a>
+  **Собрать строку с числом и передать буфер**
+
+  Динамическая строка kstring увеличивает буфер по мере добавления текста. Соберём имя датчика и его номер, затем отделим готовый буфер от структуры.
+
+  ```lm3
+  include: "../bindings/seq.lm2"
+  include: "../bindings/standard.lm2"
+
+  KlibString:
+      return: int
+      run:
+          seq\klib\kstring_t: text
+          text\l := 0
+          text\m := 0
+          text\s := 0
+          Standard\assert(seq\kputs("sensor-", @text) >= 0)
+          Standard\assert(seq\kputw(42, @text) >= 0)
+          Standard\assert(seq\ks_len(@text) = 9 && Standard\strcmp(seq\ks_str(@text), "sensor-42") = 0)
+          @char: owned seq\ks_release(@text)
+          Standard\assert(owned != 0 && text\s = 0 && text\l = 0)
+          Standard\puts(owned)
+          Standard\free(owned)
+          return: 0
+  ```
+
+  Проверим строку sensor-42 и длину 9. После ks_release структура пуста, а полученный буфер освобождает вызывающая сторона.
+
+  [Прототип C99](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_data_klib_string.c&lang=ru&ref=main#line-1) · [Пример LMX](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_data_klib_string.lm3&lang=ru&ref=main#line-1)
 
 - [`seq\kputsn`](../../docs/core_catalog/bindings/seq.lm2#L3155)
 

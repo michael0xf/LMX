@@ -1,0 +1,11 @@
+include: "../document.lm2"
+include: "<assert.h>" "<stdio.h>" "<stdint.h>" "cbor.h"
+
+TinyCborNative:
+    CborNoErrorCall:
+        return: document\binary\tinycbor\CborError
+        run:
+            return: c.CborNoError
+    ---
+    CborNoErrorCallSignature :: CborNoErrorCall
+    @CborNoErrorCallSignature: CborNoError CborNoErrorCall\run

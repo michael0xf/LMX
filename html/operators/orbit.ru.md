@@ -639,6 +639,10 @@ SiderealAngle:
 
 [`gstime`](../../docs/core_catalog/bindings/help/orbits_sgp4.ru.md#method-capi_321d925afa0ec545) · [Исходные данные](../../docs/core_catalog/bindings/orbits_sgp4.help.lm2#L43) · [Проверка вызова](../../docs/core_catalog/bindings/orbits_sgp4.help.lm2#L55)
 
+**Практические примеры**
+
+- [Положение спутника в эпоху TLE](../../docs/core_catalog/bindings/help/orbits_sgp4.ru.md#scenario-more_science_satellite_epoch_state)
+
 <a id="purpose-elements"></a>
 ## Элементы орбиты и время
 
@@ -664,6 +668,45 @@ SiderealAngle:
   [Полная справка](../../docs/core_catalog/bindings/help/orbits_sgp4.ru.md#method-capi_140d403250088d3c).
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Simplified perturbations models (англ.)](https://en.wikipedia.org/wiki/Simplified_perturbations_models) · [Википедия: Астродинамика](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D1%82%D1%80%D0%BE%D0%B4%D0%B8%D0%BD%D0%B0%D0%BC%D0%B8%D0%BA%D0%B0) · [Репозиторий: sgp4: getRV](https://github.com/aholinch/sgp4/blob/552cb1489a52c3023ae70cb6c7e239e84c5950fe/src/c/TLE.h#L34)
+
+  <a id="scenario-more_science_satellite_epoch_state"></a>
+  **Положение спутника в эпоху TLE**
+
+  Разберём две строки орбитальных элементов спутника 00005 из проверочного примера SGP4. Вызов с нулём минут возвращает состояние в эпоху этих элементов, в системе координат TEME.
+
+  ```lm3
+  include: "../bindings/standard.lm2"
+  include: "../bindings/orbit.lm2"
+  include: "../bindings/math.lm2"
+
+  SatelliteEpochState:
+      return: int
+      run:
+          [70]char: line1
+          [70]char: line2
+          Standard\strcpy(@line1[0] "1 00005U 58002B   00179.78495062  .00000023  00000-0  28098-4 0  4753")
+          Standard\strcpy(@line2[0] "2 00005  34.2682 348.7242 1859667 331.7664  19.3264 10.82419157413667")
+          orbit\sgp4\TLE: tle
+          Standard\memset(@tle 0 sizeof(tle))
+          [3]double: position
+          [3]double: velocity
+          [3]double: expected_position [7022.46529266, -1400.08296755, 0.03995155]
+          [3]double: expected_velocity [1.893841015, 6.405893759, 4.534807250]
+          orbit\parseLines(@tle @line1[0] @line2[0])
+          orbit\getRV(@tle 0 @position[0] @velocity[0])
+          Standard\assert(tle\sgp4Error = 0)
+          int: i 0
+          while: i < 3
+              Standard\assert(math\fabs(position[i] - expected_position[i]) < 1e-5)
+              Standard\assert(math\fabs(velocity[i] - expected_velocity[i]) < 1e-8)
+              i := i + 1
+          Standard\puts("SGP4 epoch state matches position (km) and velocity (km/s) reference")
+          return: 0
+  ```
+
+  Положение согласуется с эталоном [7022.46529266,−1400.08296755,0.03995155] км в пределах 10⁻⁵ км; скорость проверяется отдельно в км/с с допуском 10⁻⁸.
+
+  [Прототип C99](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_science_satellite_epoch_state.c&lang=ru&ref=main#line-1) · [Пример LMX](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_science_satellite_epoch_state.lm3&lang=ru&ref=main#line-1)
 
 - [`orbit\getRVForDate`](../../docs/core_catalog/bindings/orbit.lm2#L280)
 

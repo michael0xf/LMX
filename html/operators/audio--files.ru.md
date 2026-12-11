@@ -1013,6 +1013,10 @@ WaveSample:
 
 [`drwav_bytes_to_s16`](../../docs/core_catalog/bindings/help/media_dr_wav.ru.md#method-capi_019ad58396e9b129) · [Исходные данные](../../docs/core_catalog/bindings/media_dr_wav.help.lm2#L46) · [Проверка вызова](../../docs/core_catalog/bindings/media_dr_wav.help.lm2#L59)
 
+**Практические примеры**
+
+- [Записать и прочитать четыре отсчёта WAV](../../docs/core_catalog/bindings/help/media_dr_wav.ru.md#scenario-more_systems_wav_memory)
+
 <a id="family-audio-file"></a>
 ### Чтение файлов и виртуальный ввод-вывод
 

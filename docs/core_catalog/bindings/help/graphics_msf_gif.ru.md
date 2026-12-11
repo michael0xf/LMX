@@ -21,6 +21,10 @@ StartAnimation:
 
 [`msf_gif_begin`](#method-capi_a98b7ab22c3a203c)
 
+## Практические примеры
+
+- [Собрать GIF в памяти и прочитать его кадр](#scenario-more_systems_msf_gif_memory)
+
 ## Примеры вызовов
 
 [`msf_gif_end`](#worked-capi_e362bf5394bf3291)
@@ -63,6 +67,44 @@ image\msf_gif\msf_gif_begin(input_handle input_width input_height)
 Источник: [msf_gif.h:114](https://github.com/notnullnotvoid/msf_gif/blob/f56d744e0962fdf66f89a8c2e1188c69579d1845/msf_gif.h#L114) · [msf_gif.h:119](https://github.com/notnullnotvoid/msf_gif/blob/f56d744e0962fdf66f89a8c2e1188c69579d1845/msf_gif.h#L119) · [msf_gif.h:119](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/msf_gif/msf_gif.h#L119)
 
 **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: GIF](https://ru.wikipedia.org/wiki/GIF) · [Репозиторий: msf_gif: msf_gif_begin](https://github.com/notnullnotvoid/msf_gif/blob/f56d744e0962fdf66f89a8c2e1188c69579d1845/msf_gif.h#L119)
+
+<a id="scenario-more_systems_msf_gif_memory"></a>
+**Собрать GIF в памяти и прочитать его кадр**
+
+Закодируем красное изображение 2 × 2 в GIF с задержкой 10 сотых секунды. Готовый буфер прочитаем через stb_image, который поддерживает локальную палитру GIF.
+
+```lm3
+include: "../bindings/image.lm2"
+include: "../bindings/standard.lm2"
+
+MoreSystemsMsfGifMemory:
+    return: int
+    run:
+        []uchar: pixels [255 0 0 255 255 0 0 255 255 0 0 255 255 0 0 255]
+        image\msf_gif\MsfGifState: state
+        Standard\memset(@state 0 sizeof(state))
+        Standard\assert(image\msf_gif\msf_gif_begin(@state 2 2))
+        Standard\assert(image\msf_gif\msf_gif_frame(@state @pixels[0] 10 16 8))
+        image\msf_gif\MsfGifResult: result image\msf_gif\msf_gif_end(@state)
+        Standard\assert(result\data != 0 && result\dataSize > 0)
+        int: width 0
+        int: height 0
+        int: channels 0
+        @uchar: rgb image\stb\stbi_load_from_memory(result\data result\dataSize @width @height @channels 3)
+        Standard\assert(rgb != 0 && width = 2 && height = 2)
+        int: i 0
+        while: i < 4
+            Standard\assert(rgb[3 * i] >= 248 && rgb[3 * i + 1] <= 7 && rgb[3 * i + 2] <= 7)
+            i += 1
+        image\stb\stbi_image_free(rgb)
+        image\msf_gif\msf_gif_free(result)
+        Standard\puts("GIF memory encode: 2x2 red, delay = 10 cs")
+        return: 0
+```
+
+Читатель восстанавливает красный кадр нужного размера. Освободим GIF-буфер специальной функцией msf_gif_free.
+
+[Прототип C99](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_msf_gif_memory.c&lang=ru&ref=main#line-1) · [Пример LMX](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_msf_gif_memory.lm3&lang=ru&ref=main#line-1)
 
 
 <a id="method-capi_e2465970a924a42c"></a>

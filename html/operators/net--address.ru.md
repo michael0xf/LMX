@@ -368,6 +368,36 @@
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: UDP](https://ru.wikipedia.org/wiki/UDP) · [Репозиторий: cute_net](https://github.com/RandyGaul/cute_headers)
 
+  <a id="scenario-more_systems_cute_endpoint"></a>
+  **Разобрать адрес узла и сравнить конечные точки**
+
+  Конечная точка — IP-адрес вместе с номером порта. Разберём 127.0.0.1:4000, затем преобразуем результат обратно в текст.
+
+  ```lm3
+  include: "../bindings/net.lm2"
+  include: "../bindings/standard.lm2"
+
+  MoreSystemsCuteEndpoint:
+      return: int
+      run:
+          net\cute_net\cn_endpoint_t: first
+          net\cute_net\cn_endpoint_t: restored
+          net\cute_net\cn_endpoint_t: other
+          [128]char: text
+          Standard\assert(net\cute_net\cn_endpoint_init(@first "127.0.0.1:4000") = 0)
+          net\cute_net\cn_endpoint_to_string(first @text[0] 128)
+          Standard\assert(Standard\strcmp(@text[0] "127.0.0.1:4000") = 0)
+          Standard\assert(net\cute_net\cn_endpoint_init(@restored @text[0]) = 0 && net\cute_net\cn_endpoint_equals(first restored))
+          Standard\assert(net\cute_net\cn_endpoint_init(@other "127.0.0.1:4001") = 0 && net\cute_net\cn_endpoint_equals(first other) = 0)
+          Standard\assert(net\cute_net\cn_endpoint_init(@other "invalid") != 0)
+          Standard\puts("endpoint = 127.0.0.1:4000; port change detected")
+          return: 0
+  ```
+
+  Повторный разбор даёт равную конечную точку. Адрес с портом 4001 отличается, а недопустимый текст отвергается; сокеты не открываются.
+
+  [Прототип C99](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_cute_endpoint.c&lang=ru&ref=main#line-1) · [Пример LMX](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_cute_endpoint.lm3&lang=ru&ref=main#line-1)
+
 - [`net\cn_endpoint_to_string`](../../docs/core_catalog/bindings/net.lm2#L3797)
 
   **Форма вызова [`cn_endpoint_to_string`](../../docs/core_catalog/bindings/net.lm2#L3797):**
@@ -1241,6 +1271,10 @@ SameEndpoint:
 
 [`cn_endpoint_equals`](../../docs/core_catalog/bindings/help/bundles_extra_cute_net.ru.md#method-capi_250538f5fde876c0) · [Исходные данные](../../docs/core_catalog/bindings/bundles_extra_cute_net.help.lm2#L50) · [Проверка вызова](../../docs/core_catalog/bindings/bundles_extra_cute_net.help.lm2#L64)
 
+**Практические примеры**
+
+- [Разобрать адрес узла и сравнить конечные точки](../../docs/core_catalog/bindings/help/bundles_extra_cute_net.ru.md#scenario-more_systems_cute_endpoint)
+
 ### Разрешение имён
 
 Имена узлов и сервисов сопоставляются сетевым адресам и портам.
@@ -1473,6 +1507,35 @@ SameEndpoint:
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: LwIP](https://ru.wikipedia.org/wiki/LwIP) · [Репозиторий: lwip](https://github.com/lwip-tcpip/lwip)
 
+  <a id="scenario-more_systems_lwip_ipv4_text"></a>
+  **Разобрать IPv4-адрес и проверить маску сети**
+
+  Преобразуем адрес 192.0.2.25 из текста и обратно. Маска IPv4 допустима, когда её единичные биты образуют непрерывный префикс.
+
+  ```lm3
+  include: "../bindings/net.lm2"
+  include: "../bindings/standard.lm2"
+
+  MoreSystemsLwipIpv4Text:
+      return: int
+      run:
+          net\lwip\ip4_addr_t: address
+          net\lwip\ip4_addr_t: mask
+          [16]char: text
+          Standard\assert(net\lwip\ip4addr_aton("192.0.2.25" @address))
+          Standard\assert(net\lwip\ip4addr_ntoa_r(@address @text[0] 16) = @text[0])
+          Standard\assert(Standard\strcmp(@text[0] "192.0.2.25") = 0)
+          Standard\assert(net\lwip\ip4addr_aton("255.255.255.0" @mask) && net\lwip\ip4_addr_netmask_valid(mask\addr))
+          Standard\assert(net\lwip\ip4addr_aton("255.0.255.0" @mask) && net\lwip\ip4_addr_netmask_valid(mask\addr) = 0)
+          Standard\assert(net\lwip\ip4addr_aton("300.0.0.1" @address) = 0)
+          Standard\puts("IPv4 preserved; /24 mask valid; broken mask rejected")
+          return: 0
+  ```
+
+  Адрес сохраняется, маска 255.255.255.0 допустима, а 255.0.255.0 — нет. Для этих операций сетевой интерфейс не требуется.
+
+  [Прототип C99](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_lwip_ipv4_text.c&lang=ru&ref=main#line-1) · [Пример LMX](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_lwip_ipv4_text.lm3&lang=ru&ref=main#line-1)
+
 - [`net\ip4addr_ntoa`](../../docs/core_catalog/bindings/net.lm2#L24038)
 
   возвращает ptr в статический buffer; не реентерабельный!
@@ -1549,6 +1612,10 @@ SingleAddressMask:
 Результат 1 означает, что маска допустима. Свободных битов адреса не осталось, поэтому маска выделяет один адрес.
 
 [`ip4_addr_netmask_valid`](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_d07e10ad3700a329) · [Исходные данные](../../docs/core_catalog/bindings/control_extra_lwip.help.lm2#L47) · [Проверка вызова](../../docs/core_catalog/bindings/control_extra_lwip.help.lm2#L60)
+
+**Практические примеры**
+
+- [Разобрать IPv4-адрес и проверить маску сети](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#scenario-more_systems_lwip_ipv4_text)
 
 ### Адреса IPv6
 

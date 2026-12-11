@@ -1,0 +1,48 @@
+include: "../image.lm2"
+include: "<assert.h>" "<stdio.h>" "<string.h>" "<nsgif.h>" "../../examples/more_data_bitmap_callbacks.h"
+
+NsGifNative:
+    BitmapCallbacks:
+        []char: lmxType "BitmapCallbacks"
+        []char: cType "nsgif_bitmap_cb_vt"
+        []char: cRole "any"
+        []char: header "nsgif.h"
+        []char: binding "native_alias"
+        []char: component "netsurf_extra:libnsgif"
+        []char: target "LMX::nsgif"
+        []char: source "third_party/lmx_c99_compact/vendor/libnsgif/include/nsgif.h"
+        []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+    BitmapCallbacksCall:
+        return: NsGifNative\BitmapCallbacks
+        run:
+            NsGifNative\BitmapCallbacks: callbacks
+            c.memset(@callbacks, 0, sizeof(callbacks))
+            callbacks\create := c.more_data_gif_bitmap_create
+            callbacks\destroy := c.free
+            callbacks\get_buffer := c.more_data_bitmap_buffer
+            return: callbacks
+    ---
+    BitmapCallbacksCallSignature :: BitmapCallbacksCall
+    @BitmapCallbacksCallSignature: bitmapCallbacks BitmapCallbacksCall\run
+    PixelBufferCall:
+        @: bitmap
+        return: @uint8_t
+        run:
+            return: c.more_data_bitmap_buffer(bitmap)
+    ---
+    PixelBufferCallSignature :: PixelBufferCall
+    @PixelBufferCallSignature: pixelBuffer PixelBufferCall\run
+    NSGIF_BITMAP_FMT_R8G8B8A8Call:
+        return: image\libnsgif\nsgif_bitmap_fmt_t
+        run:
+            return: c.NSGIF_BITMAP_FMT_R8G8B8A8
+    ---
+    NSGIF_BITMAP_FMT_R8G8B8A8CallSignature :: NSGIF_BITMAP_FMT_R8G8B8A8Call
+    @NSGIF_BITMAP_FMT_R8G8B8A8CallSignature: NSGIF_BITMAP_FMT_R8G8B8A8 NSGIF_BITMAP_FMT_R8G8B8A8Call\run
+    NSGIF_OKCall:
+        return: image\libnsgif\nsgif_error
+        run:
+            return: c.NSGIF_OK
+    ---
+    NSGIF_OKCallSignature :: NSGIF_OKCall
+    @NSGIF_OKCallSignature: NSGIF_OK NSGIF_OKCall\run

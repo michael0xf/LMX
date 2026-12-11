@@ -1,0 +1,33 @@
+include: "../bindings/standard.lm2"
+include: "../bindings/db.lm2"
+include: "../bindings/extensions/sqlite3.lm2"
+
+SqliteSnapshot:
+    return: int
+    run:
+        []char: databasePath ":memory:\0"
+        []char: seedCounterSql "CREATE TABLE counter(value INT); INSERT INTO counter VALUES(7)\0"
+        []char: mainSchema "main\0"
+        []char: changeCounterSql "UPDATE counter SET value=99\0"
+        []char: readCounterSql "SELECT value FROM counter\0"
+        @db\sql\sqlite3\sqlite3: original 0
+        @db\sql\sqlite3\sqlite3: snapshot 0
+        @db\sql\sqlite3\sqlite3_stmt: query 0
+        Standard\assert(db\sql\open(@databasePath[0], @original) = SqliteNative\SQLITE_OK())
+        Standard\assert(db\sql\open(@databasePath[0], @snapshot) = SqliteNative\SQLITE_OK())
+        Standard\assert(db\sql\exec(original, @seedCounterSql[0], 0, 0, 0) = SqliteNative\SQLITE_OK())
+        @db\sql\sqlite3\sqlite3_backup: backup db\sql\backup_init(snapshot, @mainSchema[0], original, @mainSchema[0])
+        Standard\assert(backup != 0)
+        Standard\assert(db\sql\backup_step(backup, -1) = SqliteNative\SQLITE_DONE())
+        Standard\assert(db\sql\backup_finish(backup) = SqliteNative\SQLITE_OK())
+        Standard\assert(db\sql\exec(original, @changeCounterSql[0], 0, 0, 0) = SqliteNative\SQLITE_OK())
+        Standard\assert(db\sql\prepare_v2(snapshot, @readCounterSql[0], -1, @query, 0) = SqliteNative\SQLITE_OK())
+        Standard\assert(db\sql\step(query) = SqliteNative\SQLITE_ROW())
+        int: saved db\sql\column_int(query, 0)
+        Standard\assert(saved = 7)
+        Standard\assert(db\sql\finalize(query) = SqliteNative\SQLITE_OK())
+        Standard\assert(db\sql\close(snapshot) = SqliteNative\SQLITE_OK())
+        Standard\assert(db\sql\close(original) = SqliteNative\SQLITE_OK())
+        Standard\assert(saved = 7)
+        Standard\puts("snapshot value: 7")
+        return: 0

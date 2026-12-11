@@ -524,10 +524,9 @@
 
   Создадим ZIP без файлов на диске и положим в него запись config.txt с текстом «mode=offline». Затем откроем готовый архив как читатель и найдём запись по имени.
 
-  ```lm2
+  ```lm3
+  include: "../bindings/standard.lm2"
   include: "../bindings/archive.lm2"
-  include: "<stdio.h>"
-  include: "<string.h>"
 
   MinizMemoryZip:
       return: int
@@ -537,8 +536,8 @@
           []char: missingName "missing.txt\0"
           archive\miniz\mz_zip_archive: writer
           archive\miniz\mz_zip_archive: reader
-          c.memset(@writer 0 sizeof(writer))
-          c.memset(@reader 0 sizeof(reader))
+          Standard\memset(@writer 0 sizeof(writer))
+          Standard\memset(@reader 0 sizeof(reader))
           @: zipData 0
           size_t: zipSize 0
           if: archive\mz_zip_writer_init_heap(@writer 0 0) = 0
@@ -559,20 +558,20 @@
           if: ok != 0
               ok := archive\mz_zip_reader_extract_to_mem(@reader index @restored[0] 12 0)
           if: ok != 0
-              ok := c.memcmp(@restored[0] @payload[0] 12) = 0
+              ok := Standard\memcmp(@restored[0] @payload[0] 12) = 0
           if: archive\mz_zip_reader_locate_file(@reader @missingName[0] 0 0) >= 0
               ok := 0
           closed := archive\mz_zip_reader_end(@reader)
           archive\mz_free(zipData)
           if: ok = 0 || closed = 0
               return: 1
-          c.puts("miniz-memory-zip: ok")
+          Standard\puts("miniz-memory-zip: ok")
           return: 0
   ```
 
   Прочитанные 12 байтов совпадают с исходным текстом; поиск отсутствующего имени возвращает отказ. Писатель, читатель и буфер архива освобождаются отдельно.
 
-  [Прототип C99](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fminiz-memory-zip.c&lang=ru&ref=main#line-1) · [Пример LMX](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fminiz-memory-zip.lm2&lang=ru&ref=main#line-1)
+  [Прототип C99](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fminiz-memory-zip.c&lang=ru&ref=main#line-1) · [Пример LMX](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fminiz-memory-zip.lm3&lang=ru&ref=main#line-1)
 
 - [`archive\mz_zip_writer_add_mem_ex`](../../docs/core_catalog/bindings/archive.lm2#L9034)
 
@@ -782,6 +781,41 @@
   [Полная справка](../../docs/core_catalog/bindings/help/xlsxio_minizip.ru.md#method-capi_7a03b01b20c55bee).
 
   **По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: ZIP](https://ru.wikipedia.org/wiki/ZIP) · [Репозиторий: minizip](https://github.com/madler/zlib)
+
+  <a id="scenario-more_data_minizip_entry"></a>
+  **Записать ZIP через классический MiniZip**
+
+  Создадим сжатую запись value.txt с числом 42 и прочитаем её через интерфейс unz. Запись архива и чтение текущей записи используют разные типы дескрипторов.
+
+  ```lm3
+  include: "../bindings/archive.lm2"
+  include: "../bindings/standard.lm2"
+  include: "../bindings/extensions/xlsxio_minizip.lm2"
+
+  MinizipEntry:
+      return: int
+      run:
+          archive\minizip\zipFile: writer archive\zipOpen("value.zip", MinizipNative\APPEND_STATUS_CREATE())
+          [3]char: text
+          Standard\memset(@text[0], 0, 3)
+          Standard\assert(writer != 0)
+          Standard\assert(archive\zipOpenNewFileInZip(writer, "value.txt", 0, 0, 0, 0, 0, 0, MinizipNative\Z_DEFLATED(), 6) = MinizipNative\ZIP_OK())
+          Standard\assert(archive\zipWriteInFileInZip(writer, "42", 2) = MinizipNative\ZIP_OK())
+          Standard\assert(archive\zipCloseFileInZip(writer) = MinizipNative\ZIP_OK() && archive\zipClose(writer, 0) = MinizipNative\ZIP_OK())
+          archive\minizip\unzFile: reader archive\unzOpen("value.zip")
+          Standard\assert(reader != 0)
+          Standard\assert(archive\unzLocateFile(reader, "value.txt", 1) = MinizipNative\UNZ_OK() && archive\unzOpenCurrentFile(reader) = MinizipNative\UNZ_OK())
+          Standard\assert(archive\unzReadCurrentFile(reader, @text[0], 2) = 2 && Standard\strcmp(@text[0], "42") = 0)
+          Standard\assert(archive\unzReadCurrentFile(reader, @text[2], 1) = 0)
+          Standard\assert(archive\unzCloseCurrentFile(reader) = MinizipNative\UNZ_OK() && archive\unzClose(reader) = MinizipNative\UNZ_OK())
+          Standard\assert(Standard\remove("value.zip") = 0)
+          Standard\puts("MiniZip value.txt: 42; checksum valid")
+          return: 0
+  ```
+
+  Проверим два байта 42 и конец данных записи. Закрытие текущей записи также проверяет её контрольную сумму; затем закроем архив и удалим файл.
+
+  [Прототип C99](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_data_minizip_entry.c&lang=ru&ref=main#line-1) · [Пример LMX](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_data_minizip_entry.lm3&lang=ru&ref=main#line-1)
 
 - [`archive\zipOpenNewFileInZip2`](../../docs/core_catalog/bindings/archive.lm2#L11430)
 
@@ -1322,6 +1356,41 @@
 
   **По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: ZIP](https://ru.wikipedia.org/wiki/ZIP) · [Репозиторий: kuba_zip: zip_entry_write](https://github.com/kuba--/zip/blob/5f68005531b1505129baa27de2dfbf26c0d4172a/src/zip.h#L401)
 
+  <a id="scenario-more_data_kuba_zip_entry"></a>
+  **Сохранить именованный файл в ZIP**
+
+  Создадим ZIP с одной записью notes.txt, затем откроем архив для чтения. Имя записи позволяет найти содержимое без распаковки остальных файлов.
+
+  ```lm3
+  include: "../bindings/archive.lm2"
+  include: "../bindings/standard.lm2"
+
+  KubaZipEntry:
+      return: int
+      run:
+          @archive\kuba_zip\struct_zip_t: zipArchive archive\zip_open("notes.zip", 6, 'w')
+          [6]char: text
+          Standard\memset(@text[0], 0, 6)
+          Standard\assert(zipArchive != 0)
+          Standard\assert(archive\zip_entry_open(zipArchive, "notes.txt") = 0)
+          Standard\assert(archive\zip_entry_write(zipArchive, "hello", 5) = 0)
+          Standard\assert(archive\zip_entry_close(zipArchive) = 0)
+          archive\zip_close(zipArchive)
+          zipArchive := archive\zip_open("notes.zip", 0, 'r')
+          Standard\assert(zipArchive != 0 && archive\zip_entry_open(zipArchive, "notes.txt") = 0)
+          Standard\assert(archive\zip_entry_size(zipArchive) = 5)
+          Standard\assert(archive\zip_entry_noallocread(zipArchive, @text[0], 5) = 5 && Standard\strcmp(@text[0], "hello") = 0)
+          Standard\assert(archive\zip_entry_close(zipArchive) = 0)
+          archive\zip_close(zipArchive)
+          Standard\assert(Standard\remove("notes.zip") = 0)
+          Standard\puts("ZIP notes.txt: hello")
+          return: 0
+  ```
+
+  Размер записи равен пяти байтам, прочитанный текст — hello. Закроем запись перед архивом и удалим временный ZIP после проверки.
+
+  [Прототип C99](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_data_kuba_zip_entry.c&lang=ru&ref=main#line-1) · [Пример LMX](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_data_kuba_zip_entry.lm3&lang=ru&ref=main#line-1)
+
 <a id="example-capi_77ed8f2eca2347c3"></a>
 #### Пример на LMX · `mtar_read_header`
 
@@ -1339,6 +1408,10 @@ EndOfArchive:
 Код −7 обозначает нормальный конец архива. Обрабатывать содержимое `header` как описание файла в этом случае не нужно.
 
 [`mtar_read_header`](../../docs/core_catalog/bindings/help/systems_microtar.ru.md#method-capi_77ed8f2eca2347c3) · [Исходные данные](../../docs/core_catalog/bindings/systems_microtar.help.lm2#L52) · [Проверка вызова](../../docs/core_catalog/bindings/systems_microtar.help.lm2#L66)
+
+**Практические примеры**
+
+- [Записать именованный файл в TAR и найти его](../../docs/core_catalog/bindings/help/systems_microtar.ru.md#scenario-more_systems_tar_member)
 
 ### Имена, размеры и поиск записей
 
@@ -2213,6 +2286,10 @@ SameEntryName:
 
 [`unzStringFileNameCompare`](../../docs/core_catalog/bindings/help/xlsxio_minizip.ru.md#method-capi_7663e78276659375) · [Исходные данные](../../docs/core_catalog/bindings/xlsxio_minizip.help.lm2#L56) · [Проверка вызова](../../docs/core_catalog/bindings/xlsxio_minizip.help.lm2#L71)
 
+**Практические примеры**
+
+- [Записать ZIP через классический MiniZip](../../docs/core_catalog/bindings/help/xlsxio_minizip.ru.md#scenario-more_data_minizip_entry)
+
 <a id="example-capi_f65ca532064869ff"></a>
 #### Пример на LMX · `zip_entry_size`
 
@@ -2230,6 +2307,10 @@ EntryFitsBuffer:
 Размер после распаковки равен 3. Именно он определяет нужную ёмкость, даже если в архиве запись занимает больше места.
 
 [`zip_entry_size`](../../docs/core_catalog/bindings/help/archives_kuba_zip.ru.md#method-capi_f65ca532064869ff) · [Исходные данные](../../docs/core_catalog/bindings/archives_kuba_zip.help.lm2#L47) · [Проверка вызова](../../docs/core_catalog/bindings/archives_kuba_zip.help.lm2#L60)
+
+**Практические примеры**
+
+- [Сохранить именованный файл в ZIP](../../docs/core_catalog/bindings/help/archives_kuba_zip.ru.md#scenario-more_data_kuba_zip_entry)
 
 ### Состояние архива и диагностика
 
@@ -3181,6 +3262,44 @@ EntryFitsBuffer:
   [Полная справка](../../docs/core_catalog/bindings/help/systems_microtar.ru.md#method-capi_0ee291788cf66b28).
 
   **По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Tar](https://ru.wikipedia.org/wiki/Tar) · [Репозиторий: microtar: mtar_open](https://github.com/rxi/microtar/blob/956791770defa4d06696b30db276e88a09ad3538/src/microtar.h#L65)
+
+  <a id="scenario-more_systems_tar_member"></a>
+  **Записать именованный файл в TAR и найти его**
+
+  Создадим TAR с файлом notes.txt и строкой «milk, bread». Завершение архива записывает конечные пустые блоки формата.
+
+  ```lm3
+  include: "../bindings/archive.lm2"
+  include: "../bindings/standard.lm2"
+  include: "../bindings/extensions/systems_microtar.lm2"
+
+  MoreSystemsTarMember:
+      return: int
+      run:
+          archive\microtar\mtar_t: tar
+          archive\microtar\mtar_header_t: header
+          []char: text "milk, bread"
+          [12]char: restored
+          Standard\memset(@restored[0] 0 12)
+          Standard\assert(archive\microtar\mtar_open(@tar "notes.tar" "w") = MicrotarNative\MTAR_ESUCCESS())
+          Standard\assert(archive\microtar\mtar_write_file_header(@tar "notes.txt" 11) = MicrotarNative\MTAR_ESUCCESS())
+          Standard\assert(archive\microtar\mtar_write_data(@tar @text[0] 11) = MicrotarNative\MTAR_ESUCCESS())
+          Standard\assert(archive\microtar\mtar_finalize(@tar) = MicrotarNative\MTAR_ESUCCESS())
+          Standard\assert(archive\microtar\mtar_close(@tar) = MicrotarNative\MTAR_ESUCCESS())
+          Standard\assert(archive\microtar\mtar_open(@tar "notes.tar" "r") = MicrotarNative\MTAR_ESUCCESS())
+          Standard\assert(archive\microtar\mtar_find(@tar "notes.txt" @header) = MicrotarNative\MTAR_ESUCCESS())
+          Standard\assert(header\size = 11)
+          Standard\assert(archive\microtar\mtar_read_data(@tar @restored[0] 11) = MicrotarNative\MTAR_ESUCCESS())
+          Standard\assert(Standard\strcmp(@restored[0] @text[0]) = 0)
+          Standard\assert(archive\microtar\mtar_close(@tar) = MicrotarNative\MTAR_ESUCCESS())
+          Standard\assert(Standard\remove("notes.tar") = 0)
+          Standard\puts("TAR: notes.txt contains 11 bytes")
+          return: 0
+  ```
+
+  Поиск по имени возвращает правильную длину; чтение восстанавливает все 11 байтов. Закроем архив и удалим временный файл.
+
+  [Прототип C99](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_tar_member.c&lang=ru&ref=main#line-1) · [Пример LMX](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_tar_member.lm3&lang=ru&ref=main#line-1)
 
 - [`archive\mtar_rewind`](../../docs/core_catalog/bindings/archive.lm2#L8344)
 

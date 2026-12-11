@@ -180,39 +180,39 @@ Source: [qrcodegen.c:166](https://github.com/nayuki/QR-Code-generator/blob/720f6
 
 Prepare 40 binary bytes, including zero. First allow only QR version 1, then allow versions up to 4.
 
-```lm2
+```lm3
+include: "../bindings/standard.lm2"
 include: "../bindings/image.lm2"
-include: "<stdio.h>"
-include: "<qrcodegen.h>"
+include: "../bindings/extensions/qrcodegen.lm2"
 
 QrBinaryCapacity:
     return: int
     run:
-        [c.qrcodegen_BUFFER_LEN_MAX]uint8_t: data
-        [c.qrcodegen_BUFFER_LEN_MAX]uint8_t: code
+        [QrcodeNative\qrcodegen_BUFFER_LEN_MAX()]uint8_t: data
+        [QrcodeNative\qrcodegen_BUFFER_LEN_MAX()]uint8_t: code
         int: i 0
         while: i < 40
             data[i] := (i * 7) & 255
             i += 1
-        if: image\code\qrcodegen_encodeBinary(@data[0] 40 @code[0] c.qrcodegen_Ecc_MEDIUM 1 1 c.qrcodegen_Mask_1 0) != 0
+        if: image\code\qrcodegen_encodeBinary(@data[0] 40 @code[0] QrcodeNative\qrcodegen_Ecc_MEDIUM() 1 1 QrcodeNative\qrcodegen_Mask_1() 0) != 0
             return: 1
         i := 0
         while: i < 40
             data[i] := (i * 7) & 255
             i += 1
-        if: image\code\qrcodegen_encodeBinary(@data[0] 40 @code[0] c.qrcodegen_Ecc_MEDIUM 1 4 c.qrcodegen_Mask_1 0) = 0
+        if: image\code\qrcodegen_encodeBinary(@data[0] 40 @code[0] QrcodeNative\qrcodegen_Ecc_MEDIUM() 1 4 QrcodeNative\qrcodegen_Mask_1() 0) = 0
             return: 1
         if: image\code\qrcodegen_getSize(@code[0]) != 29
             return: 1
         if: image\code\qrcodegen_getModule(@code[0] 28 0) = 0 || image\code\qrcodegen_getModule(@code[0] 27 1) != 0
             return: 1
-        c.puts("qr-binary-capacity: ok")
+        Standard\puts("qr-binary-capacity: ok")
         return: 0
 ```
 
 The first attempt has insufficient capacity. The second selects version 3 with a 29-by-29 grid; the initial zero does not terminate a binary message.
 
-[C99 prototype](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fqr-binary-capacity.c&lang=en&ref=main#line-1) · [LMX source](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fqr-binary-capacity.lm2&lang=en&ref=main#line-1)
+[C99 prototype](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fqr-binary-capacity.c&lang=en&ref=main#line-1) · [LMX source](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fqr-binary-capacity.lm3&lang=en&ref=main#line-1)
 
 
 <a id="method-capi_d3a76b5635b38a20"></a>
@@ -483,18 +483,18 @@ Source: [qrcodegen.c:128](https://github.com/nayuki/QR-Code-generator/blob/720f6
 
 Encode HELLO WORLD as a version-1 QR code with medium error correction and a fixed mask, then read the grid with qrcodegen_getModule.
 
-```lm2
+```lm3
+include: "../bindings/standard.lm2"
 include: "../bindings/image.lm2"
-include: "<stdio.h>"
-include: "<qrcodegen.h>"
+include: "../bindings/extensions/qrcodegen.lm2"
 
 QrTextGrid:
     return: int
     run:
         []char: payload "HELLO WORLD\0"
-        [c.qrcodegen_BUFFER_LEN_MAX]uint8_t: work
-        [c.qrcodegen_BUFFER_LEN_MAX]uint8_t: code
-        if: image\code\qrcodegen_encodeText(@payload[0] @work[0] @code[0] c.qrcodegen_Ecc_MEDIUM 1 1 c.qrcodegen_Mask_0 0) = 0
+        [QrcodeNative\qrcodegen_BUFFER_LEN_MAX()]uint8_t: work
+        [QrcodeNative\qrcodegen_BUFFER_LEN_MAX()]uint8_t: code
+        if: image\code\qrcodegen_encodeText(@payload[0] @work[0] @code[0] QrcodeNative\qrcodegen_Ecc_MEDIUM() 1 1 QrcodeNative\qrcodegen_Mask_0() 0) = 0
             return: 1
         int: size image\code\qrcodegen_getSize(@code[0])
         if: size != 21 || image\code\qrcodegen_getModule(@code[0] 0 0) = 0
@@ -511,13 +511,13 @@ QrTextGrid:
             y += 1
         if: dark <= 0 || dark >= size * size
             return: 1
-        c.puts("qr-text-grid: ok")
+        Standard\puts("qr-text-grid: ok")
         return: 0
 ```
 
 The grid is 21 by 21. Checks distinguish the dark outer border, light gap and dark center of a corner finder pattern.
 
-[C99 prototype](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fqr-text-grid.c&lang=en&ref=main#line-1) · [LMX source](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fqr-text-grid.lm2&lang=en&ref=main#line-1)
+[C99 prototype](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fqr-text-grid.c&lang=en&ref=main#line-1) · [LMX source](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fqr-text-grid.lm3&lang=en&ref=main#line-1)
 
 
 <a id="method-capi_a122e965b5e2274b"></a>

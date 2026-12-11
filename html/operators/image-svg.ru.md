@@ -92,6 +92,35 @@
 
   **По теме:** [DevDocs: Структуры: представление данных в C](https://devdocs.io/c/language/struct) · [Википедия: SVG](https://ru.wikipedia.org/wiki/SVG) · [Репозиторий: libsvgtiny: svgtiny_parse](https://github.com/netsurf-browser/libsvgtiny/blob/848424e7328eb5bf1c96783250d322bc3edf1d57/include/svgtiny.h#L67)
 
+  <a id="scenario-more_data_svgtiny_rectangle"></a>
+  **Превратить прямоугольник SVG в контур**
+
+  Разберём SVG с красным прямоугольником. libsvgtiny выдаёт геометрические контуры и цвет заполнения, которые можно передать собственному рисующему коду.
+
+  ```lm3
+  include: "../bindings/image.lm2"
+  include: "../bindings/standard.lm2"
+  include: "../bindings/extensions/netsurf_extra_libsvgtiny.lm2"
+
+  SvgtinyRectangle:
+      return: int
+      run:
+          []char: svgSource "<svg xmlns='http://www.w3.org/2000/svg' width='100' height='50'><rect x='1' y='2' width='10' height='20' fill='red'/></svg>\0"
+          @image\svg\libsvgtiny\struct_svgtiny_diagram: diagram image\svg\svgtiny_create()
+          Standard\assert(diagram != 0)
+          Standard\assert(image\svg\svgtiny_parse(diagram, @svgSource[0], Standard\strlen(@svgSource[0]), "file:///rectangle.svg", 100, 50) = SvgtinyNative\svgtiny_OK())
+          Standard\assert(diagram\width = 100 && diagram\height = 50 && diagram\shape_count = 1)
+          Standard\assert(diagram\shape[0]\fill = SvgtinyNative\rgb(255, 0, 0))
+          Standard\assert(diagram\shape[0]\path_length > 0 && diagram\shape[0]\path[0] = SvgtinyNative\svgtiny_PATH_MOVE())
+          image\svg\svgtiny_free(diagram)
+          Standard\puts("SVG 100 x 50: one red rectangle path")
+          return: 0
+  ```
+
+  Проверим размер рисунка 100×50, единственный контур и красное заполнение. Начальная команда контура — перемещение пера; освобождение диаграммы удаляет все её формы.
+
+  [Прототип C99](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_data_svgtiny_rectangle.c&lang=ru&ref=main#line-1) · [Пример LMX](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_data_svgtiny_rectangle.lm3&lang=ru&ref=main#line-1)
+
 <a id="example-capi_58bd4a7e8160fa7a"></a>
 ### Пример на LMX · `svgtiny_parse`
 
@@ -113,3 +142,7 @@ ReadRectangle:
 При коде 0 рисунок размером 16 × 8 содержит один прямоугольник 4 × 2. После работы освободите рисунок через `svgtiny_free`.
 
 [`svgtiny_parse`](../../docs/core_catalog/bindings/help/netsurf_extra_libsvgtiny.ru.md#method-capi_58bd4a7e8160fa7a) · [Исходные данные](../../docs/core_catalog/bindings/netsurf_extra_libsvgtiny.help.lm2#L77) · [Проверка вызова](../../docs/core_catalog/bindings/netsurf_extra_libsvgtiny.help.lm2#L113)
+
+**Практические примеры**
+
+- [Превратить прямоугольник SVG в контур](../../docs/core_catalog/bindings/help/netsurf_extra_libsvgtiny.ru.md#scenario-more_data_svgtiny_rectangle)

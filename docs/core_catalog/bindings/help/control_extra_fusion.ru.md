@@ -20,6 +20,10 @@ QuarterTurn:
 
 [`FusionDegreesToRadians`](#method-capi_dfee8ba25a523c7d)
 
+## Практические примеры
+
+- [Курс из кватерниона ориентации](#scenario-more_science_quaternion_heading)
+
 ## Примеры вызовов
 
 [`FusionAhrsGetFlags`](#worked-capi_8e43735e0344f0a3) · [`FusionConventionToString`](#worked-capi_05764c99e17b0f39) · [`FusionVectorIsZero`](#worked-capi_dae2363464d74ddf)
@@ -1321,6 +1325,36 @@ sensor\fusion\FusionQuaternionToEuler(input_q)
 Источник: [FusionMath.h:562](https://github.com/xioTechnologies/Fusion/blob/a8d7224f36a0ec82345ef49a3db50e65f8d3bab8/Fusion/FusionMath.h#L562) · [FusionMath.h:571](https://github.com/xioTechnologies/Fusion/blob/a8d7224f36a0ec82345ef49a3db50e65f8d3bab8/Fusion/FusionMath.h#L571)
 
 **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Sensor fusion (англ.)](https://en.wikipedia.org/wiki/Sensor_fusion) · [Википедия: Датчик](https://ru.wikipedia.org/wiki/%D0%94%D0%B0%D1%82%D1%87%D0%B8%D0%BA) · [Репозиторий: fusion: FusionQuaternionToEuler](https://github.com/xioTechnologies/Fusion/blob/a8d7224f36a0ec82345ef49a3db50e65f8d3bab8/Fusion/FusionMath.h#L571)
+
+<a id="scenario-more_science_quaternion_heading"></a>
+**Курс из кватерниона ориентации**
+
+Кватернион (√½,0,0,√½) задаёт поворот на 90° вокруг вертикальной оси. Переведём его в углы Эйлера: крен, тангаж и курс.
+
+```lm3
+include: "../bindings/standard.lm2"
+include: "../bindings/sensor.lm2"
+include: "../bindings/math.lm2"
+
+QuaternionHeading:
+    return: int
+    run:
+        sensor\fusion\FusionQuaternion: q
+        q\element\w := 0.7071067811865475
+        q\element\x := 0
+        q\element\y := 0
+        q\element\z := 0.7071067811865475
+        sensor\fusion\FusionEuler: angles sensor\FusionQuaternionToEuler(q)
+        Standard\assert(math\fabsf(angles\angle\roll) < 0.001)
+        Standard\assert(math\fabsf(angles\angle\pitch) < 0.001)
+        Standard\assert(math\fabsf(angles\angle\yaw - 90.0) < 0.001)
+        Standard\puts("roll = 0 deg; pitch = 0 deg; yaw = 90 deg")
+        return: 0
+```
+
+Крен и тангаж равны нулю, курс равен 90° с допуском 0,001°. Такой перевод позволяет показывать ориентацию датчика в привычных углах.
+
+[Прототип C99](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_science_quaternion_heading.c&lang=ru&ref=main#line-1) · [Пример LMX](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_science_quaternion_heading.lm3&lang=ru&ref=main#line-1)
 
 
 <a id="method-capi_e0e0ed3c0b0faf65"></a>

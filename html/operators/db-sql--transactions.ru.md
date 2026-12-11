@@ -222,9 +222,10 @@
 
   Внесём на счёт 50, начнём транзакцию и спишем 20. Затем отменим транзакцию: это позволяет проверить, что временное изменение не стало окончательным.
 
-  ```lm2
+  ```lm3
+  include: "../bindings/standard.lm2"
   include: "../bindings/db.lm2"
-  include: "<assert.h>" "<stdio.h>"
+  include: "../bindings/extensions/sqlite3.lm2"
 
   SqliteRollback:
       return: int
@@ -236,26 +237,27 @@
           []char: readBalanceSql "SELECT balance FROM account\0"
           @db\sql\sqlite3\sqlite3: connection 0
           @db\sql\sqlite3\sqlite3_stmt: query 0
-          c.assert(db\sql\open(@databasePath[0], @connection) = c.SQLITE_OK)
-          c.assert(db\sql\exec(connection, @createAccountSql[0], 0, 0, 0) = c.SQLITE_OK)
-          c.assert(db\sql\exec(connection, @withdrawSql[0], 0, 0, 0) = c.SQLITE_OK)
-          c.assert(db\sql\get_autocommit(connection) = 0)
-          c.assert(db\sql\exec(connection, @rollbackSql[0], 0, 0, 0) = c.SQLITE_OK)
-          c.assert(db\sql\get_autocommit(connection) != 0)
-          c.assert(db\sql\prepare_v2(connection, @readBalanceSql[0], -1, @query, 0) = c.SQLITE_OK)
-          c.assert(db\sql\step(query) = c.SQLITE_ROW)
+          Standard\assert(db\sql\open(@databasePath[0], @connection) = SqliteNative\SQLITE_OK())
+          Standard\assert(db\sql\exec(connection, @createAccountSql[0], 0, 0, 0) = SqliteNative\SQLITE_OK())
+          Standard\assert(db\sql\exec(connection, @withdrawSql[0], 0, 0, 0) = SqliteNative\SQLITE_OK())
+          Standard\assert(db\sql\get_autocommit(connection) = 0)
+          Standard\assert(db\sql\exec(connection, @rollbackSql[0], 0, 0, 0) = SqliteNative\SQLITE_OK())
+          Standard\assert(db\sql\get_autocommit(connection) != 0)
+          Standard\assert(db\sql\prepare_v2(connection, @readBalanceSql[0], -1, @query, 0) = SqliteNative\SQLITE_OK())
+          Standard\assert(db\sql\step(query) = SqliteNative\SQLITE_ROW())
           int: balance db\sql\column_int(query, 0)
-          c.assert(balance = 50)
-          c.assert(db\sql\step(query) = c.SQLITE_DONE)
-          c.assert(db\sql\finalize(query) = c.SQLITE_OK)
-          c.assert(db\sql\close(connection) = c.SQLITE_OK)
-          c.printf("balance after rollback: %d\n", balance)
+          Standard\assert(balance = 50)
+          Standard\assert(db\sql\step(query) = SqliteNative\SQLITE_DONE())
+          Standard\assert(db\sql\finalize(query) = SqliteNative\SQLITE_OK())
+          Standard\assert(db\sql\close(connection) = SqliteNative\SQLITE_OK())
+          Standard\assert(balance = 50)
+          Standard\puts("balance after rollback: 50")
           return: 0
   ```
 
   После ROLLBACK остаток снова равен 50, а соединение вернулось в режим автоматического завершения запросов. Метод SqliteRollback\run() печатает balance after rollback: 50.
 
-  [Прототип C99](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fdata_sqlite_rollback.c&lang=ru&ref=main#line-1) · [Пример LMX](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fdata_sqlite_rollback.lm2&lang=ru&ref=main#line-1)
+  [Прототип C99](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fdata_sqlite_rollback.c&lang=ru&ref=main#line-1) · [Пример LMX](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fdata_sqlite_rollback.lm3&lang=ru&ref=main#line-1)
 
 - [`db\sql\rollback_hook`](../../docs/core_catalog/bindings/db.lm2#L27557)
 
@@ -466,9 +468,10 @@
 
   Скопируем базу в другое соединение SQLite, также находящееся в памяти. После копирования изменим исходную запись: так можно увидеть, что резервная копия хранит прежнее состояние.
 
-  ```lm2
+  ```lm3
+  include: "../bindings/standard.lm2"
   include: "../bindings/db.lm2"
-  include: "<assert.h>" "<stdio.h>"
+  include: "../bindings/extensions/sqlite3.lm2"
 
   SqliteSnapshot:
       return: int
@@ -481,28 +484,29 @@
           @db\sql\sqlite3\sqlite3: original 0
           @db\sql\sqlite3\sqlite3: snapshot 0
           @db\sql\sqlite3\sqlite3_stmt: query 0
-          c.assert(db\sql\open(@databasePath[0], @original) = c.SQLITE_OK)
-          c.assert(db\sql\open(@databasePath[0], @snapshot) = c.SQLITE_OK)
-          c.assert(db\sql\exec(original, @seedCounterSql[0], 0, 0, 0) = c.SQLITE_OK)
+          Standard\assert(db\sql\open(@databasePath[0], @original) = SqliteNative\SQLITE_OK())
+          Standard\assert(db\sql\open(@databasePath[0], @snapshot) = SqliteNative\SQLITE_OK())
+          Standard\assert(db\sql\exec(original, @seedCounterSql[0], 0, 0, 0) = SqliteNative\SQLITE_OK())
           @db\sql\sqlite3\sqlite3_backup: backup db\sql\backup_init(snapshot, @mainSchema[0], original, @mainSchema[0])
-          c.assert(backup != 0)
-          c.assert(db\sql\backup_step(backup, -1) = c.SQLITE_DONE)
-          c.assert(db\sql\backup_finish(backup) = c.SQLITE_OK)
-          c.assert(db\sql\exec(original, @changeCounterSql[0], 0, 0, 0) = c.SQLITE_OK)
-          c.assert(db\sql\prepare_v2(snapshot, @readCounterSql[0], -1, @query, 0) = c.SQLITE_OK)
-          c.assert(db\sql\step(query) = c.SQLITE_ROW)
+          Standard\assert(backup != 0)
+          Standard\assert(db\sql\backup_step(backup, -1) = SqliteNative\SQLITE_DONE())
+          Standard\assert(db\sql\backup_finish(backup) = SqliteNative\SQLITE_OK())
+          Standard\assert(db\sql\exec(original, @changeCounterSql[0], 0, 0, 0) = SqliteNative\SQLITE_OK())
+          Standard\assert(db\sql\prepare_v2(snapshot, @readCounterSql[0], -1, @query, 0) = SqliteNative\SQLITE_OK())
+          Standard\assert(db\sql\step(query) = SqliteNative\SQLITE_ROW())
           int: saved db\sql\column_int(query, 0)
-          c.assert(saved = 7)
-          c.assert(db\sql\finalize(query) = c.SQLITE_OK)
-          c.assert(db\sql\close(snapshot) = c.SQLITE_OK)
-          c.assert(db\sql\close(original) = c.SQLITE_OK)
-          c.printf("snapshot value: %d\n", saved)
+          Standard\assert(saved = 7)
+          Standard\assert(db\sql\finalize(query) = SqliteNative\SQLITE_OK())
+          Standard\assert(db\sql\close(snapshot) = SqliteNative\SQLITE_OK())
+          Standard\assert(db\sql\close(original) = SqliteNative\SQLITE_OK())
+          Standard\assert(saved = 7)
+          Standard\puts("snapshot value: 7")
           return: 0
   ```
 
   В исходной базе значение становится 99, а запрос к копии возвращает 7. Завершаем объект копирования, освобождаем запрос и закрываем оба соединения.
 
-  [Прототип C99](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fdata_sqlite_snapshot.c&lang=ru&ref=main#line-1) · [Пример LMX](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fdata_sqlite_snapshot.lm2&lang=ru&ref=main#line-1)
+  [Прототип C99](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fdata_sqlite_snapshot.c&lang=ru&ref=main#line-1) · [Пример LMX](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fdata_sqlite_snapshot.lm3&lang=ru&ref=main#line-1)
 
 ### Snapshots и сериализация
 

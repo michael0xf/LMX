@@ -24,6 +24,10 @@ Status 0 means success. The output contains the component-wise mean, (0.5, 0.5).
 
 [`lmx_static_embeddings_encode_ids`](#method-capi_1366d11eaa6d7b12)
 
+## Practical examples
+
+- [Mean pooling of token vectors](#scenario-more_science_mean_token_vector)
+
 ## Function examples
 
 [`lmx_embedding_status_string`](#worked-capi_2d81a5a9e0f0d3cc)
@@ -131,3 +135,37 @@ not a promise of bit-identical NumPy/Model2Vec inference.
 Source: [lmx_static_embeddings.h:27](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/extensions/embeddings/include/lmx_static_embeddings.h#L27) · [lmx_static_embeddings.h:42](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/extensions/embeddings/include/lmx_static_embeddings.h#L42)
 
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Word embedding](https://en.wikipedia.org/wiki/Word_embedding) · [Repository: static_embeddings](https://github.com/michael0xf/LMX/tree/39f65b1c0ce8ab1a2abaa27292e1d296ae6ecd4d/third_party/lmx_c99_compact/extensions/embeddings)
+
+<a id="scenario-more_science_mean_token_vector"></a>
+**Mean pooling of token vectors**
+
+Two tokens have vectors [3,0] and [0,3]. Average their rows from the table, then normalize the result to unit length.
+
+```lm3
+include: "../bindings/standard.lm2"
+include: "../bindings/math.lm2"
+include: "../bindings/extensions/embeddings_static_embeddings.lm2"
+
+MeanTokenVector:
+    return: int
+    run:
+        [4]float: values [3, 0, 0, 3]
+        [2]uint32_t: ids [0, 1]
+        # Vocabulary table with two vectors, each containing two coordinates.
+        StaticEmbeddingsNative\Table: table
+        table\values := @values[0]
+        table\value_count := 4
+        table\vocabulary_size := 2
+        table\dimensions := 2
+        [2]float: out
+        Standard\assert(ml\embedding\lmx_static_embeddings_encode_ids(@table @ids[0] 2 1 @out[0] 2) = StaticEmbeddingsNative\okay())
+        Standard\assert(math\fabsf(out[0] - 0.7071067811865475) < 1e-6)
+        Standard\assert(math\fabsf(out[1] - out[0]) < 1e-6)
+        Standard\assert(math\fabsf(out[0] * out[0] + out[1] * out[1] - 1) < 1e-6)
+        Standard\puts("normalized mean = [1/sqrt(2), 1/sqrt(2)]")
+        return: 0
+```
+
+The mean [1.5,1.5] becomes [1/√2,1/√2]. Check both coordinates and the length; token IDs have already been prepared by the caller.
+
+[C99 prototype](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_science_mean_token_vector.c&lang=en&ref=main#line-1) · [LMX source](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_science_mean_token_vector.lm3&lang=en&ref=main#line-1)

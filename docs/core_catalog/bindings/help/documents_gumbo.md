@@ -20,6 +20,10 @@ The comparison returns true because the lengths and contents match.
 
 [`gumbo_string_equals`](#method-capi_cafcbfab56552dae)
 
+## Practical examples
+
+- [Read an attribute from a repaired HTML tree](#scenario-more_data_gumbo_html)
+
 ## Function examples
 
 [`gumbo_tag_enum`](#worked-capi_1e16ec3fea535930)
@@ -219,6 +223,37 @@ This doesn't support buffers longer than 4 gigabytes.
 Source: [gumbo.h:648](https://github.com/google/gumbo-parser/blob/3973c58d759574f2899528d2b3379e17d66dbcad/src/gumbo.h#L648) · [gumbo.h:655](https://github.com/google/gumbo-parser/blob/3973c58d759574f2899528d2b3379e17d66dbcad/src/gumbo.h#L655)
 
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Repository: gumbo: gumbo_parse](https://github.com/google/gumbo-parser/blob/3973c58d759574f2899528d2b3379e17d66dbcad/src/gumbo.h#L655)
+
+<a id="scenario-more_data_gumbo_html"></a>
+**Read an attribute from a repaired HTML tree**
+
+Parse HTML without explicit html or body elements. Gumbo inserts those elements according to HTML rules and exposes the resulting tree’s attributes.
+
+```lm3
+include: "../bindings/document.lm2"
+include: "../bindings/standard.lm2"
+include: "../bindings/extensions/documents_gumbo.lm2"
+
+GumboHtml:
+    return: int
+    run:
+        @document\markup\gumbo\GumboOutput: output document\markup\gumbo_parse("<p id='notice'>A&amp;B</p>")
+        Standard\assert(output != 0 && output\root\v\element\tag = GumboNative\GUMBO_TAG_HTML())
+        @GumboNative\Node: body (cast: (@GumboNative\Node) output\root\v\element\children\data[1])
+        @GumboNative\Node: paragraph (cast: (@GumboNative\Node) body\v\element\children\data[0])
+        @GumboNative\Node: text (cast: (@GumboNative\Node) paragraph\v\element\children\data[0])
+        Standard\assert(body\v\element\tag = GumboNative\GUMBO_TAG_BODY() && paragraph\v\element\tag = GumboNative\GUMBO_TAG_P())
+        @document\markup\gumbo\GumboAttribute: id document\markup\gumbo_get_attribute(@paragraph\v\element\attributes, "id")
+        Standard\assert(id != 0 && Standard\strcmp(id\value, "notice") = 0)
+        Standard\assert(text\type = GumboNative\GUMBO_NODE_TEXT() && Standard\strcmp(text\v\text\text, "A&B") = 0)
+        document\markup\gumbo_destroy_output(GumboNative\defaultOptions(), output)
+        Standard\puts("paragraph notice: A&B")
+        return: 0
+```
+
+Find the paragraph and check id=notice and the text A&B after expanding &amp;. Release the output tree and all strings it owns together.
+
+[C99 prototype](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_data_gumbo_html.c&lang=en&ref=main#line-1) · [LMX source](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_data_gumbo_html.lm3&lang=en&ref=main#line-1)
 
 
 <a id="method-capi_53d532c4109be566"></a>

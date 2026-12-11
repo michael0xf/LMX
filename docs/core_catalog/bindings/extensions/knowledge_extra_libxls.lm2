@@ -1,0 +1,11 @@
+include: "../document.lm2"
+include: "<assert.h>" "<stdio.h>" "<string.h>" "<xls.h>" "xls_fixture.inc"
+
+XlsNative:
+    LIBXLS_OKCall:
+        return: document\sheet\libxls\xls_error_t
+        run:
+            return: c.LIBXLS_OK
+    ---
+    LIBXLS_OKCallSignature :: LIBXLS_OKCall
+    @LIBXLS_OKCallSignature: LIBXLS_OK LIBXLS_OKCall\run

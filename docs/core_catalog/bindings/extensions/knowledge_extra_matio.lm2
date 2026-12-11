@@ -1,0 +1,39 @@
+include: "../document.lm2"
+include: "<assert.h>" "<stdio.h>" "<string.h>" "<matio.h>"
+
+MatioNative:
+    MAT_ACC_RDONLYCall:
+        return: int
+        run:
+            return: c.MAT_ACC_RDONLY
+    ---
+    MAT_ACC_RDONLYCallSignature :: MAT_ACC_RDONLYCall
+    @MAT_ACC_RDONLYCallSignature: MAT_ACC_RDONLY MAT_ACC_RDONLYCall\run
+    MAT_COMPRESSION_NONECall:
+        return: document\matrix\matio\enum_matio_compression
+        run:
+            return: c.MAT_COMPRESSION_NONE
+    ---
+    MAT_COMPRESSION_NONECallSignature :: MAT_COMPRESSION_NONECall
+    @MAT_COMPRESSION_NONECallSignature: MAT_COMPRESSION_NONE MAT_COMPRESSION_NONECall\run
+    MAT_C_DOUBLECall:
+        return: document\matrix\matio\enum_matio_classes
+        run:
+            return: c.MAT_C_DOUBLE
+    ---
+    MAT_C_DOUBLECallSignature :: MAT_C_DOUBLECall
+    @MAT_C_DOUBLECallSignature: MAT_C_DOUBLE MAT_C_DOUBLECall\run
+    MAT_FT_MAT5Call:
+        return: document\matrix\matio\enum_mat_ft
+        run:
+            return: c.MAT_FT_MAT5
+    ---
+    MAT_FT_MAT5CallSignature :: MAT_FT_MAT5Call
+    @MAT_FT_MAT5CallSignature: MAT_FT_MAT5 MAT_FT_MAT5Call\run
+    MAT_T_DOUBLECall:
+        return: document\matrix\matio\enum_matio_types
+        run:
+            return: c.MAT_T_DOUBLE
+    ---
+    MAT_T_DOUBLECallSignature :: MAT_T_DOUBLECall
+    @MAT_T_DOUBLECallSignature: MAT_T_DOUBLE MAT_T_DOUBLECall\run

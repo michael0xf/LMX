@@ -178,9 +178,10 @@ Jansson and cJSON build value trees. jsmn returns tokens containing offsets into
 
   Give the parser only the first part of a document. It reports incomplete input; preserve its state and call it again with the full string containing the same prefix.
 
-  ```lm2
+  ```lm3
+  include: "../bindings/standard.lm2"
   include: "../bindings/document.lm2"
-  include: "<assert.h>" "<stdio.h>" "<stdlib.h>" "<string.h>"
+  include: "../bindings/extensions/jsmn.lm2"
 
   JsmnIncremental:
       return: int
@@ -188,20 +189,21 @@ Jansson and cJSON build value trees. jsmn returns tokens containing offsets into
           []char: inputBytes "{\"ok\":true,\"n\":7}\0"
           const_char_ptr: input @inputBytes[0]
           document\json\jsmn\jsmn_parser: parser
-          @document\json\jsmn\jsmntok_t: tokens c.malloc(8 * sizeof(document\json\jsmn\jsmntok_t))
-          c.assert(tokens != 0)
+          @document\json\jsmn\jsmntok_t: tokens Standard\malloc(8 * sizeof(document\json\jsmn\jsmntok_t))
+          Standard\assert(tokens != 0)
           document\json\jsmn_init(@parser)
-          c.assert(document\json\jsmn_parse(@parser, input, 10, tokens, 8) = c.JSMN_ERROR_PART)
-          int: count document\json\jsmn_parse(@parser, input, c.strlen(input), tokens, 8)
-          c.assert(count = 5)
-          c.free(tokens)
-          c.printf("incomplete -> complete: %d tokens\n", count)
+          Standard\assert(document\json\jsmn_parse(@parser, input, 10, tokens, 8) = JsmnNative\JSMN_ERROR_PART())
+          int: count document\json\jsmn_parse(@parser, input, Standard\strlen(input), tokens, 8)
+          Standard\assert(count = 5)
+          Standard\free(tokens)
+          Standard\assert(count = 5)
+          Standard\puts("incomplete -> complete: 5 tokens")
           return: 0
   ```
 
   The first call returns JSMN_ERROR_PART and the second returns five tokens for the complete object. Tokens refer to slices of the original string, so retain both the input and token buffer while parsing.
 
-  [C99 prototype](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fdata_jsmn_incremental.c&lang=en&ref=main#line-1) · [LMX source](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fdata_jsmn_incremental.lm2&lang=en&ref=main#line-1)
+  [C99 prototype](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fdata_jsmn_incremental.c&lang=en&ref=main#line-1) · [LMX source](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fdata_jsmn_incremental.lm3&lang=en&ref=main#line-1)
 
 - [`document\json\load_callback`](../../docs/core_catalog/bindings/document.lm2#L65005)
 
@@ -304,9 +306,10 @@ Jansson and cJSON build value trees. jsmn returns tokens containing offsets into
 
   Reject duplicate keys so that two mode fields produce an error instead of silently choosing the last value. Then parse a valid document containing the Unicode escape \u03b1.
 
-  ```lm2
+  ```lm3
+  include: "../bindings/standard.lm2"
   include: "../bindings/document.lm2"
-  include: "<assert.h>" "<stdio.h>" "<string.h>"
+  include: "../bindings/extensions/jansson.lm2"
 
   JanssonStrictDecode:
       return: int
@@ -315,21 +318,22 @@ Jansson and cJSON build value trees. jsmn returns tokens containing offsets into
           []char: validJson "{\"name\":\"\\u03b1\",\"count\":42}\0"
           []char: nameKey "name\0"
           []char: countKey "count\0"
-          @document\json\jansson\json_t: invalid document\json\loads(@duplicateKeysJson[0], c.JSON_REJECT_DUPLICATES, 0)
-          c.assert(invalid = 0)
-          @document\json\jansson\json_t: root document\json\loads(@validJson[0], c.JSON_REJECT_DUPLICATES, 0)
-          c.assert(root != 0)
+          @document\json\jansson\json_t: invalid document\json\loads(@duplicateKeysJson[0], JanssonNative\JSON_REJECT_DUPLICATES(), 0)
+          Standard\assert(invalid = 0)
+          @document\json\jansson\json_t: root document\json\loads(@validJson[0], JanssonNative\JSON_REJECT_DUPLICATES(), 0)
+          Standard\assert(root != 0)
           const_char_ptr: name document\json\string_value(document\json\object_get(root, @nameKey[0]))
-          c.assert(name != 0 && c.strcmp(name, "α") = 0)
-          c.assert(document\json\integer_value(document\json\object_get(root, @countKey[0])) = 42)
-          c.printf("decoded name: %s\n", name)
+          Standard\assert(name != 0 && Standard\strcmp(name, "α") = 0)
+          Standard\assert(document\json\integer_value(document\json\object_get(root, @countKey[0])) = 42)
+          Standard\assert(Standard\strcmp(name "α") = 0)
+          Standard\puts("decoded name: α")
           document\json\decref(root)
           return: 0
   ```
 
   The duplicate-key document is rejected. The valid document yields the string α and count 42; the string belongs to the tree and is read before that tree is released.
 
-  [C99 prototype](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fdata_jansson_strict_decode.c&lang=en&ref=main#line-1) · [LMX source](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fdata_jansson_strict_decode.lm2&lang=en&ref=main#line-1)
+  [C99 prototype](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fdata_jansson_strict_decode.c&lang=en&ref=main#line-1) · [LMX source](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fdata_jansson_strict_decode.lm3&lang=en&ref=main#line-1)
 
 <a id="example-capi_b68087f984a35ebb"></a>
 ### LMX example · `jsmn_parse`
@@ -1803,9 +1807,9 @@ An array stores ordered values. An index selects an element and size counts elem
 
   Find the price array in a JSON document and visit its elements. Read the array size instead of assuming how many items the document contains.
 
-  ```lm2
+  ```lm3
+  include: "../bindings/standard.lm2"
   include: "../bindings/document.lm2"
-  include: "<assert.h>" "<stdio.h>"
 
   JsonArrayTotal:
       return: int
@@ -1813,24 +1817,25 @@ An array stores ordered values. An index selects an element and size counts elem
           []char: pricesJson "{\"prices\":[12,18,7]}\0"
           []char: pricesKey "prices\0"
           @document\json\cjson\cJSON: root document\json\Parse(@pricesJson[0])
-          c.assert(root != 0)
+          Standard\assert(root != 0)
           @document\json\cjson\cJSON: prices document\json\GetObjectItemCaseSensitive(root, @pricesKey[0])
-          c.assert(document\json\IsArray(prices))
+          Standard\assert(document\json\IsArray(prices))
           int: count document\json\GetArraySize(prices)
           double: total 0
           int: i 0
           while: i < count
               total := total + document\json\GetNumberValue(document\json\GetArrayItem(prices, i))
               i := i + 1
-          c.assert(count = 3 && total = 37)
+          Standard\assert(count = 3 && total = 37)
           document\json\Delete(root)
-          c.printf("prices: %d, total: %.0f\n", count, total)
+          Standard\assert(count = 3 && total = 37)
+          Standard\puts("prices: 3, total: 37")
           return: 0
   ```
 
   The values 12, 18 and 7 sum to 37. Deleting the root also releases its array and elements; the program prints prices: 3, total: 37.
 
-  [C99 prototype](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fdata_json_array_total.c&lang=en&ref=main#line-1) · [LMX source](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fdata_json_array_total.lm2&lang=en&ref=main#line-1)
+  [C99 prototype](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fdata_json_array_total.c&lang=en&ref=main#line-1) · [LMX source](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fdata_json_array_total.lm3&lang=en&ref=main#line-1)
 
 - [`document\json\GetArraySize`](../../docs/core_catalog/bindings/document.lm2#L64541)
 
@@ -3114,9 +3119,9 @@ Serialization converts a tree to JSON text. The result can be a new buffer, outp
 
   Create an object from individual fields and serialize it. The library escapes quotes inside the name; parse the resulting string and compare the new tree with the original.
 
-  ```lm2
+  ```lm3
+  include: "../bindings/standard.lm2"
   include: "../bindings/document.lm2"
-  include: "<assert.h>" "<stdio.h>" "<string.h>"
 
   JsonBuildRoundtrip:
       return: int
@@ -3125,15 +3130,15 @@ Serialization converts a tree to JSON text. The result can be a new buffer, outp
           []char: personName "Ada \"L.\"\0"
           []char: tasksKey "tasks\0"
           @document\json\cjson\cJSON: root document\json\CreateObject()
-          c.assert(root != 0)
-          c.assert(document\json\AddStringToObject(root, @nameKey[0], @personName[0]) != 0)
-          c.assert(document\json\AddNumberToObject(root, @tasksKey[0], 3) != 0)
+          Standard\assert(root != 0)
+          Standard\assert(document\json\AddStringToObject(root, @nameKey[0], @personName[0]) != 0)
+          Standard\assert(document\json\AddNumberToObject(root, @tasksKey[0], 3) != 0)
           @char: encoded document\json\PrintUnformatted(root)
-          c.assert(encoded != 0)
-          c.assert(c.strcmp(encoded, "{\"name\":\"Ada \\\"L.\\\"\",\"tasks\":3}") = 0)
+          Standard\assert(encoded != 0)
+          Standard\assert(Standard\strcmp(encoded, "{\"name\":\"Ada \\\"L.\\\"\",\"tasks\":3}") = 0)
           @document\json\cjson\cJSON: restored document\json\Parse(encoded)
-          c.assert(restored != 0 && document\json\Compare(root, restored, 1))
-          c.puts(encoded)
+          Standard\assert(restored != 0 && document\json\Compare(root, restored, 1))
+          Standard\puts(encoded)
           document\json\Delete(restored)
           document\json\free(encoded)
           document\json\Delete(root)
@@ -3142,7 +3147,7 @@ Serialization converts a tree to JSON text. The result can be a new buffer, outp
 
   The two trees are equal. The serialized string and the trees are independently owned, so release all three after printing the result.
 
-  [C99 prototype](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fdata_json_build_roundtrip.c&lang=en&ref=main#line-1) · [LMX source](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fdata_json_build_roundtrip.lm2&lang=en&ref=main#line-1)
+  [C99 prototype](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fdata_json_build_roundtrip.c&lang=en&ref=main#line-1) · [LMX source](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fdata_json_build_roundtrip.lm3&lang=en&ref=main#line-1)
 
 - [`document\json\dump_callback`](../../docs/core_catalog/bindings/document.lm2#L65112)
 
@@ -3612,9 +3617,9 @@ Copying, comparison and cleanup operate on objects of the selected library. Allo
 
   JSON Patch represents edits as an array of operations. Replace a task priority and append another tag without rebuilding the entire document.
 
-  ```lm2
+  ```lm3
+  include: "../bindings/standard.lm2"
   include: "../bindings/document.lm2"
-  include: "<assert.h>" "<stdio.h>"
 
   JsonPatch:
       return: int
@@ -3625,13 +3630,13 @@ Copying, comparison and cleanup operate on objects of the selected library. Allo
           []char: tagsKey "tags\0"
           @document\json\cjson\cJSON: root document\json\Parse(@taskJson[0])
           @document\json\cjson\cJSON: patch document\json\Parse(@changesJson[0])
-          c.assert(root != 0 && patch != 0)
-          c.assert(document\json\cJSONUtils_ApplyPatchesCaseSensitive(root, patch) = 0)
-          c.assert(document\json\GetNumberValue(document\json\GetObjectItemCaseSensitive(root, @priorityKey[0])) = 3)
-          c.assert(document\json\GetArraySize(document\json\GetObjectItemCaseSensitive(root, @tagsKey[0])) = 2)
+          Standard\assert(root != 0 && patch != 0)
+          Standard\assert(document\json\cJSONUtils_ApplyPatchesCaseSensitive(root, patch) = 0)
+          Standard\assert(document\json\GetNumberValue(document\json\GetObjectItemCaseSensitive(root, @priorityKey[0])) = 3)
+          Standard\assert(document\json\GetArraySize(document\json\GetObjectItemCaseSensitive(root, @tagsKey[0])) = 2)
           @char: encoded document\json\PrintUnformatted(root)
-          c.assert(encoded != 0)
-          c.puts(encoded)
+          Standard\assert(encoded != 0)
+          Standard\puts(encoded)
           document\json\free(encoded)
           document\json\Delete(patch)
           document\json\Delete(root)
@@ -3640,7 +3645,7 @@ Copying, comparison and cleanup operate on objects of the selected library. Allo
 
   The priority becomes 3 and the tag array contains two elements. Print the updated document and release both it and the patch array.
 
-  [C99 prototype](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fdata_json_patch.c&lang=en&ref=main#line-1) · [LMX source](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fdata_json_patch.lm2&lang=en&ref=main#line-1)
+  [C99 prototype](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fdata_json_patch.c&lang=en&ref=main#line-1) · [LMX source](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fdata_json_patch.lm3&lang=en&ref=main#line-1)
 
 - [`document\json\cJSONUtils_GenerateMergePatch`](../../docs/core_catalog/bindings/document.lm2#L63679)
 
@@ -3838,9 +3843,9 @@ Copying, comparison and cleanup operate on objects of the selected library. Allo
 
   Deep-copy a document with nested settings. Editing the nested object in the copy must leave the original unchanged, unlike reusing the same tree.
 
-  ```lm2
+  ```lm3
+  include: "../bindings/standard.lm2"
   include: "../bindings/document.lm2"
-  include: "<assert.h>" "<stdio.h>"
 
   JanssonDeepCopy:
       return: int
@@ -3849,25 +3854,25 @@ Copying, comparison and cleanup operate on objects of the selected library. Allo
           []char: settingsKey "settings\0"
           []char: retriesKey "retries\0"
           @document\json\jansson\json_t: original document\json\loads(@settingsJson[0], 0, 0)
-          c.assert(original != 0)
+          Standard\assert(original != 0)
           @document\json\jansson\json_t: copy document\json\deep_copy(original)
-          c.assert(copy != 0)
+          Standard\assert(copy != 0)
           @document\json\jansson\json_t: settings document\json\object_get(copy, @settingsKey[0])
-          c.assert(settings != 0)
+          Standard\assert(settings != 0)
           @document\json\jansson\json_t: replacement document\json\integer(7)
-          c.assert(replacement != 0)
-          c.assert(document\json\object_set_new(settings, @retriesKey[0], replacement) = 0)
-          c.assert(document\json\integer_value(document\json\object_get(document\json\object_get(original, @settingsKey[0]), @retriesKey[0])) = 3)
-          c.assert(document\json\integer_value(document\json\object_get(settings, @retriesKey[0])) = 7)
+          Standard\assert(replacement != 0)
+          Standard\assert(document\json\object_set_new(settings, @retriesKey[0], replacement) = 0)
+          Standard\assert(document\json\integer_value(document\json\object_get(document\json\object_get(original, @settingsKey[0]), @retriesKey[0])) = 3)
+          Standard\assert(document\json\integer_value(document\json\object_get(settings, @retriesKey[0])) = 7)
           document\json\decref(copy)
           document\json\decref(original)
-          c.puts("retries: original 3, copy 7")
+          Standard\puts("retries: original 3, copy 7")
           return: 0
   ```
 
   The original retry count remains 3 and the copy contains 7. Release both documents separately; set_new transfers ownership of the new integer to its object.
 
-  [C99 prototype](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fdata_jansson_deep_copy.c&lang=en&ref=main#line-1) · [LMX source](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fdata_jansson_deep_copy.lm2&lang=en&ref=main#line-1)
+  [C99 prototype](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fdata_jansson_deep_copy.c&lang=en&ref=main#line-1) · [LMX source](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fdata_jansson_deep_copy.lm3&lang=en&ref=main#line-1)
 
 - [`document\json\equal`](../../docs/core_catalog/bindings/document.lm2#L65638)
 

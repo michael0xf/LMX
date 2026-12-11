@@ -1,0 +1,22 @@
+include: "../bindings/document.lm2"
+include: "../bindings/standard.lm2"
+include: "../bindings/extensions/netsurf_extra_libhubbub.lm2"
+
+HubbubChunks:
+    return: int
+    run:
+        @document\html\libhubbub\hubbub_parser: parser
+        document\html\libhubbub\hubbub_parser_optparams: options
+        HubbubNative\Tokens: output
+        Standard\memset(@output, 0, sizeof(output))
+        Standard\assert(document\html\hubbub_parser_create("UTF-8", true, @parser) = HubbubNative\HUBBUB_OK())
+        options\token_handler\handler := HubbubNative\tokenCallback()
+        options\token_handler\pw := @output
+        Standard\assert(document\html\hubbub_parser_setopt(parser, HubbubNative\HUBBUB_PARSER_TOKEN_HANDLER(), @options) = HubbubNative\HUBBUB_OK())
+        Standard\assert(document\html\hubbub_parser_parse_chunk(parser, (cast: (const_uint8_t_ptr) "<p>A&am"), 7) = HubbubNative\HUBBUB_OK())
+        Standard\assert(document\html\hubbub_parser_parse_chunk(parser, (cast: (const_uint8_t_ptr) "p;B</p>"), 7) = HubbubNative\HUBBUB_OK())
+        Standard\assert(document\html\hubbub_parser_completed(parser) = HubbubNative\HUBBUB_OK())
+        Standard\assert(output\starts = 1 && output\ends = 1 && Standard\strcmp(@output\text[0], "A&B") = 0)
+        Standard\assert(document\html\hubbub_parser_destroy(parser) = HubbubNative\HUBBUB_OK())
+        Standard\puts("HTML tokens: 1 start, 1 end, text A&B")
+        return: 0

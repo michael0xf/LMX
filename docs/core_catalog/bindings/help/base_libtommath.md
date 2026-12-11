@@ -19,6 +19,10 @@ The result, 6, is a round count. A separate operation performs the primality tes
 
 [`mp_prime_rabin_miller_trials`](#method-capi_b86a2b9115a978ef)
 
+## Practical examples
+
+- [An integer wider than 64 bits](#scenario-more_science_hundred_bit_integer)
+
 ## Function examples
 
 [`mp_decr`](#worked-capi_4f3c05bc6a799252) · [`mp_rand_source`](#worked-capi_12ca1caf1f2a83a0) · [`mp_sbin_size`](#worked-capi_64f7b3ffed7be063)
@@ -72,6 +76,33 @@ as required.
 Source: [bn_mp_2expt.c:6](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtommath/bn_mp_2expt.c#L6) · [tommath.h:417](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtommath/tommath.h#L417) · [tommath.h:418](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtommath/tommath.h#L418)
 
 **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: libtommath](https://github.com/libtom/libtommath)
+
+<a id="scenario-more_science_hundred_bit_integer"></a>
+**An integer wider than 64 bits**
+
+Compute 2¹⁰⁰ using an arbitrary-precision integer. Convert it to decimal with room for its 31 digits and a terminating zero.
+
+```lm3
+include: "../bindings/standard.lm2"
+include: "../bindings/extensions/base_libtommath.lm2"
+
+HundredBitInteger:
+    return: int
+    run:
+        number\bigint\libtommath\mp_int: value
+        [32]char: text
+        Standard\assert(number\bigint\init(@value) = LibTomMathNative\okay())
+        Standard\assert(number\bigint\op_2expt(@value 100) = LibTomMathNative\okay())
+        Standard\assert(number\bigint\to_radix(@value @text[0] 32 0 10) = LibTomMathNative\okay())
+        Standard\assert(Standard\strcmp(@text[0] "1267650600228229401496703205376") = 0)
+        number\bigint\clear(@value)
+        Standard\puts("2^100 = 1267650600228229401496703205376")
+        return: 0
+```
+
+The exact result is 1267650600228229401496703205376. Check the entire string and release the integer’s internal digits.
+
+[C99 prototype](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_science_hundred_bit_integer.c&lang=en&ref=main#line-1) · [LMX source](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_science_hundred_bit_integer.lm3&lang=en&ref=main#line-1)
 
 
 <a id="method-capi_f48f701633b0e71e"></a>

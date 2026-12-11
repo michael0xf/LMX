@@ -1,0 +1,25 @@
+include: "../bindings/standard.lm2"
+include: "../bindings/net.lm2"
+include: "../bindings/extensions/llhttp.lm2"
+
+HttpRequestInPieces:
+    return: int
+    run:
+        []char: first "GET /status HTTP/1.1\r\nHo"
+        []char: second "st: localhost\r\n\r\n"
+        net\http\llhttp\llhttp_t: parser
+        net\http\llhttp\llhttp_settings_t: settings
+        net\http\llhttp_settings_init(@settings)
+        net\http\llhttp_init(@parser LlhttpNative\HTTP_REQUEST() @settings)
+        if: net\http\llhttp_execute(@parser @first[0] length(first)) != LlhttpNative\HPE_OK()
+            return: 1
+        if: net\http\llhttp_execute(@parser @second[0] length(second)) != LlhttpNative\HPE_OK()
+            return: 1
+        if: net\http\llhttp_get_method(@parser) != LlhttpNative\HTTP_GET()
+            return: 1
+        if: net\http\llhttp_get_http_major(@parser) != 1 || net\http\llhttp_get_http_minor(@parser) != 1
+            return: 1
+        if: net\http\llhttp_finish(@parser) != LlhttpNative\HPE_OK()
+            return: 1
+        Standard\puts("http-request-in-pieces: ok")
+        return: 0

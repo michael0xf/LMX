@@ -1,0 +1,19 @@
+include: "../bindings/standard.lm2"
+include: "../bindings/extensions/geospatial_shapelib.lm2"
+
+AttributeTableRoundtrip:
+    return: int
+    run:
+        geo\shapelib\DBFHandle: table geo\DBFCreate("attributes.dbf")
+        Standard\assert(table != 0)
+        Standard\assert(geo\DBFAddField(table "HEIGHT" ShapelibNative\doubleField() 10 2) = 0)
+        Standard\assert(geo\DBFWriteDoubleAttribute(table 0 0 31.25))
+        geo\DBFClose(table)
+        table := geo\DBFOpen("attributes.dbf" "rb")
+        Standard\assert(table != 0)
+        Standard\assert(geo\DBFGetRecordCount(table) = 1 && geo\DBFGetFieldCount(table) = 1)
+        Standard\assert(geo\DBFReadDoubleAttribute(table 0 0) = 31.25)
+        geo\DBFClose(table)
+        Standard\assert(Standard\remove("attributes.dbf") = 0)
+        Standard\puts("DBF: one record; HEIGHT = 31.25")
+        return: 0

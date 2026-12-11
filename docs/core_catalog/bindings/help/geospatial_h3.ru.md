@@ -19,6 +19,10 @@ EquatorLatitude:
 
 [`degsToRads`](#method-capi_3932e2695b69a859)
 
+## Практические примеры
+
+- [Укрупнение ячейки H3](#scenario-more_science_cell_parent_aggregation)
+
 ## Примеры вызовов
 
 [`getBaseCellNumber`](#worked-capi_31873a8f9b583c71) · [`getHexagonEdgeLengthAvgM`](#worked-capi_aea13d36c02cf902) · [`isValidVertex`](#worked-capi_503af3039c6f7c7a) · [`maxPolygonToCellsSize`](#worked-capi_184917989a2e6a8e)
@@ -450,6 +454,35 @@ geo\h3\cellToParent(input_h input_parentRes input_parent)
 Источник: [h3api.h.in:592](https://github.com/uber/h3/blob/33ec62807261311a26eb59f8a1c95163c988efff/src/h3lib/include/h3api.h.in#L592)
 
 **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Discrete global grid (англ.)](https://en.wikipedia.org/wiki/Discrete_global_grid) · [Википедия: Геоинформационная система](https://ru.wikipedia.org/wiki/%D0%93%D0%B5%D0%BE%D0%B8%D0%BD%D1%84%D0%BE%D1%80%D0%BC%D0%B0%D1%86%D0%B8%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B8%D1%81%D1%82%D0%B5%D0%BC%D0%B0) · [Репозиторий: h3: cellToParent](https://github.com/uber/h3/blob/33ec62807261311a26eb59f8a1c95163c988efff/src/h3lib/include/h3api.h.in#L592)
+
+<a id="scenario-more_science_cell_parent_aggregation"></a>
+**Укрупнение ячейки H3**
+
+Идентификатор 8928308280fffff обозначает ячейку H3 разрешения 9. Найдём её родительскую ячейку разрешения 7 для группировки данных по более крупным районам.
+
+```lm3
+include: "../bindings/standard.lm2"
+include: "../bindings/extensions/geospatial_h3.lm2"
+
+CellParentAggregation:
+    return: int
+    run:
+        geo\h3\H3Index: cell
+        geo\h3\H3Index: parent
+        [17]char: text
+        Standard\assert(geo\stringToH3("8928308280fffff" @cell) = H3Native\success())
+        Standard\assert(geo\isValidCell(cell) && geo\getResolution(cell) = 9)
+        Standard\assert(geo\cellToParent(cell 7 @parent) = H3Native\success())
+        Standard\assert(geo\isValidCell(parent) && geo\getResolution(parent) = 7)
+        Standard\assert(geo\h3ToString(parent @text[0] 17) = H3Native\success())
+        Standard\assert(Standard\strcmp(@text[0] "872830828ffffff") = 0)
+        Standard\puts("H3 resolution 9 -> 7: 8928308280fffff -> 872830828ffffff")
+        return: 0
+```
+
+Родитель имеет идентификатор 872830828ffffff. Проверим допустимость обеих ячеек, их разрешения и строковое представление результата.
+
+[Прототип C99](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_science_cell_parent_aggregation.c&lang=ru&ref=main#line-1) · [Пример LMX](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_science_cell_parent_aggregation.lm3&lang=ru&ref=main#line-1)
 
 
 <a id="method-capi_3afc2e979db3e655"></a>

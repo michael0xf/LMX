@@ -1,0 +1,11 @@
+# Native additions for tensors:utensil.
+include: "../tensor.lm2"
+
+UtensilNative:
+    CpuDeviceCall:
+        return: tensor\utensil\ut_dev
+        run:
+            return: c.UT_CPU
+    ---
+    CpuDeviceCallSignature :: CpuDeviceCall
+    @CpuDeviceCallSignature: cpuDevice CpuDeviceCall\run

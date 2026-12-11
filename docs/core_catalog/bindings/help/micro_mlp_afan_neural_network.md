@@ -20,6 +20,10 @@ The difference is 2 and half its square is also 2. An exact prediction would giv
 
 [`compute_error`](#method-capi_c55981e6d1e00d43)
 
+## Practical examples
+
+- [A neuron with an explicit weight and bias](#scenario-more_science_linear_neuron)
+
 ## Function examples
 
 [`compute_loss_derivative`](#worked-capi_abaccd0c59cda47f) · [`load_network`](#worked-capi_6dd628d2b2abb103)
@@ -302,6 +306,35 @@ ml\afan_neural_network\forward_propagation(input_network input_input)
 Source: [neural_network.h:50](https://github.com/afan0918/Neural-Network/blob/739c9f472c672ca15efc10ad5f472b2a42e7a4f0/neural_network.h#L50)
 
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: afan_neural_network](https://github.com/afan0918/Neural-Network)
+
+<a id="scenario-more_science_linear_neuron"></a>
+**A neuron with an explicit weight and bias**
+
+Create input and output layers with one neuron each. With linear activation, set weight 2 and bias 1 so the network computes y=2x+1.
+
+```lm3
+include: "../bindings/standard.lm2"
+include: "../bindings/extensions/micro_mlp_afan_neural_network.lm2"
+
+LinearNeuron:
+    return: int
+    run:
+        [2]int: sizes [1, 1]
+        [1]double: input [3]
+        @ml\afan_neural_network\NeuralNetwork: net ml\create_network(2 @sizes[0] AfanNeuralNetworkNative\linearActivation() AfanNeuralNetworkNative\meanSquaredError())
+        Standard\assert(net != 0)
+        net\layers[1]\neurons[0]\weights[0] := 2
+        net\layers[1]\neurons[0]\bias := 1
+        ml\forward_propagation(net @input[0])
+        Standard\assert(net\layers[1]\neurons[0]\output = 7)
+        ml\free_network(net)
+        Standard\puts("linear neuron: 2 * 3 + 1 = 7")
+        return: 0
+```
+
+Input 3 produces output 7. Explicit parameters remove dependence on random initialization; release the network afterward.
+
+[C99 prototype](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_science_linear_neuron.c&lang=en&ref=main#line-1) · [LMX source](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_science_linear_neuron.lm3&lang=en&ref=main#line-1)
 
 
 <a id="method-capi_c8c0c1b569cb694b"></a>

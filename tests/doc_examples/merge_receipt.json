@@ -13,7 +13,7 @@
   "explicitly_removed_sources": 265,
   "removed_sources_manifest": "removed_sources.json",
   "unverified_p0_representation": "index.tsv p0='-' and class='не проверен'; note and receipt explicitly say NOT_RUN",
-  "input_snapshot_sha256": "40ec712eea9fcb90b8b8d46d7dfe1ae3aee0b6d5f82d89cdf7bcad4d2ee506a3",
+  "input_snapshot_sha256": "143be01e4b100f8c95753d40726f10ce8ddbf8aafa67e525a23716c14bad0410",
   "input_hashes": {
     "docs/spec/ARROW_EXAMPLES.md": "22f9162af4cdb83c4d220c7b691c16729c44c523daa451fcfebab1c60fc387eb",
     "docs/spec/patterns/01_iterator_comparison.en.md": "acf45f11be28ccfb9e38bf828a9f8066cf8812d3416c5a364565dd6f53d7a1ef",
@@ -446,13 +446,13 @@
     "docs/spec/patterns/LMX_Fn_Receivers/ALGORITHM_OPERATIONS.md": "1b1845c1a233b73731fae422e027aa8c9a97a643325c68c2d8c5047438757da6",
     "docs/spec/patterns/LMX_Fn_Receivers/API.md": "4b017c81699b060f97229d9df8ae290290f09194c0d15e2903045db11ad87db5",
     "docs/spec/patterns/LMX_Fn_Receivers/CORE_STANDARD_LISP.md": "f0b34a2a1c4e7080576eaaafb630c1aafd4b8ec1a4e6b37ec25dfe77b6f2a929",
-    "docs/spec/patterns/LMX_Fn_Receivers/PUBLICATION_CONTRACT.md": "61661b18d09f23e1e58675647daa9a2265e6dec05dad1980bc9e893cee78ef1a",
-    "docs/spec/patterns/LMX_Fn_Receivers/SEQUENCES_IMPLEMENTATION.md": "f8d2e2c79ecb96aa8ca9ee709cffce8033c2632fe286db989a386d28e47f295c",
+    "docs/spec/patterns/LMX_Fn_Receivers/PUBLICATION_CONTRACT.md": "a6e8f8ee852700dc649063f16c7ed8681f7860affdd8fb3b9681ffe23b017970",
+    "docs/spec/patterns/LMX_Fn_Receivers/SEQUENCES_IMPLEMENTATION.md": "f76f8fe07cd2b8841d62a626a6972764a727e3c9bd4981ab2d362bae02299ab1",
     "docs/spec/patterns/LMX_Fn_Receivers/TENSOR_OPERATIONS_IMPLEMENTATION.md": "809e8673acb9b173b0f241155b5352d08c9b36da8d81b797b3353e9fd1351ffe",
     "docs/spec/patterns/LMX_Fn_Receivers/tests/reentry_bracket.lm3": "adde15ba54b6167f5d0ed924a86081fa513723825b5ac43e4f56239575cb263e",
     "docs/spec/patterns/LMX_Fn_Receivers/tests/reentry_map.lm3": "7e3fc5a32c433ff5d450fbf4da20353c11479eddb570b5f2360dfb0596492039",
     "docs/spec/patterns/LMX_Fn_Receivers/tests/reentry_once.lm3": "7bd70961feae5b31dfe4c66adcebfafea7ae001e5e87ce79ff5a74d9bb011581",
-    "docs/spec/patterns/LMX_examples_and_analogies.ru.md": "d45b8166bb76fcc46da5ec8e2d28cbaa820750a5128c314a2b8fdd215254f345",
+    "docs/spec/patterns/LMX_examples_and_analogies.ru.md": "a8529807c91f834d2c5d77584c66950a42d64c46bdea56b676219b22abe800ed",
     "docs/spec/patterns/LMX_regression_examples.to_fable.en.md": "1c180626587a5ccd82da3052af58cc779a2838368f89a796ef0c473085bf999f",
     "docs/spec/patterns/MESSAGE_HTTP_PROFILE.md": "8ca27378cd66813ed2a7b01efc60fdf4a0d848aa16ba16b9a1ceeeaa78aee58b",
     "docs/spec/patterns/OPERAND_USAGE_PROFILE.md": "116879bbfc393b19cdc204d6d35a80c438ecf0c6a23f93c6093f5ac45ad79a59",
@@ -21031,7 +21031,7 @@
       "doc": "docs/spec/patterns/LMX_examples_and_analogies.ru.md",
       "kind": "block",
       "block": "2",
-      "line": "100",
+      "line": "96",
       "sha256": "1875eda8ed0ea350a7aa019cb324d0927f213d03891d10935982a01928b46415",
       "heading_path": [
         "Примеры LMX и аналоги Haskell: две полные стилевые записи",
@@ -21040,13 +21040,13 @@
       "section_ordinal": 1,
       "section_count": 8,
       "id": "LMX_examples_and_analogies.ru.b69",
-      "revision": "2026-12-11-editorial:40ec712eea9fcb90"
+      "revision": "locations:143be01e4b100f8c"
     },
     {
       "doc": "docs/spec/patterns/LMX_examples_and_analogies.ru.md",
       "kind": "block",
       "block": "3",
-      "line": "123",
+      "line": "119",
       "sha256": "30ae84ac306893d2d212d1f351907a30c46d1929435d6b9ef8fa32b54b9bcdb2",
       "heading_path": [
         "Примеры LMX и аналоги Haskell: две полные стилевые записи",
@@ -21055,13 +21055,13 @@
       "section_ordinal": 1,
       "section_count": 8,
       "id": "LMX_examples_and_analogies.ru.b70",
-      "revision": "2026-12-11-editorial:40ec712eea9fcb90"
+      "revision": "locations:143be01e4b100f8c"
     },
     {
       "doc": "docs/spec/patterns/LMX_examples_and_analogies.ru.md",
       "kind": "block",
       "block": "4",
-      "line": "201",
+      "line": "193",
       "sha256": "22c734321b3cf833bab200f640ff5b1abcc395e8b5e329a28b9687ec76e3f346",
       "heading_path": [
         "Примеры LMX и аналоги Haskell: две полные стилевые записи",
@@ -21070,13 +21070,13 @@
       "section_ordinal": 2,
       "section_count": 8,
       "id": "LMX_examples_and_analogies.ru.b71",
-      "revision": "2026-12-11-editorial:40ec712eea9fcb90"
+      "revision": "locations:143be01e4b100f8c"
     },
     {
       "doc": "docs/spec/patterns/LMX_examples_and_analogies.ru.md",
       "kind": "block",
       "block": "5",
-      "line": "242",
+      "line": "234",
       "sha256": "a7e76e384f3b9851bf73c07ca19d88cbb1fd1116dad35a73f9d460ce46fda799",
       "heading_path": [
         "Примеры LMX и аналоги Haskell: две полные стилевые записи",
@@ -21085,13 +21085,13 @@
       "section_ordinal": 2,
       "section_count": 8,
       "id": "LMX_examples_and_analogies.ru.b72",
-      "revision": "2026-12-11-editorial:40ec712eea9fcb90"
+      "revision": "locations:143be01e4b100f8c"
     },
     {
       "doc": "docs/spec/patterns/LMX_examples_and_analogies.ru.md",
       "kind": "block",
       "block": "6",
-      "line": "316",
+      "line": "304",
       "sha256": "ea980bc5e8ea83f37e4887598bcdac4d73e1185d9549a44e2f993de91d9324a7",
       "heading_path": [
         "Примеры LMX и аналоги Haskell: две полные стилевые записи",
@@ -21100,13 +21100,13 @@
       "section_ordinal": 3,
       "section_count": 8,
       "id": "LMX_examples_and_analogies.ru.b73",
-      "revision": "2026-12-11-editorial:40ec712eea9fcb90"
+      "revision": "locations:143be01e4b100f8c"
     },
     {
       "doc": "docs/spec/patterns/LMX_examples_and_analogies.ru.md",
       "kind": "block",
       "block": "7",
-      "line": "341",
+      "line": "329",
       "sha256": "c5cc6229a38940daf396e0fb2eef812acac140621b2cf342f1fe1724aaa850cb",
       "heading_path": [
         "Примеры LMX и аналоги Haskell: две полные стилевые записи",
@@ -21115,13 +21115,13 @@
       "section_ordinal": 3,
       "section_count": 8,
       "id": "LMX_examples_and_analogies.ru.b74",
-      "revision": "2026-12-11-editorial:40ec712eea9fcb90"
+      "revision": "locations:143be01e4b100f8c"
     },
     {
       "doc": "docs/spec/patterns/LMX_examples_and_analogies.ru.md",
       "kind": "block",
       "block": "8",
-      "line": "412",
+      "line": "396",
       "sha256": "ca7650856263c28367dbeee07dff22b1987a4ab4fd831a354e6cb11b9c70d0b1",
       "heading_path": [
         "Примеры LMX и аналоги Haskell: две полные стилевые записи",
@@ -21130,13 +21130,13 @@
       "section_ordinal": 4,
       "section_count": 8,
       "id": "LMX_examples_and_analogies.ru.b75",
-      "revision": "2026-12-11-editorial:40ec712eea9fcb90"
+      "revision": "locations:143be01e4b100f8c"
     },
     {
       "doc": "docs/spec/patterns/LMX_examples_and_analogies.ru.md",
       "kind": "block",
       "block": "9",
-      "line": "439",
+      "line": "423",
       "sha256": "e70a2e25545406388f739f993128dcf6b85fb110983a917dd25e76bc1714d3cd",
       "heading_path": [
         "Примеры LMX и аналоги Haskell: две полные стилевые записи",
@@ -21145,13 +21145,13 @@
       "section_ordinal": 4,
       "section_count": 8,
       "id": "LMX_examples_and_analogies.ru.b76",
-      "revision": "2026-12-11-editorial:40ec712eea9fcb90"
+      "revision": "locations:143be01e4b100f8c"
     },
     {
       "doc": "docs/spec/patterns/LMX_examples_and_analogies.ru.md",
       "kind": "block",
       "block": "10",
-      "line": "524",
+      "line": "504",
       "sha256": "f6742f1da51a267be70b3ec7a51b150f6eed38242e9c75e1f5c301aa725501c2",
       "heading_path": [
         "Примеры LMX и аналоги Haskell: две полные стилевые записи",
@@ -21160,13 +21160,13 @@
       "section_ordinal": 5,
       "section_count": 8,
       "id": "LMX_examples_and_analogies.ru.b26",
-      "revision": "2026-12-11-editorial:40ec712eea9fcb90"
+      "revision": "locations:143be01e4b100f8c"
     },
     {
       "doc": "docs/spec/patterns/LMX_examples_and_analogies.ru.md",
       "kind": "block",
       "block": "11",
-      "line": "547",
+      "line": "527",
       "sha256": "087e663312eef267106bea154c2762a5facf5e88e7e45b98eb1bbe460a16fe2d",
       "heading_path": [
         "Примеры LMX и аналоги Haskell: две полные стилевые записи",
@@ -21175,13 +21175,13 @@
       "section_ordinal": 5,
       "section_count": 8,
       "id": "LMX_examples_and_analogies.ru.b10",
-      "revision": "2026-12-11-editorial:40ec712eea9fcb90"
+      "revision": "locations:143be01e4b100f8c"
     },
     {
       "doc": "docs/spec/patterns/LMX_examples_and_analogies.ru.md",
       "kind": "block",
       "block": "12",
-      "line": "615",
+      "line": "591",
       "sha256": "58b688cf9187c4127ce9c01ac6546f49d218ce72cdf62e9800031f13aa80d214",
       "heading_path": [
         "Примеры LMX и аналоги Haskell: две полные стилевые записи",
@@ -21190,13 +21190,13 @@
       "section_ordinal": 2,
       "section_count": 16,
       "id": "LMX_examples_and_analogies.ru.b58",
-      "revision": "2026-12-11-editorial:40ec712eea9fcb90"
+      "revision": "locations:143be01e4b100f8c"
     },
     {
       "doc": "docs/spec/patterns/LMX_examples_and_analogies.ru.md",
       "kind": "block",
       "block": "13",
-      "line": "712",
+      "line": "684",
       "sha256": "9fd01b71c9c8190921420349b81c415b212fcc8f76b3c4e54afc0c591e40de34",
       "heading_path": [
         "Примеры LMX и аналоги Haskell: две полные стилевые записи",
@@ -21205,13 +21205,13 @@
       "section_ordinal": 3,
       "section_count": 16,
       "id": "LMX_examples_and_analogies.ru.b41",
-      "revision": "2026-12-11-editorial:40ec712eea9fcb90"
+      "revision": "locations:143be01e4b100f8c"
     },
     {
       "doc": "docs/spec/patterns/LMX_examples_and_analogies.ru.md",
       "kind": "block",
       "block": "14",
-      "line": "795",
+      "line": "763",
       "sha256": "f540aa44973832437a3ed5cb18f8ee1b507af76649e37cba62fa1ce8c4c63d29",
       "heading_path": [
         "Примеры LMX и аналоги Haskell: две полные стилевые записи",
@@ -21220,13 +21220,13 @@
       "section_ordinal": 4,
       "section_count": 16,
       "id": "LMX_examples_and_analogies.ru.b48",
-      "revision": "2026-12-11-editorial:40ec712eea9fcb90"
+      "revision": "locations:143be01e4b100f8c"
     },
     {
       "doc": "docs/spec/patterns/LMX_examples_and_analogies.ru.md",
       "kind": "block",
       "block": "15",
-      "line": "899",
+      "line": "863",
       "sha256": "433ffdde91b87db2e0d61457b0d5fb3532b982cd5b8e30897c13ec9a5a7f09b6",
       "heading_path": [
         "Примеры LMX и аналоги Haskell: две полные стилевые записи",
@@ -21235,13 +21235,13 @@
       "section_ordinal": 6,
       "section_count": 8,
       "id": "LMX_examples_and_analogies.ru.b77",
-      "revision": "2026-12-11-editorial:40ec712eea9fcb90"
+      "revision": "locations:143be01e4b100f8c"
     },
     {
       "doc": "docs/spec/patterns/LMX_examples_and_analogies.ru.md",
       "kind": "block",
       "block": "16",
-      "line": "919",
+      "line": "883",
       "sha256": "6205851f7129925934540b17d6cd7d5ce40e32779cab83d397eb1e69a147dd05",
       "heading_path": [
         "Примеры LMX и аналоги Haskell: две полные стилевые записи",
@@ -21250,13 +21250,13 @@
       "section_ordinal": 6,
       "section_count": 8,
       "id": "LMX_examples_and_analogies.ru.b78",
-      "revision": "2026-12-11-editorial:40ec712eea9fcb90"
+      "revision": "locations:143be01e4b100f8c"
     },
     {
       "doc": "docs/spec/patterns/LMX_examples_and_analogies.ru.md",
       "kind": "block",
       "block": "17",
-      "line": "996",
+      "line": "956",
       "sha256": "591990ddf16614dc81c41f0d7600a231704451804b77e9a44703a6120333fc08",
       "heading_path": [
         "Примеры LMX и аналоги Haskell: две полные стилевые записи",
@@ -21265,13 +21265,13 @@
       "section_ordinal": 5,
       "section_count": 16,
       "id": "LMX_examples_and_analogies.ru.b61",
-      "revision": "2026-12-11-editorial:40ec712eea9fcb90"
+      "revision": "locations:143be01e4b100f8c"
     },
     {
       "doc": "docs/spec/patterns/LMX_examples_and_analogies.ru.md",
       "kind": "block",
       "block": "18",
-      "line": "1070",
+      "line": "1026",
       "sha256": "68132d60478e3214baf8e776cf4958ec127d11212d8064a930fe65b5b39b8f2b",
       "heading_path": [
         "Примеры LMX и аналоги Haskell: две полные стилевые записи",
@@ -21280,13 +21280,13 @@
       "section_ordinal": 6,
       "section_count": 16,
       "id": "LMX_examples_and_analogies.ru.b79",
-      "revision": "2026-12-11-editorial:40ec712eea9fcb90"
+      "revision": "locations:143be01e4b100f8c"
     },
     {
       "doc": "docs/spec/patterns/LMX_examples_and_analogies.ru.md",
       "kind": "block",
       "block": "19",
-      "line": "1162",
+      "line": "1114",
       "sha256": "5f9c0d63ff8e857abe5103b9e1b2f2ff573413b21746d50b6ced2f8b40b7bbed",
       "heading_path": [
         "Примеры LMX и аналоги Haskell: две полные стилевые записи",
@@ -21295,13 +21295,13 @@
       "section_ordinal": 7,
       "section_count": 16,
       "id": "LMX_examples_and_analogies.ru.b19",
-      "revision": "2026-12-11-editorial:40ec712eea9fcb90"
+      "revision": "locations:143be01e4b100f8c"
     },
     {
       "doc": "docs/spec/patterns/LMX_examples_and_analogies.ru.md",
       "kind": "block",
       "block": "20",
-      "line": "1266",
+      "line": "1214",
       "sha256": "212523be3768e2134c9a956e3429afd35fbd3e5a4a709fe85bf02642608dd3ae",
       "heading_path": [
         "Примеры LMX и аналоги Haskell: две полные стилевые записи",
@@ -21310,13 +21310,13 @@
       "section_ordinal": 8,
       "section_count": 16,
       "id": "LMX_examples_and_analogies.ru.b80",
-      "revision": "2026-12-11-editorial:40ec712eea9fcb90"
+      "revision": "locations:143be01e4b100f8c"
     },
     {
       "doc": "docs/spec/patterns/LMX_examples_and_analogies.ru.md",
       "kind": "block",
       "block": "21",
-      "line": "1346",
+      "line": "1290",
       "sha256": "241c4361be5edf04a2b8af75e6cca980c41d0380e61ee63e5b8496267d4b39c9",
       "heading_path": [
         "Примеры LMX и аналоги Haskell: две полные стилевые записи",
@@ -21325,13 +21325,13 @@
       "section_ordinal": 9,
       "section_count": 16,
       "id": "LMX_examples_and_analogies.ru.b81",
-      "revision": "2026-12-11-editorial:40ec712eea9fcb90"
+      "revision": "locations:143be01e4b100f8c"
     },
     {
       "doc": "docs/spec/patterns/LMX_examples_and_analogies.ru.md",
       "kind": "block",
       "block": "22",
-      "line": "1425",
+      "line": "1365",
       "sha256": "b4589a4bf38c9cfbdeaaa37b7b33a8b67e3e214a4ee2642fd9e2ab2dfd3be460",
       "heading_path": [
         "Примеры LMX и аналоги Haskell: две полные стилевые записи",
@@ -21340,13 +21340,13 @@
       "section_ordinal": 10,
       "section_count": 16,
       "id": "LMX_examples_and_analogies.ru.b65",
-      "revision": "2026-12-11-editorial:40ec712eea9fcb90"
+      "revision": "locations:143be01e4b100f8c"
     },
     {
       "doc": "docs/spec/patterns/LMX_examples_and_analogies.ru.md",
       "kind": "block",
       "block": "23",
-      "line": "1503",
+      "line": "1439",
       "sha256": "97e5e04d20f6d69074278ad57cb6f2a022825ff3fd553a211b22c7b671d70c73",
       "heading_path": [
         "Примеры LMX и аналоги Haskell: две полные стилевые записи",
@@ -21355,13 +21355,13 @@
       "section_ordinal": 11,
       "section_count": 16,
       "id": "LMX_examples_and_analogies.ru.b23",
-      "revision": "2026-12-11-editorial:40ec712eea9fcb90"
+      "revision": "locations:143be01e4b100f8c"
     },
     {
       "doc": "docs/spec/patterns/LMX_examples_and_analogies.ru.md",
       "kind": "block",
       "block": "24",
-      "line": "1591",
+      "line": "1523",
       "sha256": "f1003fe6d830107f374ad55838e2d920e541f433a907f9c753525215307cb0a3",
       "heading_path": [
         "Примеры LMX и аналоги Haskell: две полные стилевые записи",
@@ -21370,13 +21370,13 @@
       "section_ordinal": 12,
       "section_count": 16,
       "id": "LMX_examples_and_analogies.ru.b66",
-      "revision": "2026-12-11-editorial:40ec712eea9fcb90"
+      "revision": "locations:143be01e4b100f8c"
     },
     {
       "doc": "docs/spec/patterns/LMX_examples_and_analogies.ru.md",
       "kind": "block",
       "block": "25",
-      "line": "1672",
+      "line": "1600",
       "sha256": "7b2ede7752f8dfe0e5636e0e543ab32f5242d47d9aa056815733bd07eefd07ce",
       "heading_path": [
         "Примеры LMX и аналоги Haskell: две полные стилевые записи",
@@ -21385,13 +21385,13 @@
       "section_ordinal": 7,
       "section_count": 8,
       "id": "LMX_examples_and_analogies.ru.b37",
-      "revision": "2026-12-11-editorial:40ec712eea9fcb90"
+      "revision": "locations:143be01e4b100f8c"
     },
     {
       "doc": "docs/spec/patterns/LMX_examples_and_analogies.ru.md",
       "kind": "block",
       "block": "26",
-      "line": "1698",
+      "line": "1626",
       "sha256": "dd304be77b92a011017f1e147ad4f9d8c4f6745a853fd8a304f5102113f99ccb",
       "heading_path": [
         "Примеры LMX и аналоги Haskell: две полные стилевые записи",
@@ -21400,13 +21400,13 @@
       "section_ordinal": 7,
       "section_count": 8,
       "id": "LMX_examples_and_analogies.ru.b82",
-      "revision": "2026-12-11-editorial:40ec712eea9fcb90"
+      "revision": "locations:143be01e4b100f8c"
     },
     {
       "doc": "docs/spec/patterns/LMX_examples_and_analogies.ru.md",
       "kind": "block",
       "block": "27",
-      "line": "1763",
+      "line": "1687",
       "sha256": "589ab837dcd55913fa48e523f89e8cb41b39b5ff6b97f04efafcd0aea3dc4288",
       "heading_path": [
         "Примеры LMX и аналоги Haskell: две полные стилевые записи",
@@ -21415,13 +21415,13 @@
       "section_ordinal": 8,
       "section_count": 8,
       "id": "LMX_examples_and_analogies.ru.b83",
-      "revision": "2026-12-11-editorial:40ec712eea9fcb90"
+      "revision": "locations:143be01e4b100f8c"
     },
     {
       "doc": "docs/spec/patterns/LMX_examples_and_analogies.ru.md",
       "kind": "block",
       "block": "28",
-      "line": "1795",
+      "line": "1719",
       "sha256": "5295a4e3a25f27f3d70eb209c491f2877855f411d16bc22a4dc2bd4a42cdf7a1",
       "heading_path": [
         "Примеры LMX и аналоги Haskell: две полные стилевые записи",
@@ -21430,13 +21430,13 @@
       "section_ordinal": 8,
       "section_count": 8,
       "id": "LMX_examples_and_analogies.ru.b84",
-      "revision": "2026-12-11-editorial:40ec712eea9fcb90"
+      "revision": "locations:143be01e4b100f8c"
     },
     {
       "doc": "docs/spec/patterns/LMX_examples_and_analogies.ru.md",
       "kind": "block",
       "block": "29",
-      "line": "1888",
+      "line": "1808",
       "sha256": "d1bd1a234a29c1ba662c268c21cb55542494074f84af339ed21b08d4cd469162",
       "heading_path": [
         "Примеры LMX и аналоги Haskell: две полные стилевые записи",
@@ -21445,13 +21445,13 @@
       "section_ordinal": 13,
       "section_count": 16,
       "id": "LMX_examples_and_analogies.ru.b47",
-      "revision": "2026-12-11-editorial:40ec712eea9fcb90"
+      "revision": "locations:143be01e4b100f8c"
     },
     {
       "doc": "docs/spec/patterns/LMX_examples_and_analogies.ru.md",
       "kind": "block",
       "block": "30",
-      "line": "1970",
+      "line": "1886",
       "sha256": "10f869858d845d1437ce254f3e59319ca2c45dffc6e6b4ec55671b233becc145",
       "heading_path": [
         "Примеры LMX и аналоги Haskell: две полные стилевые записи",
@@ -21460,13 +21460,13 @@
       "section_ordinal": 14,
       "section_count": 16,
       "id": "LMX_examples_and_analogies.ru.b85",
-      "revision": "2026-12-11-editorial:40ec712eea9fcb90"
+      "revision": "locations:143be01e4b100f8c"
     },
     {
       "doc": "docs/spec/patterns/LMX_examples_and_analogies.ru.md",
       "kind": "block",
       "block": "31",
-      "line": "2098",
+      "line": "2010",
       "sha256": "f83d23836f4fd74f0842162e723736fa68fd1f851a7bdfbd484e042f47b5eae2",
       "heading_path": [
         "Примеры LMX и аналоги Haskell: две полные стилевые записи",
@@ -21475,13 +21475,13 @@
       "section_ordinal": 15,
       "section_count": 16,
       "id": "LMX_examples_and_analogies.ru.b29",
-      "revision": "2026-12-11-editorial:40ec712eea9fcb90"
+      "revision": "locations:143be01e4b100f8c"
     },
     {
       "doc": "docs/spec/patterns/LMX_examples_and_analogies.ru.md",
       "kind": "block",
       "block": "32",
-      "line": "2176",
+      "line": "2084",
       "sha256": "718e22e1385ae361666370a044ac07f89728f867a8bcabbb8464a42b3607e1eb",
       "heading_path": [
         "Примеры LMX и аналоги Haskell: две полные стилевые записи",
@@ -21490,7 +21490,7 @@
       "section_ordinal": 16,
       "section_count": 16,
       "id": "LMX_examples_and_analogies.ru.b30",
-      "revision": "2026-12-11-editorial:40ec712eea9fcb90"
+      "revision": "locations:143be01e4b100f8c"
     },
     {
       "doc": "docs/spec/patterns/LMX_regression_examples.to_fable.en.md",
@@ -110414,6 +110414,471 @@
       "section_count": 1,
       "id": "examples__signatures__arrow_signatures.v02",
       "revision": "baseline:e04987ed721614b1"
+    },
+    {
+      "doc": "docs/spec/patterns/LMX_examples_and_analogies.ru.md",
+      "kind": "block",
+      "block": "2",
+      "line": "100",
+      "sha256": "1875eda8ed0ea350a7aa019cb324d0927f213d03891d10935982a01928b46415",
+      "heading_path": [
+        "Примеры LMX и аналоги Haskell: две полные стилевые записи",
+        "LMX — процедурный"
+      ],
+      "section_ordinal": 1,
+      "section_count": 8,
+      "id": "LMX_examples_and_analogies.ru.b69",
+      "revision": "2026-12-11-editorial:40ec712eea9fcb90"
+    },
+    {
+      "doc": "docs/spec/patterns/LMX_examples_and_analogies.ru.md",
+      "kind": "block",
+      "block": "3",
+      "line": "123",
+      "sha256": "30ae84ac306893d2d212d1f351907a30c46d1929435d6b9ef8fa32b54b9bcdb2",
+      "heading_path": [
+        "Примеры LMX и аналоги Haskell: две полные стилевые записи",
+        "LMX — функциональный"
+      ],
+      "section_ordinal": 1,
+      "section_count": 8,
+      "id": "LMX_examples_and_analogies.ru.b70",
+      "revision": "2026-12-11-editorial:40ec712eea9fcb90"
+    },
+    {
+      "doc": "docs/spec/patterns/LMX_examples_and_analogies.ru.md",
+      "kind": "block",
+      "block": "4",
+      "line": "201",
+      "sha256": "22c734321b3cf833bab200f640ff5b1abcc395e8b5e329a28b9687ec76e3f346",
+      "heading_path": [
+        "Примеры LMX и аналоги Haskell: две полные стилевые записи",
+        "LMX — процедурный"
+      ],
+      "section_ordinal": 2,
+      "section_count": 8,
+      "id": "LMX_examples_and_analogies.ru.b71",
+      "revision": "2026-12-11-editorial:40ec712eea9fcb90"
+    },
+    {
+      "doc": "docs/spec/patterns/LMX_examples_and_analogies.ru.md",
+      "kind": "block",
+      "block": "5",
+      "line": "242",
+      "sha256": "a7e76e384f3b9851bf73c07ca19d88cbb1fd1116dad35a73f9d460ce46fda799",
+      "heading_path": [
+        "Примеры LMX и аналоги Haskell: две полные стилевые записи",
+        "LMX — функциональный"
+      ],
+      "section_ordinal": 2,
+      "section_count": 8,
+      "id": "LMX_examples_and_analogies.ru.b72",
+      "revision": "2026-12-11-editorial:40ec712eea9fcb90"
+    },
+    {
+      "doc": "docs/spec/patterns/LMX_examples_and_analogies.ru.md",
+      "kind": "block",
+      "block": "6",
+      "line": "316",
+      "sha256": "ea980bc5e8ea83f37e4887598bcdac4d73e1185d9549a44e2f993de91d9324a7",
+      "heading_path": [
+        "Примеры LMX и аналоги Haskell: две полные стилевые записи",
+        "LMX — процедурный"
+      ],
+      "section_ordinal": 3,
+      "section_count": 8,
+      "id": "LMX_examples_and_analogies.ru.b73",
+      "revision": "2026-12-11-editorial:40ec712eea9fcb90"
+    },
+    {
+      "doc": "docs/spec/patterns/LMX_examples_and_analogies.ru.md",
+      "kind": "block",
+      "block": "7",
+      "line": "341",
+      "sha256": "c5cc6229a38940daf396e0fb2eef812acac140621b2cf342f1fe1724aaa850cb",
+      "heading_path": [
+        "Примеры LMX и аналоги Haskell: две полные стилевые записи",
+        "LMX — функциональный"
+      ],
+      "section_ordinal": 3,
+      "section_count": 8,
+      "id": "LMX_examples_and_analogies.ru.b74",
+      "revision": "2026-12-11-editorial:40ec712eea9fcb90"
+    },
+    {
+      "doc": "docs/spec/patterns/LMX_examples_and_analogies.ru.md",
+      "kind": "block",
+      "block": "8",
+      "line": "412",
+      "sha256": "ca7650856263c28367dbeee07dff22b1987a4ab4fd831a354e6cb11b9c70d0b1",
+      "heading_path": [
+        "Примеры LMX и аналоги Haskell: две полные стилевые записи",
+        "LMX — процедурный"
+      ],
+      "section_ordinal": 4,
+      "section_count": 8,
+      "id": "LMX_examples_and_analogies.ru.b75",
+      "revision": "2026-12-11-editorial:40ec712eea9fcb90"
+    },
+    {
+      "doc": "docs/spec/patterns/LMX_examples_and_analogies.ru.md",
+      "kind": "block",
+      "block": "9",
+      "line": "439",
+      "sha256": "e70a2e25545406388f739f993128dcf6b85fb110983a917dd25e76bc1714d3cd",
+      "heading_path": [
+        "Примеры LMX и аналоги Haskell: две полные стилевые записи",
+        "LMX — функциональный"
+      ],
+      "section_ordinal": 4,
+      "section_count": 8,
+      "id": "LMX_examples_and_analogies.ru.b76",
+      "revision": "2026-12-11-editorial:40ec712eea9fcb90"
+    },
+    {
+      "doc": "docs/spec/patterns/LMX_examples_and_analogies.ru.md",
+      "kind": "block",
+      "block": "10",
+      "line": "524",
+      "sha256": "f6742f1da51a267be70b3ec7a51b150f6eed38242e9c75e1f5c301aa725501c2",
+      "heading_path": [
+        "Примеры LMX и аналоги Haskell: две полные стилевые записи",
+        "LMX — процедурный"
+      ],
+      "section_ordinal": 5,
+      "section_count": 8,
+      "id": "LMX_examples_and_analogies.ru.b26",
+      "revision": "2026-12-11-editorial:40ec712eea9fcb90"
+    },
+    {
+      "doc": "docs/spec/patterns/LMX_examples_and_analogies.ru.md",
+      "kind": "block",
+      "block": "11",
+      "line": "547",
+      "sha256": "087e663312eef267106bea154c2762a5facf5e88e7e45b98eb1bbe460a16fe2d",
+      "heading_path": [
+        "Примеры LMX и аналоги Haskell: две полные стилевые записи",
+        "LMX — функциональный"
+      ],
+      "section_ordinal": 5,
+      "section_count": 8,
+      "id": "LMX_examples_and_analogies.ru.b10",
+      "revision": "2026-12-11-editorial:40ec712eea9fcb90"
+    },
+    {
+      "doc": "docs/spec/patterns/LMX_examples_and_analogies.ru.md",
+      "kind": "block",
+      "block": "12",
+      "line": "615",
+      "sha256": "58b688cf9187c4127ce9c01ac6546f49d218ce72cdf62e9800031f13aa80d214",
+      "heading_path": [
+        "Примеры LMX и аналоги Haskell: две полные стилевые записи",
+        "LMX — общая минимальная форма обоих стилей"
+      ],
+      "section_ordinal": 2,
+      "section_count": 16,
+      "id": "LMX_examples_and_analogies.ru.b58",
+      "revision": "2026-12-11-editorial:40ec712eea9fcb90"
+    },
+    {
+      "doc": "docs/spec/patterns/LMX_examples_and_analogies.ru.md",
+      "kind": "block",
+      "block": "13",
+      "line": "712",
+      "sha256": "9fd01b71c9c8190921420349b81c415b212fcc8f76b3c4e54afc0c591e40de34",
+      "heading_path": [
+        "Примеры LMX и аналоги Haskell: две полные стилевые записи",
+        "LMX — общая минимальная форма обоих стилей"
+      ],
+      "section_ordinal": 3,
+      "section_count": 16,
+      "id": "LMX_examples_and_analogies.ru.b41",
+      "revision": "2026-12-11-editorial:40ec712eea9fcb90"
+    },
+    {
+      "doc": "docs/spec/patterns/LMX_examples_and_analogies.ru.md",
+      "kind": "block",
+      "block": "14",
+      "line": "795",
+      "sha256": "f540aa44973832437a3ed5cb18f8ee1b507af76649e37cba62fa1ce8c4c63d29",
+      "heading_path": [
+        "Примеры LMX и аналоги Haskell: две полные стилевые записи",
+        "LMX — общая минимальная форма обоих стилей"
+      ],
+      "section_ordinal": 4,
+      "section_count": 16,
+      "id": "LMX_examples_and_analogies.ru.b48",
+      "revision": "2026-12-11-editorial:40ec712eea9fcb90"
+    },
+    {
+      "doc": "docs/spec/patterns/LMX_examples_and_analogies.ru.md",
+      "kind": "block",
+      "block": "15",
+      "line": "899",
+      "sha256": "433ffdde91b87db2e0d61457b0d5fb3532b982cd5b8e30897c13ec9a5a7f09b6",
+      "heading_path": [
+        "Примеры LMX и аналоги Haskell: две полные стилевые записи",
+        "LMX — процедурный"
+      ],
+      "section_ordinal": 6,
+      "section_count": 8,
+      "id": "LMX_examples_and_analogies.ru.b77",
+      "revision": "2026-12-11-editorial:40ec712eea9fcb90"
+    },
+    {
+      "doc": "docs/spec/patterns/LMX_examples_and_analogies.ru.md",
+      "kind": "block",
+      "block": "16",
+      "line": "919",
+      "sha256": "6205851f7129925934540b17d6cd7d5ce40e32779cab83d397eb1e69a147dd05",
+      "heading_path": [
+        "Примеры LMX и аналоги Haskell: две полные стилевые записи",
+        "LMX — функциональный"
+      ],
+      "section_ordinal": 6,
+      "section_count": 8,
+      "id": "LMX_examples_and_analogies.ru.b78",
+      "revision": "2026-12-11-editorial:40ec712eea9fcb90"
+    },
+    {
+      "doc": "docs/spec/patterns/LMX_examples_and_analogies.ru.md",
+      "kind": "block",
+      "block": "17",
+      "line": "996",
+      "sha256": "591990ddf16614dc81c41f0d7600a231704451804b77e9a44703a6120333fc08",
+      "heading_path": [
+        "Примеры LMX и аналоги Haskell: две полные стилевые записи",
+        "LMX — общая минимальная форма обоих стилей"
+      ],
+      "section_ordinal": 5,
+      "section_count": 16,
+      "id": "LMX_examples_and_analogies.ru.b61",
+      "revision": "2026-12-11-editorial:40ec712eea9fcb90"
+    },
+    {
+      "doc": "docs/spec/patterns/LMX_examples_and_analogies.ru.md",
+      "kind": "block",
+      "block": "18",
+      "line": "1070",
+      "sha256": "68132d60478e3214baf8e776cf4958ec127d11212d8064a930fe65b5b39b8f2b",
+      "heading_path": [
+        "Примеры LMX и аналоги Haskell: две полные стилевые записи",
+        "LMX — общая минимальная форма обоих стилей"
+      ],
+      "section_ordinal": 6,
+      "section_count": 16,
+      "id": "LMX_examples_and_analogies.ru.b79",
+      "revision": "2026-12-11-editorial:40ec712eea9fcb90"
+    },
+    {
+      "doc": "docs/spec/patterns/LMX_examples_and_analogies.ru.md",
+      "kind": "block",
+      "block": "19",
+      "line": "1162",
+      "sha256": "5f9c0d63ff8e857abe5103b9e1b2f2ff573413b21746d50b6ced2f8b40b7bbed",
+      "heading_path": [
+        "Примеры LMX и аналоги Haskell: две полные стилевые записи",
+        "LMX — общая минимальная форма обоих стилей"
+      ],
+      "section_ordinal": 7,
+      "section_count": 16,
+      "id": "LMX_examples_and_analogies.ru.b19",
+      "revision": "2026-12-11-editorial:40ec712eea9fcb90"
+    },
+    {
+      "doc": "docs/spec/patterns/LMX_examples_and_analogies.ru.md",
+      "kind": "block",
+      "block": "20",
+      "line": "1266",
+      "sha256": "212523be3768e2134c9a956e3429afd35fbd3e5a4a709fe85bf02642608dd3ae",
+      "heading_path": [
+        "Примеры LMX и аналоги Haskell: две полные стилевые записи",
+        "LMX — общая минимальная форма обоих стилей"
+      ],
+      "section_ordinal": 8,
+      "section_count": 16,
+      "id": "LMX_examples_and_analogies.ru.b80",
+      "revision": "2026-12-11-editorial:40ec712eea9fcb90"
+    },
+    {
+      "doc": "docs/spec/patterns/LMX_examples_and_analogies.ru.md",
+      "kind": "block",
+      "block": "21",
+      "line": "1346",
+      "sha256": "241c4361be5edf04a2b8af75e6cca980c41d0380e61ee63e5b8496267d4b39c9",
+      "heading_path": [
+        "Примеры LMX и аналоги Haskell: две полные стилевые записи",
+        "LMX — общая минимальная форма обоих стилей"
+      ],
+      "section_ordinal": 9,
+      "section_count": 16,
+      "id": "LMX_examples_and_analogies.ru.b81",
+      "revision": "2026-12-11-editorial:40ec712eea9fcb90"
+    },
+    {
+      "doc": "docs/spec/patterns/LMX_examples_and_analogies.ru.md",
+      "kind": "block",
+      "block": "22",
+      "line": "1425",
+      "sha256": "b4589a4bf38c9cfbdeaaa37b7b33a8b67e3e214a4ee2642fd9e2ab2dfd3be460",
+      "heading_path": [
+        "Примеры LMX и аналоги Haskell: две полные стилевые записи",
+        "LMX — общая минимальная форма обоих стилей"
+      ],
+      "section_ordinal": 10,
+      "section_count": 16,
+      "id": "LMX_examples_and_analogies.ru.b65",
+      "revision": "2026-12-11-editorial:40ec712eea9fcb90"
+    },
+    {
+      "doc": "docs/spec/patterns/LMX_examples_and_analogies.ru.md",
+      "kind": "block",
+      "block": "23",
+      "line": "1503",
+      "sha256": "97e5e04d20f6d69074278ad57cb6f2a022825ff3fd553a211b22c7b671d70c73",
+      "heading_path": [
+        "Примеры LMX и аналоги Haskell: две полные стилевые записи",
+        "LMX — общая минимальная форма обоих стилей"
+      ],
+      "section_ordinal": 11,
+      "section_count": 16,
+      "id": "LMX_examples_and_analogies.ru.b23",
+      "revision": "2026-12-11-editorial:40ec712eea9fcb90"
+    },
+    {
+      "doc": "docs/spec/patterns/LMX_examples_and_analogies.ru.md",
+      "kind": "block",
+      "block": "24",
+      "line": "1591",
+      "sha256": "f1003fe6d830107f374ad55838e2d920e541f433a907f9c753525215307cb0a3",
+      "heading_path": [
+        "Примеры LMX и аналоги Haskell: две полные стилевые записи",
+        "LMX — общая минимальная форма обоих стилей"
+      ],
+      "section_ordinal": 12,
+      "section_count": 16,
+      "id": "LMX_examples_and_analogies.ru.b66",
+      "revision": "2026-12-11-editorial:40ec712eea9fcb90"
+    },
+    {
+      "doc": "docs/spec/patterns/LMX_examples_and_analogies.ru.md",
+      "kind": "block",
+      "block": "25",
+      "line": "1672",
+      "sha256": "7b2ede7752f8dfe0e5636e0e543ab32f5242d47d9aa056815733bd07eefd07ce",
+      "heading_path": [
+        "Примеры LMX и аналоги Haskell: две полные стилевые записи",
+        "LMX — процедурный"
+      ],
+      "section_ordinal": 7,
+      "section_count": 8,
+      "id": "LMX_examples_and_analogies.ru.b37",
+      "revision": "2026-12-11-editorial:40ec712eea9fcb90"
+    },
+    {
+      "doc": "docs/spec/patterns/LMX_examples_and_analogies.ru.md",
+      "kind": "block",
+      "block": "26",
+      "line": "1698",
+      "sha256": "dd304be77b92a011017f1e147ad4f9d8c4f6745a853fd8a304f5102113f99ccb",
+      "heading_path": [
+        "Примеры LMX и аналоги Haskell: две полные стилевые записи",
+        "LMX — функциональный"
+      ],
+      "section_ordinal": 7,
+      "section_count": 8,
+      "id": "LMX_examples_and_analogies.ru.b82",
+      "revision": "2026-12-11-editorial:40ec712eea9fcb90"
+    },
+    {
+      "doc": "docs/spec/patterns/LMX_examples_and_analogies.ru.md",
+      "kind": "block",
+      "block": "27",
+      "line": "1763",
+      "sha256": "589ab837dcd55913fa48e523f89e8cb41b39b5ff6b97f04efafcd0aea3dc4288",
+      "heading_path": [
+        "Примеры LMX и аналоги Haskell: две полные стилевые записи",
+        "LMX — процедурный"
+      ],
+      "section_ordinal": 8,
+      "section_count": 8,
+      "id": "LMX_examples_and_analogies.ru.b83",
+      "revision": "2026-12-11-editorial:40ec712eea9fcb90"
+    },
+    {
+      "doc": "docs/spec/patterns/LMX_examples_and_analogies.ru.md",
+      "kind": "block",
+      "block": "28",
+      "line": "1795",
+      "sha256": "5295a4e3a25f27f3d70eb209c491f2877855f411d16bc22a4dc2bd4a42cdf7a1",
+      "heading_path": [
+        "Примеры LMX и аналоги Haskell: две полные стилевые записи",
+        "LMX — функциональный"
+      ],
+      "section_ordinal": 8,
+      "section_count": 8,
+      "id": "LMX_examples_and_analogies.ru.b84",
+      "revision": "2026-12-11-editorial:40ec712eea9fcb90"
+    },
+    {
+      "doc": "docs/spec/patterns/LMX_examples_and_analogies.ru.md",
+      "kind": "block",
+      "block": "29",
+      "line": "1888",
+      "sha256": "d1bd1a234a29c1ba662c268c21cb55542494074f84af339ed21b08d4cd469162",
+      "heading_path": [
+        "Примеры LMX и аналоги Haskell: две полные стилевые записи",
+        "LMX — общая минимальная форма обоих стилей"
+      ],
+      "section_ordinal": 13,
+      "section_count": 16,
+      "id": "LMX_examples_and_analogies.ru.b47",
+      "revision": "2026-12-11-editorial:40ec712eea9fcb90"
+    },
+    {
+      "doc": "docs/spec/patterns/LMX_examples_and_analogies.ru.md",
+      "kind": "block",
+      "block": "30",
+      "line": "1970",
+      "sha256": "10f869858d845d1437ce254f3e59319ca2c45dffc6e6b4ec55671b233becc145",
+      "heading_path": [
+        "Примеры LMX и аналоги Haskell: две полные стилевые записи",
+        "LMX — общая минимальная форма обоих стилей"
+      ],
+      "section_ordinal": 14,
+      "section_count": 16,
+      "id": "LMX_examples_and_analogies.ru.b85",
+      "revision": "2026-12-11-editorial:40ec712eea9fcb90"
+    },
+    {
+      "doc": "docs/spec/patterns/LMX_examples_and_analogies.ru.md",
+      "kind": "block",
+      "block": "31",
+      "line": "2098",
+      "sha256": "f83d23836f4fd74f0842162e723736fa68fd1f851a7bdfbd484e042f47b5eae2",
+      "heading_path": [
+        "Примеры LMX и аналоги Haskell: две полные стилевые записи",
+        "LMX — общая минимальная форма обоих стилей"
+      ],
+      "section_ordinal": 15,
+      "section_count": 16,
+      "id": "LMX_examples_and_analogies.ru.b29",
+      "revision": "2026-12-11-editorial:40ec712eea9fcb90"
+    },
+    {
+      "doc": "docs/spec/patterns/LMX_examples_and_analogies.ru.md",
+      "kind": "block",
+      "block": "32",
+      "line": "2176",
+      "sha256": "718e22e1385ae361666370a044ac07f89728f867a8bcabbb8464a42b3607e1eb",
+      "heading_path": [
+        "Примеры LMX и аналоги Haskell: две полные стилевые записи",
+        "LMX — общая минимальная форма обоих стилей"
+      ],
+      "section_ordinal": 16,
+      "section_count": 16,
+      "id": "LMX_examples_and_analogies.ru.b30",
+      "revision": "2026-12-11-editorial:40ec712eea9fcb90"
     }
   ],
   "retired_place_anchors": [

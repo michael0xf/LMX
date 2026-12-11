@@ -1,0 +1,59 @@
+# 095. Specification combinator — implementation
+
+Операция `allOf` собирает несколько проверок в одну. Как только очередное условие не выполняется, дальнейшие проверки не нужны.
+
+**Примеры использования:** [031. Specification](031_specification_comparision.md)
+
+## Пример
+
+Сохранить две callable-ссылки и вернуть новый int-предикат. При каждом вызове проверить левую часть; правую вызывать только после true.
+
+**Результат** — nonnegative both below100 даёт false,true,false для -1,50,100. При false слева счётчик правых вызовов не растёт. Повторный вызов использует сохранённые ссылки.
+
+LMX показывает общий алгоритм с фактическими типами и исходным контекстом. Контрольные реализации сохраняют явно указанный прикладной профиль. Сравнение одного профиля не означает одинакового охвата библиотек или скорости; для полной стоимости прибавляются общие зависимости и runtime каждого языка.
+
+## LMX
+
+{{listing:LMX}}
+
+Точное текущее определение FxAllOfTypeToken, FxAllOfState, FxAllOfEngine, FxAllOf извлечено из общего ядра. Клиенты используют его каноническое имя и явные доменные аргументы; второго алгоритма в локальном модуле нет. Общие зависимости перечислены и считаются один раз в [реестре](../COMMON_OPERATION_DEPENDENCIES.md).
+
+[Отдельный листинг](examples/lmx/095_specification_combinator_implementation.lm3)
+
+## Python
+
+{{listing:Python}}
+
+Полный specification.py; обычная closure сохраняет две ссылки, and реализует короткое замыкание.
+
+[Отдельный листинг](examples/python/095_specification_combinator_implementation.py)
+
+## C#
+
+{{listing:C#}}
+
+Полный компонент ExampleLib.Specification; Func — только тип callable, Both реализован здесь.
+
+[Отдельный листинг](examples/csharp/095_specification_combinator_implementation.cs)
+
+## Сопоставление
+
+LMX явно строит сохраняемый граф и выбирает владельца; Python closure и C# lambda сохраняют ссылки средствами языка. Все три тела показывают собственный AND через &&/and и не вызывают готовый both. Ни SQL-expression builder, ни скрытый AST evaluator не используется. Обобщённая версия сохранена [отдельно](extended_comparisons/095_specification_combinator_implementation_generalized_comparision.md); она не подменяет эту узкую задачу.
+
+## Более общий случай
+
+[Расширенный пример](extended_comparisons/095_specification_combinator_implementation_generalized_comparision.md). Его размер посчитан отдельно.
+
+## Размер исходного кода
+
+{{metrics}}
+
+В таблице указано число непробельных символов, включая комментарии. [Методика подсчёта](../COMPARISON_METHODOLOGY.ru.md).
+
+## Источники
+
+- [Eric Evans and Martin Fowler — Specifications](https://martinfowler.com/apsupp/spec.pdf) — Определение и границы паттерна.
+- [Python — Boolean operations](https://docs.python.org/3/library/stdtypes.html#boolean-operations-and-or-not) — Правый операнд and вызывается по необходимости.
+- [Microsoft — conditional logical operators](https://learn.microsoft.com/en-us/dotnet/csharp/language-reference/operators/boolean-logical-operators) — Короткое замыкание встроенного &&.
+
+[Вызовы и связывание](../../LMX_semantics.ru.md#binding-places) · [Семантика на примерах](../../LMX_semantics_guide.ru.md)

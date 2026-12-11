@@ -19,6 +19,10 @@ BsonSeriesTwo:
 
 [`bson_get_major_version`](#method-capi_198a741c0cd2d423)
 
+## Практические примеры
+
+- [Собрать BSON-документ без соединения с сервером](#scenario-more_data_bson_document)
+
 ## Примеры вызовов
 
 [`bcon_ensure_double`](#worked-capi_5111e71aaf0ced66) · [`bson_append_array_end`](#worked-capi_cee4358a3d95c185) · [`bson_append_null`](#worked-capi_63bbe01d450d0ecc) · [`bson_array_builder_append_null`](#worked-capi_987a0345c0bb7f75)
@@ -2031,6 +2035,37 @@ document\bson\mongo_c_driver\bson_append_int32(input_bson input_key input_key_le
 Источник: [bson.h:880](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson.h#L880) · [creating.c:29](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/mongo_c_driver/src/libbson/examples/creating.c#L29) · [bson.h:871](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libbson/src/bson/bson.h#L871) · [bson.h:872](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libbson/src/bson/bson.h#L872) · [bson.h:873](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libbson/src/bson/bson.h#L873)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: BSON](https://ru.wikipedia.org/wiki/BSON) · [Википедия: MongoDB](https://ru.wikipedia.org/wiki/MongoDB) · [Репозиторий: mongo_c_driver: bson_append_int32](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson.h#L880)
+
+<a id="scenario-more_data_bson_document"></a>
+**Собрать BSON-документ без соединения с сервером**
+
+BSON хранит поля документа вместе с их двоичными типами. Создадим локальный документ с именем датчика north и целой частотой 42; для этих операций сервер MongoDB не требуется.
+
+```lm3
+include: "../bindings/document.lm2"
+include: "../bindings/standard.lm2"
+
+BsonDocument:
+    return: int
+    run:
+        @document\bson\mongo_c_driver\bson_t: sensorDocument document\bson\bson_new()
+        document\bson\mongo_c_driver\bson_iter_t: field
+        uint32_t: length
+        Standard\assert(sensorDocument != 0)
+        Standard\assert(document\bson\bson_append_utf8(sensorDocument, "name", -1, "north", -1))
+        Standard\assert(document\bson\bson_append_int32(sensorDocument, "rate", -1, 42))
+        Standard\assert(document\bson\bson_iter_init_find(@field, sensorDocument, "rate") && document\bson\bson_iter_int32(@field) = 42)
+        Standard\assert(document\bson\bson_iter_init_find(@field, sensorDocument, "name"))
+        const_char_ptr: name document\bson\bson_iter_utf8(@field, @length)
+        Standard\assert(length = 5 && Standard\strcmp(name, "north") = 0)
+        document\bson\bson_destroy(sensorDocument)
+        Standard\puts("BSON sensor north: rate 42")
+        return: 0
+```
+
+Итератор находит поля по имени и возвращает ожидаемые значения. Строка принадлежит документу и читается до bson_destroy.
+
+[Прототип C99](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_data_bson_document.c&lang=ru&ref=main#line-1) · [Пример LMX](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_data_bson_document.lm3&lang=ru&ref=main#line-1)
 
 
 <a id="method-capi_27de59c4bff59954"></a>

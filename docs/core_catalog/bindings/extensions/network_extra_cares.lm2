@@ -1,0 +1,54 @@
+include: "../net.lm2"
+include: "ares.h"
+include: "ares_dns_record.h"
+
+CaresNative:
+    ARES_LIB_INIT_ALLCall:
+        return: int
+        run:
+            return: c.ARES_LIB_INIT_ALL
+    ---
+    ARES_LIB_INIT_ALLCallSignature :: ARES_LIB_INIT_ALLCall
+    @ARES_LIB_INIT_ALLCallSignature: ARES_LIB_INIT_ALL ARES_LIB_INIT_ALLCall\run
+    ARES_SUCCESSCall:
+        return: int
+        run:
+            return: c.ARES_SUCCESS
+    ---
+    ARES_SUCCESSCallSignature :: ARES_SUCCESSCall
+    @ARES_SUCCESSCallSignature: ARES_SUCCESS ARES_SUCCESSCall\run
+    ARES_FLAG_RDCall:
+        return: int
+        run:
+            return: c.ARES_FLAG_RD
+    ---
+    ARES_FLAG_RDCallSignature :: ARES_FLAG_RDCall
+    @ARES_FLAG_RDCallSignature: ARES_FLAG_RD ARES_FLAG_RDCall\run
+    ARES_OPCODE_QUERYCall:
+        return: net\dns\cares\ares_dns_opcode_t
+        run:
+            return: c.ARES_OPCODE_QUERY
+    ---
+    ARES_OPCODE_QUERYCallSignature :: ARES_OPCODE_QUERYCall
+    @ARES_OPCODE_QUERYCallSignature: ARES_OPCODE_QUERY ARES_OPCODE_QUERYCall\run
+    ARES_RCODE_NOERRORCall:
+        return: net\dns\cares\ares_dns_rcode_t
+        run:
+            return: c.ARES_RCODE_NOERROR
+    ---
+    ARES_RCODE_NOERRORCallSignature :: ARES_RCODE_NOERRORCall
+    @ARES_RCODE_NOERRORCallSignature: ARES_RCODE_NOERROR ARES_RCODE_NOERRORCall\run
+    ARES_REC_TYPE_ACall:
+        return: net\dns\cares\ares_dns_rec_type_t
+        run:
+            return: c.ARES_REC_TYPE_A
+    ---
+    ARES_REC_TYPE_ACallSignature :: ARES_REC_TYPE_ACall
+    @ARES_REC_TYPE_ACallSignature: ARES_REC_TYPE_A ARES_REC_TYPE_ACall\run
+    ARES_CLASS_INCall:
+        return: net\dns\cares\ares_dns_class_t
+        run:
+            return: c.ARES_CLASS_IN
+    ---
+    ARES_CLASS_INCallSignature :: ARES_CLASS_INCall
+    @ARES_CLASS_INCallSignature: ARES_CLASS_IN ARES_CLASS_INCall\run

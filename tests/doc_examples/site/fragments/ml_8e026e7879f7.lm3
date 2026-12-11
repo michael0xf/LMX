@@ -1,0 +1,23 @@
+  include: "../bindings/standard.lm2"
+  include: "../bindings/extensions/kann_kann.lm2"
+
+  SquareGradient:
+      return: int
+      run:
+          @ml\kann\kad_node_t: x ml\kann_new_scalar(KannNative\variableFlag() 3)
+          Standard\assert(x != 0)
+          float: gradient 0
+          x\g := @gradient
+          @ml\kann\kad_node_t: y ml\kad_mul(x x)
+          [1]@ml\kann\kad_node_t: roots [y]
+          int: count
+          @@ml\kann\kad_node_t: graph ml\kad_compile_array(@count 1 @roots[0])
+          Standard\assert(graph != 0)
+          const_float_ptr: value ml\kad_eval_at(count graph count - 1)
+          Standard\assert(value[0] = 9)
+          ml\kad_grad(count graph count - 1)
+          Standard\assert(x\g[0] = 6)
+          Standard\free(x\x)
+          ml\kad_delete(count graph)
+          Standard\puts("y = 9; dy/dx = 6")
+          return: 0

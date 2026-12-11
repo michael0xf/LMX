@@ -1,0 +1,18 @@
+# Native additions for science_extra:liblsoda.
+include: "../math.lm2"
+include: "../../examples/more_science_decay_derivative.h"
+
+LsodaNative:
+    Derivative:
+        []char: lmxType "Derivative"
+        []char: cType "_lsoda_f"
+        []char: cRole "any"
+        []char: header "lsoda.h"
+        []char: binding "native_alias"
+    DecayDerivativeCall:
+        return: LsodaNative\Derivative
+        run:
+            return: c.more_science_decay_derivative
+    ---
+    DecayDerivativeCallSignature :: DecayDerivativeCall
+    @DecayDerivativeCallSignature: decayDerivative DecayDerivativeCall\run

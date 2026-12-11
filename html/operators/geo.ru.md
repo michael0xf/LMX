@@ -452,10 +452,10 @@
 
   На эллипсоиде WGS84 возьмём две точки экватора с долготами 0° и 1°. Обратная геодезическая задача по двум точкам находит расстояние и начальное направление. Передадим их прямой задаче, чтобы восстановить вторую точку.
 
-  ```lm2
+  ```lm3
+  include: "../bindings/standard.lm2"
   include: "../bindings/geo.lm2"
-  include: "<assert.h>" "<stdio.h>" "<math.h>"
-  include: "geodesic.h"
+  include: "../bindings/math.lm2"
 
   GeodesicEquatorRoundtrip:
       return: int
@@ -468,18 +468,18 @@
           double: longitude 0.0
           geo\geod_init(@earth 6378137.0 1.0 / 298.257223563)
           geo\geod_inverse(@earth 0.0 0.0 0.0 1.0 @distance @bearing @endBearing)
-          c.assert(c.fabs(distance - 111319.49079327357) < 1e-6)
-          c.assert(c.fabs(bearing - 90.0) < 1e-12)
+          Standard\assert(math\fabs(distance - 111319.49079327357) < 1e-6)
+          Standard\assert(math\fabs(bearing - 90.0) < 1e-12)
           geo\geod_direct(@earth 0.0 0.0 bearing distance @latitude @longitude @endBearing)
-          c.assert(c.fabs(latitude) < 1e-12)
-          c.assert(c.fabs(longitude - 1.0) < 1e-12)
-          c.puts("equatorial distance = 111319.491 m; endpoint = (0, 1)")
+          Standard\assert(math\fabs(latitude) < 1e-12)
+          Standard\assert(math\fabs(longitude - 1.0) < 1e-12)
+          Standard\puts("equatorial distance = 111319.491 m; endpoint = (0, 1)")
           return: 0
   ```
 
   Расстояние равно приблизительно 111 319,491 м, направление — 90°, то есть на восток. Прямой расчёт возвращает широту 0° и долготу 1°.
 
-  [Прототип C99](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fgeodesic-equator-roundtrip.c&lang=ru&ref=main#line-1) · [Пример LMX](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fgeodesic-equator-roundtrip.lm2&lang=ru&ref=main#line-1)
+  [Прототип C99](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fgeodesic-equator-roundtrip.c&lang=ru&ref=main#line-1) · [Пример LMX](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fgeodesic-equator-roundtrip.lm3&lang=ru&ref=main#line-1)
 
 - [`geo\geod_inverseline`](../../docs/core_catalog/bindings/geo.lm2#L2446)
 
@@ -687,10 +687,10 @@
 
   Сферу радиуса 6 371 км ограничим треугольником: две точки экватора на долготах 0° и 90° и Северный полюс. Добавим вершины в контур; geod_polygon_compute замкнёт его и найдёт периметр и площадь по поверхности.
 
-  ```lm2
+  ```lm3
+  include: "../bindings/standard.lm2"
   include: "../bindings/geo.lm2"
-  include: "<assert.h>" "<stdio.h>" "<math.h>"
-  include: "geodesic.h"
+  include: "../bindings/math.lm2"
 
   GeodesicSphericalTriangle:
       return: int
@@ -707,16 +707,16 @@
           geo\geod_polygon_addpoint(@sphere @triangle 0.0 90.0)
           geo\geod_polygon_addpoint(@sphere @triangle 90.0 0.0)
           geo\geodesic\unsigned_GEOD_DLL: vertices geo\geod_polygon_compute(@sphere @triangle 0 1 @area @perimeter)
-          c.assert(vertices = 3)
-          c.assert(c.fabs(area / (0.5 * pi * radius * radius) - 1.0) < 1e-12)
-          c.assert(c.fabs(perimeter / (1.5 * pi * radius) - 1.0) < 1e-12)
-          c.puts("vertices = 3; area = pi*R^2/2; perimeter = 3*pi*R/2")
+          Standard\assert(vertices = 3)
+          Standard\assert(math\fabs(area / (0.5 * pi * radius * radius) - 1.0) < 1e-12)
+          Standard\assert(math\fabs(perimeter / (1.5 * pi * radius) - 1.0) < 1e-12)
+          Standard\puts("vertices = 3; area = pi*R^2/2; perimeter = 3*pi*R/2")
           return: 0
   ```
 
   Контур содержит три вершины, охватывает одну восьмую поверхности сферы и имеет площадь πR²/2. Его три стороны — четверти больших окружностей, поэтому периметр равен 3πR/2.
 
-  [Прототип C99](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fgeodesic-spherical-triangle.c&lang=ru&ref=main#line-1) · [Пример LMX](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fgeodesic-spherical-triangle.lm2&lang=ru&ref=main#line-1)
+  [Прототип C99](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fgeodesic-spherical-triangle.c&lang=ru&ref=main#line-1) · [Пример LMX](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fgeodesic-spherical-triangle.lm3&lang=ru&ref=main#line-1)
 
 - [`geo\geod_polygon_init`](../../docs/core_catalog/bindings/geo.lm2#L2539)
 
@@ -1019,6 +1019,10 @@ EquatorLatitude:
 
 [`degsToRads`](../../docs/core_catalog/bindings/help/geospatial_h3.ru.md#method-capi_3932e2695b69a859) · [Исходные данные](../../docs/core_catalog/bindings/geospatial_h3.help.lm2#L47) · [Проверка вызова](../../docs/core_catalog/bindings/geospatial_h3.help.lm2#L60)
 
+**Практические примеры**
+
+- [Укрупнение ячейки H3](../../docs/core_catalog/bindings/help/geospatial_h3.ru.md#scenario-more_science_cell_parent_aggregation)
+
 <a id="example-capi_526003efb9fc7595"></a>
 ### Пример на LMX · `geod_geninverse`
 
@@ -1148,6 +1152,43 @@ R-tree отбирает объекты по пересечению их прям
   [Полная справка](../../docs/core_catalog/bindings/help/geospatial_rtree.ru.md#method-capi_56aedb6d5e9b2e25).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: R-дерево (структура данных)](https://ru.wikipedia.org/wiki/R-%D0%B4%D0%B5%D1%80%D0%B5%D0%B2%D0%BE_%28%D1%81%D1%82%D1%80%D1%83%D0%BA%D1%82%D1%83%D1%80%D0%B0_%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D1%85%29) · [Репозиторий: rtree: rtree_search](https://github.com/tidwall/rtree.c/blob/eebc774929f89fd5f4095f7c8835a87f2d2fb73f/rtree.h#L66)
+
+  <a id="scenario-more_science_rectangle_search"></a>
+  **Поиск объектов в прямоугольнике**
+
+  Вставим в R-дерево два прямоугольника с идентификаторами 7 и 9. Запрос [0.5,0.5]–[1.5,1.5] пересекает только первый; обратный вызов считает совпадения и их идентификаторы.
+
+  ```lm3
+  include: "../bindings/standard.lm2"
+  include: "../bindings/extensions/geospatial_rtree.lm2"
+
+  RectangleSearch:
+      return: int
+      run:
+          @geo\rtree\struct_rtree: tree geo\rtree_new()
+          Standard\assert(tree != 0)
+          [2]double: amin [0, 0]
+          [2]double: amax [1, 1]
+          [2]double: bmin [3, 3]
+          [2]double: bmax [4, 4]
+          [2]double: qmin [0.5, 0.5]
+          [2]double: qmax [1.5, 1.5]
+          int: first 7
+          int: second 9
+          [2]int: result [0, 0]
+          Standard\assert(geo\rtree_insert(tree @amin[0] @amax[0] @first))
+          Standard\assert(geo\rtree_insert(tree @bmin[0] @bmax[0] @second))
+          Standard\assert(geo\rtree_count(tree) = 2)
+          geo\rtree_search(tree @qmin[0] @qmax[0] RtreeNative\collectMatchedIds() @result[0])
+          Standard\assert(result[0] = 1 && result[1] = 7)
+          geo\rtree_free(tree)
+          Standard\puts("R-tree: 2 objects; query matched ID 7")
+          return: 0
+  ```
+
+  В дереве два объекта, запрос возвращает один объект с идентификатором 7. Дерево хранит указатели на данные, поэтому локальные идентификаторы живут до его освобождения.
+
+  [Прототип C99](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_science_rectangle_search.c&lang=ru&ref=main#line-1) · [Пример LMX](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_science_rectangle_search.lm3&lang=ru&ref=main#line-1)
 
 - [`geo\SHPCheckBoundsOverlap`](../../docs/core_catalog/bindings/geo.lm2#L5266)
 
@@ -2262,6 +2303,10 @@ IndexedObjects:
 
 [`rtree_count`](../../docs/core_catalog/bindings/help/geospatial_rtree.ru.md#method-capi_d9aef1298360f406) · [Исходные данные](../../docs/core_catalog/bindings/geospatial_rtree.help.lm2#L48) · [Проверка вызова](../../docs/core_catalog/bindings/geospatial_rtree.help.lm2#L61)
 
+**Практические примеры**
+
+- [Поиск объектов в прямоугольнике](../../docs/core_catalog/bindings/help/geospatial_rtree.ru.md#scenario-more_science_rectangle_search)
+
 <a id="family-attributes"></a>
 ### Таблицы атрибутов
 
@@ -3118,6 +3163,37 @@ IndexedObjects:
 
   **По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Shapefile](https://ru.wikipedia.org/wiki/Shapefile) · [Репозиторий: shapelib: DBFWriteDoubleAttribute](https://github.com/OSGeo/shapelib/blob/d9052c867616295d1bdf1b8a413fedd03a8a9ee0/shapefil.h#L542)
 
+  <a id="scenario-more_science_attribute_table_roundtrip"></a>
+  **Запись таблицы атрибутов Shapefile**
+
+  Создадим DBF-таблицу атрибутов с числовым полем HEIGHT и запишем значение 31.25. Закроем таблицу и заново откроем её для чтения.
+
+  ```lm3
+  include: "../bindings/standard.lm2"
+  include: "../bindings/extensions/geospatial_shapelib.lm2"
+
+  AttributeTableRoundtrip:
+      return: int
+      run:
+          geo\shapelib\DBFHandle: table geo\DBFCreate("attributes.dbf")
+          Standard\assert(table != 0)
+          Standard\assert(geo\DBFAddField(table "HEIGHT" ShapelibNative\doubleField() 10 2) = 0)
+          Standard\assert(geo\DBFWriteDoubleAttribute(table 0 0 31.25))
+          geo\DBFClose(table)
+          table := geo\DBFOpen("attributes.dbf" "rb")
+          Standard\assert(table != 0)
+          Standard\assert(geo\DBFGetRecordCount(table) = 1 && geo\DBFGetFieldCount(table) = 1)
+          Standard\assert(geo\DBFReadDoubleAttribute(table 0 0) = 31.25)
+          geo\DBFClose(table)
+          Standard\assert(Standard\remove("attributes.dbf") = 0)
+          Standard\puts("DBF: one record; HEIGHT = 31.25")
+          return: 0
+  ```
+
+  В таблице одна запись и одно поле, считанное значение равно 31.25. После закрытия удалим временный файл .dbf.
+
+  [Прототип C99](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_science_attribute_table_roundtrip.c&lang=ru&ref=main#line-1) · [Пример LMX](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_science_attribute_table_roundtrip.lm3&lang=ru&ref=main#line-1)
+
 - [`geo\DBFWriteIntegerAttribute`](../../docs/core_catalog/bindings/geo.lm2#L4967)
 
   **Форма вызова [`DBFWriteIntegerAttribute`](../../docs/core_catalog/bindings/geo.lm2#L4967):**
@@ -3274,6 +3350,10 @@ ColumnCount:
 Функция возвращает 2. Добавление записей в таблицу не меняет число полей.
 
 [`DBFGetFieldCount`](../../docs/core_catalog/bindings/help/geospatial_shapelib.ru.md#method-capi_cf7b23ed3f7790a9) · [Исходные данные](../../docs/core_catalog/bindings/geospatial_shapelib.help.lm2#L47) · [Проверка вызова](../../docs/core_catalog/bindings/geospatial_shapelib.help.lm2#L60)
+
+**Практические примеры**
+
+- [Запись таблицы атрибутов Shapefile](../../docs/core_catalog/bindings/help/geospatial_shapelib.ru.md#scenario-more_science_attribute_table_roundtrip)
 
 <a id="family-geometry-files"></a>
 ### Файлы геометрии и пространственные деревья
@@ -4136,6 +4216,35 @@ ColumnCount:
   [Полная справка](../../docs/core_catalog/bindings/help/geospatial_h3.ru.md#method-capi_bd4a8e78ad46336b).
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Discrete global grid (англ.)](https://en.wikipedia.org/wiki/Discrete_global_grid) · [Википедия: Геоинформационная система](https://ru.wikipedia.org/wiki/%D0%93%D0%B5%D0%BE%D0%B8%D0%BD%D1%84%D0%BE%D1%80%D0%BC%D0%B0%D1%86%D0%B8%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B8%D1%81%D1%82%D0%B5%D0%BC%D0%B0) · [Репозиторий: h3: cellToParent](https://github.com/uber/h3/blob/33ec62807261311a26eb59f8a1c95163c988efff/src/h3lib/include/h3api.h.in#L592)
+
+  <a id="scenario-more_science_cell_parent_aggregation"></a>
+  **Укрупнение ячейки H3**
+
+  Идентификатор 8928308280fffff обозначает ячейку H3 разрешения 9. Найдём её родительскую ячейку разрешения 7 для группировки данных по более крупным районам.
+
+  ```lm3
+  include: "../bindings/standard.lm2"
+  include: "../bindings/extensions/geospatial_h3.lm2"
+
+  CellParentAggregation:
+      return: int
+      run:
+          geo\h3\H3Index: cell
+          geo\h3\H3Index: parent
+          [17]char: text
+          Standard\assert(geo\stringToH3("8928308280fffff" @cell) = H3Native\success())
+          Standard\assert(geo\isValidCell(cell) && geo\getResolution(cell) = 9)
+          Standard\assert(geo\cellToParent(cell 7 @parent) = H3Native\success())
+          Standard\assert(geo\isValidCell(parent) && geo\getResolution(parent) = 7)
+          Standard\assert(geo\h3ToString(parent @text[0] 17) = H3Native\success())
+          Standard\assert(Standard\strcmp(@text[0] "872830828ffffff") = 0)
+          Standard\puts("H3 resolution 9 -> 7: 8928308280fffff -> 872830828ffffff")
+          return: 0
+  ```
+
+  Родитель имеет идентификатор 872830828ffffff. Проверим допустимость обеих ячеек, их разрешения и строковое представление результата.
+
+  [Прототип C99](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_science_cell_parent_aggregation.c&lang=ru&ref=main#line-1) · [Пример LMX](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_science_cell_parent_aggregation.lm3&lang=ru&ref=main#line-1)
 
 - [`geo\childPosToCell`](../../docs/core_catalog/bindings/geo.lm2#L3310)
 
@@ -5090,6 +5199,34 @@ ColumnCount:
 
   **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: NMEA 0183](https://ru.wikipedia.org/wiki/NMEA_0183) · [Репозиторий: minmea: minmea_parse_rmc](https://github.com/kosma/minmea/blob/a8745af0462870c1297fa4b8ee1ce13192485c3c/minmea.h#L244)
 
+  <a id="scenario-more_science_gps_position"></a>
+  **Координаты из сообщения GPS**
+
+  Разберём сообщение RMC, где координаты записаны в градусах и минутах. Проверим контрольную сумму и признак действительного измерения, затем переведём координаты в десятичные градусы.
+
+  ```lm3
+  include: "../bindings/standard.lm2"
+  include: "../bindings/geo.lm2"
+  include: "../bindings/math.lm2"
+
+  GpsPosition:
+      return: int
+      run:
+          const_char_ptr: sentence "$GPRMC,123519,A,4807.038,N,01131.000,E,022.4,084.4,230394,003.1,W*6A"
+          geo\minmea\struct_minmea_sentence_rmc: fix
+          Standard\assert(geo\minmea_check(sentence 1))
+          Standard\assert(geo\minmea_parse_rmc(@fix sentence) && fix\valid)
+          Standard\assert(math\fabs(geo\minmea_tocoord(@fix\latitude) - 48.1173) < 1e-5)
+          Standard\assert(math\fabs(geo\minmea_tocoord(@fix\longitude) - 11.5166666667) < 1e-5)
+          Standard\assert(fix\time\hours = 12 && fix\time\minutes = 35 && fix\time\seconds = 19)
+          Standard\puts("GPS = 48.117300, 11.516667; time = 12:35:19")
+          return: 0
+  ```
+
+  Получаем широту 48.1173° и долготу 11.5166667° с допуском 0,00001°. Поля времени содержат 12:35:19.
+
+  [Прототип C99](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_science_gps_position.c&lang=ru&ref=main#line-1) · [Пример LMX](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_science_gps_position.lm3&lang=ru&ref=main#line-1)
+
 - [`geo\minmea_parse_vtg`](../../docs/core_catalog/bindings/geo.lm2#L3969)
 
   **Фрагмент исходного примера:**
@@ -5342,3 +5479,7 @@ ReadDecimal:
 Деление на масштаб даёт 2,5. Единица измерения зависит от поля исходного сообщения.
 
 [`minmea_tofloat`](../../docs/core_catalog/bindings/help/geospatial_minmea.ru.md#method-capi_5c12e8e371fabc52) · [Исходные данные](../../docs/core_catalog/bindings/geospatial_minmea.help.lm2#L46) · [Проверка вызова](../../docs/core_catalog/bindings/geospatial_minmea.help.lm2#L59)
+
+**Практические примеры**
+
+- [Координаты из сообщения GPS](../../docs/core_catalog/bindings/help/geospatial_minmea.ru.md#scenario-more_science_gps_position)

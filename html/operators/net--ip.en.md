@@ -761,6 +761,37 @@ A buffer can contain one block or a chain of chunks; operations manage lengths, 
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: User Datagram Protocol](https://en.wikipedia.org/wiki/User_Datagram_Protocol) · [Wikipedia: Reliable User Datagram Protocol](https://en.wikipedia.org/wiki/Reliable_User_Datagram_Protocol) · [Repository: enet: enet_packet_create](https://github.com/lsalzman/enet/blob/2662c0de09e36f2a2030ccc2c528a3e4c9e8138a/include/enet/enet.h#L562)
 
+  <a id="scenario-more_systems_enet_packet_resize"></a>
+  **Extend an ENet packet before sending it**
+
+  Create a reliable four-byte packet and expand it to six bytes. The packet owns a copy of its payload; no network connection is needed.
+
+  ```lm3
+  include: "../bindings/net.lm2"
+  include: "../bindings/standard.lm2"
+  include: "../bindings/extensions/systems_enet.lm2"
+
+  MoreSystemsEnetPacketResize:
+      return: int
+      run:
+          []uchar: first [1 2 3 4]
+          @net\enet\ENetPacket: packet net\enet\enet_packet_create(@first[0] 4 EnetNative\ENET_PACKET_FLAG_RELIABLE())
+          Standard\assert(packet != 0 && packet\dataLength = 4)
+          Standard\assert(net\enet\enet_packet_resize(packet 6) = 0)
+          Standard\assert(packet\dataLength = 6 && Standard\memcmp(packet\data @first[0] 4) = 0)
+          packet\data[4] := 5
+          packet\data[5] := 6
+          Standard\assert(packet\data[0] = 1 && packet\data[5] = 6)
+          Standard\assert(packet\flags & EnetNative\ENET_PACKET_FLAG_RELIABLE())
+          net\enet\enet_packet_destroy(packet)
+          Standard\puts("ENet packet: 6 bytes, reliable flag preserved")
+          return: 0
+  ```
+
+  The first four bytes survive resizing and the application fills the final two. Check the length and contents, then destroy the packet.
+
+  [C99 prototype](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_enet_packet_resize.c&lang=en&ref=main#line-1) · [LMX source](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_enet_packet_resize.lm3&lang=en&ref=main#line-1)
+
 - [`net\enet_packet_destroy`](../../docs/core_catalog/bindings/net.lm2#L9308)
 
   Destroys the packet and deallocates its data.

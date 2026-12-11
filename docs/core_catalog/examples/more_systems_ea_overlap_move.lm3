@@ -1,0 +1,15 @@
+include: "../bindings/os.lm2"
+include: "../bindings/text.lm2"
+include: "../bindings/standard.lm2"
+
+MoreSystemsEaOverlapMove:
+    return: int
+    run:
+        []char: buffer "prefix:value"
+        size_t: prefix text\ea_libc\lmx_ea_strcspn(@buffer[0] ":")
+        Standard\assert(prefix = 6)
+        size_t: remaining text\ea_libc\lmx_ea_strlen(@buffer[0]) - prefix
+        Standard\assert(os\memory\ea_libc\lmx_ea_memmove(@buffer[0] @buffer[prefix + 1] remaining) = @buffer[0])
+        Standard\assert(text\ea_libc\lmx_ea_strlen(@buffer[0]) = 5 && Standard\strcmp(@buffer[0] "value") = 0)
+        Standard\puts("overlapping move: prefix:value -> value")
+        return: 0

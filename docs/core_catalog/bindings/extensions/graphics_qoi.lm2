@@ -1,0 +1,11 @@
+include: "../image.lm2"
+include: "qoi.h"
+
+QoiNative:
+    QOI_SRGBCall:
+        return: int
+        run:
+            return: c.QOI_SRGB
+    ---
+    QOI_SRGBCallSignature :: QOI_SRGBCall
+    @QOI_SRGBCallSignature: QOI_SRGB QOI_SRGBCall\run

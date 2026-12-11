@@ -20,6 +20,10 @@ Subtracting both margins gives a text width of 260 points. The document need not
 
 [`pdf_width`](#method-capi_69504dbf1022ce9e)
 
+## Practical examples
+
+- [Build a PDF page containing text](#scenario-more_data_pdfgen_page)
+
 ## Function examples
 
 [`pdf_add_bookmark`](#worked-capi_03b8acb9845478f8) · [`pdf_height`](#worked-capi_0664010e65fe2217)
@@ -801,6 +805,42 @@ document\pdf\pdfgen\pdf_create(input_width input_height input_info)
 Source: [pdfgen.h:174](https://github.com/AndreRenaud/PDFGen/blob/e75438983ab0fb66f51b2cfb71b78d038b680045/pdfgen.h#L174) · [pdfgen.h:182](https://github.com/AndreRenaud/PDFGen/blob/e75438983ab0fb66f51b2cfb71b78d038b680045/pdfgen.h#L182)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: PDF](https://en.wikipedia.org/wiki/PDF) · [Repository: pdfgen: pdf_create](https://github.com/AndreRenaud/PDFGen/blob/e75438983ab0fb66f51b2cfb71b78d038b680045/pdfgen.h#L182)
+
+<a id="scenario-more_data_pdfgen_page"></a>
+**Build a PDF page containing text**
+
+Create a page measuring 200 by 100 points and place Hello in Courier. A PDF point is 1/72 inch; measure the text with the same font.
+
+```lm3
+include: "../bindings/document.lm2"
+include: "../bindings/standard.lm2"
+include: "../bindings/extensions/documents_pdfgen.lm2"
+
+PdfgenPage:
+    return: int
+    run:
+        @document\pdf\pdfgen\struct_pdf_doc: pdfDocument document\pdf\pdf_create(200, 100, 0)
+        float: width
+        [5]char: signature
+        @Standard\File: file Standard\tmpfile()
+        Standard\assert(pdfDocument != 0 && file != 0)
+        Standard\assert(document\pdf\pdf_set_font(pdfDocument, "Courier") = 0)
+        @document\pdf\pdfgen\struct_pdf_object: page document\pdf\pdf_append_page(pdfDocument)
+        Standard\assert(page != 0)
+        Standard\assert(document\pdf\pdf_add_text(pdfDocument, page, "Hello", 10, 20, 50, PdfgenNative\PDF_BLACK()) = 0)
+        Standard\assert(document\pdf\pdf_get_font_text_width(pdfDocument, "Courier", "Hello", 10, @width) = 0 && width > 29.95 && width < 29.97)
+        Standard\assert(document\pdf\pdf_save_file(pdfDocument, file) = 0)
+        Standard\rewind(file)
+        Standard\assert(Standard\fread(@signature[0], 1, 5, file) = 5 && Standard\memcmp(@signature[0], "%PDF-", 5) = 0)
+        Standard\assert(Standard\fclose(file) = 0)
+        document\pdf\pdf_destroy(pdfDocument)
+        Standard\puts("PDF page: 200 x 100; text width: 29.96")
+        return: 0
+```
+
+At font size 10, the computed width of Hello is about 29.96 points. The saved stream starts with %PDF-; close the file and release the document after checking it.
+
+[C99 prototype](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_data_pdfgen_page.c&lang=en&ref=main#line-1) · [LMX source](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_data_pdfgen_page.lm3&lang=en&ref=main#line-1)
 
 
 <a id="method-capi_3c5cd83b84fc9838"></a>

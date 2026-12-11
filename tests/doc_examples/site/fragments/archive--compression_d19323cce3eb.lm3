@@ -1,0 +1,28 @@
+  include: "../bindings/standard.lm2"
+  include: "../bindings/archive.lm2"
+
+  Lz4HighCompression:
+      return: int
+      run:
+          [4096]char: input
+          [4200]char: fast
+          [4200]char: dense
+          [4096]char: restored
+          int: i 0
+          while: i < 4096
+              input[i] := i % 37
+              i += 1
+          int: fastSize archive\compress_default(@input[0] @fast[0] 4096 4200)
+          int: denseSize archive\compress_HC(@input[0] @dense[0] 4096 4200 12)
+          if: fastSize <= 0 || denseSize <= 0 || denseSize > fastSize
+              return: 1
+          if: archive\decompress_safe(@dense[0] @restored[0] denseSize 4096) != 4096
+              return: 1
+          if: Standard\memcmp(@input[0] @restored[0] 4096) != 0
+              return: 1
+          if: archive\decompress_safe(@fast[0] @restored[0] fastSize 4096) != 4096
+              return: 1
+          if: Standard\memcmp(@input[0] @restored[0] 4096) != 0
+              return: 1
+          Standard\puts("lz4-high-compression: ok")
+          return: 0

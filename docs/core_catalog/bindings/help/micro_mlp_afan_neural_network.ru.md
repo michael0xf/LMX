@@ -20,6 +20,10 @@ PredictionLoss:
 
 [`compute_error`](#method-capi_c55981e6d1e00d43)
 
+## Практические примеры
+
+- [Нейрон с заданными весом и смещением](#scenario-more_science_linear_neuron)
+
 ## Примеры вызовов
 
 [`compute_loss_derivative`](#worked-capi_abaccd0c59cda47f) · [`load_network`](#worked-capi_6dd628d2b2abb103)
@@ -302,6 +306,35 @@ ml\afan_neural_network\forward_propagation(input_network input_input)
 Источник: [neural_network.h:50](https://github.com/afan0918/Neural-Network/blob/739c9f472c672ca15efc10ad5f472b2a42e7a4f0/neural_network.h#L50)
 
 **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Нейронная сеть](https://ru.wikipedia.org/wiki/%D0%9D%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Репозиторий: afan_neural_network](https://github.com/afan0918/Neural-Network)
+
+<a id="scenario-more_science_linear_neuron"></a>
+**Нейрон с заданными весом и смещением**
+
+Создадим входной и выходной слои по одному нейрону. Для линейной активации зададим вес 2 и смещение 1, чтобы сеть вычисляла y=2x+1.
+
+```lm3
+include: "../bindings/standard.lm2"
+include: "../bindings/extensions/micro_mlp_afan_neural_network.lm2"
+
+LinearNeuron:
+    return: int
+    run:
+        [2]int: sizes [1, 1]
+        [1]double: input [3]
+        @ml\afan_neural_network\NeuralNetwork: net ml\create_network(2 @sizes[0] AfanNeuralNetworkNative\linearActivation() AfanNeuralNetworkNative\meanSquaredError())
+        Standard\assert(net != 0)
+        net\layers[1]\neurons[0]\weights[0] := 2
+        net\layers[1]\neurons[0]\bias := 1
+        ml\forward_propagation(net @input[0])
+        Standard\assert(net\layers[1]\neurons[0]\output = 7)
+        ml\free_network(net)
+        Standard\puts("linear neuron: 2 * 3 + 1 = 7")
+        return: 0
+```
+
+На входе 3 сеть возвращает 7. Явные параметры делают результат независимым от случайной инициализации; память сети освобождается.
+
+[Прототип C99](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_science_linear_neuron.c&lang=ru&ref=main#line-1) · [Пример LMX](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_science_linear_neuron.lm3&lang=ru&ref=main#line-1)
 
 
 <a id="method-capi_c8c0c1b569cb694b"></a>

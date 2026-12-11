@@ -24,6 +24,10 @@ PathBufferSize:
 
 [`wai_getExecutablePath`](#method-capi_5f8b741ff264264e)
 
+## Практические примеры
+
+- [Получить каталог выполняемой программы](#scenario-more_systems_executable_directory)
+
 ## Как читать справку
 
 В форме вызова `input_` обозначает значение из таблицы аргументов. До вызова подготовьте объекты и буферы. Сохраняйте их, пока библиотека ими пользуется.
@@ -92,6 +96,39 @@ os\path\whereami\wai_getExecutablePath(input_out input_capacity input_dirname_le
 Источник: [whereami.h:41](https://github.com/gpakosz/whereami/blob/dcb52a058dc14530ba9ae05e4339bd3ddfae0e0e/src/whereami.h#L41) · [library.c:16](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/whereami/example/library.c#L16)
 
 **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Путь к файлу](https://ru.wikipedia.org/wiki/%D0%9F%D1%83%D1%82%D1%8C_%D0%BA_%D1%84%D0%B0%D0%B9%D0%BB%D1%83) · [Википедия: Исполняемый файл](https://ru.wikipedia.org/wiki/%D0%98%D1%81%D0%BF%D0%BE%D0%BB%D0%BD%D1%8F%D0%B5%D0%BC%D1%8B%D0%B9_%D1%84%D0%B0%D0%B9%D0%BB) · [Репозиторий: whereami: wai_getExecutablePath](https://github.com/gpakosz/whereami/blob/dcb52a058dc14530ba9ae05e4339bd3ddfae0e0e/src/whereami.h#L41)
+
+<a id="scenario-more_systems_executable_directory"></a>
+**Получить каталог выполняемой программы**
+
+Сначала запросим длину пути исполняемого файла, затем выделим буфер с дополнительным байтом для завершающего нуля.
+
+```lm3
+include: "../bindings/os.lm2"
+include: "../bindings/standard.lm2"
+
+MoreSystemsExecutableDirectory:
+    return: int
+    run:
+        int: length os\path\whereami\wai_getExecutablePath(0 0 0)
+        int: directoryEnd 0
+        Standard\assert(length > 0)
+        @char: path Standard\malloc(length + 1)
+        Standard\assert(path != 0)
+        Standard\assert(os\path\whereami\wai_getExecutablePath(path length @directoryEnd) = length)
+        path[length] := 0
+        Standard\assert(path[0] = 47 && directoryEnd > 0 && directoryEnd < length)
+        Standard\assert(path[directoryEnd] = 47)
+        @Standard\File: file Standard\fopen(path "rb")
+        Standard\assert(file != 0)
+        Standard\assert(Standard\fclose(file) = 0)
+        Standard\free(path)
+        Standard\puts("executable path and directory boundary found")
+        return: 0
+```
+
+Повторный запрос заполняет абсолютный путь и смещение конца каталога. Проверим разделитель и существование файла, не привязываясь к имени временного каталога.
+
+[Прототип C99](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_executable_directory.c&lang=ru&ref=main#line-1) · [Пример LMX](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_executable_directory.lm3&lang=ru&ref=main#line-1)
 
 
 <a id="method-capi_41dbd56714810e95"></a>

@@ -1,0 +1,1993 @@
+[
+  {
+    "id": "more_science_attribute_table_roundtrip",
+    "component": "geospatial:shapelib",
+    "method": "capi_e5c0acacfee7701e",
+    "methods": [
+      "capi_43432f4ea6b843f3",
+      "capi_e62ed04d199d72a8",
+      "capi_69b74a21db160888",
+      "capi_5bac70c4629dca64",
+      "capi_f8c7fffdff3fb2f1",
+      "capi_cf7b23ed3f7790a9",
+      "capi_3510e59544563123"
+    ],
+    "title": {
+      "ru": "Запись таблицы атрибутов Shapefile",
+      "en": "Writing a Shapefile attribute table"
+    },
+    "ru": [
+      "Создадим DBF-таблицу атрибутов с числовым полем HEIGHT и запишем значение 31.25. Закроем таблицу и заново откроем её для чтения.",
+      "В таблице одна запись и одно поле, считанное значение равно 31.25. После закрытия удалим временный файл .dbf."
+    ],
+    "en": [
+      "Create a DBF attribute table with a numeric HEIGHT field and write 31.25. Close the table and reopen it for reading.",
+      "The table has one record and one field, and the value reads back as 31.25. Close it and remove the temporary .dbf file."
+    ],
+    "c99": "docs/core_catalog/examples/more_science_attribute_table_roundtrip.c",
+    "lmx": "docs/core_catalog/examples/more_science_attribute_table_roundtrip.lm3",
+    "build": {
+      "sources": [
+        "third_party/lmx_c99_compact/vendor/shapelib/dbfopen.c",
+        "third_party/lmx_c99_compact/vendor/shapelib/safileio.c"
+      ],
+      "include_dirs": [
+        "third_party/lmx_c99_compact/vendor/shapelib"
+      ],
+      "defines": [],
+      "libraries": [
+        "m"
+      ],
+      "cflags": [],
+      "ldflags": []
+    },
+    "stdout": "DBF: one record; HEIGHT = 31.25\n"
+  },
+  {
+    "id": "more_science_bounded_heater_control",
+    "component": "control_extra:pid",
+    "method": "capi_939f3e869425716a",
+    "methods": [
+      "capi_3b81ddd5a532c191"
+    ],
+    "title": {
+      "ru": "Ограниченный сигнал нагревателя",
+      "en": "A bounded heater control signal"
+    },
+    "ru": [
+      "Задание температуры равно 25, измерение — 20. Для понятного первого шага включим только пропорциональную часть регулятора с коэффициентом 2 и ограничим выход диапазоном [0,8].",
+      "Ошибка 5 дала бы команду 10, поэтому регулятор ограничивает её до 8. При следующем измерении 24 команда равна 2."
+    ],
+    "en": [
+      "The temperature setpoint is 25 and the measurement is 20. For a clear first step, enable only proportional control with gain 2 and bound its output to [0,8].",
+      "An error of 5 would request 10, so the controller limits the command to 8. At the next measurement of 24, the command is 2."
+    ],
+    "c99": "docs/core_catalog/examples/more_science_bounded_heater_control.c",
+    "lmx": "docs/core_catalog/examples/more_science_bounded_heater_control.lm3",
+    "build": {
+      "sources": [
+        "third_party/lmx_c99_compact/vendor/pid/PID.c"
+      ],
+      "include_dirs": [
+        "third_party/lmx_c99_compact/vendor/pid"
+      ],
+      "defines": [],
+      "libraries": [
+        "m"
+      ],
+      "cflags": [],
+      "ldflags": []
+    },
+    "stdout": "heater commands = 8, 2\n"
+  },
+  {
+    "id": "more_science_calendar_julian_day",
+    "component": "science_extra:erfa",
+    "method": "capi_d862494f7b336d95",
+    "methods": [
+      "capi_306e36455a585a81"
+    ],
+    "title": {
+      "ru": "Календарная дата и юлианский день",
+      "en": "A calendar date and Julian day"
+    },
+    "ru": [
+      "Преобразуем полночь 1 января 2000 года в двухчастную юлианскую дату. Раздельные части позволяют сохранять точность при работе с малыми временными интервалами.",
+      "Сумма частей равна 2451544.5; обратное преобразование даёт 2000-01-01 и нулевую долю суток."
+    ],
+    "en": [
+      "Convert midnight on 1 January 2000 to a two-part Julian date. Keeping two parts preserves precision when working with small time intervals.",
+      "The parts sum to 2451544.5; conversion back yields 2000-01-01 with a zero fraction of a day."
+    ],
+    "c99": "docs/core_catalog/examples/more_science_calendar_julian_day.c",
+    "lmx": "docs/core_catalog/examples/more_science_calendar_julian_day.lm3",
+    "build": {
+      "sources": [
+        "third_party/lmx_c99_compact/vendor/erfa/src/cal2jd.c",
+        "third_party/lmx_c99_compact/vendor/erfa/src/jd2cal.c"
+      ],
+      "include_dirs": [
+        "third_party/lmx_c99_compact/vendor/erfa/src"
+      ],
+      "defines": [],
+      "libraries": [
+        "m"
+      ],
+      "cflags": [],
+      "ldflags": []
+    },
+    "stdout": "2000-01-01 00:00 = JD 2451544.5; calendar round trip passed\n"
+  },
+  {
+    "id": "more_science_cell_parent_aggregation",
+    "component": "geospatial:h3",
+    "method": "capi_bd4a8e78ad46336b",
+    "methods": [
+      "capi_1e0c6888c45e6c9a",
+      "capi_0aeaebae5977e899",
+      "capi_8e6b9f63e55b313d",
+      "capi_40e67fe347553716"
+    ],
+    "title": {
+      "ru": "Укрупнение ячейки H3",
+      "en": "Aggregating an H3 cell to its parent"
+    },
+    "ru": [
+      "Идентификатор 8928308280fffff обозначает ячейку H3 разрешения 9. Найдём её родительскую ячейку разрешения 7 для группировки данных по более крупным районам.",
+      "Родитель имеет идентификатор 872830828ffffff. Проверим допустимость обеих ячеек, их разрешения и строковое представление результата."
+    ],
+    "en": [
+      "The identifier 8928308280fffff denotes an H3 cell at resolution 9. Find its resolution-7 parent to group data into larger areas.",
+      "The parent identifier is 872830828ffffff. Check both cells’ validity, their resolutions, and the result’s string representation."
+    ],
+    "c99": "docs/core_catalog/examples/more_science_cell_parent_aggregation.c",
+    "lmx": "docs/core_catalog/examples/more_science_cell_parent_aggregation.lm3",
+    "build": {
+      "sources": [],
+      "include_dirs": [],
+      "defines": [],
+      "libraries": [
+        "m"
+      ],
+      "cflags": [],
+      "ldflags": [],
+      "cmake": {
+        "source_dir": "docs/core_catalog/examples/native_science",
+        "options": [
+          "-DLMX_SCIENCE_GROUP=geospatial"
+        ],
+        "targets": [
+          "h3"
+        ],
+        "include_dirs": [
+          "geospatial/h3/src/h3lib/include"
+        ],
+        "archives": [
+          "geospatial/h3/lib/libh3.a"
+        ]
+      }
+    },
+    "stdout": "H3 resolution 9 -> 7: 8928308280fffff -> 872830828ffffff\n"
+  },
+  {
+    "id": "more_science_decimal_invoice",
+    "component": "base:decnumber",
+    "method": "capi_36a4f31cea9c97bd",
+    "methods": [
+      "capi_b25d302a4f4d2d32",
+      "capi_d435912bf867284d",
+      "capi_4e935c1108fb259f"
+    ],
+    "title": {
+      "ru": "Точная сумма десятичных цен",
+      "en": "An exact sum of decimal prices"
+    },
+    "ru": [
+      "Сложим цены 0,10 и 0,20 в десятичном формате decDouble. Контекст задаёт точность и правила округления.",
+      "Получаем строку 0.30 без ошибки двоичного представления десятых; флаги контекста подтверждают точное вычисление."
+    ],
+    "en": [
+      "Add prices 0.10 and 0.20 in the decDouble decimal format. The context supplies precision and rounding rules.",
+      "The result is the string 0.30, without binary representation error for tenths; the context flags confirm an exact calculation."
+    ],
+    "c99": "docs/core_catalog/examples/more_science_decimal_invoice.c",
+    "lmx": "docs/core_catalog/examples/more_science_decimal_invoice.lm3",
+    "build": {
+      "sources": [
+        "third_party/lmx_c99_compact/vendor/decnumber/decDouble.c",
+        "third_party/lmx_c99_compact/vendor/decnumber/decQuad.c",
+        "third_party/lmx_c99_compact/vendor/decnumber/decContext.c"
+      ],
+      "include_dirs": [
+        "third_party/lmx_c99_compact/vendor/decnumber"
+      ],
+      "defines": [],
+      "libraries": [
+        "m"
+      ],
+      "cflags": [],
+      "ldflags": []
+    },
+    "stdout": "decimal total = 0.30\n"
+  },
+  {
+    "id": "more_science_exact_fraction_sum",
+    "component": "numeric_extra:imath",
+    "method": "capi_c4eb05351ba24690",
+    "methods": [
+      "capi_bb4bf10c19d0be68",
+      "capi_b1d2133d4906fdef",
+      "capi_6f86228b28f84d07",
+      "capi_3b6f7a46509d55ae"
+    ],
+    "title": {
+      "ru": "Сумма точных дробей",
+      "en": "Adding exact fractions"
+    },
+    "ru": [
+      "Сложим рациональные числа 1/6 и 1/3. Imath хранит числитель и знаменатель как целые числа произвольной точности и сокращает дробь.",
+      "Строковое представление результата равно 1/2. Все три рациональных числа освобождаются после проверки."
+    ],
+    "en": [
+      "Add the rational numbers 1/6 and 1/3. Imath stores their numerators and denominators as arbitrary-precision integers and reduces the fraction.",
+      "The result’s string representation is 1/2. Release all three rational values after checking it."
+    ],
+    "c99": "docs/core_catalog/examples/more_science_exact_fraction_sum.c",
+    "lmx": "docs/core_catalog/examples/more_science_exact_fraction_sum.lm3",
+    "build": {
+      "sources": [
+        "third_party/lmx_c99_compact/vendor/imath/imath.c",
+        "third_party/lmx_c99_compact/vendor/imath/imrat.c"
+      ],
+      "include_dirs": [
+        "third_party/lmx_c99_compact/vendor/imath"
+      ],
+      "defines": [],
+      "libraries": [
+        "m"
+      ],
+      "cflags": [],
+      "ldflags": []
+    },
+    "stdout": "1/6 + 1/3 = 1/2\n"
+  },
+  {
+    "id": "more_science_exponential_decay",
+    "component": "science_extra:liblsoda",
+    "method": "capi_beaed5e4b0c57a46",
+    "methods": [
+      "capi_a540549d3eed5b8a",
+      "capi_fce998da4c5b1e9d"
+    ],
+    "title": {
+      "ru": "Интегрирование экспоненциального затухания",
+      "en": "Integrating exponential decay"
+    },
+    "ru": [
+      "Решим дифференциальное уравнение y′=−y с начальным условием y(0)=1 до времени 2. LSODA получает относительный допуск 10⁻⁹ и абсолютный 10⁻¹¹.",
+      "Ответ согласуется с точным exp(−2) в пределах 2·10⁻⁹. Проверим успешное завершение и конечное время, затем освободим рабочую память решателя."
+    ],
+    "en": [
+      "Solve y′=−y with initial condition y(0)=1 up to time 2. Give LSODA relative tolerance 10⁻⁹ and absolute tolerance 10⁻¹¹.",
+      "The answer agrees with the exact exp(−2) within 2·10⁻⁹. Check successful completion and final time, then release the solver’s workspace."
+    ],
+    "c99": "docs/core_catalog/examples/more_science_exponential_decay.c",
+    "lmx": "docs/core_catalog/examples/more_science_exponential_decay.lm3",
+    "build": {
+      "sources": [],
+      "include_dirs": [
+        "third_party/lmx_c99_compact/vendor/liblsoda/src"
+      ],
+      "defines": [],
+      "libraries": [
+        "m"
+      ],
+      "cflags": [],
+      "ldflags": [],
+      "cmake": {
+        "source_dir": "docs/core_catalog/examples/native_science",
+        "options": [
+          "-DLMX_SCIENCE_GROUP=science"
+        ],
+        "targets": [
+          "lmx_lsoda"
+        ],
+        "include_dirs": [],
+        "archives": [
+          "science/liblmx_lsoda.a"
+        ]
+      }
+    },
+    "stdout": "y(2) = exp(-2) within 2e-9\n"
+  },
+  {
+    "id": "more_science_extended_precision_increment",
+    "component": "numeric_extra:libtomfloat",
+    "method": "capi_ffcea5ccf6129986",
+    "methods": [
+      "capi_8e03711a1c8704c5",
+      "capi_18a254230cc03683",
+      "capi_12cbe832d8704371",
+      "capi_48095c3c0ba9665c",
+      "capi_20240fc501ba4d4f"
+    ],
+    "title": {
+      "ru": "Приращение в расширенной точности",
+      "en": "An increment at extended precision"
+    },
+    "ru": [
+      "В LibTomFloat зададим 256 бит мантиссы и представим 2⁻¹⁰⁰ уменьшением двоичного показателя единицы. Прибавим это число к 1, затем вычтем 1.",
+      "Восстановленное приращение точно совпадает с исходным ненулевым числом. Такой опыт проверяет сохранение разрядов, которые потерялись бы при binary64; все четыре числа освобождаются."
+    ],
+    "en": [
+      "Give LibTomFloat a 256-bit mantissa and form 2⁻¹⁰⁰ by reducing the binary exponent of one. Add it to 1, then subtract 1.",
+      "The recovered increment exactly matches the original nonzero value. This checks preservation of bits that binary64 would lose; clear all four numbers afterward."
+    ],
+    "c99": "docs/core_catalog/examples/more_science_extended_precision_increment.c",
+    "lmx": "docs/core_catalog/examples/more_science_extended_precision_increment.lm3",
+    "build": {
+      "sources": [],
+      "include_dirs": [
+        "third_party/lmx_c99_compact/vendor/libtomfloat",
+        "third_party/lmx_c99_compact/vendor/libtommath"
+      ],
+      "defines": [
+        "MP_32BIT"
+      ],
+      "libraries": [
+        "m"
+      ],
+      "cflags": [],
+      "ldflags": [],
+      "cmake": {
+        "source_dir": "docs/core_catalog/examples/native_science",
+        "options": [
+          "-DLMX_SCIENCE_GROUP=numeric"
+        ],
+        "targets": [
+          "lmx_tomfloat"
+        ],
+        "include_dirs": [],
+        "archives": [
+          "numeric/liblmx_tomfloat.a",
+          "numeric/liblmx_numeric_extra_tommath.a"
+        ]
+      }
+    },
+    "stdout": "LibTomFloat: 2^-100 survives addition to and subtraction from 1\n"
+  },
+  {
+    "id": "more_science_fit_calibration_line",
+    "component": "base:cmpfit",
+    "method": "capi_093ab4309a828439",
+    "methods": [],
+    "title": {
+      "ru": "Подбор линейной калибровки",
+      "en": "Fitting a calibration line"
+    },
+    "ru": [
+      "Подберём свободный член и наклон по четырём точкам (0,1), (1,3), (2,5), (3,7), начиная с нулевых параметров. Функция невязок возвращает разность модели и каждого измерения.",
+      "Метод наименьших квадратов находит y=1+2x. Проверим оба параметра с допуском 10⁻⁹, положительный статус сходимости и сумму квадратов невязок меньше 10⁻¹⁸."
+    ],
+    "en": [
+      "Fit intercept and slope to (0,1), (1,3), (2,5), and (3,7), starting from zero parameters. The residual callback returns model minus measurement at each point.",
+      "Least squares finds y=1+2x. Check both parameters within 10⁻⁹, a converged status, and a sum of squared residuals below 10⁻¹⁸."
+    ],
+    "c99": "docs/core_catalog/examples/more_science_fit_calibration_line.c",
+    "lmx": "docs/core_catalog/examples/more_science_fit_calibration_line.lm3",
+    "build": {
+      "sources": [
+        "third_party/lmx_c99_compact/vendor/cmpfit/mpfit.c"
+      ],
+      "include_dirs": [
+        "third_party/lmx_c99_compact/vendor/cmpfit"
+      ],
+      "defines": [],
+      "libraries": [
+        "m"
+      ],
+      "cflags": [],
+      "ldflags": []
+    },
+    "stdout": "fitted calibration: y = 1 + 2*x\n"
+  },
+  {
+    "id": "more_science_fixed_matrix_scale",
+    "component": "numeric_extra:libfixmatrix",
+    "method": "capi_6cf9b89544559a6a",
+    "methods": [],
+    "title": {
+      "ru": "Масштабирование точки матрицей",
+      "en": "Scaling a point with a matrix"
+    },
+    "ru": [
+      "Матрица diag(2,3) масштабирует две координаты независимо. Умножим её на столбец [4,5] в формате фиксированной точки Q16.16.",
+      "Результат — столбец [8,15] размером 2×1. Проверим также отсутствие флагов переполнения и несовместимых размеров."
+    ],
+    "en": [
+      "The matrix diag(2,3) scales the two coordinates independently. Multiply it by the column [4,5] in Q16.16 fixed-point format.",
+      "The result is a 2×1 column [8,15]. Also check that no overflow or incompatible-dimension flags were raised."
+    ],
+    "c99": "docs/core_catalog/examples/more_science_fixed_matrix_scale.c",
+    "lmx": "docs/core_catalog/examples/more_science_fixed_matrix_scale.lm3",
+    "build": {
+      "sources": [
+        "third_party/lmx_c99_compact/vendor/libfixmatrix/fixmatrix.c",
+        "third_party/lmx_c99_compact/vendor/libfixmatrix/fixarray.c",
+        "third_party/lmx_c99_compact/vendor/libfixmath/libfixmath/fix16.c",
+        "third_party/lmx_c99_compact/vendor/libfixmath/libfixmath/fix16_exp.c",
+        "third_party/lmx_c99_compact/vendor/libfixmath/libfixmath/fix16_fft.c",
+        "third_party/lmx_c99_compact/vendor/libfixmath/libfixmath/fix16_sqrt.c",
+        "third_party/lmx_c99_compact/vendor/libfixmath/libfixmath/fix16_str.c",
+        "third_party/lmx_c99_compact/vendor/libfixmath/libfixmath/fix16_trig.c",
+        "third_party/lmx_c99_compact/vendor/libfixmath/libfixmath/fract32.c",
+        "third_party/lmx_c99_compact/vendor/libfixmath/libfixmath/uint32.c"
+      ],
+      "include_dirs": [
+        "third_party/lmx_c99_compact/vendor/libfixmatrix",
+        "third_party/lmx_c99_compact/vendor/libfixmath/libfixmath"
+      ],
+      "defines": [
+        "FIXMATH_NO_CACHE"
+      ],
+      "libraries": [
+        "m"
+      ],
+      "cflags": [],
+      "ldflags": []
+    },
+    "stdout": "Q16.16 matrix result = [8, 15]; shape = 2x1\n"
+  },
+  {
+    "id": "more_science_fixed_point_distance",
+    "component": "numeric_extra:libfixmath",
+    "method": "capi_160cee2b171c190d",
+    "methods": [
+      "capi_cd4c00569622717f",
+      "capi_be05e5e850bf4240",
+      "capi_dd1cc40a9a41698c",
+      "capi_1dd2bf772f44f74d"
+    ],
+    "title": {
+      "ru": "Длина вектора в фиксированной точке",
+      "en": "A vector length in fixed point"
+    },
+    "ru": [
+      "Вектор с координатами 3 и 4 хранится в формате Q16.16: целая часть и дробная часть занимают по 16 бит. Вычислим квадрат длины и его квадратный корень.",
+      "Получаем длину 5 точно для этих входов. Внутри расчёта используются операции фиксированной точки; преобразование в float нужно только для проверки результата."
+    ],
+    "en": [
+      "Store vector coordinates 3 and 4 in Q16.16 format, with 16 bits each for the integer and fractional parts. Compute the squared length and take its square root.",
+      "These inputs produce length 5 exactly. The calculation uses fixed-point operations; conversion to float is used only to check the result."
+    ],
+    "c99": "docs/core_catalog/examples/more_science_fixed_point_distance.c",
+    "lmx": "docs/core_catalog/examples/more_science_fixed_point_distance.lm3",
+    "build": {
+      "sources": [
+        "third_party/lmx_c99_compact/vendor/libfixmath/libfixmath/fix16.c",
+        "third_party/lmx_c99_compact/vendor/libfixmath/libfixmath/fix16_exp.c",
+        "third_party/lmx_c99_compact/vendor/libfixmath/libfixmath/fix16_fft.c",
+        "third_party/lmx_c99_compact/vendor/libfixmath/libfixmath/fix16_sqrt.c",
+        "third_party/lmx_c99_compact/vendor/libfixmath/libfixmath/fix16_str.c",
+        "third_party/lmx_c99_compact/vendor/libfixmath/libfixmath/fix16_trig.c",
+        "third_party/lmx_c99_compact/vendor/libfixmath/libfixmath/fract32.c",
+        "third_party/lmx_c99_compact/vendor/libfixmath/libfixmath/uint32.c"
+      ],
+      "include_dirs": [
+        "third_party/lmx_c99_compact/vendor/libfixmath/libfixmath"
+      ],
+      "defines": [
+        "FIXMATH_NO_CACHE"
+      ],
+      "libraries": [
+        "m"
+      ],
+      "cflags": [],
+      "ldflags": []
+    },
+    "stdout": "Q16.16 vector length = 5\n"
+  },
+  {
+    "id": "more_science_gaussian_quadrature",
+    "component": "base:sparse_grid_hw",
+    "method": "capi_71a0683b022c6735",
+    "methods": [],
+    "title": {
+      "ru": "Интеграл по равномерному распределению",
+      "en": "An integral under a uniform distribution"
+    },
+    "ru": [
+      "Трёхточечное правило Гаусса на [0,1] даёт узлы и веса для интегрирования полинома x⁴. Суммируем значения функции с этими весами.",
+      "Сумма весов равна 1, интеграл равен 1/5 с абсолютной погрешностью меньше 10⁻¹⁴. На этом интервале интеграл также является средним значением функции."
+    ],
+    "en": [
+      "A three-point Gaussian rule on [0,1] supplies nodes and weights for integrating x⁴. Sum the function values multiplied by these weights.",
+      "The weights sum to 1 and the integral is 1/5 with absolute error below 10⁻¹⁴. On this interval, the integral is also the function’s mean value."
+    ],
+    "c99": "docs/core_catalog/examples/more_science_gaussian_quadrature.c",
+    "lmx": "docs/core_catalog/examples/more_science_gaussian_quadrature.lm3",
+    "build": {
+      "sources": [
+        "third_party/lmx_c99_compact/vendor/sparse_grid_hw/sparse_grid_hw.c"
+      ],
+      "include_dirs": [
+        "third_party/lmx_c99_compact/include",
+        "third_party/lmx_c99_compact/vendor/sparse_grid_hw"
+      ],
+      "defines": [
+        "gqu=lmx_sparse_gqu"
+      ],
+      "libraries": [
+        "m"
+      ],
+      "cflags": [],
+      "ldflags": []
+    },
+    "stdout": "integral x^4 on [0,1] = 0.2; weight sum = 1\n"
+  },
+  {
+    "id": "more_science_gps_position",
+    "component": "geospatial:minmea",
+    "method": "capi_22ea8328bbc6c294",
+    "methods": [
+      "capi_ffe28c23608dfadc",
+      "capi_d7ad54cddeb8a504"
+    ],
+    "title": {
+      "ru": "Координаты из сообщения GPS",
+      "en": "Coordinates from a GPS message"
+    },
+    "ru": [
+      "Разберём сообщение RMC, где координаты записаны в градусах и минутах. Проверим контрольную сумму и признак действительного измерения, затем переведём координаты в десятичные градусы.",
+      "Получаем широту 48.1173° и долготу 11.5166667° с допуском 0,00001°. Поля времени содержат 12:35:19."
+    ],
+    "en": [
+      "Parse an RMC sentence whose coordinates use degrees and minutes. Check its checksum and valid-fix flag, then convert the coordinates to decimal degrees.",
+      "The result is latitude 48.1173° and longitude 11.5166667° within 0.00001°. Its time fields contain 12:35:19."
+    ],
+    "c99": "docs/core_catalog/examples/more_science_gps_position.c",
+    "lmx": "docs/core_catalog/examples/more_science_gps_position.lm3",
+    "build": {
+      "sources": [],
+      "include_dirs": [],
+      "defines": [
+        "_POSIX_C_SOURCE=200809L"
+      ],
+      "libraries": [
+        "m"
+      ],
+      "cflags": [],
+      "ldflags": [],
+      "cmake": {
+        "source_dir": "docs/core_catalog/examples/native_science",
+        "options": [
+          "-DLMX_SCIENCE_GROUP=geospatial"
+        ],
+        "targets": [
+          "lmx_minmea"
+        ],
+        "include_dirs": [
+          "geospatial/generated/minmea"
+        ],
+        "archives": [
+          "geospatial/liblmx_minmea.a"
+        ]
+      }
+    },
+    "stdout": "GPS = 48.117300, 11.516667; time = 12:35:19\n"
+  },
+  {
+    "id": "more_science_haar_reconstruction",
+    "component": "base:wavelib",
+    "method": "capi_895eada2929b4390",
+    "methods": [
+      "capi_32b928228bb44578",
+      "capi_5376050f6d67c1a1",
+      "capi_5279029d14eeb6b2",
+      "capi_b2b384b494bafc16",
+      "capi_a03d2a1a7379fb65"
+    ],
+    "title": {
+      "ru": "Разложение Хаара и восстановление",
+      "en": "Haar decomposition and reconstruction"
+    },
+    "ru": [
+      "Разложим восемь отсчётов [1,…,8] на один уровень вейвлетом Хаара. Коэффициенты разделяют локальные средние и изменения соседних отсчётов.",
+      "Обратное преобразование восстанавливает все восемь чисел с абсолютной ошибкой меньше 10⁻¹². После проверки освободим объект преобразования, затем вейвлет."
+    ],
+    "en": [
+      "Decompose eight samples [1,…,8] for one level with the Haar wavelet. Its coefficients separate local averages from changes between neighboring samples.",
+      "The inverse transform restores all eight values with absolute error below 10⁻¹². Free the transform object, then the wavelet, after checking."
+    ],
+    "c99": "docs/core_catalog/examples/more_science_haar_reconstruction.c",
+    "lmx": "docs/core_catalog/examples/more_science_haar_reconstruction.lm3",
+    "build": {
+      "sources": [],
+      "include_dirs": [],
+      "defines": [],
+      "libraries": [
+        "m"
+      ],
+      "cflags": [],
+      "ldflags": [],
+      "cmake": {
+        "source_dir": "docs/core_catalog/examples/native_science",
+        "options": [
+          "-DLMX_SCIENCE_GROUP=scientific"
+        ],
+        "targets": [
+          "lmx_wavelib"
+        ],
+        "include_dirs": [
+          "generated/scientific/wavelib/header"
+        ],
+        "archives": [
+          "liblmx_wavelib.a"
+        ]
+      }
+    },
+    "stdout": "Haar reconstruction = [1, 2, 3, 4, 5, 6, 7, 8]\n"
+  },
+  {
+    "id": "more_science_half_precision_storage",
+    "component": "numeric_extra:fp16",
+    "method": "capi_e913ebfed223b8ee",
+    "methods": [
+      "capi_489e42148ed8b5b6"
+    ],
+    "title": {
+      "ru": "Хранение отсчёта в половинной точности",
+      "en": "Storing a sample in half precision"
+    },
+    "ru": [
+      "Упакуем отсчёт 1.5 в 16-битный формат IEEE 754 binary16 и восстановим его в float. Это значение представимо точно в обоих форматах.",
+      "Код binary16 равен 0x3E00, восстановленный отсчёт — 1.5. Проверки показывают и представление в памяти, и отсутствие потери для выбранного входа."
+    ],
+    "en": [
+      "Pack the sample 1.5 into the 16-bit IEEE 754 binary16 format and restore it to float. This value is exactly representable in both formats.",
+      "Its binary16 code is 0x3E00 and the restored sample is 1.5. The checks cover both the stored representation and exact recovery for this input."
+    ],
+    "c99": "docs/core_catalog/examples/more_science_half_precision_storage.c",
+    "lmx": "docs/core_catalog/examples/more_science_half_precision_storage.lm3",
+    "build": {
+      "sources": [],
+      "include_dirs": [
+        "third_party/lmx_c99_compact/vendor/fp16/include"
+      ],
+      "defines": [
+        "FP16_USE_NATIVE_CONVERSION=0",
+        "FP16_USE_FLOAT16_TYPE=0",
+        "FP16_USE_FP16_TYPE=0"
+      ],
+      "libraries": [
+        "m"
+      ],
+      "cflags": [],
+      "ldflags": []
+    },
+    "stdout": "binary16 = 0x3E00; restored = 1.5\n"
+  },
+  {
+    "id": "more_science_hundred_bit_integer",
+    "component": "base:libtommath",
+    "method": "capi_7bf0305c58d102b4",
+    "methods": [
+      "capi_cb2a6d9bbfc3fddf",
+      "capi_5692dd8af0803e2d",
+      "capi_b2d0947fc601d6d9"
+    ],
+    "title": {
+      "ru": "Целое число шириной более 64 бит",
+      "en": "An integer wider than 64 bits"
+    },
+    "ru": [
+      "Вычислим 2¹⁰⁰ в целом числе произвольной точности. Преобразуем значение в десятичную строку, выделив достаточно места для 31 цифры и завершающего нуля.",
+      "Точный результат — 1267650600228229401496703205376. Сверим всю строку и освободим внутренние разряды большого числа."
+    ],
+    "en": [
+      "Compute 2¹⁰⁰ using an arbitrary-precision integer. Convert it to decimal with room for its 31 digits and a terminating zero.",
+      "The exact result is 1267650600228229401496703205376. Check the entire string and release the integer’s internal digits."
+    ],
+    "c99": "docs/core_catalog/examples/more_science_hundred_bit_integer.c",
+    "lmx": "docs/core_catalog/examples/more_science_hundred_bit_integer.lm3",
+    "build": {
+      "sources": [],
+      "include_dirs": [
+        "third_party/lmx_c99_compact/vendor/libtommath"
+      ],
+      "defines": [
+        "MP_32BIT"
+      ],
+      "libraries": [
+        "m"
+      ],
+      "cflags": [],
+      "ldflags": [],
+      "cmake": {
+        "source_dir": "docs/core_catalog/examples/native_science",
+        "options": [
+          "-DLMX_SCIENCE_GROUP=precision"
+        ],
+        "targets": [
+          "lmx_tommath"
+        ],
+        "include_dirs": [],
+        "archives": [
+          "liblmx_tommath.a"
+        ]
+      }
+    },
+    "stdout": "2^100 = 1267650600228229401496703205376\n"
+  },
+  {
+    "id": "more_science_ieee_addition_flags",
+    "component": "numeric_extra:softfloat",
+    "method": "capi_6be15be8fda95332",
+    "methods": [],
+    "title": {
+      "ru": "Точное сложение и флаг округления IEEE 754",
+      "en": "Exact addition and IEEE 754 rounding flags"
+    },
+    "ru": [
+      "Сложим 1.5 и 2.25 в программном формате binary64. Затем сложим 1 и 2⁻⁵³ при округлении к ближайшему чётному: это ровно середина между соседними числами.",
+      "Первое сложение даёт 3.75 без исключений. Второе округляется к 1 и устанавливает флаг Inexact; прежние режим и флаги восстанавливаются."
+    ],
+    "en": [
+      "Add 1.5 and 2.25 in software binary64. Then add 1 and 2⁻⁵³ with nearest-even rounding: this is exactly halfway between adjacent values.",
+      "The first sum is 3.75 with no exceptions. The second rounds to 1 and sets Inexact; restore the previous rounding mode and flags afterward."
+    ],
+    "c99": "docs/core_catalog/examples/more_science_ieee_addition_flags.c",
+    "lmx": "docs/core_catalog/examples/more_science_ieee_addition_flags.lm3",
+    "build": {
+      "sources": [],
+      "include_dirs": [
+        "third_party/lmx_c99_compact/vendor/softfloat/source/include"
+      ],
+      "defines": [
+        "SOFTFLOAT_FAST_INT64"
+      ],
+      "libraries": [
+        "m"
+      ],
+      "cflags": [],
+      "ldflags": [],
+      "cmake": {
+        "source_dir": "docs/core_catalog/examples/native_science",
+        "options": [
+          "-DLMX_SCIENCE_GROUP=numeric"
+        ],
+        "targets": [
+          "lmx_softfloat"
+        ],
+        "include_dirs": [],
+        "archives": [
+          "numeric/liblmx_softfloat.a"
+        ]
+      }
+    },
+    "stdout": "binary64: 1.5 + 2.25 = 3.75; 1 + 2^-53 rounds to 1 with Inexact\n"
+  },
+  {
+    "id": "more_science_infinite_decay_integral",
+    "component": "base:cquadpack",
+    "method": "capi_9389898cca6fcde1",
+    "methods": [],
+    "title": {
+      "ru": "Интеграл на бесконечном интервале",
+      "en": "An integral over an infinite interval"
+    },
+    "ru": [
+      "Интегрируем exp(−x) от 0 до +∞. Параметр inf=1 выбирает правый бесконечный интервал, абсолютный и относительный допуски равны 10⁻¹⁰.",
+      "Точное значение равно 1. Проверим ошибку результата меньше 10⁻⁹, оценку ошибки меньше 10⁻⁹ и успешный статус адаптивного интегратора."
+    ],
+    "en": [
+      "Integrate exp(−x) from 0 to +∞. Parameter inf=1 selects the right-infinite interval; absolute and relative tolerances are both 10⁻¹⁰.",
+      "The exact answer is 1. Check result error below 10⁻⁹, estimated error below 10⁻⁹, and successful completion of the adaptive integrator."
+    ],
+    "c99": "docs/core_catalog/examples/more_science_infinite_decay_integral.c",
+    "lmx": "docs/core_catalog/examples/more_science_infinite_decay_integral.lm3",
+    "build": {
+      "sources": [],
+      "include_dirs": [
+        "third_party/lmx_c99_compact/include"
+      ],
+      "defines": [],
+      "libraries": [
+        "m"
+      ],
+      "cflags": [],
+      "ldflags": [],
+      "cmake": {
+        "source_dir": "docs/core_catalog/examples/native_science",
+        "options": [
+          "-DLMX_SCIENCE_GROUP=quadrature"
+        ],
+        "targets": [
+          "lmx_quadpack"
+        ],
+        "include_dirs": [],
+        "archives": [
+          "liblmx_quadpack.a"
+        ]
+      }
+    },
+    "stdout": "integral exp(-x) on [0,+infinity) = 1 within 1e-9\n"
+  },
+  {
+    "id": "more_science_linear_neuron",
+    "component": "micro_mlp:afan_neural_network",
+    "method": "capi_ed0faad8871e1ca0",
+    "methods": [
+      "capi_f72c89f5c15a80d2",
+      "capi_c8c0c1b569cb694b"
+    ],
+    "title": {
+      "ru": "Нейрон с заданными весом и смещением",
+      "en": "A neuron with an explicit weight and bias"
+    },
+    "ru": [
+      "Создадим входной и выходной слои по одному нейрону. Для линейной активации зададим вес 2 и смещение 1, чтобы сеть вычисляла y=2x+1.",
+      "На входе 3 сеть возвращает 7. Явные параметры делают результат независимым от случайной инициализации; память сети освобождается."
+    ],
+    "en": [
+      "Create input and output layers with one neuron each. With linear activation, set weight 2 and bias 1 so the network computes y=2x+1.",
+      "Input 3 produces output 7. Explicit parameters remove dependence on random initialization; release the network afterward."
+    ],
+    "c99": "docs/core_catalog/examples/more_science_linear_neuron.c",
+    "lmx": "docs/core_catalog/examples/more_science_linear_neuron.lm3",
+    "build": {
+      "sources": [
+        "third_party/lmx_c99_compact/vendor/afan_neural_network/neural_network.c"
+      ],
+      "include_dirs": [
+        "third_party/lmx_c99_compact/vendor/afan_neural_network"
+      ],
+      "defines": [],
+      "libraries": [
+        "m"
+      ],
+      "cflags": [],
+      "ldflags": []
+    },
+    "stdout": "linear neuron: 2 * 3 + 1 = 7\n"
+  },
+  {
+    "id": "more_science_linear_spline_point",
+    "component": "base:tinyspline",
+    "method": "capi_37afc99e7f92c7fc",
+    "methods": [
+      "capi_f4652f5971a4ed11",
+      "capi_b573617556259361",
+      "capi_9764fc9f72f28155",
+      "capi_6940683127885d1b",
+      "capi_ee9a252266b30df6",
+      "capi_c122e749cb3877d8",
+      "capi_8657027055ba7ff5"
+    ],
+    "title": {
+      "ru": "Точка на линейном сплайне",
+      "en": "A point on a linear spline"
+    },
+    "ru": [
+      "Создадим двумерный сплайн степени 1 с контрольными точками (0,0) и (4,8). Узлы типа CLAMPED закрепляют концы кривой в этих точках.",
+      "При параметре 0.25 получаем (1,2) с допуском 10⁻¹². Результат принадлежит сети де Бура, поэтому прочитаем его до освобождения сети и самого сплайна."
+    ],
+    "en": [
+      "Create a two-dimensional degree-one spline with control points (0,0) and (4,8). CLAMPED knots anchor its endpoints at those points.",
+      "Parameter 0.25 gives (1,2) within 10⁻¹². The result belongs to the De Boor net, so read it before freeing the net and spline."
+    ],
+    "c99": "docs/core_catalog/examples/more_science_linear_spline_point.c",
+    "lmx": "docs/core_catalog/examples/more_science_linear_spline_point.lm3",
+    "build": {
+      "sources": [
+        "third_party/lmx_c99_compact/vendor/tinyspline/src/parson.c",
+        "third_party/lmx_c99_compact/vendor/tinyspline/src/tinyspline.c"
+      ],
+      "include_dirs": [
+        "third_party/lmx_c99_compact/vendor/tinyspline/src"
+      ],
+      "defines": [],
+      "libraries": [
+        "m"
+      ],
+      "cflags": [],
+      "ldflags": []
+    },
+    "stdout": "spline(0.25) = (1, 2)\n"
+  },
+  {
+    "id": "more_science_mean_token_vector",
+    "component": "embeddings:static_embeddings",
+    "method": "capi_1366d11eaa6d7b12",
+    "methods": [],
+    "title": {
+      "ru": "Усреднение векторов токенов",
+      "en": "Mean pooling of token vectors"
+    },
+    "ru": [
+      "У двух токенов векторы [3,0] и [0,3]. Усредним выбранные строки таблицы и нормируем результат до единичной длины.",
+      "Средний вектор [1.5,1.5] превращается в [1/√2,1/√2]. Проверим обе координаты и длину; идентификаторы токенов уже подготовлены вызывающей программой."
+    ],
+    "en": [
+      "Two tokens have vectors [3,0] and [0,3]. Average their rows from the table, then normalize the result to unit length.",
+      "The mean [1.5,1.5] becomes [1/√2,1/√2]. Check both coordinates and the length; token IDs have already been prepared by the caller."
+    ],
+    "c99": "docs/core_catalog/examples/more_science_mean_token_vector.c",
+    "lmx": "docs/core_catalog/examples/more_science_mean_token_vector.lm3",
+    "build": {
+      "sources": [
+        "third_party/lmx_c99_compact/extensions/embeddings/src/lmx_static_embeddings.c"
+      ],
+      "include_dirs": [
+        "third_party/lmx_c99_compact/extensions/embeddings/include"
+      ],
+      "defines": [],
+      "libraries": [
+        "m"
+      ],
+      "cflags": [],
+      "ldflags": []
+    },
+    "stdout": "normalized mean = [1/sqrt(2), 1/sqrt(2)]\n"
+  },
+  {
+    "id": "more_science_mint_matrix_product",
+    "component": "tensors:mint",
+    "method": "capi_0a4443a4477ca02f",
+    "methods": [
+      "capi_3f49313fce314214",
+      "capi_71ba831c07f927f5"
+    ],
+    "title": {
+      "ru": "Произведение матриц Mint",
+      "en": "A Mint matrix product"
+    },
+    "ru": [
+      "Перемножим матрицы [[1,2],[3,4]] и [[2,0],[1,2]], обе размером 2×2. Их элементы записаны по строкам.",
+      "Получаем [[4,4],[10,8]]. Проверим каждую координату и освободим оба входных тензора и отдельный результат."
+    ],
+    "en": [
+      "Multiply the 2×2 matrices [[1,2],[3,4]] and [[2,0],[1,2]], with elements stored by rows.",
+      "The product is [[4,4],[10,8]]. Check every coordinate and release both input tensors and the separate result."
+    ],
+    "c99": "docs/core_catalog/examples/more_science_mint_matrix_product.c",
+    "lmx": "docs/core_catalog/examples/more_science_mint_matrix_product.lm3",
+    "build": {
+      "sources": [],
+      "include_dirs": [],
+      "defines": [
+        "LMX_MINT_TENSORS_ONLY=1",
+        "MT_IMPLEMENTATION"
+      ],
+      "libraries": [
+        "m"
+      ],
+      "cflags": [],
+      "ldflags": [],
+      "cmake": {
+        "source_dir": "docs/core_catalog/examples/native_science",
+        "options": [
+          "-DLMX_SCIENCE_GROUP=tensors"
+        ],
+        "targets": [],
+        "include_dirs": [
+          "tensors/generated/mint"
+        ],
+        "archives": []
+      }
+    },
+    "stdout": "matrix product = [[4, 4], [10, 8]]\n"
+  },
+  {
+    "id": "more_science_nonlinear_square_root",
+    "component": "numeric_extra:cminpack",
+    "method": "capi_2ba09feffb6cabc4",
+    "methods": [],
+    "title": {
+      "ru": "Корень нелинейного уравнения",
+      "en": "A root of a nonlinear equation"
+    },
+    "ru": [
+      "Найдём положительный корень x²−2=0 гибридным методом MINPACK. Начальное приближение 1 задаёт нужную ветвь; массив рабочей памяти для одной переменной содержит восемь элементов.",
+      "Получаем √2 с абсолютной ошибкой меньше 10⁻¹⁰. Проверим статус сходимости и невязку меньше 10⁻¹²."
+    ],
+    "en": [
+      "Find the positive root of x²−2=0 with MINPACK’s hybrid method. Initial guess 1 selects the desired branch; one variable requires eight workspace elements.",
+      "The result is √2 with absolute error below 10⁻¹⁰. Check convergence and a residual below 10⁻¹²."
+    ],
+    "c99": "docs/core_catalog/examples/more_science_nonlinear_square_root.c",
+    "lmx": "docs/core_catalog/examples/more_science_nonlinear_square_root.lm3",
+    "build": {
+      "sources": [
+        "third_party/lmx_c99_compact/vendor/cminpack/src/chkder.c",
+        "third_party/lmx_c99_compact/vendor/cminpack/src/covar.c",
+        "third_party/lmx_c99_compact/vendor/cminpack/src/covar1.c",
+        "third_party/lmx_c99_compact/vendor/cminpack/src/dogleg.c",
+        "third_party/lmx_c99_compact/vendor/cminpack/src/dpmpar.c",
+        "third_party/lmx_c99_compact/vendor/cminpack/src/enorm.c",
+        "third_party/lmx_c99_compact/vendor/cminpack/src/fdjac1.c",
+        "third_party/lmx_c99_compact/vendor/cminpack/src/fdjac2.c",
+        "third_party/lmx_c99_compact/vendor/cminpack/src/hybrd.c",
+        "third_party/lmx_c99_compact/vendor/cminpack/src/hybrd1.c",
+        "third_party/lmx_c99_compact/vendor/cminpack/src/hybrj.c",
+        "third_party/lmx_c99_compact/vendor/cminpack/src/hybrj1.c",
+        "third_party/lmx_c99_compact/vendor/cminpack/src/lmder.c",
+        "third_party/lmx_c99_compact/vendor/cminpack/src/lmder1.c",
+        "third_party/lmx_c99_compact/vendor/cminpack/src/lmdif.c",
+        "third_party/lmx_c99_compact/vendor/cminpack/src/lmdif1.c",
+        "third_party/lmx_c99_compact/vendor/cminpack/src/lmpar.c",
+        "third_party/lmx_c99_compact/vendor/cminpack/src/lmstr.c",
+        "third_party/lmx_c99_compact/vendor/cminpack/src/lmstr1.c",
+        "third_party/lmx_c99_compact/vendor/cminpack/src/qform.c",
+        "third_party/lmx_c99_compact/vendor/cminpack/src/qrfac.c",
+        "third_party/lmx_c99_compact/vendor/cminpack/src/qrsolv.c",
+        "third_party/lmx_c99_compact/vendor/cminpack/src/r1mpyq.c",
+        "third_party/lmx_c99_compact/vendor/cminpack/src/r1updt.c",
+        "third_party/lmx_c99_compact/vendor/cminpack/src/rwupdt.c"
+      ],
+      "include_dirs": [
+        "third_party/lmx_c99_compact/vendor/cminpack/include",
+        "third_party/lmx_c99_compact/vendor/cminpack/src"
+      ],
+      "defines": [
+        "CMINPACK_NO_DLL"
+      ],
+      "libraries": [
+        "m"
+      ],
+      "cflags": [],
+      "ldflags": []
+    },
+    "stdout": "root of x^2 - 2 = sqrt(2); residual < 1e-12\n"
+  },
+  {
+    "id": "more_science_pcm_message_roundtrip",
+    "component": "acoustic:quiet",
+    "method": "capi_f89c64e4ade5c11f",
+    "methods": [
+      "capi_024e421095b591bb",
+      "capi_cb9d5f4e8999fd09",
+      "capi_0cf4aaedea334428",
+      "capi_ba4d7f20467a9a84",
+      "capi_cc0dd1c4e0d9d505",
+      "capi_04c6aa9866c0aebf",
+      "capi_9cccdb2085f8c4f3",
+      "capi_c6f5cf553f50c19e",
+      "capi_cc7c34e4bb9b11a3",
+      "capi_25304eb5bd013e0e",
+      "capi_f1c752e91ae89f36",
+      "capi_fd0caecb7e4273ca"
+    ],
+    "title": {
+      "ru": "Передача сообщения через звуковые отсчёты",
+      "en": "Sending a message through audio samples"
+    },
+    "ru": [
+      "Профиль audible модулирует три байта LMX в звуковые отсчёты с частотой 44100 Гц. Передадим эти блоки напрямую декодеру; звуковое устройство для такого опыта не требуется.",
+      "После завершения кадра декодер возвращает те же три байта. Профиль включает CRC32 и исправление ошибок; после проверки освобождаются оба кодека и настройки."
+    ],
+    "en": [
+      "The audible profile modulates the three bytes LMX into audio samples at 44100 Hz. Pass those blocks directly to the decoder; this experiment needs no audio device.",
+      "Once the frame is complete, the decoder returns the same three bytes. The profile includes CRC32 and error correction; release both codecs and their options after checking."
+    ],
+    "c99": "docs/core_catalog/examples/more_science_pcm_message_roundtrip.c",
+    "lmx": "docs/core_catalog/examples/more_science_pcm_message_roundtrip.lm3",
+    "build": {
+      "sources": [],
+      "include_dirs": [],
+      "defines": [
+        "_XOPEN_SOURCE=700"
+      ],
+      "libraries": [
+        "m",
+        "pthread"
+      ],
+      "cflags": [],
+      "ldflags": [],
+      "cmake": {
+        "source_dir": "docs/core_catalog/examples/native_science",
+        "options": [
+          "-DLMX_SCIENCE_GROUP=acoustic"
+        ],
+        "targets": [
+          "lmx_quiet"
+        ],
+        "include_dirs": [
+          "acoustic/generated/quiet/include",
+          "acoustic/generated/liquid_include"
+        ],
+        "archives": [
+          "acoustic/liblmx_quiet.a",
+          "acoustic/liblmx_liquid_dsp.a",
+          "acoustic/jansson/lib/libjansson.a",
+          "channel_codes/liblmx_correct_fec.a",
+          "channel_codes/liblmx_correct.a"
+        ]
+      }
+    },
+    "stdout": "PCM modem round trip = LMX (3 bytes)\n"
+  },
+  {
+    "id": "more_science_point_segment_clearance",
+    "component": "text_hash_extra:libccd",
+    "method": "capi_3a8687f038a297c4",
+    "methods": [
+      "capi_114136701cd97310",
+      "capi_d58b5c578838b73b",
+      "capi_a95d6466c4e2de16",
+      "capi_c6ff774bbae17ca2"
+    ],
+    "title": {
+      "ru": "Расстояние от точки до отрезка",
+      "en": "Clearance from a point to a segment"
+    },
+    "ru": [
+      "Найдём ближайшую точку отрезка от (0,0,0) до (4,0,0) для точки (2,3,0). Функция возвращает квадрат расстояния и саму ближайшую точку.",
+      "Ближайшая точка равна (2,0,0), квадрат расстояния — 9, то есть зазор равен 3. Проверяем геометрический результат без вычисления лишнего квадратного корня."
+    ],
+    "en": [
+      "Find the closest point on the segment from (0,0,0) to (4,0,0) for point (2,3,0). The function returns both squared distance and the closest point.",
+      "The closest point is (2,0,0), and squared distance is 9, corresponding to clearance 3. Check the geometric result without an unnecessary square root."
+    ],
+    "c99": "docs/core_catalog/examples/more_science_point_segment_clearance.c",
+    "lmx": "docs/core_catalog/examples/more_science_point_segment_clearance.lm3",
+    "build": {
+      "sources": [],
+      "include_dirs": [
+        "third_party/lmx_c99_compact/vendor/libccd/src"
+      ],
+      "defines": [
+        "CCD_STATIC_DEFINE=1"
+      ],
+      "libraries": [
+        "m"
+      ],
+      "cflags": [],
+      "ldflags": [],
+      "cmake": {
+        "source_dir": "docs/core_catalog/examples/native_science",
+        "options": [
+          "-DLMX_SCIENCE_GROUP=ccd"
+        ],
+        "targets": [
+          "lmx_ccd"
+        ],
+        "include_dirs": [
+          "generated"
+        ],
+        "archives": [
+          "liblmx_ccd.a"
+        ]
+      }
+    },
+    "stdout": "nearest point = (2, 0, 0); squared clearance = 9\n"
+  },
+  {
+    "id": "more_science_quadratic_minimum",
+    "component": "knowledge_extra:liblbfgs",
+    "method": "capi_3269b6dba5e31cab",
+    "methods": [
+      "capi_8e3faacc08ad183c",
+      "capi_e3835af35a545eca",
+      "capi_1dc3cc24d811870c"
+    ],
+    "title": {
+      "ru": "Минимум квадратичной функции",
+      "en": "Minimizing a quadratic function"
+    },
+    "ru": [
+      "Минимизируем (x−3)²+(y+2)² из точки (0,0). Обратный вызов возвращает значение функции и её градиент — направления изменения по каждой координате.",
+      "L-BFGS находит (3,−2) с допуском 10⁻⁶, значение функции меньше 10⁻¹². Освободим вектор, выделенный библиотекой."
+    ],
+    "en": [
+      "Minimize (x−3)²+(y+2)² from (0,0). The callback returns the objective and its gradient, the rate of change along each coordinate.",
+      "L-BFGS finds (3,−2) within 10⁻⁶, with objective below 10⁻¹². Free the vector allocated by the library."
+    ],
+    "c99": "docs/core_catalog/examples/more_science_quadratic_minimum.c",
+    "lmx": "docs/core_catalog/examples/more_science_quadratic_minimum.lm3",
+    "build": {
+      "sources": [
+        "third_party/lmx_c99_compact/vendor/liblbfgs/lib/lbfgs.c"
+      ],
+      "include_dirs": [
+        "third_party/lmx_c99_compact/vendor/liblbfgs/include"
+      ],
+      "defines": [],
+      "libraries": [
+        "m"
+      ],
+      "cflags": [],
+      "ldflags": []
+    },
+    "stdout": "minimum = (3, -2); objective < 1e-12\n"
+  },
+  {
+    "id": "more_science_quantized_dense_relu",
+    "component": "nnom:nnom",
+    "method": "capi_2a6f974d7f1c7032",
+    "methods": [
+      "capi_b200530f3662577b"
+    ],
+    "title": {
+      "ru": "Квантованный слой и ReLU",
+      "en": "A quantized dense layer and ReLU"
+    },
+    "ru": [
+      "Для входа [2,4] используем две строки целочисленных весов [3,1] и [−3,−1]. Выходной сдвиг на один бит делит накопленные суммы на 2; затем ReLU заменяет отрицательные значения нулём.",
+      "Полносвязный слой даёт [5,−5], после ReLU остаётся [5,0]. Пример показывает обработку целочисленных кодов без загрузки модели."
+    ],
+    "en": [
+      "For input [2,4], use integer weight rows [3,1] and [−3,−1]. A one-bit output shift divides the accumulated sums by 2; ReLU then replaces negative values with zero.",
+      "The dense layer returns [5,−5], and ReLU leaves [5,0]. This example operates on integer codes without loading a model."
+    ],
+    "c99": "docs/core_catalog/examples/more_science_quantized_dense_relu.c",
+    "lmx": "docs/core_catalog/examples/more_science_quantized_dense_relu.lm3",
+    "build": {
+      "sources": [
+        "third_party/lmx_c99_compact/vendor/nnom/src/backends/nnom_local.c"
+      ],
+      "include_dirs": [
+        "third_party/lmx_c99_compact/vendor/nnom/inc",
+        "third_party/lmx_c99_compact/vendor/nnom/inc/layers",
+        "third_party/lmx_c99_compact/vendor/nnom/port"
+      ],
+      "defines": [],
+      "libraries": [
+        "m"
+      ],
+      "cflags": [
+        "-ffunction-sections",
+        "-fdata-sections"
+      ],
+      "ldflags": [
+        "-Wl,--gc-sections"
+      ]
+    },
+    "stdout": "quantized dense = [5, -5]; ReLU = [5, 0]\n"
+  },
+  {
+    "id": "more_science_quaternion_heading",
+    "component": "control_extra:fusion",
+    "method": "capi_03c4e193bdcaf6ff",
+    "methods": [],
+    "title": {
+      "ru": "Курс из кватерниона ориентации",
+      "en": "Heading from an orientation quaternion"
+    },
+    "ru": [
+      "Кватернион (√½,0,0,√½) задаёт поворот на 90° вокруг вертикальной оси. Переведём его в углы Эйлера: крен, тангаж и курс.",
+      "Крен и тангаж равны нулю, курс равен 90° с допуском 0,001°. Такой перевод позволяет показывать ориентацию датчика в привычных углах."
+    ],
+    "en": [
+      "The quaternion (√½,0,0,√½) describes a 90° rotation about the vertical axis. Convert it to Euler angles: roll, pitch, and yaw.",
+      "Roll and pitch are zero, and yaw is 90° within 0.001°. This conversion presents sensor orientation as familiar angles."
+    ],
+    "c99": "docs/core_catalog/examples/more_science_quaternion_heading.c",
+    "lmx": "docs/core_catalog/examples/more_science_quaternion_heading.lm3",
+    "build": {
+      "sources": [],
+      "include_dirs": [
+        "third_party/lmx_c99_compact/vendor/fusion/Fusion"
+      ],
+      "defines": [],
+      "libraries": [
+        "m"
+      ],
+      "cflags": [],
+      "ldflags": []
+    },
+    "stdout": "roll = 0 deg; pitch = 0 deg; yaw = 90 deg\n"
+  },
+  {
+    "id": "more_science_real_fft_roundtrip",
+    "component": "numeric_extra:pffft",
+    "method": "capi_b49ad375cea68ddd",
+    "methods": [
+      "capi_c3302ee56493b5a8",
+      "capi_3c43fd9c8cec40c2",
+      "capi_625135b660c577ff",
+      "capi_bb07286e208ce8a1"
+    ],
+    "title": {
+      "ru": "Постоянный сигнал и обратное БПФ",
+      "en": "A constant signal and inverse FFT"
+    },
+    "ru": [
+      "Преобразуем 32 вещественных отсчёта, каждый равен 1. В упорядоченном спектре PFFFT первый элемент хранит постоянную составляющую, второй — частоту Найквиста.",
+      "Постоянная составляющая равна 32, остальные коэффициенты — нулю. Обратное преобразование делим на 32 и получаем исходные единицы с допуском 10⁻⁵."
+    ],
+    "en": [
+      "Transform 32 real samples, all equal to 1. In PFFFT’s ordered spectrum, the first element stores DC and the second stores the Nyquist component.",
+      "DC equals 32 and every other coefficient is zero. Divide the inverse transform by 32 to recover the original ones within 10⁻⁵."
+    ],
+    "c99": "docs/core_catalog/examples/more_science_real_fft_roundtrip.c",
+    "lmx": "docs/core_catalog/examples/more_science_real_fft_roundtrip.lm3",
+    "build": {
+      "sources": [
+        "third_party/lmx_c99_compact/vendor/pffft/src/pffft.c",
+        "third_party/lmx_c99_compact/vendor/pffft/src/pffft_common.c"
+      ],
+      "include_dirs": [
+        "third_party/lmx_c99_compact/vendor/pffft/include",
+        "third_party/lmx_c99_compact/vendor/pffft/include/pffft",
+        "third_party/lmx_c99_compact/vendor/pffft/src"
+      ],
+      "defines": [
+        "PFFFT_STATIC_DEFINE",
+        "PFFFT_SIMD_DISABLE=1"
+      ],
+      "libraries": [
+        "m"
+      ],
+      "cflags": [],
+      "ldflags": []
+    },
+    "stdout": "DC = 32; inverse / 32 restores 32 unit samples\n"
+  },
+  {
+    "id": "more_science_rectangle_search",
+    "component": "geospatial:rtree",
+    "method": "capi_56aedb6d5e9b2e25",
+    "methods": [
+      "capi_ccc9036738a89c4a",
+      "capi_4d096ee227d83779",
+      "capi_d9aef1298360f406",
+      "capi_249f3d97d609fe05"
+    ],
+    "title": {
+      "ru": "Поиск объектов в прямоугольнике",
+      "en": "Finding objects in a rectangle"
+    },
+    "ru": [
+      "Вставим в R-дерево два прямоугольника с идентификаторами 7 и 9. Запрос [0.5,0.5]–[1.5,1.5] пересекает только первый; обратный вызов считает совпадения и их идентификаторы.",
+      "В дереве два объекта, запрос возвращает один объект с идентификатором 7. Дерево хранит указатели на данные, поэтому локальные идентификаторы живут до его освобождения."
+    ],
+    "en": [
+      "Insert two rectangles with IDs 7 and 9 into an R-tree. Query [0.5,0.5]–[1.5,1.5] intersects only the first; a callback counts matches and their IDs.",
+      "The tree contains two objects and the query returns one object with ID 7. It stores pointers to application data, so the local IDs remain alive until the tree is freed."
+    ],
+    "c99": "docs/core_catalog/examples/more_science_rectangle_search.c",
+    "lmx": "docs/core_catalog/examples/more_science_rectangle_search.lm3",
+    "build": {
+      "sources": [],
+      "include_dirs": [
+        "third_party/lmx_c99_compact/vendor/rtree"
+      ],
+      "defines": [],
+      "libraries": [
+        "m"
+      ],
+      "cflags": [],
+      "ldflags": [],
+      "cmake": {
+        "source_dir": "docs/core_catalog/examples/native_science",
+        "options": [
+          "-DLMX_SCIENCE_GROUP=geospatial"
+        ],
+        "targets": [
+          "lmx_rtree"
+        ],
+        "include_dirs": [],
+        "archives": [
+          "geospatial/liblmx_rtree.a"
+        ]
+      }
+    },
+    "stdout": "R-tree: 2 objects; query matched ID 7\n"
+  },
+  {
+    "id": "more_science_relu_tensor",
+    "component": "nnabla_c_runtime:nnabla_c_runtime",
+    "method": "capi_042a9c4f38cc5ef9",
+    "methods": [
+      "capi_59c8d73901f148d4",
+      "capi_4bfb250ef919b4d7"
+    ],
+    "title": {
+      "ru": "Применение ReLU к тензору",
+      "en": "Applying ReLU to a tensor"
+    },
+    "ru": [
+      "Создадим вход и выход для четырёх чисел [−2,0,3,−0.5]. Операция ReLU сохраняет положительные значения и заменяет остальные нулём.",
+      "Получаем [0,0,3,0]. Проверим статусы подготовки, вычисления и освобождения локального контекста; сами буферы принадлежат вызывающей программе."
+    ],
+    "en": [
+      "Describe input and output tensors for four values [−2,0,3,−0.5]. ReLU retains positive values and replaces the others with zero.",
+      "The result is [0,0,3,0]. Check preparation, execution, and local-context cleanup statuses; the buffers themselves belong to the caller."
+    ],
+    "c99": "docs/core_catalog/examples/more_science_relu_tensor.c",
+    "lmx": "docs/core_catalog/examples/more_science_relu_tensor.lm3",
+    "build": {
+      "sources": [],
+      "include_dirs": [
+        "third_party/lmx_c99_compact/extensions/nnabla_c_runtime/include"
+      ],
+      "defines": [],
+      "libraries": [
+        "m"
+      ],
+      "cflags": [],
+      "ldflags": [],
+      "cmake": {
+        "source_dir": "docs/core_catalog/examples/native_science",
+        "options": [
+          "-DLMX_SCIENCE_GROUP=nnabla"
+        ],
+        "targets": [
+          "lmx_nnabla_c_runtime"
+        ],
+        "include_dirs": [
+          "nnabla/c99_view/include"
+        ],
+        "archives": [
+          "nnabla/liblmx_nnabla_c_runtime.a"
+        ]
+      }
+    },
+    "stdout": "NNabla ReLU = [0, 0, 3, 0]\n"
+  },
+  {
+    "id": "more_science_repeatable_uniform",
+    "component": "base:xoshiro",
+    "method": "capi_134ad63c085e06c4",
+    "methods": [
+      "capi_57e95fda36331ea3"
+    ],
+    "title": {
+      "ru": "Повторение случайных координат",
+      "en": "Repeating random coordinates"
+    },
+    "ru": [
+      "Два генератора xoshiro256** получат одно и то же зерно 2026. Сравним восемь равномерных координат в полуинтервале [0,1).",
+      "Все восемь пар совпадают и остаются в заданных границах. Первый отсчёт дополнительно сверяется с эталоном 0.5737315027932676; одинаковое зерно воспроизводит весь набор."
+    ],
+    "en": [
+      "Seed two xoshiro256** generators with 2026. Compare eight uniform coordinates in the half-open interval [0,1).",
+      "All eight pairs match and stay within the bounds. The first sample is also checked against 0.5737315027932676; reusing the seed reproduces the whole set."
+    ],
+    "c99": "docs/core_catalog/examples/more_science_repeatable_uniform.c",
+    "lmx": "docs/core_catalog/examples/more_science_repeatable_uniform.lm3",
+    "build": {
+      "sources": [
+        "third_party/lmx_c99_compact/src/scientific_rng.c"
+      ],
+      "include_dirs": [
+        "third_party/lmx_c99_compact/include",
+        "third_party/lmx_c99_compact/vendor/xoshiro"
+      ],
+      "defines": [],
+      "libraries": [
+        "m"
+      ],
+      "cflags": [],
+      "ldflags": []
+    },
+    "stdout": "8 uniform coordinates reproduced in [0,1)\n"
+  },
+  {
+    "id": "more_science_retain_tiny_increment",
+    "component": "numeric_extra:libbf",
+    "method": "capi_40fbf3b4bdad0bea",
+    "methods": [
+      "capi_6ff60e60e0353b1c",
+      "capi_7f930b09ea096b4e",
+      "capi_e05ec20c7410f2ac",
+      "capi_30083e3c852a611f",
+      "capi_a57b85c5788a183e",
+      "capi_68347bd44ec60f0b",
+      "capi_72d483ccc0f6925a",
+      "capi_487d280ed8a51e14",
+      "capi_4ed51b1f7bfdc6a8"
+    ],
+    "title": {
+      "ru": "Сохранение малого приращения",
+      "en": "Preserving a tiny increment"
+    },
+    "ru": [
+      "При точности 256 бит вычислим (1+2⁻¹⁰⁰)−1. Приращение слишком мало, чтобы сохраняться при сложении с 1 в обычном binary64.",
+      "LibBF возвращает ненулевое значение, точно равное 2⁻¹⁰⁰. Проверим статусы операций, затем удалим числа и контекст выделения памяти."
+    ],
+    "en": [
+      "At 256-bit precision, compute (1+2⁻¹⁰⁰)−1. The increment is too small to survive addition to 1 in ordinary binary64.",
+      "LibBF returns a nonzero value exactly equal to 2⁻¹⁰⁰. Check operation statuses, then delete the numbers and their allocation context."
+    ],
+    "c99": "docs/core_catalog/examples/more_science_retain_tiny_increment.c",
+    "lmx": "docs/core_catalog/examples/more_science_retain_tiny_increment.lm3",
+    "build": {
+      "sources": [],
+      "include_dirs": [],
+      "defines": [],
+      "libraries": [
+        "m"
+      ],
+      "cflags": [],
+      "ldflags": [],
+      "cmake": {
+        "source_dir": "docs/core_catalog/examples/native_science",
+        "options": [
+          "-DLMX_SCIENCE_GROUP=numeric"
+        ],
+        "targets": [
+          "lmx_libbf"
+        ],
+        "include_dirs": [
+          "numeric/generated/libbf"
+        ],
+        "archives": [
+          "numeric/liblmx_libbf.a"
+        ]
+      }
+    },
+    "stdout": "256-bit real: (1 + 2^-100) - 1 = 2^-100\n"
+  },
+  {
+    "id": "more_science_round_money_to_cents",
+    "component": "base:mpdecimal",
+    "method": "capi_67cacf9280bf8050",
+    "methods": [
+      "capi_65243e90af971d6b",
+      "capi_b31e30c78061e850",
+      "capi_b790c46b3c00b5e5",
+      "capi_c66a0b2cee26d33b",
+      "capi_61aef8140fda7f80"
+    ],
+    "title": {
+      "ru": "Округление денежной суммы до сотых",
+      "en": "Rounding a monetary amount to cents"
+    },
+    "ru": [
+      "Округлим десятичное 1.005 до двух знаков после точки. Режим HALF_EVEN округляет точную середину к ближайшему значению с чётной последней цифрой.",
+      "Получаем 1.00. Флаги Rounded и Inexact показывают, что округление выполнено и исходное значение изменилось; строки и десятичные объекты освобождаются."
+    ],
+    "en": [
+      "Round decimal 1.005 to two places. HALF_EVEN rounds an exact midpoint to the nearest value whose final digit is even.",
+      "The result is 1.00. Rounded and Inexact flags show that rounding occurred and changed the value; free the string and decimal objects."
+    ],
+    "c99": "docs/core_catalog/examples/more_science_round_money_to_cents.c",
+    "lmx": "docs/core_catalog/examples/more_science_round_money_to_cents.lm3",
+    "build": {
+      "sources": [],
+      "include_dirs": [],
+      "defines": [],
+      "libraries": [
+        "m"
+      ],
+      "cflags": [],
+      "ldflags": [],
+      "cmake": {
+        "source_dir": "docs/core_catalog/examples/native_science",
+        "options": [
+          "-DLMX_SCIENCE_GROUP=precision"
+        ],
+        "targets": [
+          "lmx_mpdec"
+        ],
+        "include_dirs": [
+          "generated/mpdecimal"
+        ],
+        "archives": [
+          "liblmx_mpdec.a"
+        ]
+      }
+    },
+    "stdout": "HALF_EVEN: 1.005 -> 1.00; Rounded + Inexact\n"
+  },
+  {
+    "id": "more_science_satellite_epoch_state",
+    "component": "orbits:sgp4",
+    "method": "capi_140d403250088d3c",
+    "methods": [
+      "capi_d70ec05929b7d3cb"
+    ],
+    "title": {
+      "ru": "Положение спутника в эпоху TLE",
+      "en": "A satellite state at its TLE epoch"
+    },
+    "ru": [
+      "Разберём две строки орбитальных элементов спутника 00005 из проверочного примера SGP4. Вызов с нулём минут возвращает состояние в эпоху этих элементов, в системе координат TEME.",
+      "Положение согласуется с эталоном [7022.46529266,−1400.08296755,0.03995155] км в пределах 10⁻⁵ км; скорость проверяется отдельно в км/с с допуском 10⁻⁸."
+    ],
+    "en": [
+      "Parse two orbital-element lines for satellite 00005 from the SGP4 verification example. Calling with zero minutes returns the state at the elements’ epoch in the TEME coordinate frame.",
+      "Position agrees with [7022.46529266,−1400.08296755,0.03995155] km within 10⁻⁵ km; velocity is checked separately in km/s within 10⁻⁸."
+    ],
+    "c99": "docs/core_catalog/examples/more_science_satellite_epoch_state.c",
+    "lmx": "docs/core_catalog/examples/more_science_satellite_epoch_state.lm3",
+    "build": {
+      "sources": [],
+      "include_dirs": [],
+      "defines": [],
+      "libraries": [
+        "m"
+      ],
+      "cflags": [],
+      "ldflags": [],
+      "cmake": {
+        "source_dir": "docs/core_catalog/examples/native_science",
+        "options": [
+          "-DLMX_SCIENCE_GROUP=orbits"
+        ],
+        "targets": [
+          "lmx_sgp4"
+        ],
+        "include_dirs": [
+          "orbits/generated/sgp4"
+        ],
+        "archives": [
+          "orbits/liblmx_sgp4.a"
+        ]
+      }
+    },
+    "stdout": "SGP4 epoch state matches position (km) and velocity (km/s) reference\n"
+  },
+  {
+    "id": "more_science_scalar_measurement_update",
+    "component": "control_extra:fixkalman",
+    "method": "capi_8740c90190cacdde",
+    "methods": [
+      "capi_803c25066ae04fc5",
+      "capi_56542ba728e14748",
+      "capi_c269317eb1c9bd72"
+    ],
+    "title": {
+      "ru": "Уточнение скалярной оценки Калманом",
+      "en": "A scalar Kalman measurement update"
+    },
+    "ru": [
+      "Начальная оценка равна 10 с дисперсией 4, новое измерение — 14 с такой же дисперсией. Матрица наблюдения равна 1, поэтому равная уверенность даёт коэффициент Калмана 1/2.",
+      "После коррекции оценка равна 12, дисперсия — 2 с допуском 0,001 в Q16.16. Проверим также отсутствие ошибок матричных операций."
+    ],
+    "en": [
+      "The prior estimate is 10 with variance 4, and a new measurement is 14 with the same variance. Observation matrix 1 and equal confidence give Kalman gain 1/2.",
+      "After correction, the estimate is 12 and variance is 2 within 0.001 in Q16.16. Also check for matrix-operation errors."
+    ],
+    "c99": "docs/core_catalog/examples/more_science_scalar_measurement_update.c",
+    "lmx": "docs/core_catalog/examples/more_science_scalar_measurement_update.lm3",
+    "build": {
+      "sources": [
+        "third_party/lmx_c99_compact/vendor/fixkalman/fixkalman.c",
+        "third_party/lmx_c99_compact/vendor/libfixmatrix/fixmatrix.c",
+        "third_party/lmx_c99_compact/vendor/libfixmatrix/fixarray.c",
+        "third_party/lmx_c99_compact/vendor/libfixmath/libfixmath/fix16.c",
+        "third_party/lmx_c99_compact/vendor/libfixmath/libfixmath/fix16_exp.c",
+        "third_party/lmx_c99_compact/vendor/libfixmath/libfixmath/fix16_fft.c",
+        "third_party/lmx_c99_compact/vendor/libfixmath/libfixmath/fix16_sqrt.c",
+        "third_party/lmx_c99_compact/vendor/libfixmath/libfixmath/fix16_str.c",
+        "third_party/lmx_c99_compact/vendor/libfixmath/libfixmath/fix16_trig.c",
+        "third_party/lmx_c99_compact/vendor/libfixmath/libfixmath/fract32.c",
+        "third_party/lmx_c99_compact/vendor/libfixmath/libfixmath/uint32.c"
+      ],
+      "include_dirs": [
+        "third_party/lmx_c99_compact/vendor/fixkalman",
+        "third_party/lmx_c99_compact/vendor/libfixmatrix",
+        "third_party/lmx_c99_compact/vendor/libfixmath/libfixmath"
+      ],
+      "defines": [
+        "FIXMATH_NO_CACHE"
+      ],
+      "libraries": [
+        "m"
+      ],
+      "cflags": [],
+      "ldflags": []
+    },
+    "stdout": "Kalman estimate = 12; variance = 2\n"
+  },
+  {
+    "id": "more_science_sobol_square_samples",
+    "component": "base:sobol",
+    "method": "capi_21a3a5887bf50a42",
+    "methods": [],
+    "title": {
+      "ru": "Первые точки последовательности Соболя",
+      "en": "The first Sobol sampling points"
+    },
+    "ru": [
+      "Построим четыре двумерные точки Соболя для воспроизводимого обхода единичного квадрата. Начальный индекс 0 включает начало координат.",
+      "Последовательность начинается точками (0,0), (0.5,0.5), (0.75,0.25), (0.25,0.75); индекс следующей точки равен 4."
+    ],
+    "en": [
+      "Generate four two-dimensional Sobol points for reproducible sampling of the unit square. Starting at index 0 includes the origin.",
+      "The sequence starts at (0,0), (0.5,0.5), (0.75,0.25), and (0.25,0.75); the next point index is 4."
+    ],
+    "c99": "docs/core_catalog/examples/more_science_sobol_square_samples.c",
+    "lmx": "docs/core_catalog/examples/more_science_sobol_square_samples.lm3",
+    "build": {
+      "sources": [
+        "third_party/lmx_c99_compact/src/quadrature/sobol_c99.c"
+      ],
+      "include_dirs": [
+        "third_party/lmx_c99_compact/include"
+      ],
+      "defines": [],
+      "libraries": [
+        "m",
+        "pthread"
+      ],
+      "cflags": [],
+      "ldflags": []
+    },
+    "stdout": "Sobol points = (0,0), (0.5,0.5), (0.75,0.25), (0.25,0.75)\n"
+  },
+  {
+    "id": "more_science_square_energy_integral",
+    "component": "base:stroud_rule",
+    "method": "capi_0d2b38adde2fa606",
+    "methods": [
+      "capi_9ab55009c97ace03"
+    ],
+    "title": {
+      "ru": "Интеграл квадрата расстояния по квадрату",
+      "en": "Squared-distance integral over a square"
+    },
+    "ru": [
+      "Четырёхточечное правило Страуда интегрирует полиномы до третьей степени на квадрате [−1,1]². Вычислим интеграл x²+y², сохраняя порядок координат: сначала обе координаты первого узла, затем следующего.",
+      "Сумма весов равна площади 4, а интеграл — 8/3 с допуском 10⁻¹². Проверка площади защищает от ошибочной нормировки весов."
+    ],
+    "en": [
+      "A four-point Stroud rule integrates polynomials through degree three on [−1,1]². Integrate x²+y², reading both coordinates of one node before moving to the next.",
+      "The weights sum to area 4 and the integral is 8/3 within 10⁻¹². Checking the area guards against an incorrect weight normalization."
+    ],
+    "c99": "docs/core_catalog/examples/more_science_square_energy_integral.c",
+    "lmx": "docs/core_catalog/examples/more_science_square_energy_integral.lm3",
+    "build": {
+      "sources": [
+        "third_party/lmx_c99_compact/vendor/stroud_rule/stroud_rule.c"
+      ],
+      "include_dirs": [
+        "third_party/lmx_c99_compact/include",
+        "third_party/lmx_c99_compact/vendor/stroud_rule"
+      ],
+      "defines": [
+        "cn_leg_03_1_size=lmx_stroud_cn_leg_03_1_size",
+        "cn_leg_03_1=lmx_stroud_cn_leg_03_1"
+      ],
+      "libraries": [
+        "m"
+      ],
+      "cflags": [],
+      "ldflags": []
+    },
+    "stdout": "square area = 4; integral (x^2+y^2) = 8/3\n"
+  },
+  {
+    "id": "more_science_square_gradient",
+    "component": "kann:kann",
+    "method": "capi_bf54fd4d9e028445",
+    "methods": [
+      "capi_2d3c75130d9276bc",
+      "capi_ce1f500ab4ff820d",
+      "capi_edcf4e1e498559b6",
+      "capi_c064cb719c5aec17",
+      "capi_7acc2c90845727a8"
+    ],
+    "title": {
+      "ru": "Производная вычислительного графа",
+      "en": "A derivative from a computation graph"
+    },
+    "ru": [
+      "Создадим переменную x=3 и граф y=x·x. Прямой проход вычисляет значение, обратный проход накапливает производную по входной переменной.",
+      "Получаем y=9 и dy/dx=6. Значение внешнего узла освобождается отдельно; его градиент хранится в локальной переменной до удаления графа."
+    ],
+    "en": [
+      "Create variable x=3 and the graph y=x·x. A forward pass evaluates the value; a backward pass accumulates the derivative with respect to the input variable.",
+      "The results are y=9 and dy/dx=6. Free the external node’s value separately; its gradient remains in a local variable until the graph is deleted."
+    ],
+    "c99": "docs/core_catalog/examples/more_science_square_gradient.c",
+    "lmx": "docs/core_catalog/examples/more_science_square_gradient.lm3",
+    "build": {
+      "sources": [],
+      "include_dirs": [],
+      "defines": [],
+      "libraries": [
+        "m"
+      ],
+      "cflags": [],
+      "ldflags": [],
+      "cmake": {
+        "source_dir": "docs/core_catalog/examples/native_science",
+        "options": [
+          "-DLMX_SCIENCE_GROUP=kann"
+        ],
+        "targets": [
+          "lmx_kann"
+        ],
+        "include_dirs": [
+          "compat/kann"
+        ],
+        "archives": [
+          "liblmx_kann.a"
+        ]
+      }
+    },
+    "stdout": "y = 9; dy/dx = 6\n"
+  },
+  {
+    "id": "more_science_square_triangulation",
+    "component": "text_hash_extra:libtess2",
+    "method": "capi_c8e1f5868b0f5b0f",
+    "methods": [
+      "capi_0523c7767eee8e2b",
+      "capi_978eb2430789b8f5",
+      "capi_91d3e09bf582cb8b",
+      "capi_837d0492d29616a5",
+      "capi_79947d17440aa25a",
+      "capi_5e43d201f0e80eea"
+    ],
+    "title": {
+      "ru": "Разбиение квадрата на треугольники",
+      "en": "Triangulating a square"
+    },
+    "ru": [
+      "Передадим контур квадрата площадью 4 тесселятору и запросим треугольники. Тесселяция превращает контур в набор простых граней для рисования или расчётов.",
+      "Получаем два треугольника. По их вершинам независимо вычисляем площади и проверяем, что сумма равна 4; затем освобождаем тесселятор."
+    ],
+    "en": [
+      "Pass the contour of a square of area 4 to the tessellator and request triangles. Tessellation converts a contour into simple faces for rendering or calculation.",
+      "The output contains two triangles. Compute their areas independently from their vertices and verify that the total is 4, then free the tessellator."
+    ],
+    "c99": "docs/core_catalog/examples/more_science_square_triangulation.c",
+    "lmx": "docs/core_catalog/examples/more_science_square_triangulation.lm3",
+    "build": {
+      "sources": [
+        "third_party/lmx_c99_compact/vendor/libtess2/Source/bucketalloc.c",
+        "third_party/lmx_c99_compact/vendor/libtess2/Source/dict.c",
+        "third_party/lmx_c99_compact/vendor/libtess2/Source/geom.c",
+        "third_party/lmx_c99_compact/vendor/libtess2/Source/mesh.c",
+        "third_party/lmx_c99_compact/vendor/libtess2/Source/priorityq.c",
+        "third_party/lmx_c99_compact/vendor/libtess2/Source/sweep.c",
+        "third_party/lmx_c99_compact/vendor/libtess2/Source/tess.c"
+      ],
+      "include_dirs": [
+        "third_party/lmx_c99_compact/vendor/libtess2/Include",
+        "third_party/lmx_c99_compact/vendor/libtess2/Source"
+      ],
+      "defines": [],
+      "libraries": [
+        "m"
+      ],
+      "cflags": [],
+      "ldflags": []
+    },
+    "stdout": "square triangulation = 2 triangles; total area = 4\n"
+  },
+  {
+    "id": "more_science_three_tap_smoothing",
+    "component": "acoustic:liquid_dsp",
+    "method": "capi_87056c5558d16768",
+    "methods": [
+      "capi_d295cb8a00e0ea5a",
+      "capi_9bff66a4df54e604"
+    ],
+    "title": {
+      "ru": "Сглаживание тремя коэффициентами",
+      "en": "Smoothing with three coefficients"
+    },
+    "ru": [
+      "Сгладим отсчёты [2,4,6] взвешенной суммой с коэффициентами [0.25,0.5,0.25]. Объект скалярного произведения хранит коэффициенты для повторного применения.",
+      "Результат равен 4: 0.25·2+0.5·4+0.25·6. Сумма коэффициентов равна 1, поэтому постоянный сигнал сохранял бы свой уровень."
+    ],
+    "en": [
+      "Smooth samples [2,4,6] with weights [0.25,0.5,0.25]. A dot-product object stores the coefficients for repeated use.",
+      "The result is 4: 0.25·2+0.5·4+0.25·6. The weights sum to 1, so a constant signal would retain its level."
+    ],
+    "c99": "docs/core_catalog/examples/more_science_three_tap_smoothing.c",
+    "lmx": "docs/core_catalog/examples/more_science_three_tap_smoothing.lm3",
+    "build": {
+      "sources": [],
+      "include_dirs": [],
+      "defines": [
+        "_XOPEN_SOURCE=700"
+      ],
+      "libraries": [
+        "m",
+        "pthread"
+      ],
+      "cflags": [],
+      "ldflags": [],
+      "cmake": {
+        "source_dir": "docs/core_catalog/examples/native_science",
+        "options": [
+          "-DLMX_SCIENCE_GROUP=acoustic"
+        ],
+        "targets": [
+          "lmx_liquid_dsp"
+        ],
+        "include_dirs": [
+          "acoustic/generated/liquid_include"
+        ],
+        "archives": [
+          "acoustic/liblmx_liquid_dsp.a",
+          "channel_codes/liblmx_correct_fec.a",
+          "channel_codes/liblmx_correct.a"
+        ]
+      }
+    },
+    "stdout": "three-tap smoothed sample = 4\n"
+  },
+  {
+    "id": "more_science_two_stage_sigmoid",
+    "component": "micro_mlp:tinn",
+    "method": "capi_443aee4db27f1894",
+    "methods": [
+      "capi_dc5efa89fe030619",
+      "capi_d55539903135f7aa"
+    ],
+    "title": {
+      "ru": "Два последовательных сигмоидных нейрона",
+      "en": "Two successive sigmoid neurons"
+    },
+    "ru": [
+      "У сети Tinn один вход, один скрытый нейрон и один выход. Зададим веса 0.5 и 2, смещения 0 и −1; каждый нейрон применяет сигмоиду 1/(1+exp(−x)).",
+      "Для входа 2 скрытый ответ равен приблизительно 0.731059, выход — 0.613516. Независимая формула проверяет оба значения с допуском 10⁻⁶."
+    ],
+    "en": [
+      "A Tinn network has one input, one hidden neuron, and one output. Set weights 0.5 and 2, and biases 0 and −1; each neuron applies the sigmoid 1/(1+exp(−x)).",
+      "Input 2 gives a hidden value of about 0.731059 and output 0.613516. An independent formula checks both values within 10⁻⁶."
+    ],
+    "c99": "docs/core_catalog/examples/more_science_two_stage_sigmoid.c",
+    "lmx": "docs/core_catalog/examples/more_science_two_stage_sigmoid.lm3",
+    "build": {
+      "sources": [
+        "third_party/lmx_c99_compact/vendor/tinn/Tinn.c"
+      ],
+      "include_dirs": [
+        "third_party/lmx_c99_compact/vendor/tinn"
+      ],
+      "defines": [],
+      "libraries": [
+        "m"
+      ],
+      "cflags": [],
+      "ldflags": []
+    },
+    "stdout": "hidden = 0.731059; output = 0.613516\n"
+  },
+  {
+    "id": "more_science_utensil_matrix_product",
+    "component": "tensors:utensil",
+    "method": "capi_e277d14a04d4b4e4",
+    "methods": [
+      "capi_9c43ada477b4cb96",
+      "capi_14e57780f153cdb9"
+    ],
+    "title": {
+      "ru": "Произведение матриц Utensil",
+      "en": "An Utensil matrix product"
+    },
+    "ru": [
+      "Перемножим матрицы [[1,2],[3,4]] и [[2,0],[1,2]], обе размером 2×2. Их элементы записаны по строкам.",
+      "Получаем [[4,4],[10,8]]. Проверим каждую координату и освободим оба входных тензора и отдельный результат."
+    ],
+    "en": [
+      "Multiply the 2×2 matrices [[1,2],[3,4]] and [[2,0],[1,2]], with elements stored by rows.",
+      "The product is [[4,4],[10,8]]. Check every coordinate and release both input tensors and the separate result."
+    ],
+    "c99": "docs/core_catalog/examples/more_science_utensil_matrix_product.c",
+    "lmx": "docs/core_catalog/examples/more_science_utensil_matrix_product.lm3",
+    "build": {
+      "sources": [],
+      "include_dirs": [],
+      "defines": [
+        "LMX_UTENSIL_CPU_ONLY=1"
+      ],
+      "libraries": [
+        "m"
+      ],
+      "cflags": [],
+      "ldflags": [],
+      "cmake": {
+        "source_dir": "docs/core_catalog/examples/native_science",
+        "options": [
+          "-DLMX_SCIENCE_GROUP=tensors"
+        ],
+        "targets": [],
+        "include_dirs": [
+          "tensors/generated/utensil"
+        ],
+        "archives": []
+      }
+    },
+    "stdout": "matrix product = [[4, 4], [10, 8]]\n"
+  }
+]

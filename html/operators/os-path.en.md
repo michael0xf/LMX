@@ -109,32 +109,33 @@ Parsing extracts the root, directory, name and extension without reading file co
 
   Derive an output filename by replacing the input extension. Retrieve the new extension separately to check it without parsing the path by hand.
 
-  ```lm2
+  ```lm3
+  include: "../bindings/standard.lm2"
   include: "../bindings/os.lm2"
-  include: "<assert.h>" "<stdio.h>" "<stdlib.h>" "<string.h>"
+  include: "../bindings/extensions/cwalk.lm2"
 
   PathExtension:
       return: int
       run:
           []char: sourcePath "archive/report.csv\0"
           []char: newExtension ".json\0"
-          @char: output c.malloc(128)
+          @char: output Standard\malloc(128)
           const_char_ptr: extension 0
           size_t: length 0
-          c.assert(output != 0)
-          os\path\cwk_path_set_style(c.CWK_STYLE_UNIX)
-          c.assert(os\path\cwk_path_change_extension(@sourcePath[0], @newExtension[0], output, 128) < 128)
-          c.assert(c.strcmp(output, "archive/report.json") = 0)
-          c.assert(os\path\cwk_path_get_extension(output, @extension, @length))
-          c.assert(length = 5 && c.memcmp(extension, ".json", length) = 0)
-          c.puts(output)
-          c.free(output)
+          Standard\assert(output != 0)
+          os\path\cwk_path_set_style(CwalkNative\CWK_STYLE_UNIX())
+          Standard\assert(os\path\cwk_path_change_extension(@sourcePath[0], @newExtension[0], output, 128) < 128)
+          Standard\assert(Standard\strcmp(output, "archive/report.json") = 0)
+          Standard\assert(os\path\cwk_path_get_extension(output, @extension, @length))
+          Standard\assert(length = 5 && Standard\memcmp(extension, ".json", length) = 0)
+          Standard\puts(output)
+          Standard\free(output)
           return: 0
   ```
 
   archive/report.csv becomes archive/report.json; the extension is .json, five bytes long. It refers into the output buffer and is not freed separately.
 
-  [C99 prototype](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fdata_path_extension.c&lang=en&ref=main#line-1) · [LMX source](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fdata_path_extension.lm2&lang=en&ref=main#line-1)
+  [C99 prototype](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fdata_path_extension.c&lang=en&ref=main#line-1) · [LMX source](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fdata_path_extension.lm3&lang=en&ref=main#line-1)
 
 - [`os\path\cwk_path_change_root`](../../docs/core_catalog/bindings/os.lm2#L6230)
 
@@ -624,32 +625,34 @@ Joining respects a path root, while normalization simplifies its textual compone
 
   Find the path from a page directory to an image in a sibling directory. Resolve that relative link back to an absolute path to verify its base directory.
 
-  ```lm2
+  ```lm3
+  include: "../bindings/standard.lm2"
   include: "../bindings/os.lm2"
-  include: "<assert.h>" "<stdio.h>" "<stdlib.h>" "<string.h>"
+  include: "../bindings/extensions/cwalk.lm2"
 
   PathRelative:
       return: int
       run:
           []char: basePath "/srv/site/pages\0"
           []char: imagePath "/srv/site/assets/logo.svg\0"
-          @char: relative c.malloc(128)
-          @char: restored c.malloc(128)
-          c.assert(relative != 0 && restored != 0)
-          os\path\cwk_path_set_style(c.CWK_STYLE_UNIX)
-          c.assert(os\path\cwk_path_get_relative(@basePath[0], @imagePath[0], relative, 128) < 128)
-          c.assert(c.strcmp(relative, "../assets/logo.svg") = 0)
-          c.assert(os\path\cwk_path_get_absolute(@basePath[0], relative, restored, 128) < 128)
-          c.assert(c.strcmp(restored, "/srv/site/assets/logo.svg") = 0)
-          c.printf("link: %s\n", relative)
-          c.free(restored)
-          c.free(relative)
+          @char: relative Standard\malloc(128)
+          @char: restored Standard\malloc(128)
+          Standard\assert(relative != 0 && restored != 0)
+          os\path\cwk_path_set_style(CwalkNative\CWK_STYLE_UNIX())
+          Standard\assert(os\path\cwk_path_get_relative(@basePath[0], @imagePath[0], relative, 128) < 128)
+          Standard\assert(Standard\strcmp(relative, "../assets/logo.svg") = 0)
+          Standard\assert(os\path\cwk_path_get_absolute(@basePath[0], relative, restored, 128) < 128)
+          Standard\assert(Standard\strcmp(restored, "/srv/site/assets/logo.svg") = 0)
+          Standard\assert(Standard\strcmp(relative "../assets/logo.svg") = 0)
+          Standard\puts("link: ../assets/logo.svg")
+          Standard\free(restored)
+          Standard\free(relative)
           return: 0
   ```
 
   The link from /srv/site/pages is ../assets/logo.svg. Resolving it against the page directory restores /srv/site/assets/logo.svg.
 
-  [C99 prototype](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fdata_path_relative.c&lang=en&ref=main#line-1) · [LMX source](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fdata_path_relative.lm2&lang=en&ref=main#line-1)
+  [C99 prototype](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fdata_path_relative.c&lang=en&ref=main#line-1) · [LMX source](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fdata_path_relative.lm3&lang=en&ref=main#line-1)
 
 - [`os\path\cwk_path_is_absolute`](../../docs/core_catalog/bindings/os.lm2#L6040)
 
@@ -834,28 +837,29 @@ Joining respects a path root, while normalization simplifies its textual compone
 
   Select Unix separators and remove the current-directory and parent-directory segments. This is a string operation and does not require the file to exist.
 
-  ```lm2
+  ```lm3
+  include: "../bindings/standard.lm2"
   include: "../bindings/os.lm2"
-  include: "<assert.h>" "<stdio.h>" "<stdlib.h>" "<string.h>"
+  include: "../bindings/extensions/cwalk.lm2"
 
   PathNormalize:
       return: int
       run:
           []char: sourcePath "/home/ana/./notes/../report.txt\0"
-          @char: normalized c.malloc(128)
-          c.assert(normalized != 0)
-          os\path\cwk_path_set_style(c.CWK_STYLE_UNIX)
+          @char: normalized Standard\malloc(128)
+          Standard\assert(normalized != 0)
+          os\path\cwk_path_set_style(CwalkNative\CWK_STYLE_UNIX())
           size_t: length os\path\cwk_path_normalize(@sourcePath[0], normalized, 128)
-          c.assert(length < 128 && length = c.strlen(normalized))
-          c.assert(c.strcmp(normalized, "/home/ana/report.txt") = 0)
-          c.puts(normalized)
-          c.free(normalized)
+          Standard\assert(length < 128 && length = Standard\strlen(normalized))
+          Standard\assert(Standard\strcmp(normalized, "/home/ana/report.txt") = 0)
+          Standard\puts(normalized)
+          Standard\free(normalized)
           return: 0
   ```
 
   /home/ana/./notes/../report.txt becomes /home/ana/report.txt. Check the result length and release the buffer.
 
-  [C99 prototype](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fdata_path_normalize.c&lang=en&ref=main#line-1) · [LMX source](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fdata_path_normalize.lm2&lang=en&ref=main#line-1)
+  [C99 prototype](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fdata_path_normalize.c&lang=en&ref=main#line-1) · [LMX source](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fdata_path_normalize.lm3&lang=en&ref=main#line-1)
 
 - [`os\path\path_is_absolute`](../../docs/core_catalog/bindings/os.lm2#L6455)
 
@@ -1188,6 +1192,35 @@ This group combines path comparison with queries about actual files or directori
 
   **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Directory (computing)](https://en.wikipedia.org/wiki/Directory_%28computing%29) · [Repository: tinydir: tinydir_file_open](https://github.com/cxong/tinydir/blob/6ba79293a5e4ea015343e20453b4f4595c644515/tinydir.h#L254)
 
+  <a id="scenario-more_systems_tinydir_file"></a>
+  **Read the name and extension of an existing file**
+
+  Create a small report.csv file and ask tinydir for its description. The lookup inspects a real file in the working directory.
+
+  ```lm3
+  include: "../bindings/os.lm2"
+  include: "../bindings/standard.lm2"
+
+  MoreSystemsTinydirFile:
+      return: int
+      run:
+          @Standard\File: output Standard\fopen("report.csv" "wb")
+          Standard\assert(output != 0)
+          Standard\assert(Standard\fputs("name,value\n" output) >= 0)
+          Standard\assert(Standard\fclose(output) = 0)
+          os\path\tinydir\tinydir_file: file
+          Standard\assert(os\path\tinydir\tinydir_file_open(@file "report.csv") = 0)
+          Standard\assert(file\is_reg != 0 && file\is_dir = 0)
+          Standard\assert(Standard\strcmp(file\name "report.csv") = 0 && Standard\strcmp(file\extension "csv") = 0)
+          Standard\assert(Standard\remove("report.csv") = 0)
+          Standard\puts("file = report.csv; extension = csv")
+          return: 0
+  ```
+
+  The description identifies a regular file and returns report.csv as its name and csv as its extension. Remove the temporary file after checking it.
+
+  [C99 prototype](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_tinydir_file.c&lang=en&ref=main#line-1) · [LMX source](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_tinydir_file.lm3&lang=en&ref=main#line-1)
+
 - [`os\path\tinydir_next`](../../docs/core_catalog/bindings/os.lm2#L6586)
 
   **Upstream usage excerpt:**
@@ -1432,6 +1465,39 @@ This group combines path comparison with queries about actual files or directori
 
   **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Path (computing)](https://en.wikipedia.org/wiki/Path_%28computing%29) · [Wikipedia: Executable](https://en.wikipedia.org/wiki/Executable) · [Repository: whereami: wai_getExecutablePath](https://github.com/gpakosz/whereami/blob/dcb52a058dc14530ba9ae05e4339bd3ddfae0e0e/src/whereami.h#L41)
 
+  <a id="scenario-more_systems_executable_directory"></a>
+  **Locate the running program’s directory**
+
+  Query the executable path length, then allocate a buffer with one extra byte for the terminating zero.
+
+  ```lm3
+  include: "../bindings/os.lm2"
+  include: "../bindings/standard.lm2"
+
+  MoreSystemsExecutableDirectory:
+      return: int
+      run:
+          int: length os\path\whereami\wai_getExecutablePath(0 0 0)
+          int: directoryEnd 0
+          Standard\assert(length > 0)
+          @char: path Standard\malloc(length + 1)
+          Standard\assert(path != 0)
+          Standard\assert(os\path\whereami\wai_getExecutablePath(path length @directoryEnd) = length)
+          path[length] := 0
+          Standard\assert(path[0] = 47 && directoryEnd > 0 && directoryEnd < length)
+          Standard\assert(path[directoryEnd] = 47)
+          @Standard\File: file Standard\fopen(path "rb")
+          Standard\assert(file != 0)
+          Standard\assert(Standard\fclose(file) = 0)
+          Standard\free(path)
+          Standard\puts("executable path and directory boundary found")
+          return: 0
+  ```
+
+  The second query returns an absolute path and the directory boundary. Check the separator and the file’s existence without assuming a temporary directory name.
+
+  [C99 prototype](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_executable_directory.c&lang=en&ref=main#line-1) · [LMX source](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_executable_directory.lm3&lang=en&ref=main#line-1)
+
 - [`os\path\wai_getModulePath`](../../docs/core_catalog/bindings/os.lm2#L6651)
 
   **Upstream usage excerpt:**
@@ -1499,6 +1565,10 @@ Add one byte to the positive length for a terminator the caller can write. Prese
 
 [`wai_getExecutablePath`](../../docs/core_catalog/bindings/help/extras_whereami.md#method-capi_5f8b741ff264264e) · [Reference inputs](../../docs/core_catalog/bindings/extras_whereami.help.lm2#L57) · [Call check](../../docs/core_catalog/bindings/extras_whereami.help.lm2#L74)
 
+**Practical examples**
+
+- [Locate the running program’s directory](../../docs/core_catalog/bindings/help/extras_whereami.md#scenario-more_systems_executable_directory)
+
 <a id="example-capi_a1cfc64ca51a6dae"></a>
 ### LMX example · `tinydir_open`
 
@@ -1516,3 +1586,7 @@ EmptyDirectoryName:
 Result −1 signals failure. The directory object is not ready for reading files.
 
 [`tinydir_open`](../../docs/core_catalog/bindings/help/systems_tinydir.md#method-capi_a1cfc64ca51a6dae) · [Reference inputs](../../docs/core_catalog/bindings/systems_tinydir.help.lm2#L52) · [Call check](../../docs/core_catalog/bindings/systems_tinydir.help.lm2#L66)
+
+**Practical examples**
+
+- [Read the name and extension of an existing file](../../docs/core_catalog/bindings/help/systems_tinydir.md#scenario-more_systems_tinydir_file)

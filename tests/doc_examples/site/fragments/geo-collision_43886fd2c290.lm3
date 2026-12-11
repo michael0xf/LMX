@@ -1,0 +1,23 @@
+  include: "../bindings/geo.lm2"
+  include: "../bindings/standard.lm2"
+
+  MoreSystemsCircleContact:
+      return: int
+      run:
+          geo\collision\cute_c2\c2Circle: a
+          geo\collision\cute_c2\c2Circle: b
+          geo\collision\cute_c2\c2Manifold: contact
+          a\p\x := 0
+          a\p\y := 0
+          a\r := 1
+          b\p\x := 1.5
+          b\p\y := 0
+          b\r := 1
+          Standard\assert(geo\collision\cute_c2\c2CircletoCircle(a b))
+          geo\collision\cute_c2\c2CircletoCircleManifold(a b @contact)
+          Standard\assert(contact\count = 1 && contact\depths[0] > 0.49999 && contact\depths[0] < 0.50001)
+          Standard\assert(contact\n\x > 0.99999 && contact\n\x < 1.00001 && contact\n\y = 0)
+          b\p\x := 3
+          Standard\assert(geo\collision\cute_c2\c2CircletoCircle(a b) = 0)
+          Standard\puts("circle penetration = 0.5; moved circles are disjoint")
+          return: 0

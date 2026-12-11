@@ -141,32 +141,33 @@ Source: [cwalk.h:294](https://github.com/likle/cwalk/blob/f45a23a13abf39d94b347d
 
 Derive an output filename by replacing the input extension. Retrieve the new extension separately to check it without parsing the path by hand.
 
-```lm2
+```lm3
+include: "../bindings/standard.lm2"
 include: "../bindings/os.lm2"
-include: "<assert.h>" "<stdio.h>" "<stdlib.h>" "<string.h>"
+include: "../bindings/extensions/cwalk.lm2"
 
 PathExtension:
     return: int
     run:
         []char: sourcePath "archive/report.csv\0"
         []char: newExtension ".json\0"
-        @char: output c.malloc(128)
+        @char: output Standard\malloc(128)
         const_char_ptr: extension 0
         size_t: length 0
-        c.assert(output != 0)
-        os\path\cwk_path_set_style(c.CWK_STYLE_UNIX)
-        c.assert(os\path\cwk_path_change_extension(@sourcePath[0], @newExtension[0], output, 128) < 128)
-        c.assert(c.strcmp(output, "archive/report.json") = 0)
-        c.assert(os\path\cwk_path_get_extension(output, @extension, @length))
-        c.assert(length = 5 && c.memcmp(extension, ".json", length) = 0)
-        c.puts(output)
-        c.free(output)
+        Standard\assert(output != 0)
+        os\path\cwk_path_set_style(CwalkNative\CWK_STYLE_UNIX())
+        Standard\assert(os\path\cwk_path_change_extension(@sourcePath[0], @newExtension[0], output, 128) < 128)
+        Standard\assert(Standard\strcmp(output, "archive/report.json") = 0)
+        Standard\assert(os\path\cwk_path_get_extension(output, @extension, @length))
+        Standard\assert(length = 5 && Standard\memcmp(extension, ".json", length) = 0)
+        Standard\puts(output)
+        Standard\free(output)
         return: 0
 ```
 
 archive/report.csv becomes archive/report.json; the extension is .json, five bytes long. It refers into the output buffer and is not freed separately.
 
-[C99 prototype](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fdata_path_extension.c&lang=en&ref=main#line-1) · [LMX source](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fdata_path_extension.lm2&lang=en&ref=main#line-1)
+[C99 prototype](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fdata_path_extension.c&lang=en&ref=main#line-1) · [LMX source](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fdata_path_extension.lm3&lang=en&ref=main#line-1)
 
 
 <a id="method-capi_723ee1a29966d7d8"></a>
@@ -707,32 +708,34 @@ Source: [cwalk.h:96](https://github.com/likle/cwalk/blob/f45a23a13abf39d94b347d7
 
 Find the path from a page directory to an image in a sibling directory. Resolve that relative link back to an absolute path to verify its base directory.
 
-```lm2
+```lm3
+include: "../bindings/standard.lm2"
 include: "../bindings/os.lm2"
-include: "<assert.h>" "<stdio.h>" "<stdlib.h>" "<string.h>"
+include: "../bindings/extensions/cwalk.lm2"
 
 PathRelative:
     return: int
     run:
         []char: basePath "/srv/site/pages\0"
         []char: imagePath "/srv/site/assets/logo.svg\0"
-        @char: relative c.malloc(128)
-        @char: restored c.malloc(128)
-        c.assert(relative != 0 && restored != 0)
-        os\path\cwk_path_set_style(c.CWK_STYLE_UNIX)
-        c.assert(os\path\cwk_path_get_relative(@basePath[0], @imagePath[0], relative, 128) < 128)
-        c.assert(c.strcmp(relative, "../assets/logo.svg") = 0)
-        c.assert(os\path\cwk_path_get_absolute(@basePath[0], relative, restored, 128) < 128)
-        c.assert(c.strcmp(restored, "/srv/site/assets/logo.svg") = 0)
-        c.printf("link: %s\n", relative)
-        c.free(restored)
-        c.free(relative)
+        @char: relative Standard\malloc(128)
+        @char: restored Standard\malloc(128)
+        Standard\assert(relative != 0 && restored != 0)
+        os\path\cwk_path_set_style(CwalkNative\CWK_STYLE_UNIX())
+        Standard\assert(os\path\cwk_path_get_relative(@basePath[0], @imagePath[0], relative, 128) < 128)
+        Standard\assert(Standard\strcmp(relative, "../assets/logo.svg") = 0)
+        Standard\assert(os\path\cwk_path_get_absolute(@basePath[0], relative, restored, 128) < 128)
+        Standard\assert(Standard\strcmp(restored, "/srv/site/assets/logo.svg") = 0)
+        Standard\assert(Standard\strcmp(relative "../assets/logo.svg") = 0)
+        Standard\puts("link: ../assets/logo.svg")
+        Standard\free(restored)
+        Standard\free(relative)
         return: 0
 ```
 
 The link from /srv/site/pages is ../assets/logo.svg. Resolving it against the page directory restores /srv/site/assets/logo.svg.
 
-[C99 prototype](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fdata_path_relative.c&lang=en&ref=main#line-1) · [LMX source](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fdata_path_relative.lm2&lang=en&ref=main#line-1)
+[C99 prototype](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fdata_path_relative.c&lang=en&ref=main#line-1) · [LMX source](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fdata_path_relative.lm3&lang=en&ref=main#line-1)
 
 
 <a id="method-capi_ca73545fb5618350"></a>
@@ -1255,28 +1258,29 @@ Source: [cwalk.h:318](https://github.com/likle/cwalk/blob/f45a23a13abf39d94b347d
 
 Select Unix separators and remove the current-directory and parent-directory segments. This is a string operation and does not require the file to exist.
 
-```lm2
+```lm3
+include: "../bindings/standard.lm2"
 include: "../bindings/os.lm2"
-include: "<assert.h>" "<stdio.h>" "<stdlib.h>" "<string.h>"
+include: "../bindings/extensions/cwalk.lm2"
 
 PathNormalize:
     return: int
     run:
         []char: sourcePath "/home/ana/./notes/../report.txt\0"
-        @char: normalized c.malloc(128)
-        c.assert(normalized != 0)
-        os\path\cwk_path_set_style(c.CWK_STYLE_UNIX)
+        @char: normalized Standard\malloc(128)
+        Standard\assert(normalized != 0)
+        os\path\cwk_path_set_style(CwalkNative\CWK_STYLE_UNIX())
         size_t: length os\path\cwk_path_normalize(@sourcePath[0], normalized, 128)
-        c.assert(length < 128 && length = c.strlen(normalized))
-        c.assert(c.strcmp(normalized, "/home/ana/report.txt") = 0)
-        c.puts(normalized)
-        c.free(normalized)
+        Standard\assert(length < 128 && length = Standard\strlen(normalized))
+        Standard\assert(Standard\strcmp(normalized, "/home/ana/report.txt") = 0)
+        Standard\puts(normalized)
+        Standard\free(normalized)
         return: 0
 ```
 
 /home/ana/./notes/../report.txt becomes /home/ana/report.txt. Check the result length and release the buffer.
 
-[C99 prototype](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fdata_path_normalize.c&lang=en&ref=main#line-1) · [LMX source](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fdata_path_normalize.lm2&lang=en&ref=main#line-1)
+[C99 prototype](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fdata_path_normalize.c&lang=en&ref=main#line-1) · [LMX source](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fdata_path_normalize.lm3&lang=en&ref=main#line-1)
 
 
 <a id="method-capi_037b944d5b838ad2"></a>

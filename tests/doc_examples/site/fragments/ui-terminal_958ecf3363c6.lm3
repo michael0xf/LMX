@@ -1,0 +1,17 @@
+  include: "../bindings/ui.lm2"
+  include: "../bindings/standard.lm2"
+
+  MoreSystemsIsoclineUtf8Positions:
+      return: int
+      run:
+          []char: text "Aé猫"
+          Standard\assert(ui\terminal\isocline\ic_next_char(@text[0] 0) = 1)
+          Standard\assert(ui\terminal\isocline\ic_next_char(@text[0] 1) = 3)
+          Standard\assert(ui\terminal\isocline\ic_next_char(@text[0] 3) = 6)
+          Standard\assert(ui\terminal\isocline\ic_next_char(@text[0] 6) = -1)
+          Standard\assert(ui\terminal\isocline\ic_prev_char(@text[0] 6) = 3)
+          Standard\assert(ui\terminal\isocline\ic_prev_char(@text[0] 3) = 1)
+          Standard\assert(ui\terminal\isocline\ic_prev_char(@text[0] 1) = 0)
+          Standard\assert(ui\terminal\isocline\ic_prev_char(@text[0] 0) = -1)
+          Standard\puts("UTF-8 boundaries = 0, 1, 3, 6")
+          return: 0

@@ -1,0 +1,32 @@
+include: "../archive.lm2"
+include: "<assert.h>" "<stdio.h>" "<string.h>" "zip.h" "unzip.h"
+
+MinizipNative:
+    APPEND_STATUS_CREATECall:
+        return: int
+        run:
+            return: c.APPEND_STATUS_CREATE
+    ---
+    APPEND_STATUS_CREATECallSignature :: APPEND_STATUS_CREATECall
+    @APPEND_STATUS_CREATECallSignature: APPEND_STATUS_CREATE APPEND_STATUS_CREATECall\run
+    UNZ_OKCall:
+        return: int
+        run:
+            return: c.UNZ_OK
+    ---
+    UNZ_OKCallSignature :: UNZ_OKCall
+    @UNZ_OKCallSignature: UNZ_OK UNZ_OKCall\run
+    ZIP_OKCall:
+        return: int
+        run:
+            return: c.ZIP_OK
+    ---
+    ZIP_OKCallSignature :: ZIP_OKCall
+    @ZIP_OKCallSignature: ZIP_OK ZIP_OKCall\run
+    Z_DEFLATEDCall:
+        return: int
+        run:
+            return: c.Z_DEFLATED
+    ---
+    Z_DEFLATEDCallSignature :: Z_DEFLATEDCall
+    @Z_DEFLATEDCallSignature: Z_DEFLATED Z_DEFLATEDCall\run

@@ -1,0 +1,25 @@
+  include: "../bindings/standard.lm2"
+  include: "../bindings/hash.lm2"
+
+  XxhashStreamSnapshot:
+      return: int
+      run:
+          []char: first "first-"
+          []char: second "second"
+          []char: whole "first-second"
+          @hash\xxhash_modern\XXH64_state_t: state hash\XXH64_createState()
+          if: state = 0
+              return: 1
+          int: failed hash\XXH64_reset(state 42) != 0
+          if: failed = 0
+              failed := hash\XXH64_update(state @first[0] 6) != 0
+          if: failed = 0
+              failed := hash\XXH64_digest(state) != hash\XXH64(@first[0] 6 42)
+          if: failed = 0
+              failed := hash\XXH64_update(state @second[0] 6) != 0
+          if: failed = 0
+              failed := hash\XXH64_digest(state) != hash\XXH64(@whole[0] 12 42)
+          if: hash\XXH64_freeState(state) != 0 || failed != 0
+              return: 1
+          Standard\puts("xxhash-stream-snapshot: ok")
+          return: 0

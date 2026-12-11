@@ -1,0 +1,18 @@
+include: "../bindings/audio.lm2"
+include: "../bindings/standard.lm2"
+include: "../bindings/extensions/bundles_extra_cute_sound.lm2"
+include: "fixtures/more_systems_media.lm3"
+
+MoreSystemsCuteSoundWav:
+    return: int
+    run:
+        audio\cute_sound\cs_error_t: error
+        @audio\cute_sound\cs_audio_source_t: source audio\cute_sound\cs_read_mem_wav(@SystemsFixtures\wav[0] length(SystemsFixtures\wav) @error)
+        Standard\assert(source != 0 && error = CuteSoundNative\CUTE_SOUND_ERROR_NONE())
+        Standard\assert(audio\cute_sound\cs_get_sample_rate(source) = 8000 && audio\cute_sound\cs_get_channel_count(source) = 1)
+        Standard\assert(audio\cute_sound\cs_get_sample_count(source) = 4)
+        audio\cute_sound\cs_free_audio_source(source)
+        Standard\assert(audio\cute_sound\cs_read_mem_wav(@SystemsFixtures\wav[0] 8 @error) = 0)
+        Standard\assert(error = CuteSoundNative\CUTE_SOUND_ERROR_THE_FILE_IS_NOT_A_WAV_FILE())
+        Standard\puts("cute_sound source: 8000 Hz, mono, 4 samples")
+        return: 0

@@ -1,0 +1,18 @@
+# Native additions for base:tinyspline.
+include: "../math.lm2"
+
+TinySplineNative:
+    ClampedSplineCall:
+        return: math\spline\tinyspline\tsBSplineType
+        run:
+            return: c.TS_CLAMPED
+    ---
+    ClampedSplineCallSignature :: ClampedSplineCall
+    @ClampedSplineCallSignature: clampedSpline ClampedSplineCall\run
+    SuccessCall:
+        return: math\spline\tinyspline\tsError
+        run:
+            return: c.TS_SUCCESS
+    ---
+    SuccessCallSignature :: SuccessCall
+    @SuccessCallSignature: success SuccessCall\run

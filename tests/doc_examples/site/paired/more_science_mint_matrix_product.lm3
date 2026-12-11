@@ -1,0 +1,25 @@
+include: "../bindings/standard.lm2"
+include: "../bindings/tensor.lm2"
+
+MintMatrixProduct:
+    return: int
+    run:
+        [2]int: shape [2, 2]
+        [4]float: av [1, 2, 3, 4]
+        [4]float: bv [2, 0, 1, 2]
+        [4]float: expected [4, 4, 10, 8]
+        @tensor\mint\mt_tensor: a tensor\mt_tensor_alloc_values(@shape[0] 2 @av[0])
+        @tensor\mint\mt_tensor: b tensor\mt_tensor_alloc_values(@shape[0] 2 @bv[0])
+        Standard\assert(a != 0 && b != 0)
+        @tensor\mint\mt_tensor: out tensor\mt_matmul(a b)
+        Standard\assert(out != 0)
+        Standard\assert(out\ndim = 2 && out\shape[0] = 2 && out\shape[1] = 2)
+        int: i 0
+        while: i < 4
+            Standard\assert(out\data[i] = expected[i])
+            i := i + 1
+        tensor\mt_tensor_free(out)
+        tensor\mt_tensor_free(b)
+        tensor\mt_tensor_free(a)
+        Standard\puts("matrix product = [[4, 4], [10, 8]]")
+        return: 0

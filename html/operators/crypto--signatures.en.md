@@ -469,9 +469,9 @@ Key preparation, signing and verification use a matching variant and message for
 
   Derive a Monocypher EdDSA key pair from a fixed seed and sign the four bytes “pay:”. Verification uses only the public key.
 
-  ```lm2
+  ```lm3
+  include: "../bindings/standard.lm2"
   include: "../bindings/crypto.lm2"
-  include: "<stdio.h>"
 
   MonocypherSignedMessage:
       return: int
@@ -499,13 +499,13 @@ Key preparation, signing and verification use a matching variant and message for
           crypto\crypto_wipe(@seed[0] 32)
           if: ok = 0
               return: 1
-          c.puts("monocypher-signed-message: ok")
+          Standard\puts("monocypher-signed-message: ok")
           return: 0
   ```
 
   The original message is accepted; changing either the message or signature is rejected. Wipe the temporary secret-key buffer afterwards.
 
-  [C99 prototype](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmonocypher-signed-message.c&lang=en&ref=main#line-1) · [LMX source](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmonocypher-signed-message.lm2&lang=en&ref=main#line-1)
+  [C99 prototype](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmonocypher-signed-message.c&lang=en&ref=main#line-1) · [LMX source](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmonocypher-signed-message.lm3&lang=en&ref=main#line-1)
 
 - [`crypto\crypto_eddsa_check_equation`](../../docs/core_catalog/bindings/crypto.lm2#L27166)
 

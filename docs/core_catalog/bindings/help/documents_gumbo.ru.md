@@ -20,6 +20,10 @@ SameText:
 
 [`gumbo_string_equals`](#method-capi_cafcbfab56552dae)
 
+## Практические примеры
+
+- [Получить атрибут из восстановленного HTML](#scenario-more_data_gumbo_html)
+
 ## Примеры вызовов
 
 [`gumbo_tag_enum`](#worked-capi_1e16ec3fea535930)
@@ -221,6 +225,37 @@ document\markup\gumbo\gumbo_parse(input_buffer)
 Источник: [gumbo.h:648](https://github.com/google/gumbo-parser/blob/3973c58d759574f2899528d2b3379e17d66dbcad/src/gumbo.h#L648) · [gumbo.h:655](https://github.com/google/gumbo-parser/blob/3973c58d759574f2899528d2b3379e17d66dbcad/src/gumbo.h#L655)
 
 **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Репозиторий: gumbo: gumbo_parse](https://github.com/google/gumbo-parser/blob/3973c58d759574f2899528d2b3379e17d66dbcad/src/gumbo.h#L655)
+
+<a id="scenario-more_data_gumbo_html"></a>
+**Получить атрибут из восстановленного HTML**
+
+Разберём HTML без явно написанных html и body. Gumbo добавляет эти элементы по правилам HTML, а затем позволяет читать атрибуты полученного дерева.
+
+```lm3
+include: "../bindings/document.lm2"
+include: "../bindings/standard.lm2"
+include: "../bindings/extensions/documents_gumbo.lm2"
+
+GumboHtml:
+    return: int
+    run:
+        @document\markup\gumbo\GumboOutput: output document\markup\gumbo_parse("<p id='notice'>A&amp;B</p>")
+        Standard\assert(output != 0 && output\root\v\element\tag = GumboNative\GUMBO_TAG_HTML())
+        @GumboNative\Node: body (cast: (@GumboNative\Node) output\root\v\element\children\data[1])
+        @GumboNative\Node: paragraph (cast: (@GumboNative\Node) body\v\element\children\data[0])
+        @GumboNative\Node: text (cast: (@GumboNative\Node) paragraph\v\element\children\data[0])
+        Standard\assert(body\v\element\tag = GumboNative\GUMBO_TAG_BODY() && paragraph\v\element\tag = GumboNative\GUMBO_TAG_P())
+        @document\markup\gumbo\GumboAttribute: id document\markup\gumbo_get_attribute(@paragraph\v\element\attributes, "id")
+        Standard\assert(id != 0 && Standard\strcmp(id\value, "notice") = 0)
+        Standard\assert(text\type = GumboNative\GUMBO_NODE_TEXT() && Standard\strcmp(text\v\text\text, "A&B") = 0)
+        document\markup\gumbo_destroy_output(GumboNative\defaultOptions(), output)
+        Standard\puts("paragraph notice: A&B")
+        return: 0
+```
+
+Найдём абзац, проверим id=notice и текст A&B после раскрытия &amp;. Выходное дерево и все принадлежащие ему строки освобождаются вместе.
+
+[Прототип C99](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_data_gumbo_html.c&lang=ru&ref=main#line-1) · [Пример LMX](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_data_gumbo_html.lm3&lang=ru&ref=main#line-1)
 
 
 <a id="method-capi_53d532c4109be566"></a>

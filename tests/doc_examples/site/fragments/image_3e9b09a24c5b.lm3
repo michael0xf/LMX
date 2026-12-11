@@ -1,0 +1,24 @@
+  include: "../bindings/image.lm2"
+  include: "../bindings/standard.lm2"
+
+  MoreSystemsSdlRectIntersection:
+      return: int
+      run:
+          image\sdl\SDL_Rect: first
+          image\sdl\SDL_Rect: second
+          image\sdl\SDL_Rect: overlap
+          first\x := 0
+          first\y := 0
+          first\w := 10
+          first\h := 8
+          second\x := 6
+          second\y := 3
+          second\w := 10
+          second\h := 10
+          Standard\assert(image\sdl\GetRectIntersection(@first @second @overlap))
+          Standard\assert(overlap\x = 6 && overlap\y = 3 && overlap\w = 4 && overlap\h = 5)
+          second\x := 20
+          Standard\assert(image\sdl\HasRectIntersection(@first @second) = 0)
+          Standard\assert(image\sdl\GetRectIntersection(@first @second @overlap) = 0)
+          Standard\puts("SDL rectangle intersection = (6,3), 4x5")
+          return: 0

@@ -1,0 +1,45 @@
+include: "../bindings/image.lm2"
+include: "../bindings/standard.lm2"
+include: "../bindings/extensions/extras_quirc.lm2"
+include: "../bindings/extensions/qrcodegen.lm2"
+
+MoreSystemsQuircReadCode:
+    return: int
+    run:
+        @image\code\quirc\struct_quirc: reader image\code\quirc\quirc_new()
+        Standard\assert(reader != 0)
+        [QrcodeNative\qrcodegen_BUFFER_LEN_MAX()]uchar: temporary
+        [QrcodeNative\qrcodegen_BUFFER_LEN_MAX()]uchar: qr
+        Standard\assert(image\code\qrcodegen\qrcodegen_encodeText("LMX" @temporary[0] @qr[0] QrcodeNative\qrcodegen_Ecc_LOW() 1 1 QrcodeNative\qrcodegen_Mask_0() 0))
+        int: modules image\code\qrcodegen\qrcodegen_getSize(@qr[0])
+        int: side (modules + 8) * 4
+        Standard\assert(image\code\quirc\quirc_resize(reader side side) = 0)
+        int: width 0
+        int: height 0
+        @uchar: pixels image\code\quirc\quirc_begin(reader @width @height)
+        Standard\assert(pixels != 0 && width = side && height = side)
+        Standard\memset(pixels 255 side * side)
+        int: y 0
+        while: y < modules
+            int: x 0
+            while: x < modules
+                if: image\code\qrcodegen\qrcodegen_getModule(@qr[0] x y)
+                    int: dy 0
+                    while: dy < 4
+                        int: dx 0
+                        while: dx < 4
+                            pixels[((y + 4) * 4 + dy) * side + (x + 4) * 4 + dx] := 0
+                            dx += 1
+                        dy += 1
+                x += 1
+            y += 1
+        image\code\quirc\quirc_end(reader)
+        Standard\assert(image\code\quirc\quirc_count(reader) = 1)
+        image\code\quirc\struct_quirc_code: code
+        image\code\quirc\struct_quirc_data: data
+        image\code\quirc\quirc_extract(reader 0 @code)
+        Standard\assert(image\code\quirc\quirc_decode(@code @data) = QuircNative\QUIRC_SUCCESS())
+        Standard\assert(data\payload_len = 3 && Standard\memcmp(data\payload "LMX" 3) = 0)
+        image\code\quirc\quirc_destroy(reader)
+        Standard\puts("QR decoded text = LMX")
+        return: 0

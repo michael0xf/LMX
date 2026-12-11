@@ -1,0 +1,11 @@
+# Native additions for kann:kann.
+include: "../ml.lm2"
+
+KannNative:
+    VariableFlagCall:
+        return: int
+        run:
+            return: c.KAD_VAR
+    ---
+    VariableFlagCallSignature :: VariableFlagCall
+    @VariableFlagCallSignature: variableFlag VariableFlagCall\run

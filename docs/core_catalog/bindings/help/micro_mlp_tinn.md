@@ -22,6 +22,10 @@ The prediction is 0.5 and the resulting loss is zero.
 
 [`xttrain`](#method-capi_4fb2d4d5251fa733)
 
+## Practical examples
+
+- [Two successive sigmoid neurons](#scenario-more_science_two_stage_sigmoid)
+
 ## Reading the reference
 
 In a call shape, a name starting with `input_` stands for a value in the argument table. Prepare objects and buffers before calling and keep them alive while the library uses them.
@@ -149,6 +153,40 @@ ml\tinn\xtpredict(input_arg1 input_in)
 Source: [Tinn.h:28](https://github.com/glouw/tinn/blob/815225a8f11c7aff2f3d008cb19980f40dc60de6/Tinn.h#L28)
 
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: tinn: xtpredict](https://github.com/glouw/tinn/blob/815225a8f11c7aff2f3d008cb19980f40dc60de6/Tinn.h#L28)
+
+<a id="scenario-more_science_two_stage_sigmoid"></a>
+**Two successive sigmoid neurons**
+
+A Tinn network has one input, one hidden neuron, and one output. Set weights 0.5 and 2, and biases 0 and −1; each neuron applies the sigmoid 1/(1+exp(−x)).
+
+```lm3
+include: "../bindings/standard.lm2"
+include: "../bindings/ml.lm2"
+include: "../bindings/math.lm2"
+
+TwoStageSigmoid:
+    return: int
+    run:
+        ml\tinn\Tinn: net ml\xtbuild(1 1 1)
+        Standard\assert(net\w != 0 && net\b != 0 && net\h != 0 && net\o != 0)
+        net\w[0] := 0.5
+        net\x[0] := 2
+        net\b[0] := 0
+        net\b[1] := -1
+        [1]float: input [2]
+        const_float_ptr: out ml\xtpredict(net @input[0])
+        double: hidden 1 / (1 + math\exp(-1.0))
+        double: expected 1 / (1 + math\exp(-(2 * hidden - 1)))
+        Standard\assert(math\fabs(net\h[0] - hidden) < 1e-6)
+        Standard\assert(math\fabs(out[0] - expected) < 1e-6)
+        ml\xtfree(net)
+        Standard\puts("hidden = 0.731059; output = 0.613516")
+        return: 0
+```
+
+Input 2 gives a hidden value of about 0.731059 and output 0.613516. An independent formula checks both values within 10⁻⁶.
+
+[C99 prototype](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_science_two_stage_sigmoid.c&lang=en&ref=main#line-1) · [LMX source](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_science_two_stage_sigmoid.lm3&lang=en&ref=main#line-1)
 
 
 <a id="method-capi_6e5e534ece637e10"></a>

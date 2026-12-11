@@ -19,6 +19,10 @@ Volume scales with the cube of the radius. Multiplying about 4.189 by 8 gives ro
 
 [`lmx_stroud_ball_unit_volume_3d`](#method-capi_2b4c9c5c84be171a)
 
+## Practical examples
+
+- [Squared-distance integral over a square](#scenario-more_science_square_energy_integral)
+
 ## Function examples
 
 [`lmx_stroud_ball_volume_3d`](#worked-capi_cf2e9df10c3e64ab) · [`lmx_stroud_circle_area_2d`](#worked-capi_a3dc068ea23ecc18) · [`lmx_stroud_gw_02_xiu_size`](#worked-capi_f4de8928e99cfac6) · [`lmx_stroud_hexagon_area_2d`](#worked-capi_c76c47c23ddadf36)
@@ -1723,6 +1727,41 @@ math\integrate\stroud_rule\lmx_stroud_cn_leg_03_1(input_n input_o input_x input_
 Source: [lmx_stroud.h:76](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_stroud.h#L76) · [stroud_rule.c:5167](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stroud_rule/stroud_rule.c#L5167) · [Quadrature.cmake:42](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Quadrature.cmake#L42) · [QuadratureSymbols.cmake:2](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/QuadratureSymbols.cmake#L2) · [stroud_rule.c:5169](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stroud_rule/stroud_rule.c#L5169) · [stroud_rule.c:5175](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stroud_rule/stroud_rule.c#L5175) · [stroud_rule.c:5173](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stroud_rule/stroud_rule.c#L5173)
 
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Numerical integration](https://en.wikipedia.org/wiki/Numerical_integration) · [Author's source: stroud_rule](https://people.sc.fsu.edu/~jburkardt/c_src/stroud_rule/stroud_rule.html)
+
+<a id="scenario-more_science_square_energy_integral"></a>
+**Squared-distance integral over a square**
+
+A four-point Stroud rule integrates polynomials through degree three on [−1,1]². Integrate x²+y², reading both coordinates of one node before moving to the next.
+
+```lm3
+include: "../bindings/standard.lm2"
+include: "../bindings/math.lm2"
+
+SquareEnergyIntegral:
+    return: int
+    run:
+        [8]double: nodes
+        [4]double: weights
+        double: integral 0
+        double: mass 0
+        Standard\assert(math\integrate\lmx_stroud_cn_leg_03_1_size(2) = 4)
+        math\integrate\lmx_stroud_cn_leg_03_1(2 4 @nodes[0] @weights[0])
+        int: i 0
+        while: i < 4
+            double: x nodes[2 * i]
+            double: y nodes[2 * i + 1]
+            integral := integral + weights[i] * (x * x + y * y)
+            mass := mass + weights[i]
+            i := i + 1
+        Standard\assert(math\fabs(mass - 4) < 1e-12)
+        Standard\assert(math\fabs(integral - 8.0 / 3.0) < 1e-12)
+        Standard\puts("square area = 4; integral (x^2+y^2) = 8/3")
+        return: 0
+```
+
+The weights sum to area 4 and the integral is 8/3 within 10⁻¹². Checking the area guards against an incorrect weight normalization.
+
+[C99 prototype](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_science_square_energy_integral.c&lang=en&ref=main#line-1) · [LMX source](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_science_square_energy_integral.lm3&lang=en&ref=main#line-1)
 
 
 <a id="method-capi_9ab55009c97ace03"></a>

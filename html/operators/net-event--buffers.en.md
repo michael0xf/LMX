@@ -2532,6 +2532,41 @@ Data is appended and consumed from the front; some operations use accessible reg
 
   **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
+  <a id="scenario-more_systems_event_split_lines"></a>
+  **Read lines whose delimiter arrives in pieces**
+
+  An evbuffer first receives “alpha” and a carriage return, then a line feed and “beta”. Strict CRLF mode waits for both delimiter bytes.
+
+  ```lm3
+  include: "../bindings/net.lm2"
+  include: "../bindings/standard.lm2"
+  include: "../bindings/extensions/network_extra_libevent.lm2"
+
+  MoreSystemsEventSplitLines:
+      return: int
+      run:
+          @net\event\libevent\struct_evbuffer: buffer net\event\libevent\evbuffer_new()
+          Standard\assert(buffer != 0)
+          Standard\assert(net\event\libevent\evbuffer_add(buffer "alpha\r" 6) = 0)
+          size_t: length 0
+          Standard\assert(net\event\libevent\evbuffer_readln(buffer @length EventNative\EVBUFFER_EOL_CRLF_STRICT()) = 0)
+          Standard\assert(net\event\libevent\evbuffer_add(buffer "\nbeta\r\n" 7) = 0)
+          @char: line net\event\libevent\evbuffer_readln(buffer @length EventNative\EVBUFFER_EOL_CRLF_STRICT())
+          Standard\assert(line != 0 && length = 5 && Standard\strcmp(line "alpha") = 0)
+          Standard\free(line)
+          line := net\event\libevent\evbuffer_readln(buffer @length EventNative\EVBUFFER_EOL_CRLF_STRICT())
+          Standard\assert(line != 0 && length = 4 && Standard\strcmp(line "beta") = 0)
+          Standard\free(line)
+          Standard\assert(net\event\libevent\evbuffer_get_length(buffer) = 0)
+          net\event\libevent\evbuffer_free(buffer)
+          Standard\puts("buffered lines = alpha, beta; remaining = 0")
+          return: 0
+  ```
+
+  No complete line is available before LF arrives. The next reads return “alpha” and “beta”, leaving the buffer empty.
+
+  [C99 prototype](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_event_split_lines.c&lang=en&ref=main#line-1) · [LMX source](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_event_split_lines.lm3&lang=en&ref=main#line-1)
+
 - [`net\event\evbuffer_peek`](../../docs/core_catalog/bindings/net.lm2#L12429)
 
   Function to peek at data inside an evbuffer without removing it or copying it out.
@@ -3161,3 +3196,7 @@ BytesQueued:
 There are 3 bytes in the queue. Reading the length leaves them available for later use.
 
 [`evbuffer_get_length`](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_72cf4e02aeee7df6) · [Reference inputs](../../docs/core_catalog/bindings/network_extra_libevent.help.lm2#L48) · [Call check](../../docs/core_catalog/bindings/network_extra_libevent.help.lm2#L61)
+
+**Practical examples**
+
+- [Read lines whose delimiter arrives in pieces](../../docs/core_catalog/bindings/help/network_extra_libevent.md#scenario-more_systems_event_split_lines)

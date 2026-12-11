@@ -51,9 +51,9 @@ Family parameters select the output size; keyed forms also accept a key.
 
   Compute a 32-byte BLAKE2b of “abc” in one call and with two updates: “a”, then “bc”.
 
-  ```lm2
+  ```lm3
+  include: "../bindings/standard.lm2"
   include: "../bindings/crypto.lm2"
-  include: "<stdio.h>"
 
   MonocypherBlake2bStream:
       return: int
@@ -72,13 +72,13 @@ Family parameters select the output size; keyed forms also accept a key.
               return: 1
           if: crypto\crypto_verify32(@streamed[0] @expected[0]) != 0
               return: 1
-          c.puts("monocypher-blake2b-stream: ok")
+          Standard\puts("monocypher-blake2b-stream: ok")
           return: 0
   ```
 
   Both paths match the known digest beginning BDDD813C. The digest size is chosen at initialization, and final completes the stream state.
 
-  [C99 prototype](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmonocypher-blake2b-stream.c&lang=en&ref=main#line-1) · [LMX source](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmonocypher-blake2b-stream.lm2&lang=en&ref=main#line-1)
+  [C99 prototype](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmonocypher-blake2b-stream.c&lang=en&ref=main#line-1) · [LMX source](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmonocypher-blake2b-stream.lm3&lang=en&ref=main#line-1)
 
 - [`crypto\crypto_blake2b_final`](../../docs/core_catalog/bindings/crypto.lm2#L27307)
 

@@ -1,0 +1,21 @@
+include: "../document.lm2"
+include: "<assert.h>" "<stdio.h>" "ini.h" "../../examples/more_data_ini_handler.h"
+
+InihNative:
+    Settings:
+        []char: lmxType "Settings"
+        []char: cType "more_data_settings"
+        []char: cRole "any"
+        []char: header "../../examples/more_data_ini_handler.h"
+        []char: binding "native_alias"
+        []char: component "text_hash_extra:inih"
+        []char: target "LMX::inih"
+        []char: source "docs/core_catalog/examples/more_data_ini_handler.h"
+        []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+    SettingsCallbackCall:
+        return: document\config\inih\ini_handler
+        run:
+            return: c.more_data_ini
+    ---
+    SettingsCallbackCallSignature :: SettingsCallbackCall
+    @SettingsCallbackCallSignature: settingsCallback SettingsCallbackCall\run

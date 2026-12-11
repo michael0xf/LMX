@@ -2689,6 +2689,38 @@ SIMD обрабатывает несколько элементов регист
 
   **По теме:** [DevDocs: Функции: справочник C](https://devdocs.io/c/language/functions) · [Википедия: JIT-компиляция](https://ru.wikipedia.org/wiki/JIT-%D0%BA%D0%BE%D0%BC%D0%BF%D0%B8%D0%BB%D1%8F%D1%86%D0%B8%D1%8F) · [Репозиторий: sljit: sljit_create_compiler](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa51d774a01459770f7e1b68d371/sljit_src/sljitLir.h#L670)
 
+  <a id="scenario-more_systems_sljit_sum"></a>
+  **Скомпилировать сложение двух аргументов в памяти**
+
+  SLJIT создаёт машинный код во время работы программы. Опишем функцию с двумя целыми аргументами, сложением и возвратом результата.
+
+  ```lm3
+  include: "../bindings/code.lm2"
+  include: "../bindings/standard.lm2"
+  include: "../bindings/extensions/base_sljit.lm2"
+
+  MoreSystemsSljitSum:
+      return: int
+      run:
+          @code\jit\sljit\struct_sljit_compiler: compiler code\jit\sljit\sljit_create_compiler(0)
+          Standard\assert(compiler != 0)
+          Standard\assert(code\jit\sljit\sljit_emit_enter(compiler 0 SljitNative\MORE_SYSTEMS_SUM_SIGNATURE() 1 2 0) = SljitNative\SLJIT_SUCCESS())
+          Standard\assert(code\jit\sljit\sljit_emit_op2(compiler SljitNative\SLJIT_ADD() SljitNative\SLJIT_R0() 0 SljitNative\SLJIT_S0() 0 SljitNative\SLJIT_S1() 0) = SljitNative\SLJIT_SUCCESS())
+          Standard\assert(code\jit\sljit\sljit_emit_return(compiler SljitNative\SLJIT_MOV() SljitNative\SLJIT_R0() 0) = SljitNative\SLJIT_SUCCESS())
+          @: machineCode code\jit\sljit\sljit_generate_code(compiler 0 0)
+          Standard\assert(machineCode != 0)
+          code\jit\sljit\sljit_free_compiler(compiler)
+          Standard\assert(SljitNative\callSum(machineCode 20 22) = 42)
+          Standard\assert(SljitNative\callSum(machineCode, -3, 4) = 1)
+          code\jit\sljit\sljit_free_code(machineCode 0)
+          Standard\puts("JIT sums: 20 + 22 = 42; -3 + 4 = 1")
+          return: 0
+  ```
+
+  Сгенерированный код вычисляет 20 + 22 = 42 и −3 + 4 = 1. Память компилятора и исполняемый код освобождаются отдельными вызовами.
+
+  [Прототип C99](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_sljit_sum.c&lang=ru&ref=main#line-1) · [Пример LMX](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_sljit_sum.lm3&lang=ru&ref=main#line-1)
+
 - [`code\jit\sljit_deserialize_compiler`](../../docs/core_catalog/bindings/code.lm2#L812)
 
   Создайте новый instance compiler из buffer, созданного sljit_serialize_compiler(). Если операция прошла успешно, возвращается новый instance compiler. В противном случае возвращаемое значение — NULL.
@@ -2968,6 +3000,10 @@ ReadyToCompile:
 У только что созданного компилятора код равен нулю. Если код иной, продолжать генерацию нельзя.
 
 [`sljit_get_compiler_error`](../../docs/core_catalog/bindings/help/base_sljit.ru.md#method-capi_b9a63a4225f0c477) · [Исходные данные](../../docs/core_catalog/bindings/base_sljit.help.lm2#L48) · [Проверка вызова](../../docs/core_catalog/bindings/base_sljit.help.lm2#L61)
+
+**Практические примеры**
+
+- [Скомпилировать сложение двух аргументов в памяти](../../docs/core_catalog/bindings/help/base_sljit.ru.md#scenario-more_systems_sljit_sum)
 
 <a id="purpose-configuration"></a>
 ## Возможности и диагностика

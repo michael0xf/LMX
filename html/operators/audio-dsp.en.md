@@ -2900,3 +2900,7 @@ LiquidMajorVersion:
 Shifting right by 16 bits leaves the major version, 1. This groups all 1.x releases together.
 
 [`liquid_libversion_number`](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_39a0f53f6dcd0327) · [Reference inputs](../../docs/core_catalog/bindings/acoustic_liquid_dsp.help.lm2#L41) · [Call check](../../docs/core_catalog/bindings/acoustic_liquid_dsp.help.lm2#L53)
+
+**Practical examples**
+
+- [Smoothing with three coefficients](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#scenario-more_science_three_tap_smoothing)

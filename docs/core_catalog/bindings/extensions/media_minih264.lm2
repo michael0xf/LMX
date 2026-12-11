@@ -1,0 +1,37 @@
+include: "../video.lm2"
+include: "minih264e.h"
+
+Minih264Native:
+    CreateOptions:
+        []char: lmxType "CreateOptions"
+        []char: cType "H264E_create_param_t"
+        []char: cRole "any"
+        []char: header "minih264e.h"
+        []char: binding "native_alias"
+    RunOptions:
+        []char: lmxType "RunOptions"
+        []char: cType "H264E_run_param_t"
+        []char: cRole "any"
+        []char: header "minih264e.h"
+        []char: binding "native_alias"
+    H264E_STATUS_SUCCESSCall:
+        return: int
+        run:
+            return: c.H264E_STATUS_SUCCESS
+    ---
+    H264E_STATUS_SUCCESSCallSignature :: H264E_STATUS_SUCCESSCall
+    @H264E_STATUS_SUCCESSCallSignature: H264E_STATUS_SUCCESS H264E_STATUS_SUCCESSCall\run
+    H264E_FRAME_TYPE_KEYCall:
+        return: int
+        run:
+            return: c.H264E_FRAME_TYPE_KEY
+    ---
+    H264E_FRAME_TYPE_KEYCallSignature :: H264E_FRAME_TYPE_KEYCall
+    @H264E_FRAME_TYPE_KEYCallSignature: H264E_FRAME_TYPE_KEY H264E_FRAME_TYPE_KEYCall\run
+    H264E_SPEED_FASTESTCall:
+        return: int
+        run:
+            return: c.H264E_SPEED_FASTEST
+    ---
+    H264E_SPEED_FASTESTCallSignature :: H264E_SPEED_FASTESTCall
+    @H264E_SPEED_FASTESTCallSignature: H264E_SPEED_FASTEST H264E_SPEED_FASTESTCall\run

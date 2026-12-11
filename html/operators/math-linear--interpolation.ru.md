@@ -1421,9 +1421,9 @@ AnimatedPosition:
 
   Перемещаем объект от отметки 10 к отметке 30 за четыре секунды. В первую секунду пройдена четверть времени. Функция smoothstep преобразует эту долю так, чтобы движение начиналось и заканчивалось плавно; lerp переносит полученную долю на координаты.
 
-  ```lm2
+  ```lm3
+  include: "../bindings/standard.lm2"
   include: "../bindings/math.lm2"
-  include: "<assert.h>" "<stdio.h>"
 
   SmoothMotion:
       return: int
@@ -1432,17 +1432,17 @@ AnimatedPosition:
           float: duration 4.0
           float: fraction math\linear\smoothstep(0.0 1.0 elapsed / duration)
           float: position math\linear\lerp(10.0 30.0 fraction)
-          c.assert(fraction = 0.15625)
-          c.assert(position = 13.125)
-          c.assert(math\linear\lerp(10.0 30.0 math\linear\smoothstep(0.0 1.0 0.0)) = 10.0)
-          c.assert(math\linear\lerp(10.0 30.0 math\linear\smoothstep(0.0 1.0 1.0)) = 30.0)
-          c.puts("fraction = 0.15625; position = 13.125")
+          Standard\assert(fraction = 0.15625)
+          Standard\assert(position = 13.125)
+          Standard\assert(math\linear\lerp(10.0 30.0 math\linear\smoothstep(0.0 1.0 0.0)) = 10.0)
+          Standard\assert(math\linear\lerp(10.0 30.0 math\linear\smoothstep(0.0 1.0 1.0)) = 30.0)
+          Standard\puts("fraction = 0.15625; position = 13.125")
           return: 0
   ```
 
   Через секунду доля пути равна 0,15625, а координата — 13,125. Начало и конец интервала дают ровно 10 и 30.
 
-  [Прототип C99](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fcglm-smooth-motion.c&lang=ru&ref=main#line-1) · [Пример LMX](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fcglm-smooth-motion.lm2&lang=ru&ref=main#line-1)
+  [Прототип C99](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fcglm-smooth-motion.c&lang=ru&ref=main#line-1) · [Пример LMX](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fcglm-smooth-motion.lm3&lang=ru&ref=main#line-1)
 
 - [`math\linear\glmc_smc`](../../docs/core_catalog/bindings/math.lm2#L14837)
 

@@ -1,0 +1,18 @@
+  include: "../bindings/document.lm2"
+  include: "../bindings/standard.lm2"
+  include: "../bindings/extensions/scientific_formats_libxml2.lm2"
+
+  LibxmlAttribute:
+      return: int
+      run:
+          []char: input "<sensor rate='42'/>\0"
+          @document\xml\libxml2\xmlDoc: xmlDocument document\xml\xmlReadMemory(@input[0], (cast: (int) Standard\strlen(@input[0])), "sensor.xml", 0, LibxmlNative\XML_PARSE_NONET())
+          Standard\assert(xmlDocument != 0)
+          @document\xml\libxml2\xmlNode: root document\xml\xmlDocGetRootElement(xmlDocument)
+          Standard\assert(root != 0 && document\xml\xmlStrEqual(root\name, (cast: (@document\xml\libxml2\const_xmlChar) "sensor")))
+          @document\xml\libxml2\xmlChar: rate document\xml\xmlGetProp(root, (cast: (@document\xml\libxml2\const_xmlChar) "rate"))
+          Standard\assert(rate != 0 && document\xml\xmlStrEqual(rate, (cast: (@document\xml\libxml2\const_xmlChar) "42")))
+          LibxmlNative\freeString(rate)
+          document\xml\xmlFreeDoc(xmlDocument)
+          Standard\puts("XML sensor rate: 42")
+          return: 0

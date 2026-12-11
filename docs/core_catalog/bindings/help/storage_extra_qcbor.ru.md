@@ -21,6 +21,10 @@ FirstTag:
 
 [`QCBORDecode_GetNthTag`](#method-capi_d5ae757195ca7bc1)
 
+## Практические примеры
+
+- [Записать и прочитать массив CBOR через QCBOR](#scenario-more_data_qcbor_array)
+
 ## Примеры вызовов
 
 [`QCBOREncode_FinishGetSize`](#worked-capi_a540d99b5d4e2cfc) · [`QCBOREncode_OpenMapIndefiniteLength`](#worked-capi_f5c16c4e87434922) · [`UsefulBuf_FindBytes`](#worked-capi_23e430ef57d7f276) · [`UsefulInputBuf_BytesUnconsumed`](#worked-capi_1ff3f3cbafe681ee)
@@ -11367,6 +11371,49 @@ QCBOREncode_AddXxx() — для добавления элементов в array
 Источник: [qcbor_encode.h:1638](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L1638) · [qcbor_encode.h:1672](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L1672)
 
 **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Массив (тип данных)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%81%D1%81%D0%B8%D0%B2_%28%D1%82%D0%B8%D0%BF_%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D1%85%29) · [Википедия: CBOR (англ.)](https://en.wikipedia.org/wiki/CBOR) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: qcbor: QCBOREncode_OpenArray](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L1672)
+
+<a id="scenario-more_data_qcbor_array"></a>
+**Записать и прочитать массив CBOR через QCBOR**
+
+CBOR — двоичный формат структурированных данных. Закодируем массив [7, -2] в буфер вызывающей стороны и передадим полученный диапазон декодеру.
+
+```lm3
+include: "../bindings/document.lm2"
+include: "../bindings/standard.lm2"
+include: "../bindings/extensions/storage_extra_qcbor.lm2"
+
+QcborArray:
+    return: int
+    run:
+        [32]uint8_t: bytes
+        document\binary\qcbor\UsefulBuf: storage
+        storage\ptr := @bytes[0]
+        storage\len := 32
+        document\binary\qcbor\UsefulBufC: encoded
+        document\binary\qcbor\QCBOREncodeContext: encoder
+        document\binary\qcbor\QCBORDecodeContext: decoder
+        int64_t: first 0
+        int64_t: second 0
+        document\binary\QCBOREncode_Init(@encoder, storage)
+        document\binary\QCBOREncode_OpenArray(@encoder)
+        document\binary\QCBOREncode_AddInt64(@encoder, 7)
+        document\binary\QCBOREncode_AddInt64(@encoder, -2)
+        document\binary\QCBOREncode_CloseArray(@encoder)
+        Standard\assert(document\binary\QCBOREncode_Finish(@encoder, @encoded) = QcborNative\QCBOR_SUCCESS())
+        Standard\assert(encoded\len = 3 && bytes[0] = 0x82 && bytes[1] = 7 && bytes[2] = 0x21)
+        document\binary\QCBORDecode_Init(@decoder, encoded, QcborNative\QCBOR_DECODE_MODE_NORMAL())
+        document\binary\QCBORDecode_EnterArray(@decoder, 0)
+        document\binary\QCBORDecode_GetInt64(@decoder, @first)
+        document\binary\QCBORDecode_GetInt64(@decoder, @second)
+        document\binary\QCBORDecode_ExitArray(@decoder)
+        Standard\assert(document\binary\QCBORDecode_Finish(@decoder) = QcborNative\QCBOR_SUCCESS() && first = 7 && second = -2)
+        Standard\puts("QCBOR array: 7, -2; 3 bytes")
+        return: 0
+```
+
+Каноническая запись занимает три байта: 82 07 21. Проверим оба числа и успешное завершение декодирования после закрытия массива.
+
+[Прототип C99](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_data_qcbor_array.c&lang=ru&ref=main#line-1) · [Пример LMX](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_data_qcbor_array.lm3&lang=ru&ref=main#line-1)
 
 
 <a id="method-capi_2e086e284890ef6d"></a>

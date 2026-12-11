@@ -69,6 +69,38 @@ A PID controller retains state between measurements. Set its gains, sample perio
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: PID controller](https://en.wikipedia.org/wiki/PID_controller) · [Repository: pid: PIDController_Update](https://github.com/pms67/PID/blob/b871f94ebbeba8879304af916bfd63b07630f270/PID.h#L37)
 
+  <a id="scenario-more_science_bounded_heater_control"></a>
+  **A bounded heater control signal**
+
+  The temperature setpoint is 25 and the measurement is 20. For a clear first step, enable only proportional control with gain 2 and bound its output to [0,8].
+
+  ```lm3
+  include: "../bindings/standard.lm2"
+  include: "../bindings/control.lm2"
+
+  BoundedHeaterControl:
+      return: int
+      run:
+          control\pid\PIDController: pid
+          Standard\memset(@pid 0 sizeof(pid))
+          pid\Kp := 2
+          pid\T := 1
+          pid\tau := 1
+          pid\limMin := 0
+          pid\limMax := 8
+          pid\limMinInt := 0
+          pid\limMaxInt := 0
+          control\PIDController_Init(@pid)
+          Standard\assert(control\PIDController_Update(@pid 25 20) = 8)
+          Standard\assert(control\PIDController_Update(@pid 25 24) = 2)
+          Standard\puts("heater commands = 8, 2")
+          return: 0
+  ```
+
+  An error of 5 would request 10, so the controller limits the command to 8. At the next measurement of 24, the command is 2.
+
+  [C99 prototype](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_science_bounded_heater_control.c&lang=en&ref=main#line-1) · [LMX source](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_science_bounded_heater_control.lm3&lang=en&ref=main#line-1)
+
 <a id="example-capi_939f3e869425716a"></a>
 ### LMX example · `PIDController_Update`
 
@@ -87,3 +119,7 @@ ProportionalResponse:
 The target is 3 and the measurement is 1. The error of 2 multiplied by the gain gives an output of 4.
 
 [`PIDController_Update`](../../docs/core_catalog/bindings/help/control_extra_pid.md#method-capi_939f3e869425716a) · [Reference inputs](../../docs/core_catalog/bindings/control_extra_pid.help.lm2#L57) · [Call check](../../docs/core_catalog/bindings/control_extra_pid.help.lm2#L72)
+
+**Practical examples**
+
+- [A bounded heater control signal](../../docs/core_catalog/bindings/help/control_extra_pid.md#scenario-more_science_bounded_heater_control)

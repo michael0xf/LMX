@@ -3998,6 +3998,43 @@ imap задаёт расстояния между элементами по ос
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Array (data type) (англ.)](https://en.wikipedia.org/wiki/Array_%28data_type%29) · [Википедия: NetCDF](https://ru.wikipedia.org/wiki/NetCDF) · [Википедия: Массив (тип данных)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%81%D1%81%D0%B8%D0%B2_%28%D1%82%D0%B8%D0%BF_%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D1%85%29) · [Репозиторий: netcdf](https://github.com/Unidata/netcdf-c)
 
+  <a id="scenario-more_data_netcdf_values"></a>
+  **Сохранить измерения в классическом netCDF**
+
+  Опишем размерность sample длиной три и целочисленную переменную readings. После nc_enddef файл переходит от описания структуры к записи значений.
+
+  ```lm3
+  include: "../bindings/document.lm2"
+  include: "../bindings/standard.lm2"
+  include: "../bindings/extensions/scientific_formats_netcdf.lm2"
+
+  NetcdfValues:
+      return: int
+      run:
+          int: file
+          int: dimension
+          int: variable
+          [3]int: input [5, 10, 15]
+          [3]int: output
+          Standard\assert(document\netcdf\nc_create("readings.nc", NetcdfNative\NC_CLOBBER(), @file) = NetcdfNative\NC_NOERR())
+          Standard\assert(document\netcdf\nc_def_dim(file, "sample", 3, @dimension) = NetcdfNative\NC_NOERR())
+          Standard\assert(document\netcdf\nc_def_var(file, "readings", NetcdfNative\NC_INT(), 1, @dimension, @variable) = NetcdfNative\NC_NOERR())
+          Standard\assert(document\netcdf\nc_enddef(file) = NetcdfNative\NC_NOERR())
+          Standard\assert(document\netcdf\nc_put_var_int(file, variable, @input[0]) = NetcdfNative\NC_NOERR())
+          Standard\assert(document\netcdf\nc_close(file) = NetcdfNative\NC_NOERR())
+          Standard\assert(document\netcdf\nc_open("readings.nc", NetcdfNative\NC_NOWRITE(), @file) = NetcdfNative\NC_NOERR())
+          Standard\assert(document\netcdf\nc_inq_varid(file, "readings", @variable) = NetcdfNative\NC_NOERR())
+          Standard\assert(document\netcdf\nc_get_var_int(file, variable, @output[0]) = NetcdfNative\NC_NOERR())
+          Standard\assert(Standard\memcmp(@input[0], @output[0], 3 * sizeof(input[0])) = 0)
+          Standard\assert(document\netcdf\nc_close(file) = NetcdfNative\NC_NOERR() && Standard\remove("readings.nc") = 0)
+          Standard\puts("netCDF readings: 5, 10, 15")
+          return: 0
+  ```
+
+  Повторное открытие находит переменную по имени и восстанавливает 5, 10, 15. После сравнения массивов закроем и удалим файл.
+
+  [Прототип C99](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_data_netcdf_values.c&lang=ru&ref=main#line-1) · [Пример LMX](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_data_netcdf_values.lm3&lang=ru&ref=main#line-1)
+
 - [`document\netcdf\nc_put_var_long`](../../docs/core_catalog/bindings/document.lm2#L72710)
 
   **Форма вызова [`nc_put_var_long`](../../docs/core_catalog/bindings/document.lm2#L72710):**

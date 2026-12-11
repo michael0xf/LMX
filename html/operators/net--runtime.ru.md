@@ -1366,6 +1366,10 @@ QueuedItems:
 
 [`enet_list_size`](../../docs/core_catalog/bindings/help/systems_enet.ru.md#method-capi_7c035c48814806b1) · [Исходные данные](../../docs/core_catalog/bindings/systems_enet.help.lm2#L48) · [Проверка вызова](../../docs/core_catalog/bindings/systems_enet.help.lm2#L61)
 
+**Практические примеры**
+
+- [Дополнить пакет ENet перед отправкой](../../docs/core_catalog/bindings/help/systems_enet.ru.md#scenario-more_systems_enet_packet_resize)
+
 ### Таймеры и время
 
 Таймер планирует обработку после заданного интервала; запросы времени помогают определить следующий шаг.

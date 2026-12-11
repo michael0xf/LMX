@@ -1,0 +1,20 @@
+  include: "../bindings/standard.lm2"
+  include: "../bindings/control.lm2"
+
+  BoundedHeaterControl:
+      return: int
+      run:
+          control\pid\PIDController: pid
+          Standard\memset(@pid 0 sizeof(pid))
+          pid\Kp := 2
+          pid\T := 1
+          pid\tau := 1
+          pid\limMin := 0
+          pid\limMax := 8
+          pid\limMinInt := 0
+          pid\limMaxInt := 0
+          control\PIDController_Init(@pid)
+          Standard\assert(control\PIDController_Update(@pid 25 20) = 8)
+          Standard\assert(control\PIDController_Update(@pid 25 24) = 2)
+          Standard\puts("heater commands = 8, 2")
+          return: 0

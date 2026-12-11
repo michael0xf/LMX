@@ -69,6 +69,36 @@ Conversions explicitly identify the source and destination scales: UTC, TAI, TT,
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Astronomy](https://en.wikipedia.org/wiki/Astronomy) · [Repository: erfa](https://github.com/liberfa/erfa)
 
+  <a id="scenario-more_science_calendar_julian_day"></a>
+  **A calendar date and Julian day**
+
+  Convert midnight on 1 January 2000 to a two-part Julian date. Keeping two parts preserves precision when working with small time intervals.
+
+  ```lm3
+  include: "../bindings/standard.lm2"
+  include: "../bindings/astro.lm2"
+
+  CalendarJulianDay:
+      return: int
+      run:
+          double: base
+          double: day
+          double: fraction
+          int: year
+          int: month
+          int: date
+          Standard\assert(astro\eraCal2jd(2000 1 1 @base @day) = 0)
+          Standard\assert(base + day = 2451544.5)
+          Standard\assert(astro\eraJd2cal(base day @year @month @date @fraction) = 0)
+          Standard\assert(year = 2000 && month = 1 && date = 1 && fraction = 0)
+          Standard\puts("2000-01-01 00:00 = JD 2451544.5; calendar round trip passed")
+          return: 0
+  ```
+
+  The parts sum to 2451544.5; conversion back yields 2000-01-01 with a zero fraction of a day.
+
+  [C99 prototype](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_science_calendar_julian_day.c&lang=en&ref=main#line-1) · [LMX source](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_science_calendar_julian_day.lm3&lang=en&ref=main#line-1)
+
 - [`astro\eraD2dtf`](../../docs/core_catalog/bindings/astro.lm2#L750)
 
   Astronomy/Timescales
@@ -825,6 +855,10 @@ PositiveAngle:
 Adding a full turn gives about 6.183 radians without changing the direction.
 
 [`eraAnp`](../../docs/core_catalog/bindings/help/science_extra_erfa.md#method-capi_d75e5c4f7bf302fb) · [Reference inputs](../../docs/core_catalog/bindings/science_extra_erfa.help.lm2#L42) · [Call check](../../docs/core_catalog/bindings/science_extra_erfa.help.lm2#L54)
+
+**Practical examples**
+
+- [A calendar date and Julian day](../../docs/core_catalog/bindings/help/science_extra_erfa.md#scenario-more_science_calendar_julian_day)
 
 <a id="purpose-coordinates"></a>
 ## Celestial coordinates and transformations

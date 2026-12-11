@@ -1,0 +1,22 @@
+  include: "../bindings/standard.lm2"
+  include: "../bindings/random.lm2"
+
+  RepeatableUniform:
+      return: int
+      run:
+          random\xoshiro\lmx_rng: a
+          random\xoshiro\lmx_rng: b
+          random\lmx_rng_seed(@a 2026)
+          random\lmx_rng_seed(@b 2026)
+          double: first 0
+          int: i 0
+          while: i < 8
+              double: x random\lmx_rng_uniform(@a)
+              double: y random\lmx_rng_uniform(@b)
+              Standard\assert(x = y && x >= 0 && x < 1)
+              if: i = 0
+                  first := x
+              i := i + 1
+          Standard\assert(first = 0.5737315027932676)
+          Standard\puts("8 uniform coordinates reproduced in [0,1)")
+          return: 0

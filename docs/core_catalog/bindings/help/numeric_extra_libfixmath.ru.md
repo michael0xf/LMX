@@ -19,6 +19,10 @@ DecodeFixed:
 
 [`fix16_to_float`](#method-capi_1dd2bf772f44f74d)
 
+## Практические примеры
+
+- [Длина вектора в фиксированной точке](#scenario-more_science_fixed_point_distance)
+
 ## Примеры вызовов
 
 [`fix16_ceil`](#worked-capi_5c0074ee8322ff16) · [`fix16_cos`](#worked-capi_f2280b5d9af141f7) · [`fix16_exp`](#worked-capi_e5be00fd202178d4) · [`fix16_from_int`](#worked-capi_cd4c00569622717f)
@@ -1300,6 +1304,31 @@ number\fixed\libfixmath\fix16_sqrt(input_inValue)
 Источник: [fix16_sqrt.c:3](https://github.com/PetteriAimonen/libfixmath/blob/aa19cbf9142cc41344608bd2dec07fa12e35b55a/libfixmath/fix16_sqrt.c#L3) · [fix16.h:210](https://github.com/PetteriAimonen/libfixmath/blob/aa19cbf9142cc41344608bd2dec07fa12e35b55a/libfixmath/fix16.h#L210) · [fix16.h:212](https://github.com/PetteriAimonen/libfixmath/blob/aa19cbf9142cc41344608bd2dec07fa12e35b55a/libfixmath/fix16.h#L212)
 
 **По теме:** [DevDocs: sqrt (связанная операция C)](https://devdocs.io/c/numeric/math/sqrt) · [Википедия: Корень (математика)](https://ru.wikipedia.org/wiki/%D0%9A%D0%BE%D1%80%D0%B5%D0%BD%D1%8C_%28%D0%BC%D0%B0%D1%82%D0%B5%D0%BC%D0%B0%D1%82%D0%B8%D0%BA%D0%B0%29) · [Википедия: Число с фиксированной запятой](https://ru.wikipedia.org/wiki/%D0%A7%D0%B8%D1%81%D0%BB%D0%BE_%D1%81_%D1%84%D0%B8%D0%BA%D1%81%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%BD%D0%BE%D0%B9_%D0%B7%D0%B0%D0%BF%D1%8F%D1%82%D0%BE%D0%B9) · [Репозиторий: libfixmath: fix16_sqrt](https://github.com/PetteriAimonen/libfixmath/blob/aa19cbf9142cc41344608bd2dec07fa12e35b55a/libfixmath/fix16.h#L212)
+
+<a id="scenario-more_science_fixed_point_distance"></a>
+**Длина вектора в фиксированной точке**
+
+Вектор с координатами 3 и 4 хранится в формате Q16.16: целая часть и дробная часть занимают по 16 бит. Вычислим квадрат длины и его квадратный корень.
+
+```lm3
+include: "../bindings/standard.lm2"
+include: "../bindings/number.lm2"
+
+FixedPointDistance:
+    return: int
+    run:
+        number\fixed\libfixmath\fix16_t: x number\fixed\fix16_from_int(3)
+        number\fixed\libfixmath\fix16_t: y number\fixed\fix16_from_int(4)
+        number\fixed\libfixmath\fix16_t: squared number\fixed\fix16_add(number\fixed\fix16_mul(x x) number\fixed\fix16_mul(y y))
+        number\fixed\libfixmath\fix16_t: length number\fixed\fix16_sqrt(squared)
+        Standard\assert(number\fixed\fix16_to_float(length) = 5.0)
+        Standard\puts("Q16.16 vector length = 5")
+        return: 0
+```
+
+Получаем длину 5 точно для этих входов. Внутри расчёта используются операции фиксированной точки; преобразование в float нужно только для проверки результата.
+
+[Прототип C99](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_science_fixed_point_distance.c&lang=ru&ref=main#line-1) · [Пример LMX](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_science_fixed_point_distance.lm3&lang=ru&ref=main#line-1)
 
 
 <a id="method-capi_c0e4bdc947968493"></a>

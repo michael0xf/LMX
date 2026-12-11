@@ -1,0 +1,13 @@
+  include: "../bindings/standard.lm2"
+  include: "../bindings/math.lm2"
+
+  CephesBesselRadialNode:
+      return: int
+      run:
+          double: node 2.4048255576957728
+          Standard\assert(math\j0(0.0) = 1.0)
+          Standard\assert(math\fabs(math\j0(node)) < 1e-12)
+          Standard\assert(math\j0(2.0) > 0.0)
+          Standard\assert(math\j0(3.0) < 0.0)
+          Standard\puts("first radial node = 2.4048255577")
+          return: 0

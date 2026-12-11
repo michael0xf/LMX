@@ -516,6 +516,33 @@ A string view describes a range without copying, while a mutable string owns its
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Generic programming](https://en.wikipedia.org/wiki/Generic_programming) · [Repository: stc: csview_trim](https://github.com/stclib/STC/blob/0ccf9c3d6e114d99fc698a0200b7ecec995d5ad2/include/stc/csview.h#L102)
 
+  <a id="scenario-more_data_stc_string_view"></a>
+  **Extract a value through a string view**
+
+  A csview stores a text address and length without copying. Trim surrounding spaces and select the value after the equals sign.
+
+  ```lm3
+  include: "../bindings/seq.lm2"
+  include: "../bindings/standard.lm2"
+
+  StcStringView:
+      return: int
+      run:
+          []char: input "  color=blue  \0"
+          seq\stc\csview: text seq\csview_trim(seq\csview_from(@input[0]))
+          seq\stc\isize: split seq\csview_find(text, "=")
+          Standard\assert(split = 5)
+          seq\stc\csview: value seq\csview_subview(text, split + 1, text\size - split - 1)
+          Standard\assert(value\size = 4 && seq\csview_equals(value, "blue"))
+          Standard\assert(Standard\strcmp(@input[0], "  color=blue  ") = 0)
+          Standard\puts("color: blue")
+          return: 0
+  ```
+
+  The original text is unchanged; the value view equals blue and spans four bytes. Each view remains valid while its source text is alive.
+
+  [C99 prototype](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_data_stc_string_view.c&lang=en&ref=main#line-1) · [LMX source](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_data_stc_string_view.lm3&lang=en&ref=main#line-1)
+
 - [`seq\csview_trim_end`](../../docs/core_catalog/bindings/seq.lm2#L6075)
 
   **Call shape [`csview_trim_end`](../../docs/core_catalog/bindings/seq.lm2#L6075):**
@@ -1486,6 +1513,10 @@ Two groups plus the entire match require three slots.
 
 [`cregex_captures`](../../docs/core_catalog/bindings/help/base_stc.md#method-capi_db858b3d4647e394) · [Reference inputs](../../docs/core_catalog/bindings/base_stc.help.lm2#L47) · [Call check](../../docs/core_catalog/bindings/base_stc.help.lm2#L60)
 
+**Practical examples**
+
+- [Extract a value through a string view](../../docs/core_catalog/bindings/help/base_stc.md#scenario-more_data_stc_string_view)
+
 ### Mutable strings and joining
 
 | Arguments | Meaning and use |
@@ -1649,6 +1680,36 @@ Two groups plus the entire match require three slots.
   [Full method reference](../../docs/core_catalog/bindings/help/base_klib.md#method-capi_1c72c7eb93234261).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Data structure](https://en.wikipedia.org/wiki/Data_structure) · [Repository: klib: kputs](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b9e5da8994f4671021fec036f19/kstring.h#L149)
+
+  <a id="scenario-more_data_klib_string"></a>
+  **Build a string with a number and transfer its buffer**
+
+  A kstring grows its buffer as text is appended. Build a sensor name and number, then detach the finished buffer from the string structure.
+
+  ```lm3
+  include: "../bindings/seq.lm2"
+  include: "../bindings/standard.lm2"
+
+  KlibString:
+      return: int
+      run:
+          seq\klib\kstring_t: text
+          text\l := 0
+          text\m := 0
+          text\s := 0
+          Standard\assert(seq\kputs("sensor-", @text) >= 0)
+          Standard\assert(seq\kputw(42, @text) >= 0)
+          Standard\assert(seq\ks_len(@text) = 9 && Standard\strcmp(seq\ks_str(@text), "sensor-42") = 0)
+          @char: owned seq\ks_release(@text)
+          Standard\assert(owned != 0 && text\s = 0 && text\l = 0)
+          Standard\puts(owned)
+          Standard\free(owned)
+          return: 0
+  ```
+
+  Verify sensor-42 and length 9. After ks_release the structure is empty and the caller releases the detached buffer.
+
+  [C99 prototype](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_data_klib_string.c&lang=en&ref=main#line-1) · [LMX source](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_data_klib_string.lm3&lang=en&ref=main#line-1)
 
 - [`seq\kputsn`](../../docs/core_catalog/bindings/seq.lm2#L3155)
 

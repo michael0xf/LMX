@@ -436,6 +436,45 @@
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Office Open XML](https://ru.wikipedia.org/wiki/Office_Open_XML) · [Репозиторий: xlsxio](https://github.com/brechtsanders/xlsxio)
 
+  <a id="scenario-more_data_xlsxio_cells"></a>
+  **Сохранить и прочитать числовую строку XLSX**
+
+  Создадим лист Measures с двумя целыми числами в первой строке. Завершение строки и закрытие писателя дописывают структуру книги перед её чтением.
+
+  ```lm3
+  include: "../bindings/document.lm2"
+  include: "../bindings/standard.lm2"
+  include: "../bindings/extensions/xlsxio_xlsxio.lm2"
+
+  XlsxioCells:
+      return: int
+      run:
+          document\sheet\xlsxio\xlsxiowriter: writer document\sheet\xlsxiowrite_open("values.xlsx", "Measures")
+          int64_t: first
+          int64_t: second
+          Standard\assert(writer != 0)
+          document\sheet\xlsxiowrite_add_cell_int(writer, 12)
+          document\sheet\xlsxiowrite_add_cell_int(writer, 30)
+          document\sheet\xlsxiowrite_next_row(writer)
+          Standard\assert(document\sheet\xlsxiowrite_close(writer) = 0)
+          document\sheet\xlsxio\xlsxioreader: reader document\sheet\xlsxioread_open("values.xlsx")
+          Standard\assert(reader != 0)
+          document\sheet\xlsxio\xlsxioreadersheet: worksheet document\sheet\xlsxioread_sheet_open(reader, "Measures", XlsxioNative\XLSXIOREAD_SKIP_EMPTY_ROWS())
+          Standard\assert(worksheet != 0 && document\sheet\xlsxioread_sheet_next_row(worksheet))
+          Standard\assert(document\sheet\xlsxioread_sheet_next_cell_int(worksheet, @first) && first = 12)
+          Standard\assert(document\sheet\xlsxioread_sheet_next_cell_int(worksheet, @second) && second = 30)
+          Standard\assert(first + second = 42)
+          document\sheet\xlsxioread_sheet_close(worksheet)
+          document\sheet\xlsxioread_close(reader)
+          Standard\assert(Standard\remove("values.xlsx") = 0)
+          Standard\puts("XLSX Measures: 12 + 30 = 42")
+          return: 0
+  ```
+
+  Последовательный читатель возвращает числа 12 и 30, сумма равна 42. Закроем лист и книгу и удалим временный XLSX.
+
+  [Прототип C99](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_data_xlsxio_cells.c&lang=ru&ref=main#line-1) · [Пример LMX](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_data_xlsxio_cells.lm3&lang=ru&ref=main#line-1)
+
 - [`document\sheet\xlsxiowrite_add_cell_string`](../../docs/core_catalog/bindings/document.lm2#L106000)
 
   добавить ячейку со строковыми данными
@@ -604,6 +643,10 @@ PaletteColour:
 
 [`xls_getColor`](../../docs/core_catalog/bindings/help/knowledge_extra_libxls.ru.md#method-capi_ae34785fdcd44863) · [Исходные данные](../../docs/core_catalog/bindings/knowledge_extra_libxls.help.lm2#L52) · [Проверка вызова](../../docs/core_catalog/bindings/knowledge_extra_libxls.help.lm2#L66)
 
+**Практические примеры**
+
+- [Прочитать ячейки старого XLS](../../docs/core_catalog/bindings/help/knowledge_extra_libxls.ru.md#scenario-more_data_xls_cells)
+
 <a id="example-capi_85ce5360743d7f46"></a>
 ### Пример на LMX · `xlsxioread_sheet_last_column_index`
 
@@ -620,6 +663,10 @@ CurrentColumn:
 Нумерация столбцов начинается с единицы. Для B1 функция возвращает 2.
 
 [`xlsxioread_sheet_last_column_index`](../../docs/core_catalog/bindings/help/xlsxio_xlsxio.ru.md#method-capi_85ce5360743d7f46) · [Исходные данные](../../docs/core_catalog/bindings/xlsxio_xlsxio.help.lm2#L49) · [Проверка вызова](../../docs/core_catalog/bindings/xlsxio_xlsxio.help.lm2#L62)
+
+**Практические примеры**
+
+- [Сохранить и прочитать числовую строку XLSX](../../docs/core_catalog/bindings/help/xlsxio_xlsxio.ru.md#scenario-more_data_xlsxio_cells)
 
 <a id="purpose-sheets"></a>
 ## Листы и книги
@@ -1115,6 +1162,39 @@ CurrentColumn:
   [Полная справка](../../docs/core_catalog/bindings/help/knowledge_extra_libxls.ru.md#method-capi_fd9de24b3fa4b246).
 
   **По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Microsoft Excel](https://ru.wikipedia.org/wiki/Microsoft_Excel) · [Репозиторий: libxls](https://github.com/libxls/libxls)
+
+  <a id="scenario-more_data_xls_cells"></a>
+  **Прочитать ячейки старого XLS**
+
+  Откроем небольшой встроенный XLS из сохранённого тестового набора библиотеки и разберём первый лист. Номера строки и столбца в xls_cell начинаются с нуля.
+
+  ```lm3
+  include: "../bindings/document.lm2"
+  include: "../bindings/standard.lm2"
+  include: "../bindings/extensions/knowledge_extra_libxls.lm2"
+  include: "fixtures/more_data_xls_cells.lm3"
+
+  XlsCells:
+      return: int
+      run:
+          document\sheet\libxls\xls_error_t: error XlsNative\LIBXLS_OK()
+          @document\sheet\libxls\xlsWorkBook: book document\sheet\xls_open_buffer(@XlsCellsFixture\bytes[0], 35840, "UTF-8", @error)
+          Standard\assert(book != 0 && error = XlsNative\LIBXLS_OK() && book\sheets\count > 0)
+          @document\sheet\libxls\xlsWorkSheet: worksheet document\sheet\xls_getWorkSheet(book, 0)
+          Standard\assert(worksheet != 0 && document\sheet\xls_parseWorkSheet(worksheet) = XlsNative\LIBXLS_OK())
+          @document\sheet\libxls\xlsCell: first document\sheet\xls_cell(worksheet, 0, 0)
+          @document\sheet\libxls\xlsCell: eighth document\sheet\xls_cell(worksheet, 0, 7)
+          Standard\assert(first != 0 && first\str != 0 && Standard\strcmp(first\str, "a") = 0)
+          Standard\assert(eighth != 0 && eighth\str != 0 && Standard\strcmp(eighth\str, "h") = 0)
+          document\sheet\xls_close_WS(worksheet)
+          document\sheet\xls_close_WB(book)
+          Standard\puts("XLS cells: A1=a, H1=h")
+          return: 0
+  ```
+
+  Проверим значения a в A1 и h в H1. Указатели ячеек принадлежат листу: сначала завершим их чтение, затем закроем лист и книгу.
+
+  [Прототип C99](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_data_xls_cells.c&lang=ru&ref=main#line-1) · [Пример LMX](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_data_xls_cells.lm3&lang=ru&ref=main#line-1)
 
 - [`document\sheet\xls_open_file`](../../docs/core_catalog/bindings/document.lm2#L105216)
 

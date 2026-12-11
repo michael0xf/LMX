@@ -2061,3 +2061,7 @@ MonoSource:
 Монофоническая запись даёт один канал. Метод поможет выбрать обработку для одного канала.
 
 [`cs_get_channel_count`](../../docs/core_catalog/bindings/help/bundles_extra_cute_sound.ru.md#method-capi_148441c4effa8003) · [Исходные данные](../../docs/core_catalog/bindings/bundles_extra_cute_sound.help.lm2#L47) · [Проверка вызова](../../docs/core_catalog/bindings/bundles_extra_cute_sound.help.lm2#L60)
+
+**Практические примеры**
+
+- [Загрузить WAV-источник без звукового устройства](../../docs/core_catalog/bindings/help/bundles_extra_cute_sound.ru.md#scenario-more_systems_cute_sound_wav)

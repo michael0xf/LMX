@@ -1,0 +1,30 @@
+include: "../image.lm2"
+include: "<assert.h>" "<stdio.h>" "<libnsbmp.h>" "../../examples/more_data_bitmap_callbacks.h"
+
+NsBmpNative:
+    BitmapCallbacksCall:
+        return: image\libnsbmp\bmp_bitmap_callback_vt
+        run:
+            image\libnsbmp\bmp_bitmap_callback_vt: callbacks
+            callbacks\bitmap_create := c.more_data_bitmap_create
+            callbacks\bitmap_destroy := c.free
+            callbacks\bitmap_get_buffer := c.more_data_bitmap_buffer
+            return: callbacks
+    ---
+    BitmapCallbacksCallSignature :: BitmapCallbacksCall
+    @BitmapCallbacksCallSignature: bitmapCallbacks BitmapCallbacksCall\run
+    PixelBufferCall:
+        @: bitmap
+        return: @uint8_t
+        run:
+            return: c.more_data_bitmap_buffer(bitmap)
+    ---
+    PixelBufferCallSignature :: PixelBufferCall
+    @PixelBufferCallSignature: pixelBuffer PixelBufferCall\run
+    BMP_OKCall:
+        return: image\libnsbmp\bmp_result
+        run:
+            return: c.BMP_OK
+    ---
+    BMP_OKCallSignature :: BMP_OKCall
+    @BMP_OKCallSignature: BMP_OK BMP_OKCall\run

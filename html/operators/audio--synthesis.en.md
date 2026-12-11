@@ -688,6 +688,41 @@ Waveform and noise generators produce PCM from signal parameters. A SoundFont sy
 
   **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: SoundFont](https://en.wikipedia.org/wiki/SoundFont) · [Wikipedia: MIDI](https://en.wikipedia.org/wiki/MIDI) · [Repository: TinySoundFont](https://github.com/schellingb/TinySoundFont)
 
+  <a id="scenario-more_systems_midi_note_duration"></a>
+  **Read a note’s duration from MIDI**
+
+  MIDI stores note events rather than a waveform. Load one C4 note: on at time zero, then off after 96 ticks at 96 ticks per quarter note.
+
+  ```lm3
+  include: "../bindings/audio.lm2"
+  include: "../bindings/standard.lm2"
+  include: "../bindings/extensions/media_TinySoundFont.lm2"
+  include: "fixtures/more_systems_media.lm3"
+
+  MoreSystemsMidiNoteDuration:
+      return: int
+      run:
+          @audio\TinySoundFont\tml_message: first audio\TinySoundFont\tml_load_memory(@SystemsFixtures\midi[0] length(SystemsFixtures\midi))
+          Standard\assert(first != 0 && first\type = TinySoundFontNative\TML_NOTE_ON() && first\time = 0)
+          Standard\assert(first\data\bytes\first\key = 60 && first\data\bytes\second\velocity = 100)
+          Standard\assert(first\next != 0 && first\next\type = TinySoundFontNative\TML_NOTE_OFF() && first\next\time = 500)
+          Standard\assert(first\next\data\bytes\first\key = 60 && first\next\next = 0)
+          int: channels 0
+          int: programs 0
+          int: notes 0
+          uint: start 99
+          uint: duration 0
+          Standard\assert(audio\TinySoundFont\tml_get_info(first @channels @programs @notes @start @duration) = 1)
+          Standard\assert(channels = 1 && notes = 1 && start = 0 && duration = 500)
+          audio\TinySoundFont\tml_free(first)
+          Standard\puts("MIDI: note 60 lasts 500 ms")
+          return: 0
+  ```
+
+  At the default tempo its duration is 500 ms. The list contains note-on and note-off events for note 60; release the original list as a whole.
+
+  [C99 prototype](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_midi_note_duration.c&lang=en&ref=main#line-1) · [LMX source](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_midi_note_duration.lm3&lang=en&ref=main#line-1)
+
 - [`audio\tml_load_tsf_stream`](../../docs/core_catalog/bindings/audio.lm2#L693)
 
   **Call shape [`tml_load_tsf_stream`](../../docs/core_catalog/bindings/audio.lm2#L693):**
@@ -721,6 +756,10 @@ ReadMidiHeader:
 The initial `MThd` marker is missing, so the loader returns a null pointer. There are no events to play.
 
 [`tml_load_memory`](../../docs/core_catalog/bindings/help/media_TinySoundFont.md#method-capi_8f224458342e90f4) · [Reference inputs](../../docs/core_catalog/bindings/media_TinySoundFont.help.lm2#L52) · [Call check](../../docs/core_catalog/bindings/media_TinySoundFont.help.lm2#L66)
+
+**Practical examples**
+
+- [Read a note’s duration from MIDI](../../docs/core_catalog/bindings/help/media_TinySoundFont.md#scenario-more_systems_midi_note_duration)
 
 <a id="family-audio-soundfont"></a>
 ### SoundFont instruments

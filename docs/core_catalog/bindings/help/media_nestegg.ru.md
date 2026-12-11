@@ -20,6 +20,10 @@ DetectWebm:
 
 [`nestegg_sniff_webm`](#method-capi_10edd758cdb5fa82)
 
+## Практические примеры
+
+- [Отличить WebM по заголовку EBML](#scenario-more_systems_webm_signature)
+
 ## Примеры вызовов
 
 [`nestegg_read_reset`](#worked-capi_e6da36f56a9a2c5a)
@@ -931,6 +935,30 @@ video\nestegg\nestegg_sniff_webm(input_buffer input_length)
 Источник: [nestegg.h:554](https://github.com/kinetiknz/nestegg/blob/767aab25013acefbdcc6d68a2a7a2c9081303e3f/include/nestegg/nestegg.h#L554) · [nestegg.h:559](https://github.com/kinetiknz/nestegg/blob/767aab25013acefbdcc6d68a2a7a2c9081303e3f/include/nestegg/nestegg.h#L559)
 
 **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: WebM](https://ru.wikipedia.org/wiki/WebM) · [Репозиторий: nestegg: nestegg_sniff_webm](https://github.com/kinetiknz/nestegg/blob/767aab25013acefbdcc6d68a2a7a2c9081303e3f/include/nestegg/nestegg.h#L559)
+
+<a id="scenario-more_systems_webm_signature"></a>
+**Отличить WebM по заголовку EBML**
+
+EBML хранит поля с идентификатором и длиной; поле DocType сообщает тип контейнера. Передадим минимальный заголовок с DocType=webm.
+
+```lm3
+include: "../bindings/video.lm2"
+include: "../bindings/standard.lm2"
+
+MoreSystemsWebmSignature:
+    return: int
+    run:
+        []uchar: header [0x1a 0x45 0xdf 0xa3 0x87 0x42 0x82 0x84 119 101 98 109]
+        Standard\assert(video\nestegg\nestegg_sniff_webm(@header[0] 12) = 1)
+        Standard\assert(video\nestegg\nestegg_sniff_mkv(@header[0] 12) = 0)
+        Standard\assert(video\nestegg\nestegg_sniff_webm(@header[0] 4) = 0)
+        Standard\puts("EBML DocType: WebM accepted, Matroska rejected")
+        return: 0
+```
+
+Проверка WebM принимает заголовок, проверка Matroska его не принимает. Обрезанный до четырёх байтов ввод также не распознаётся как WebM.
+
+[Прототип C99](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_webm_signature.c&lang=ru&ref=main#line-1) · [Пример LMX](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_webm_signature.lm3&lang=ru&ref=main#line-1)
 
 
 <a id="method-capi_0d9c77ab854a72e4"></a>

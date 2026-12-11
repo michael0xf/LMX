@@ -22,6 +22,10 @@ ReadShortFile:
 
 [`f_read`](#method-capi_59fbb6e1ff4223b9)
 
+## Практические примеры
+
+- [Сохранить файл FAT на диске в памяти](#scenario-more_data_fatfs_memory_disk)
+
 ## Примеры вызовов
 
 [`f_close`](#worked-capi_40d9de916f340e83)
@@ -1314,6 +1318,47 @@ fs\fatfs\f_write(input_fp input_buff input_btw input_bw)
 Источник: [ff.h:326](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/fatfs/source/ff.h#L326) · [ff.c:4105](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/fatfs/source/ff.c#L4105) · [ff.c:4104](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/fatfs/source/ff.c#L4104) · [ff.c:4106](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/fatfs/source/ff.c#L4106) · [ff.c:4103](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/fatfs/source/ff.c#L4103)
 
 **По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Файл](https://ru.wikipedia.org/wiki/%D0%A4%D0%B0%D0%B9%D0%BB) · [Википедия: FAT](https://ru.wikipedia.org/wiki/FAT) · [Исходники автора: fatfs](https://elm-chan.org/fsw/ff/)
+
+<a id="scenario-more_data_fatfs_memory_disk"></a>
+**Сохранить файл FAT на диске в памяти**
+
+Отформатируем массив как FAT-том и подключим его через обработчики секторов. Каждый сектор занимает 512 байтов; проверки границ ограничивают доступ выделенным диском.
+
+```lm3
+include: "../bindings/fs.lm2"
+include: "../bindings/standard.lm2"
+include: "../bindings/extensions/storage_extra_fatfs.lm2"
+
+FatfsMemoryDisk:
+    return: int
+    run:
+        fs\fatfs\FATFS: filesystem
+        fs\fatfs\FIL: file
+        FatfsNative\FormatOptions: options
+        Standard\memset(@options, 0, sizeof(options))
+        [4096]uint8_t: work
+        [6]char: output
+        Standard\memset(@output[0], 0, 6)
+        uint: transferred 0
+        options\fmt := FatfsNative\FM_FAT() | FatfsNative\FM_SFD()
+        FatfsNative\resetMemoryDisk()
+        Standard\assert(fs\f_mkfs("0:", @options, @work[0], 4096) = FatfsNative\FR_OK())
+        Standard\assert(fs\f_mount(@filesystem, "0:", 1) = FatfsNative\FR_OK())
+        Standard\assert(fs\f_open(@file, "0:/VALUE.TXT", FatfsNative\FA_CREATE_ALWAYS() | FatfsNative\FA_WRITE()) = FatfsNative\FR_OK())
+        Standard\assert(fs\f_write(@file, "hello", 5, @transferred) = FatfsNative\FR_OK() && transferred = 5)
+        Standard\assert(fs\f_close(@file) = FatfsNative\FR_OK() && fs\f_mount(0, "0:", 0) = FatfsNative\FR_OK())
+        Standard\assert(fs\f_mount(@filesystem, "0:", 1) = FatfsNative\FR_OK())
+        Standard\assert(fs\f_open(@file, "0:/VALUE.TXT", FatfsNative\FA_READ()) = FatfsNative\FR_OK())
+        Standard\assert(fs\f_read(@file, @output[0], 5, @transferred) = FatfsNative\FR_OK() && transferred = 5)
+        Standard\assert(Standard\strcmp(@output[0], "hello") = 0)
+        Standard\assert(fs\f_close(@file) = FatfsNative\FR_OK() && fs\f_mount(0, "0:", 0) = FatfsNative\FR_OK())
+        Standard\puts("FAT memory disk VALUE.TXT: hello")
+        return: 0
+```
+
+Запишем hello в VALUE.TXT, повторно смонтируем том и прочитаем пять байтов. Число переданных байтов проверяется отдельно от кода успешной операции.
+
+[Прототип C99](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_data_fatfs_memory_disk.c&lang=ru&ref=main#line-1) · [Пример LMX](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_data_fatfs_memory_disk.lm3&lang=ru&ref=main#line-1)
 
 
 <a id="method-capi_16f5f86e9828ccbc"></a>

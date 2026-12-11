@@ -1,0 +1,18 @@
+include: "../document.lm2"
+include: "<assert.h>" "<stdio.h>" "<stdint.h>" "qcbor/qcbor_encode.h" "qcbor/qcbor_spiffy_decode.h"
+
+QcborNative:
+    QCBOR_DECODE_MODE_NORMALCall:
+        return: int
+        run:
+            return: c.QCBOR_DECODE_MODE_NORMAL
+    ---
+    QCBOR_DECODE_MODE_NORMALCallSignature :: QCBOR_DECODE_MODE_NORMALCall
+    @QCBOR_DECODE_MODE_NORMALCallSignature: QCBOR_DECODE_MODE_NORMAL QCBOR_DECODE_MODE_NORMALCall\run
+    QCBOR_SUCCESSCall:
+        return: document\binary\qcbor\QCBORError
+        run:
+            return: c.QCBOR_SUCCESS
+    ---
+    QCBOR_SUCCESSCallSignature :: QCBOR_SUCCESSCall
+    @QCBOR_SUCCESSCallSignature: QCBOR_SUCCESS QCBOR_SUCCESSCall\run

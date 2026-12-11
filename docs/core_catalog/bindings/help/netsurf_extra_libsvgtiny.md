@@ -24,6 +24,10 @@ Status 0 leaves one 4 × 2 rectangle in a 16 × 8 diagram. Release the diagram w
 
 [`svgtiny_parse`](#method-capi_58bd4a7e8160fa7a)
 
+## Practical examples
+
+- [Convert an SVG rectangle into a path](#scenario-more_data_svgtiny_rectangle)
+
 ## Function examples
 
 [`svgtiny_create`](#worked-capi_6cf4d2e35be6982c)
@@ -143,3 +147,32 @@ image\svg\libsvgtiny\svgtiny_parse(input_diagram input_buffer input_size input_u
 Source: [svgtiny.c:1310](https://github.com/netsurf-browser/libsvgtiny/blob/848424e7328eb5bf1c96783250d322bc3edf1d57/src/svgtiny.c#L1310) · [svgtiny.h:67](https://github.com/netsurf-browser/libsvgtiny/blob/848424e7328eb5bf1c96783250d322bc3edf1d57/include/svgtiny.h#L67) · [svgtiny.c:1310](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsvgtiny/src/svgtiny.c#L1310)
 
 **Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: SVG](https://en.wikipedia.org/wiki/SVG) · [Repository: libsvgtiny: svgtiny_parse](https://github.com/netsurf-browser/libsvgtiny/blob/848424e7328eb5bf1c96783250d322bc3edf1d57/include/svgtiny.h#L67)
+
+<a id="scenario-more_data_svgtiny_rectangle"></a>
+**Convert an SVG rectangle into a path**
+
+Parse an SVG containing a red rectangle. libsvgtiny exposes geometric paths and fill colors suitable for a caller’s drawing code.
+
+```lm3
+include: "../bindings/image.lm2"
+include: "../bindings/standard.lm2"
+include: "../bindings/extensions/netsurf_extra_libsvgtiny.lm2"
+
+SvgtinyRectangle:
+    return: int
+    run:
+        []char: svgSource "<svg xmlns='http://www.w3.org/2000/svg' width='100' height='50'><rect x='1' y='2' width='10' height='20' fill='red'/></svg>\0"
+        @image\svg\libsvgtiny\struct_svgtiny_diagram: diagram image\svg\svgtiny_create()
+        Standard\assert(diagram != 0)
+        Standard\assert(image\svg\svgtiny_parse(diagram, @svgSource[0], Standard\strlen(@svgSource[0]), "file:///rectangle.svg", 100, 50) = SvgtinyNative\svgtiny_OK())
+        Standard\assert(diagram\width = 100 && diagram\height = 50 && diagram\shape_count = 1)
+        Standard\assert(diagram\shape[0]\fill = SvgtinyNative\rgb(255, 0, 0))
+        Standard\assert(diagram\shape[0]\path_length > 0 && diagram\shape[0]\path[0] = SvgtinyNative\svgtiny_PATH_MOVE())
+        image\svg\svgtiny_free(diagram)
+        Standard\puts("SVG 100 x 50: one red rectangle path")
+        return: 0
+```
+
+Check a 100×50 canvas, one path and a red fill. The first path command moves the pen; releasing the diagram releases all of its shapes.
+
+[C99 prototype](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_data_svgtiny_rectangle.c&lang=en&ref=main#line-1) · [LMX source](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_data_svgtiny_rectangle.lm3&lang=en&ref=main#line-1)

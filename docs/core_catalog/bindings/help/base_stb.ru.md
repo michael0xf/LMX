@@ -5543,9 +5543,9 @@ image\stb\stbrp_pack_rects(input_context input_rects input_num_rects)
 
 Уложим два квадрата 4×4 и два прямоугольника 8×2 в атлас 8×8. Для работы упаковщику предоставим восемь узлов временного состояния.
 
-```lm2
+```lm3
+include: "../bindings/standard.lm2"
 include: "../bindings/image.lm2"
-include: "<stdio.h>"
 
 StbPackAtlas:
     return: int
@@ -5576,13 +5576,13 @@ StbPackAtlas:
                     return: 1
                 j += 1
             i += 1
-        c.puts("stb-pack-atlas: ok")
+        Standard\puts("stb-pack-atlas: ok")
         return: 0
 ```
 
 Все четыре элемента получают координаты внутри атласа. Проверка каждой пары подтверждает, что их области не пересекаются.
 
-[Прототип C99](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fstb-pack-atlas.c&lang=ru&ref=main#line-1) · [Пример LMX](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fstb-pack-atlas.lm2&lang=ru&ref=main#line-1)
+[Прототип C99](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fstb-pack-atlas.c&lang=ru&ref=main#line-1) · [Пример LMX](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fstb-pack-atlas.lm3&lang=ru&ref=main#line-1)
 
 
 <a id="method-capi_cc91fb9034ef88a5"></a>

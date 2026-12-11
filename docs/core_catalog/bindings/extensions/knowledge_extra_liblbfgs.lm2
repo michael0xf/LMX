@@ -1,0 +1,19 @@
+# Native additions for knowledge_extra:liblbfgs.
+include: "../math.lm2"
+include: "../../examples/more_science_quadratic_objective.h"
+
+LbfgsNative:
+    SuccessCall:
+        return: int
+        run:
+            return: c.LBFGS_SUCCESS
+    ---
+    SuccessCallSignature :: SuccessCall
+    @SuccessCallSignature: success SuccessCall\run
+    QuadraticObjectiveCall:
+        return: math\optimize\liblbfgs\lbfgs_evaluate_t
+        run:
+            return: c.more_science_quadratic_objective
+    ---
+    QuadraticObjectiveCallSignature :: QuadraticObjectiveCall
+    @QuadraticObjectiveCallSignature: quadraticObjective QuadraticObjectiveCall\run

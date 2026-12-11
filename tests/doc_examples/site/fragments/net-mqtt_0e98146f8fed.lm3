@@ -1,0 +1,14 @@
+  include: "../bindings/net.lm2"
+  include: "../bindings/standard.lm2"
+  include: "../bindings/extensions/control_extra_coremqtt.lm2"
+
+  MoreSystemsMqttTopicFilter:
+      return: int
+      run:
+          native_bool: matches 0
+          Standard\assert(net\mqtt\coremqtt\MQTT_MatchTopic("home/kitchen/temp" 17 "home/+/temp" 11 @matches) = MqttNative\MQTTSuccess() && matches)
+          Standard\assert(net\mqtt\coremqtt\MQTT_MatchTopic("home/kitchen/temp" 17 "home/#" 6 @matches) = MqttNative\MQTTSuccess() && matches)
+          Standard\assert(net\mqtt\coremqtt\MQTT_MatchTopic("home/kitchen/temp" 17 "home/+/humidity" 15 @matches) = MqttNative\MQTTSuccess() && matches = 0)
+          Standard\assert(net\mqtt\coremqtt\MQTT_MatchTopic("office/kitchen/temp" 19 "home/#" 6 @matches) = MqttNative\MQTTSuccess() && matches = 0)
+          Standard\puts("MQTT filters: 2 matches, 2 nonmatches")
+          return: 0

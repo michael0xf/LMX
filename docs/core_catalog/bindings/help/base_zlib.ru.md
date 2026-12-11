@@ -78,9 +78,9 @@ archive\zlib\adler32(input_adler input_buf input_len)
 
 Получим строку «Wikipedia» тремя порциями: «Wi», «kipe» и «dia». Перед каждой новой порцией сохраним состояние Adler-32 предыдущей.
 
-```lm2
+```lm3
+include: "../bindings/standard.lm2"
 include: "../bindings/archive.lm2"
-include: "<stdio.h>"
 
 ZlibIncrementalAdler:
     return: int
@@ -95,13 +95,13 @@ ZlibIncrementalAdler:
         state := archive\zlib\adler32(state @message[6] 3)
         if: state != archive\zlib\adler32(1 @message[0] 9) || state != 0x11e60398
             return: 1
-        c.puts("zlib-incremental-adler: ok")
+        Standard\puts("zlib-incremental-adler: ok")
         return: 0
 ```
 
 Итоговая сумма 0x11E60398 совпадает с расчётом для целого сообщения. Пустая порция не меняет состояние.
 
-[Прототип C99](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fzlib-incremental-adler.c&lang=ru&ref=main#line-1) · [Пример LMX](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fzlib-incremental-adler.lm2&lang=ru&ref=main#line-1)
+[Прототип C99](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fzlib-incremental-adler.c&lang=ru&ref=main#line-1) · [Пример LMX](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fzlib-incremental-adler.lm3&lang=ru&ref=main#line-1)
 
 
 <a id="method-capi_dcae325360586b57"></a>
@@ -300,40 +300,39 @@ compress возвращает Z_OK в случае успеха, Z_MEM_ERROR, е
 
 Сожмём строку «red green blue red green blue» в буфер, рассчитанный через compressBound. Затем распакуем её в отдельную область памяти.
 
-```lm2
+```lm3
+include: "../bindings/standard.lm2"
 include: "../bindings/archive.lm2"
+
 # Adapter: ../bindings/archive.lm2; reference: ../bindings/help/base_zlib.md.
-include: "<stdlib.h>"
-include: "<string.h>"
-include: "<stdio.h>"
 ZlibMessageRoundtrip:
     return: int
     run:
         []uchar: input [114 101 100 32 103 114 101 101 110 32 98 108 117 101 32 114 101 100 32 103 114 101 101 110 32 98 108 117 101]
         archive\zlib\uLong: inputSize 29
         archive\zlib\uLongf: packedSize archive\zlib\compressBound(inputSize)
-        @archive\zlib\Bytef: packed c.malloc(packedSize)
+        @archive\zlib\Bytef: packed Standard\malloc(packedSize)
         if: packed = 0
             return: 1
         int: result archive\zlib\compress2(packed @packedSize @input[0] inputSize 9)
         if: result != 0
-            c.free(packed)
+            Standard\free(packed)
             return: 1
         [29]uchar: restored
         archive\zlib\uLongf: restoredSize 29
         result := archive\zlib\uncompress(@restored[0] @restoredSize packed packedSize)
-        c.free(packed)
+        Standard\free(packed)
         if: result != 0 || restoredSize != inputSize
             return: 1
-        if: c.memcmp(@input[0] @restored[0] inputSize) != 0
+        if: Standard\memcmp(@input[0] @restored[0] inputSize) != 0
             return: 1
-        c.puts("zlib-message-roundtrip: ok")
+        Standard\puts("zlib-message-roundtrip: ok")
         return: 0
 ```
 
 Длина восстановленного сообщения и все его байты совпадают с оригиналом. Ёмкость выделенного буфера и фактическая длина сжатых данных учитываются раздельно.
 
-[Прототип C99](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fzlib-message-roundtrip.c&lang=ru&ref=main#line-1) · [Пример LMX](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fzlib-message-roundtrip.lm2&lang=ru&ref=main#line-1)
+[Прототип C99](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fzlib-message-roundtrip.c&lang=ru&ref=main#line-1) · [Пример LMX](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fzlib-message-roundtrip.lm3&lang=ru&ref=main#line-1)
 
 
 <a id="method-capi_8efb72d423249d2d"></a>
@@ -562,10 +561,11 @@ archive\zlib\crc32_combine(input_arg1 input_arg2 input_arg3)
 
 Части «1234» и «56789» могли быть прочитаны независимо. Рассчитаем CRC-32 каждой части и объединим их, указав длину второй части.
 
-```lm2
+```lm3
+include: "../bindings/standard.lm2"
 include: "../bindings/archive.lm2"
+
 # Adapter: ../bindings/archive.lm2; reference: ../bindings/help/base_zlib.md.
-include: "<stdio.h>"
 ZlibCombineChecksums:
     return: int
     run:
@@ -579,13 +579,13 @@ ZlibCombineChecksums:
             return: 1
         if: archive\crc32_combine(left right 4) = combined
             return: 1
-        c.puts("zlib-combine-checksums: ok")
+        Standard\puts("zlib-combine-checksums: ok")
         return: 0
 ```
 
 Результат совпадает с CRC-32 целой строки «123456789»: 0xCBF43926. Для объединения не требуется повторно читать сами данные.
 
-[Прототип C99](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fzlib-combine-checksums.c&lang=ru&ref=main#line-1) · [Пример LMX](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fzlib-combine-checksums.lm2&lang=ru&ref=main#line-1)
+[Прототип C99](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fzlib-combine-checksums.c&lang=ru&ref=main#line-1) · [Пример LMX](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fzlib-combine-checksums.lm3&lang=ru&ref=main#line-1)
 
 
 <a id="method-capi_a41f845b98b94ab5"></a>

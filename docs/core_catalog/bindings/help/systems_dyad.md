@@ -19,6 +19,10 @@ The count is 0. It can serve as the starting point for measuring a later transfe
 
 [`dyad_getBytesSent`](#method-capi_5d416440fd4f8901)
 
+## Practical examples
+
+- [Remove a listener before a Dyad stream is destroyed](#scenario-more_systems_dyad_listener_lifetime)
+
 ## Function examples
 
 [`dyad_getTime`](#worked-capi_afb91618be6565a4)
@@ -598,6 +602,39 @@ net\dyad\dyad_init()
 Source: [dyad.h:68](https://github.com/rxi/dyad/blob/915ae4939529b9aaaf6ebfd2f65c6cff45fc0eac/src/dyad.h#L68) · [echoserv.c:23](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/dyad/example/echoserv.c#L23)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: dyad: dyad_init](https://github.com/rxi/dyad/blob/915ae4939529b9aaaf6ebfd2f65c6cff45fc0eac/src/dyad.h#L68)
+
+<a id="scenario-more_systems_dyad_listener_lifetime"></a>
+**Remove a listener before a Dyad stream is destroyed**
+
+Create two unconnected streams and attach a destruction listener to each. Remove the second stream’s listener before running the event loop.
+
+```lm3
+include: "../bindings/net.lm2"
+include: "../bindings/standard.lm2"
+include: "../bindings/extensions/systems_dyad.lm2"
+
+MoreSystemsDyadListenerLifetime:
+    return: int
+    run:
+        int: destroyed 0
+        net\dyad\dyad_init()
+        net\dyad\dyad_setUpdateTimeout(0)
+        @net\dyad\dyad_Stream: first net\dyad\dyad_newStream()
+        @net\dyad\dyad_Stream: second net\dyad\dyad_newStream()
+        Standard\assert(first != 0 && second != 0 && net\dyad\dyad_getStreamCount() = 2)
+        net\dyad\dyad_addListener(first DyadNative\DYAD_EVENT_DESTROY() DyadNative\destroyCallback() @destroyed)
+        net\dyad\dyad_addListener(second DyadNative\DYAD_EVENT_DESTROY() DyadNative\destroyCallback() @destroyed)
+        net\dyad\dyad_removeListener(second DyadNative\DYAD_EVENT_DESTROY() DyadNative\destroyCallback() @destroyed)
+        net\dyad\dyad_update()
+        Standard\assert(net\dyad\dyad_getStreamCount() = 0 && destroyed = 1)
+        net\dyad\dyad_shutdown()
+        Standard\puts("Dyad: 2 streams released, 1 listener called")
+        return: 0
+```
+
+The loop releases both closed streams but increments the callback counter only once. Listener registration and stream lifetime are managed separately.
+
+[C99 prototype](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_dyad_listener_lifetime.c&lang=en&ref=main#line-1) · [LMX source](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_dyad_listener_lifetime.lm3&lang=en&ref=main#line-1)
 
 
 <a id="method-capi_03653648ed0903e6"></a>

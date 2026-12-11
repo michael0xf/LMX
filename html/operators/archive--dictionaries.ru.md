@@ -1685,11 +1685,10 @@
 
   Сожмём 512 байтов, сохранив размер исходных данных в кадре. Перед распаковкой прочитаем его из заголовка.
 
-  ```lm2
+  ```lm3
+  include: "../bindings/standard.lm2"
   include: "../bindings/archive.lm2"
-  include: "<stdio.h>"
-  include: "<string.h>"
-  include: "<zstd.h>"
+  include: "../bindings/extensions/zstd.lm2"
 
   ZstdFrameSize:
       return: int
@@ -1706,20 +1705,20 @@
               return: 1
           if: archive\getFrameContentSize(@packed[0] count) != 512
               return: 1
-          if: archive\getFrameContentSize(@packed[0] 3) != c.ZSTD_CONTENTSIZE_ERROR
+          if: archive\getFrameContentSize(@packed[0] 3) != ZstdNative\ZSTD_CONTENTSIZE_ERROR()
               return: 1
           size_t: decoded archive\decompress(@restored[0] 512 @packed[0] count)
           if: archive\isError(decoded) != 0 || decoded != 512
               return: 1
-          if: c.memcmp(@input[0] @restored[0] 512) != 0
+          if: Standard\memcmp(@input[0] @restored[0] 512) != 0
               return: 1
-          c.puts("zstd-frame-size: ok")
+          Standard\puts("zstd-frame-size: ok")
           return: 0
   ```
 
   Заголовок сообщает 512 байтов, а распакованный блок совпадает с исходным. Незавершённый заголовок распознаётся как ошибка, а не как нулевой размер.
 
-  [Прототип C99](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fzstd-frame-size.c&lang=ru&ref=main#line-1) · [Пример LMX](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fzstd-frame-size.lm2&lang=ru&ref=main#line-1)
+  [Прототип C99](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fzstd-frame-size.c&lang=ru&ref=main#line-1) · [Пример LMX](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fzstd-frame-size.lm3&lang=ru&ref=main#line-1)
 
 - [`archive\getFrameHeader`](../../docs/core_catalog/bindings/archive.lm2#L15384)
 

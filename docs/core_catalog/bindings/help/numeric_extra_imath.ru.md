@@ -20,6 +20,10 @@ PositiveInteger:
 
 [`mp_int_compare_zero`](#method-capi_c005a5e48cc4df6e)
 
+## Практические примеры
+
+- [Сумма точных дробей](#scenario-more_science_exact_fraction_sum)
+
 ## Примеры вызовов
 
 [`mp_int_binary_len`](#worked-capi_4d775b35e5bd191f) · [`mp_int_count_bits`](#worked-capi_4035b2b0b90684c3) · [`mp_int_default_precision`](#worked-capi_c4a5d88c5d657b33) · [`mp_int_divisible_value`](#worked-capi_931e35ff38e82c55)
@@ -2698,6 +2702,39 @@ number\bigint\imath\mp_rat_add(input_a input_b input_c)
 Источник: [imrat.h:138](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imrat.h#L138) · [imrat.h:139](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imrat.h#L139) · [imrat.h:39](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/imath/imrat.h#L39)
 
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Длинная арифметика](https://ru.wikipedia.org/wiki/%D0%94%D0%BB%D0%B8%D0%BD%D0%BD%D0%B0%D1%8F_%D0%B0%D1%80%D0%B8%D1%84%D0%BC%D0%B5%D1%82%D0%B8%D0%BA%D0%B0) · [Репозиторий: imath: mp_rat_add](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imrat.h#L139)
+
+<a id="scenario-more_science_exact_fraction_sum"></a>
+**Сумма точных дробей**
+
+Сложим рациональные числа 1/6 и 1/3. Imath хранит числитель и знаменатель как целые числа произвольной точности и сокращает дробь.
+
+```lm3
+include: "../bindings/standard.lm2"
+include: "../bindings/extensions/numeric_extra_imath.lm2"
+
+ExactFractionSum:
+    return: int
+    run:
+        number\bigint\imath\mp_rat: a number\bigint\mp_rat_alloc()
+        number\bigint\imath\mp_rat: b number\bigint\mp_rat_alloc()
+        number\bigint\imath\mp_rat: sum number\bigint\mp_rat_alloc()
+        Standard\assert(a != 0 && b != 0 && sum != 0)
+        [32]char: text
+        Standard\assert(number\bigint\mp_rat_set_value(a 1 6) = ImathNative\okay())
+        Standard\assert(number\bigint\mp_rat_set_value(b 1 3) = ImathNative\okay())
+        Standard\assert(number\bigint\mp_rat_add(a b sum) = ImathNative\okay())
+        Standard\assert(number\bigint\mp_rat_to_string(sum 10 @text[0] 32) = ImathNative\okay())
+        Standard\assert(Standard\strcmp(@text[0] "1/2") = 0)
+        number\bigint\mp_rat_free(sum)
+        number\bigint\mp_rat_free(b)
+        number\bigint\mp_rat_free(a)
+        Standard\puts("1/6 + 1/3 = 1/2")
+        return: 0
+```
+
+Строковое представление результата равно 1/2. Все три рациональных числа освобождаются после проверки.
+
+[Прототип C99](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_science_exact_fraction_sum.c&lang=ru&ref=main#line-1) · [Пример LMX](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_science_exact_fraction_sum.lm3&lang=ru&ref=main#line-1)
 
 
 <a id="method-capi_b23fb5c0f7f1da01"></a>

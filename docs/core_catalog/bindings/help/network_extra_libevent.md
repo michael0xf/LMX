@@ -19,6 +19,10 @@ There are 3 bytes in the queue. Reading the length leaves them available for lat
 
 [`evbuffer_get_length`](#method-capi_72cf4e02aeee7df6)
 
+## Practical examples
+
+- [Read lines whose delimiter arrives in pieces](#scenario-more_systems_event_split_lines)
+
 ## Function examples
 
 [`bufferevent_get_input`](#worked-capi_145f0c07779ef50b) · [`bufferevent_get_read_limit`](#worked-capi_9dfc9d9b9482b5f5) · [`evbuffer_get_contiguous_space`](#worked-capi_b4d4af7d8f99346d) · [`evconnlistener_enable`](#worked-capi_b5d470def06317ef)
@@ -3954,6 +3958,41 @@ net\event\libevent\evbuffer_new()
 Source: [buffer.h:145](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/buffer.h#L145) · [buffer.h:152](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/buffer.h#L152)
 
 **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
+
+<a id="scenario-more_systems_event_split_lines"></a>
+**Read lines whose delimiter arrives in pieces**
+
+An evbuffer first receives “alpha” and a carriage return, then a line feed and “beta”. Strict CRLF mode waits for both delimiter bytes.
+
+```lm3
+include: "../bindings/net.lm2"
+include: "../bindings/standard.lm2"
+include: "../bindings/extensions/network_extra_libevent.lm2"
+
+MoreSystemsEventSplitLines:
+    return: int
+    run:
+        @net\event\libevent\struct_evbuffer: buffer net\event\libevent\evbuffer_new()
+        Standard\assert(buffer != 0)
+        Standard\assert(net\event\libevent\evbuffer_add(buffer "alpha\r" 6) = 0)
+        size_t: length 0
+        Standard\assert(net\event\libevent\evbuffer_readln(buffer @length EventNative\EVBUFFER_EOL_CRLF_STRICT()) = 0)
+        Standard\assert(net\event\libevent\evbuffer_add(buffer "\nbeta\r\n" 7) = 0)
+        @char: line net\event\libevent\evbuffer_readln(buffer @length EventNative\EVBUFFER_EOL_CRLF_STRICT())
+        Standard\assert(line != 0 && length = 5 && Standard\strcmp(line "alpha") = 0)
+        Standard\free(line)
+        line := net\event\libevent\evbuffer_readln(buffer @length EventNative\EVBUFFER_EOL_CRLF_STRICT())
+        Standard\assert(line != 0 && length = 4 && Standard\strcmp(line "beta") = 0)
+        Standard\free(line)
+        Standard\assert(net\event\libevent\evbuffer_get_length(buffer) = 0)
+        net\event\libevent\evbuffer_free(buffer)
+        Standard\puts("buffered lines = alpha, beta; remaining = 0")
+        return: 0
+```
+
+No complete line is available before LF arrives. The next reads return “alpha” and “beta”, leaving the buffer empty.
+
+[C99 prototype](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_event_split_lines.c&lang=en&ref=main#line-1) · [LMX source](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_event_split_lines.lm3&lang=en&ref=main#line-1)
 
 
 <a id="method-capi_5660f15d3f8efe3e"></a>

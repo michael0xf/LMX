@@ -20,6 +20,10 @@ ScalePositions:
 
 [`getCWTScaleLength`](#method-capi_083f8084ae837c48)
 
+## Практические примеры
+
+- [Разложение Хаара и восстановление](#scenario-more_science_haar_reconstruction)
+
 ## Примеры вызовов
 
 [`cwt_free`](#worked-capi_bc0457d07f3f13ac) · [`getDWPTNodelength`](#worked-capi_4a1f3d25be4691a1)
@@ -353,6 +357,40 @@ math\transform\wavelib\dwt(input_wt input_inp)
 Источник: [wavelib.h:215](https://github.com/rafat/wavelib/blob/7f61bf592f3c470b2a7d8199431fde821d7253ac/header/wavelib.h#L215)
 
 **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Вейвлет-преобразование](https://ru.wikipedia.org/wiki/%D0%92%D0%B5%D0%B9%D0%B2%D0%BB%D0%B5%D1%82-%D0%BF%D1%80%D0%B5%D0%BE%D0%B1%D1%80%D0%B0%D0%B7%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5) · [Репозиторий: wavelib: dwt](https://github.com/rafat/wavelib/blob/7f61bf592f3c470b2a7d8199431fde821d7253ac/header/wavelib.h#L215)
+
+<a id="scenario-more_science_haar_reconstruction"></a>
+**Разложение Хаара и восстановление**
+
+Разложим восемь отсчётов [1,…,8] на один уровень вейвлетом Хаара. Коэффициенты разделяют локальные средние и изменения соседних отсчётов.
+
+```lm3
+include: "../bindings/standard.lm2"
+include: "../bindings/math.lm2"
+
+HaarReconstruction:
+    return: int
+    run:
+        [8]double: input [1, 2, 3, 4, 5, 6, 7, 8]
+        [8]double: output
+        math\transform\wavelib\wave_object: wave math\transform\wave_init("haar")
+        Standard\assert(wave != 0)
+        math\transform\wavelib\wt_object: transform math\transform\wt_init(wave "dwt" 8 1)
+        Standard\assert(transform != 0)
+        math\transform\dwt(transform @input[0])
+        math\transform\idwt(transform @output[0])
+        int: i 0
+        while: i < 8
+            Standard\assert(math\fabs(output[i] - input[i]) < 1e-12)
+            i := i + 1
+        math\transform\wt_free(transform)
+        math\transform\wave_free(wave)
+        Standard\puts("Haar reconstruction = [1, 2, 3, 4, 5, 6, 7, 8]")
+        return: 0
+```
+
+Обратное преобразование восстанавливает все восемь чисел с абсолютной ошибкой меньше 10⁻¹². После проверки освободим объект преобразования, затем вейвлет.
+
+[Прототип C99](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_science_haar_reconstruction.c&lang=ru&ref=main#line-1) · [Пример LMX](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_science_haar_reconstruction.lm3&lang=ru&ref=main#line-1)
 
 
 <a id="method-capi_91055192f2ec3460"></a>

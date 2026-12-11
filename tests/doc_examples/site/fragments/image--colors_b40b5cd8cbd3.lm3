@@ -1,0 +1,16 @@
+  include: "../bindings/image.lm2"
+  include: "../bindings/standard.lm2"
+  include: "fixtures/more_systems_media.lm3"
+
+  MoreSystemsTpngRgba:
+      return: int
+      run:
+          uint: width 0
+          uint: height 0
+          []uchar: expected [255 0 0 255 0 255 0 128]
+          @uchar: rgba image\tpng\tpng_get_rgba(@SystemsFixtures\png[0] length(SystemsFixtures\png) @width @height)
+          Standard\assert(rgba != 0 && width = 2 && height = 1)
+          Standard\assert(Standard\memcmp(rgba @expected[0] 8) = 0)
+          Standard\free(rgba)
+          Standard\puts("PNG: opaque red and translucent green")
+          return: 0

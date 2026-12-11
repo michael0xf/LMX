@@ -19,6 +19,10 @@ BitWidth:
 
 [`lmx_sobol_i4_bit_hi1`](#method-capi_e2f2b23ce8df5e52)
 
+## Практические примеры
+
+- [Первые точки последовательности Соболя](#scenario-more_science_sobol_square_samples)
+
 ## Примеры вызовов
 
 [`lmx_sobol_i4_sobol_generate`](#worked-capi_eaecd999e5c8238f)
@@ -127,6 +131,35 @@ random\sobol\lmx_sobol_i4_sobol(input_dim_num input_seed input_quasi)
 Источник: [lmx_sobol.h:10](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_sobol.h#L10)
 
 **По теме:** [DevDocs: Псевдослучайные числа: справочник C](https://devdocs.io/c/numeric/random) · [Википедия: Sobol sequence (англ.)](https://en.wikipedia.org/wiki/Sobol_sequence) · [Википедия: Последовательность с низким расхождением](https://ru.wikipedia.org/wiki/%D0%9F%D0%BE%D1%81%D0%BB%D0%B5%D0%B4%D0%BE%D0%B2%D0%B0%D1%82%D0%B5%D0%BB%D1%8C%D0%BD%D0%BE%D1%81%D1%82%D1%8C_%D1%81_%D0%BD%D0%B8%D0%B7%D0%BA%D0%B8%D0%BC_%D1%80%D0%B0%D1%81%D1%85%D0%BE%D0%B6%D0%B4%D0%B5%D0%BD%D0%B8%D0%B5%D0%BC) · [Исходники автора: sobol](https://people.sc.fsu.edu/~jburkardt/cpp_src/sobol/sobol.html)
+
+<a id="scenario-more_science_sobol_square_samples"></a>
+**Первые точки последовательности Соболя**
+
+Построим четыре двумерные точки Соболя для воспроизводимого обхода единичного квадрата. Начальный индекс 0 включает начало координат.
+
+```lm3
+include: "../bindings/standard.lm2"
+include: "../bindings/random.lm2"
+
+SobolSquareSamples:
+    return: int
+    run:
+        int: seed 0
+        [2]float: point
+        [8]float: expected [0, 0, 0.5, 0.5, 0.75, 0.25, 0.25, 0.75]
+        int: i 0
+        while: i < 4
+            random\lmx_sobol_i4_sobol(2 @seed @point[0])
+            Standard\assert(point[0] = expected[2 * i] && point[1] = expected[2 * i + 1])
+            i := i + 1
+        Standard\assert(seed = 4)
+        Standard\puts("Sobol points = (0,0), (0.5,0.5), (0.75,0.25), (0.25,0.75)")
+        return: 0
+```
+
+Последовательность начинается точками (0,0), (0.5,0.5), (0.75,0.25), (0.25,0.75); индекс следующей точки равен 4.
+
+[Прототип C99](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_science_sobol_square_samples.c&lang=ru&ref=main#line-1) · [Пример LMX](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_science_sobol_square_samples.lm3&lang=ru&ref=main#line-1)
 
 
 <a id="method-capi_eaecd999e5c8238f"></a>

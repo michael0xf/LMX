@@ -1,0 +1,32 @@
+# Native additions for base:mpdecimal.
+include: "../number.lm2"
+
+MpDecimalNative:
+    RoundHalfEvenCall:
+        return: int
+        run:
+            return: c.MPD_ROUND_HALF_EVEN
+    ---
+    RoundHalfEvenCallSignature :: RoundHalfEvenCall
+    @RoundHalfEvenCallSignature: roundHalfEven RoundHalfEvenCall\run
+    RoundedFlagCall:
+        return: uint32_t
+        run:
+            return: c.MPD_Rounded
+    ---
+    RoundedFlagCallSignature :: RoundedFlagCall
+    @RoundedFlagCallSignature: roundedFlag RoundedFlagCall\run
+    InexactFlagCall:
+        return: uint32_t
+        run:
+            return: c.MPD_Inexact
+    ---
+    InexactFlagCallSignature :: InexactFlagCall
+    @InexactFlagCallSignature: inexactFlag InexactFlagCall\run
+    FreeTextCall:
+        @: text
+        run:
+            c.mpd_free(text)
+    ---
+    FreeTextCallSignature :: FreeTextCall
+    @FreeTextCallSignature: freeText FreeTextCall\run

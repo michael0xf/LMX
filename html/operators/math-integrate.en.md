@@ -379,6 +379,41 @@ The weight is part of the integral's definition. Use a rule and region designed 
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Numerical integration](https://en.wikipedia.org/wiki/Numerical_integration) · [Author's source: stroud_rule](https://people.sc.fsu.edu/~jburkardt/c_src/stroud_rule/stroud_rule.html)
 
+  <a id="scenario-more_science_square_energy_integral"></a>
+  **Squared-distance integral over a square**
+
+  A four-point Stroud rule integrates polynomials through degree three on [−1,1]². Integrate x²+y², reading both coordinates of one node before moving to the next.
+
+  ```lm3
+  include: "../bindings/standard.lm2"
+  include: "../bindings/math.lm2"
+
+  SquareEnergyIntegral:
+      return: int
+      run:
+          [8]double: nodes
+          [4]double: weights
+          double: integral 0
+          double: mass 0
+          Standard\assert(math\integrate\lmx_stroud_cn_leg_03_1_size(2) = 4)
+          math\integrate\lmx_stroud_cn_leg_03_1(2 4 @nodes[0] @weights[0])
+          int: i 0
+          while: i < 4
+              double: x nodes[2 * i]
+              double: y nodes[2 * i + 1]
+              integral := integral + weights[i] * (x * x + y * y)
+              mass := mass + weights[i]
+              i := i + 1
+          Standard\assert(math\fabs(mass - 4) < 1e-12)
+          Standard\assert(math\fabs(integral - 8.0 / 3.0) < 1e-12)
+          Standard\puts("square area = 4; integral (x^2+y^2) = 8/3")
+          return: 0
+  ```
+
+  The weights sum to area 4 and the integral is 8/3 within 10⁻¹². Checking the area guards against an incorrect weight normalization.
+
+  [C99 prototype](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_science_square_energy_integral.c&lang=en&ref=main#line-1) · [LMX source](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_science_square_energy_integral.lm3&lang=en&ref=main#line-1)
+
 - [`math\integrate\lmx_stroud_cn_leg_03_1_size`](../../docs/core_catalog/bindings/math.lm2#L5162)
 
   **Call shape [`lmx_stroud_cn_leg_03_1_size`](../../docs/core_catalog/bindings/math.lm2#L5162):**
@@ -2758,6 +2793,10 @@ Volume scales with the cube of the radius. Multiplying about 4.189 by 8 gives ro
 
 [`lmx_stroud_ball_unit_volume_3d`](../../docs/core_catalog/bindings/help/base_stroud_rule.md#method-capi_2b4c9c5c84be171a) · [Reference inputs](../../docs/core_catalog/bindings/base_stroud_rule.help.lm2#L41) · [Call check](../../docs/core_catalog/bindings/base_stroud_rule.help.lm2#L53)
 
+**Practical examples**
+
+- [Squared-distance integral over a square](../../docs/core_catalog/bindings/help/base_stroud_rule.md#scenario-more_science_square_energy_integral)
+
 <a id="purpose-simplex"></a>
 ## Simplexes, triangles and tetrahedra
 
@@ -4135,6 +4174,38 @@ Gauss–Kronrod rules calculate an integral and error estimate on an interval. O
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Sparse grid](https://en.wikipedia.org/wiki/Sparse_grid) · [Wikipedia: Numerical integration](https://en.wikipedia.org/wiki/Numerical_integration) · [Author's source: sparse_grid_hw](https://people.sc.fsu.edu/~jburkardt/c_src/sparse_grid_hw/sparse_grid_hw.html)
 
+  <a id="scenario-more_science_gaussian_quadrature"></a>
+  **An integral under a uniform distribution**
+
+  A three-point Gaussian rule on [0,1] supplies nodes and weights for integrating x⁴. Sum the function values multiplied by these weights.
+
+  ```lm3
+  include: "../bindings/standard.lm2"
+  include: "../bindings/math.lm2"
+
+  GaussianQuadrature:
+      return: int
+      run:
+          [3]double: x
+          [3]double: w
+          double: value 0
+          double: mass 0
+          math\integrate\lmx_sparse_gqu(3 @x[0] @w[0])
+          int: i 0
+          while: i < 3
+              value := value + w[i] * x[i] * x[i] * x[i] * x[i]
+              mass := mass + w[i]
+              i := i + 1
+          Standard\assert(math\fabs(mass - 1.0) < 1e-14)
+          Standard\assert(math\fabs(value - 0.2) < 1e-14)
+          Standard\puts("integral x^4 on [0,1] = 0.2; weight sum = 1")
+          return: 0
+  ```
+
+  The weights sum to 1 and the integral is 1/5 with absolute error below 10⁻¹⁴. On this interval, the integral is also the function’s mean value.
+
+  [C99 prototype](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_science_gaussian_quadrature.c&lang=en&ref=main#line-1) · [LMX source](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_science_gaussian_quadrature.lm3&lang=en&ref=main#line-1)
+
 - [`math\integrate\lmx_sparse_gqu_order`](../../docs/core_catalog/bindings/math.lm2#L4017)
 
   **Call shape [`lmx_sparse_gqu_order`](../../docs/core_catalog/bindings/math.lm2#L4017):**
@@ -4296,6 +4367,10 @@ GridPoints:
 There are 5 nodes per axis. Taking every pair produces a full grid of 25 points.
 
 [`lmx_sparse_cce_order`](../../docs/core_catalog/bindings/help/base_sparse_grid_hw.md#method-capi_3f328afa80aba66f) · [Reference inputs](../../docs/core_catalog/bindings/base_sparse_grid_hw.help.lm2#L42) · [Call check](../../docs/core_catalog/bindings/base_sparse_grid_hw.help.lm2#L54)
+
+**Practical examples**
+
+- [An integral under a uniform distribution](../../docs/core_catalog/bindings/help/base_sparse_grid_hw.md#scenario-more_science_gaussian_quadrature)
 
 <a id="purpose-sparse"></a>
 ## Sparse grids
@@ -5156,6 +5231,32 @@ The integrand method synchronously returns a value at the requested point. Bound
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: QUADPACK](https://en.wikipedia.org/wiki/QUADPACK) · [Wikipedia: Numerical integration](https://en.wikipedia.org/wiki/Numerical_integration) · [Repository: cquadpack](https://github.com/ESSS/cquadpack)
 
+  <a id="scenario-more_science_infinite_decay_integral"></a>
+  **An integral over an infinite interval**
+
+  Integrate exp(−x) from 0 to +∞. Parameter inf=1 selects the right-infinite interval; absolute and relative tolerances are both 10⁻¹⁰.
+
+  ```lm3
+  include: "../bindings/standard.lm2"
+  include: "../bindings/extensions/base_cquadpack.lm2"
+
+  InfiniteDecayIntegral:
+      return: int
+      run:
+          double: error
+          int: evaluations
+          int: status
+          double: integral math\integrate\lmx_quadpack_dqagi(QuadpackNative\exponentialIntegrand() 0 1 1e-10 1e-10 @error @evaluations @status 0)
+          Standard\assert(status = 0 && evaluations > 0)
+          Standard\assert(math\fabs(integral - 1) < 1e-9 && error < 1e-9)
+          Standard\puts("integral exp(-x) on [0,+infinity) = 1 within 1e-9")
+          return: 0
+  ```
+
+  The exact answer is 1. Check result error below 10⁻⁹, estimated error below 10⁻⁹, and successful completion of the adaptive integrator.
+
+  [C99 prototype](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_science_infinite_decay_integral.c&lang=en&ref=main#line-1) · [LMX source](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_science_infinite_decay_integral.lm3&lang=en&ref=main#line-1)
+
 - [`math\integrate\lmx_quadpack_dqagp`](../../docs/core_catalog/bindings/math.lm2#L3654)
 
   **Call shape [`lmx_quadpack_dqagp`](../../docs/core_catalog/bindings/math.lm2#L3654):**
@@ -5522,6 +5623,10 @@ WeightedValue:
 The weight is 0.5, so a value of 8 contributes 4 at this point.
 
 [`lmx_quadpack_dqwgtc`](../../docs/core_catalog/bindings/help/base_cquadpack.md#method-capi_1ac1cfcc2ebda39f) · [Reference inputs](../../docs/core_catalog/bindings/base_cquadpack.help.lm2#L47) · [Call check](../../docs/core_catalog/bindings/base_cquadpack.help.lm2#L59)
+
+**Practical examples**
+
+- [An integral over an infinite interval](../../docs/core_catalog/bindings/help/base_cquadpack.md#scenario-more_science_infinite_decay_integral)
 
 <a id="purpose-moments"></a>
 ## Moments, monomials and exact integrals

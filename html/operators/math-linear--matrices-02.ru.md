@@ -433,10 +433,9 @@
 
   Точка (1,2,3) переходит из локальных координат в мировые с переносом на (10,−2,5). Запишем её однородными координатами (1,2,3,1): последняя единица позволяет матрице учитывать перенос. Затем обратим матрицу и вернём точку обратно.
 
-  ```lm2
+  ```lm3
+  include: "../bindings/standard.lm2"
   include: "../bindings/math.lm2"
-  include: "<assert.h>" "<stdio.h>" "<math.h>"
-  include: "linmath.h"
 
   LinmathTransformRoundtrip:
       return: int
@@ -450,21 +449,21 @@
           math\linear\mat4x4_mul_vec4(world transform local)
           math\linear\mat4x4_invert(inverse transform)
           math\linear\mat4x4_mul_vec4(restored inverse world)
-          c.assert(world[0] = 11.0)
-          c.assert(world[1] = 0.0)
-          c.assert(world[2] = 8.0)
-          c.assert(world[3] = 1.0)
+          Standard\assert(world[0] = 11.0)
+          Standard\assert(world[1] = 0.0)
+          Standard\assert(world[2] = 8.0)
+          Standard\assert(world[3] = 1.0)
           int: i 0
           while: i < 4
-              c.assert(c.fabs(restored[i] - local[i]) < 1e-6)
+              Standard\assert(math\fabs(restored[i] - local[i]) < 1e-6)
               i := i + 1
-          c.puts("world = (11, 0, 8); local point restored")
+          Standard\puts("world = (11, 0, 8); local point restored")
           return: 0
   ```
 
   Мировые координаты равны (11,0,8). Обратное преобразование восстанавливает все четыре исходные координаты.
 
-  [Прототип C99](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Flinmath-transform-roundtrip.c&lang=ru&ref=main#line-1) · [Пример LMX](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Flinmath-transform-roundtrip.lm2&lang=ru&ref=main#line-1)
+  [Прототип C99](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Flinmath-transform-roundtrip.c&lang=ru&ref=main#line-1) · [Пример LMX](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Flinmath-transform-roundtrip.lm3&lang=ru&ref=main#line-1)
 
 - [`math\linear\mat4x4_look_at`](../../docs/core_catalog/bindings/math.lm2#L34492)
 
@@ -980,6 +979,44 @@
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_libfixmatrix.ru.md#method-capi_6cf9b89544559a6a).
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Матрица (математика)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%82%D1%80%D0%B8%D1%86%D0%B0_%28%D0%BC%D0%B0%D1%82%D0%B5%D0%BC%D0%B0%D1%82%D0%B8%D0%BA%D0%B0%29) · [Репозиторий: libfixmatrix: mf16_mul](https://github.com/PetteriAimonen/libfixmatrix/blob/a8d583e4fe1fa27ba2e0ec55970f73a1b1e6928b/fixmatrix.h#L72)
+
+  <a id="scenario-more_science_fixed_matrix_scale"></a>
+  **Масштабирование точки матрицей**
+
+  Матрица diag(2,3) масштабирует две координаты независимо. Умножим её на столбец [4,5] в формате фиксированной точки Q16.16.
+
+  ```lm3
+  include: "../bindings/standard.lm2"
+  include: "../bindings/math.lm2"
+  include: "../bindings/extensions/numeric_extra_libfixmath.lm2"
+
+  FixedMatrixScale:
+      return: int
+      run:
+          math\linear\libfixmatrix\mf16: a
+          math\linear\libfixmatrix\mf16: b
+          math\linear\libfixmatrix\mf16: out
+          Standard\memset(@a 0 sizeof(a))
+          Standard\memset(@b 0 sizeof(b))
+          Standard\memset(@out 0 sizeof(out))
+          a\rows := 2
+          a\columns := 2
+          b\rows := 2
+          b\columns := 1
+          a\data[0][0] := 2 * LibFixMathNative\one()
+          a\data[1][1] := 3 * LibFixMathNative\one()
+          b\data[0][0] := 4 * LibFixMathNative\one()
+          b\data[1][0] := 5 * LibFixMathNative\one()
+          math\linear\mf16_mul(@out @a @b)
+          Standard\assert(out\rows = 2 && out\columns = 1 && out\errors = 0)
+          Standard\assert(out\data[0][0] = 8 * LibFixMathNative\one() && out\data[1][0] = 15 * LibFixMathNative\one())
+          Standard\puts("Q16.16 matrix result = [8, 15]; shape = 2x1")
+          return: 0
+  ```
+
+  Результат — столбец [8,15] размером 2×1. Проверим также отсутствие флагов переполнения и несовместимых размеров.
+
+  [Прототип C99](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_science_fixed_matrix_scale.c&lang=ru&ref=main#line-1) · [Пример LMX](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_science_fixed_matrix_scale.lm3&lang=ru&ref=main#line-1)
 
 - [`math\linear\mf16_mul_at`](../../docs/core_catalog/bindings/math.lm2#L33669)
 

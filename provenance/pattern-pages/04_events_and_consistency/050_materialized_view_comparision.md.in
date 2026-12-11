@@ -1,0 +1,47 @@
+# 050. Materialized View
+
+Результат часто повторяемого запроса можно хранить в готовом виде. Тогда важно обновлять его вслед за исходными данными.
+
+## Пример
+
+ProjectionMessage получает события (seq=1,delta=10),(2,5),дубль (2,5), затем ошибочный пропуск (4,9). Прочитать total.
+
+**Результат** — total=15,last=2. Дубль игнорируется. Пропуск последовательности выдаёт Gap до изменения состояния.
+
+Это memory-only проекция, которую можно восстановить replay. Для сохранения между авариями total и checkpoint записываются атомарно; для нескольких потоков нужен checkpoint на каждый, а не общий last.
+
+## LMX
+
+{{listing:LMX}}
+
+Один Message владеет total/last. Параметры seq/delta приходят по Message или HTTP intake, apply изменяет только собственный граф. Возврат query не сканирует исходный журнал.
+
+[Отдельный листинг](examples/lmx/050_materialized_view.lm3)
+
+## Java
+
+{{listing:Java}}
+
+[Отдельный листинг](examples/java/050_materialized_view.java)
+
+## Go
+
+{{listing:Go}}
+
+[Отдельный листинг](examples/go/050_materialized_view.go)
+
+## Сопоставление
+
+Все три варианта хранят сумму и checkpoint отдельно от источника событий. Дедупликация здесь корректна для одного упорядоченного непрерывного потока.
+
+## Размер исходного кода
+
+{{metrics}}
+
+В таблице указано число непробельных символов, включая комментарии. [Методика подсчёта](../COMPARISON_METHODOLOGY.ru.md).
+
+## Источники
+
+- [Microsoft Azure Architecture Center — Materialized View](https://learn.microsoft.com/en-us/azure/architecture/patterns/materialized-view) — Определение, механизм и границы гарантий.
+
+[Вызовы и связывание](../../LMX_semantics.ru.md#binding-places) · [Семантика на примерах](../../LMX_semantics_guide.ru.md)

@@ -1,0 +1,27 @@
+  include: "../bindings/document.lm2"
+  include: "../bindings/standard.lm2"
+  include: "../bindings/extensions/xlsxio_xlsxio.lm2"
+
+  XlsxioCells:
+      return: int
+      run:
+          document\sheet\xlsxio\xlsxiowriter: writer document\sheet\xlsxiowrite_open("values.xlsx", "Measures")
+          int64_t: first
+          int64_t: second
+          Standard\assert(writer != 0)
+          document\sheet\xlsxiowrite_add_cell_int(writer, 12)
+          document\sheet\xlsxiowrite_add_cell_int(writer, 30)
+          document\sheet\xlsxiowrite_next_row(writer)
+          Standard\assert(document\sheet\xlsxiowrite_close(writer) = 0)
+          document\sheet\xlsxio\xlsxioreader: reader document\sheet\xlsxioread_open("values.xlsx")
+          Standard\assert(reader != 0)
+          document\sheet\xlsxio\xlsxioreadersheet: worksheet document\sheet\xlsxioread_sheet_open(reader, "Measures", XlsxioNative\XLSXIOREAD_SKIP_EMPTY_ROWS())
+          Standard\assert(worksheet != 0 && document\sheet\xlsxioread_sheet_next_row(worksheet))
+          Standard\assert(document\sheet\xlsxioread_sheet_next_cell_int(worksheet, @first) && first = 12)
+          Standard\assert(document\sheet\xlsxioread_sheet_next_cell_int(worksheet, @second) && second = 30)
+          Standard\assert(first + second = 42)
+          document\sheet\xlsxioread_sheet_close(worksheet)
+          document\sheet\xlsxioread_close(reader)
+          Standard\assert(Standard\remove("values.xlsx") = 0)
+          Standard\puts("XLSX Measures: 12 + 30 = 42")
+          return: 0

@@ -19,6 +19,10 @@ ReadDecimal:
 
 [`minmea_tofloat`](#method-capi_5c12e8e371fabc52)
 
+## Практические примеры
+
+- [Координаты из сообщения GPS](#scenario-more_science_gps_position)
+
 ## Примеры вызовов
 
 [`minmea_check`](#worked-capi_ffe28c23608dfadc)
@@ -507,6 +511,34 @@ geo\minmea\minmea_parse_rmc(input_frame input_sentence)
 Источник: [minmea.h:244](https://github.com/kosma/minmea/blob/a8745af0462870c1297fa4b8ee1ce13192485c3c/minmea.h#L244) · [example.c:24](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/minmea/example.c#L24)
 
 **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: NMEA 0183](https://ru.wikipedia.org/wiki/NMEA_0183) · [Репозиторий: minmea: minmea_parse_rmc](https://github.com/kosma/minmea/blob/a8745af0462870c1297fa4b8ee1ce13192485c3c/minmea.h#L244)
+
+<a id="scenario-more_science_gps_position"></a>
+**Координаты из сообщения GPS**
+
+Разберём сообщение RMC, где координаты записаны в градусах и минутах. Проверим контрольную сумму и признак действительного измерения, затем переведём координаты в десятичные градусы.
+
+```lm3
+include: "../bindings/standard.lm2"
+include: "../bindings/geo.lm2"
+include: "../bindings/math.lm2"
+
+GpsPosition:
+    return: int
+    run:
+        const_char_ptr: sentence "$GPRMC,123519,A,4807.038,N,01131.000,E,022.4,084.4,230394,003.1,W*6A"
+        geo\minmea\struct_minmea_sentence_rmc: fix
+        Standard\assert(geo\minmea_check(sentence 1))
+        Standard\assert(geo\minmea_parse_rmc(@fix sentence) && fix\valid)
+        Standard\assert(math\fabs(geo\minmea_tocoord(@fix\latitude) - 48.1173) < 1e-5)
+        Standard\assert(math\fabs(geo\minmea_tocoord(@fix\longitude) - 11.5166666667) < 1e-5)
+        Standard\assert(fix\time\hours = 12 && fix\time\minutes = 35 && fix\time\seconds = 19)
+        Standard\puts("GPS = 48.117300, 11.516667; time = 12:35:19")
+        return: 0
+```
+
+Получаем широту 48.1173° и долготу 11.5166667° с допуском 0,00001°. Поля времени содержат 12:35:19.
+
+[Прототип C99](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_science_gps_position.c&lang=ru&ref=main#line-1) · [Пример LMX](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_science_gps_position.lm3&lang=ru&ref=main#line-1)
 
 
 <a id="method-capi_802f6638a71ed755"></a>

@@ -191,7 +191,7 @@ Utensil: [каталог](../catalog/tensors_utensil.lmx), [тела](../binding
 
 Минимальные различающие случаи: несимметричное complex transpose против adjoint; некоммутирующий right solve; shape mismatch/zero axes; signed-stride pack; output/input overlap; fixed-point overflow/negative Cholesky pivot; singular и zero-leading-pivot invertible matrix; rank-deficient QR; 1-based permutation; sparse duplicate coordinates и граница ushort; native allocation/cleanup failure; solver iteration limit. Это план проверок полного будущего bridge; реально выполненные ограниченные native-проверки отдельно перечислены в §7.
 
-Текущая проверка подтверждает существование выбранных canonical entries, согласование ссылок на LMX CODE, чтение pinned local/upstream contracts и результаты узкого native probe. **Production-LMX parsing, C-shim bridge и LMX numerical execution: NOT_RUN.** Изменения vendored C, подключение новой внешней зависимости и публикация runtime этой редакцией не выполнены.
+Проверки выбирают для конкретной библиотеки и конфигурации. В следующем разделе сохранены результаты, которые показывают, почему при одинаковых названиях операций нужны разные условия допуска: например, библиотека может ограничивать форму матрицы или иначе сообщать о вырожденном входе.
 
 ## 7. Историческая проверка 2026-11-28
 

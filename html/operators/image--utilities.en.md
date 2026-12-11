@@ -1064,6 +1064,39 @@ The quotient is −3. Subtracting −3 × 3 from −7 yields slot 2.
 
   **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: JPEG](https://en.wikipedia.org/wiki/JPEG) · [Repository: nanojpeg](https://svn.emphy.de/nanojpeg/!svn/bc/21/trunk/nanojpeg/)
 
+  <a id="scenario-more_systems_jpeg_gray"></a>
+  **Decode a grey JPEG image**
+
+  Decode an 8 × 8 JPEG of constant intensity 128 from memory. A greyscale image produces one output byte per pixel.
+
+  ```lm3
+  include: "../bindings/image.lm2"
+  include: "../bindings/standard.lm2"
+  include: "../bindings/extensions/graphics_nanojpeg.lm2"
+  include: "fixtures/more_systems_media.lm3"
+
+  MoreSystemsJpegGray:
+      return: int
+      run:
+          image\nanojpeg\njInit()
+          Standard\assert(image\nanojpeg\njDecode(@SystemsFixtures\jpeg[0] length(SystemsFixtures\jpeg)) = NanojpegNative\NJ_OK())
+          Standard\assert(image\nanojpeg\njGetWidth() = 8 && image\nanojpeg\njGetHeight() = 8 && image\nanojpeg\njIsColor() = 0)
+          Standard\assert(image\nanojpeg\njGetImageSize() = 64)
+          @uchar: pixels image\nanojpeg\njGetImage()
+          Standard\assert(pixels != 0)
+          int: i 0
+          while: i < 64
+              Standard\assert(pixels[i] = 128)
+              i += 1
+          image\nanojpeg\njDone()
+          Standard\puts("JPEG: 8x8 grey, all pixels = 128")
+          return: 0
+  ```
+
+  The output contains 64 bytes, all equal to 128. Finishing releases the decoder’s internal image.
+
+  [C99 prototype](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_jpeg_gray.c&lang=en&ref=main#line-1) · [LMX source](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_jpeg_gray.lm3&lang=en&ref=main#line-1)
+
 - [`image\spng_ctx_new`](../../docs/core_catalog/bindings/image.lm2#L67615)
 
   **Upstream usage excerpt:**
@@ -1099,6 +1132,38 @@ The quotient is −3. Subtracting −3 × 3 from −7 yields slot 2.
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_libspng.md#method-capi_392bf2aedb4d1f23).
 
   **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: PNG](https://en.wikipedia.org/wiki/PNG) · [Repository: libspng: spng_ctx_new](https://github.com/randy408/libspng/blob/fb768002d4288590083a476af628e51c3f1d47cd/spng/spng.h#L442)
+
+  <a id="scenario-more_systems_spng_decode"></a>
+  **Size a buffer and decode PNG with libspng**
+
+  Attach a two-pixel PNG to a context and ask for the output size in RGBA8. The 8 in RGBA8 means eight bits per channel.
+
+  ```lm3
+  include: "../bindings/image.lm2"
+  include: "../bindings/standard.lm2"
+  include: "../bindings/extensions/graphics_libspng.lm2"
+  include: "fixtures/more_systems_media.lm3"
+
+  MoreSystemsSpngDecode:
+      return: int
+      run:
+          @image\libspng\spng_ctx: context image\libspng\spng_ctx_new(0)
+          Standard\assert(context != 0)
+          Standard\assert(image\libspng\spng_set_png_buffer(context @SystemsFixtures\png[0] length(SystemsFixtures\png)) = 0)
+          size_t: size 0
+          Standard\assert(image\libspng\spng_decoded_image_size(context SpngNative\SPNG_FMT_RGBA8() @size) = 0 && size = 8)
+          [8]uchar: pixels
+          []uchar: expected [255 0 0 255 0 255 0 128]
+          Standard\assert(image\libspng\spng_decode_image(context @pixels[0] 8 SpngNative\SPNG_FMT_RGBA8() 0) = 0)
+          Standard\assert(Standard\memcmp(@pixels[0] @expected[0] 8) = 0)
+          image\libspng\spng_ctx_free(context)
+          Standard\puts("libspng: 8 RGBA bytes decoded")
+          return: 0
+  ```
+
+  Eight output bytes are required. Decoding preserves the green pixel’s opacity and all other channels; the context is released separately from the application buffer.
+
+  [C99 prototype](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_spng_decode.c&lang=en&ref=main#line-1) · [LMX source](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_spng_decode.lm3&lang=en&ref=main#line-1)
 
 - [`image\spng_ctx_new2`](../../docs/core_catalog/bindings/image.lm2#L68285)
 
@@ -1635,6 +1700,10 @@ The decoder reports a width of 16. The right half starts at zero-based column 8.
 
 [`njGetWidth`](../../docs/core_catalog/bindings/help/graphics_nanojpeg.md#method-capi_ce856e10ad48ded1) · [Reference inputs](../../docs/core_catalog/bindings/graphics_nanojpeg.help.lm2#L43) · [Call check](../../docs/core_catalog/bindings/graphics_nanojpeg.help.lm2#L55)
 
+**Practical examples**
+
+- [Decode a grey JPEG image](../../docs/core_catalog/bindings/help/graphics_nanojpeg.md#scenario-more_systems_jpeg_gray)
+
 <a id="family-utilities-source"></a>
 ### Assembling text from included fragments
 
@@ -2041,6 +2110,10 @@ SelectIcon:
 The result points to the matching image in the collection. Keep the collection and source bytes alive while using the icon.
 
 [`ico_find`](../../docs/core_catalog/bindings/help/netsurf_extra_libnsbmp.md#method-capi_f7586062245cbde5) · [Reference inputs](../../docs/core_catalog/bindings/netsurf_extra_libnsbmp.help.lm2#L63) · [Call check](../../docs/core_catalog/bindings/netsurf_extra_libnsbmp.help.lm2#L90)
+
+**Practical examples**
+
+- [Decode a BMP pixel to RGBA](../../docs/core_catalog/bindings/help/netsurf_extra_libnsbmp.md#scenario-more_data_nsbmp_pixel)
 
 <a id="family-utilities-keys"></a>
 ### String keys

@@ -1,0 +1,11 @@
+include: "../document.lm2"
+include: "<assert.h>" "<stdio.h>" "<stdint.h>" "<string.h>" "<dom/core/string.h>"
+
+DomNative:
+    DOM_NO_ERRCall:
+        return: document\dom\libdom\dom_exception
+        run:
+            return: c.DOM_NO_ERR
+    ---
+    DOM_NO_ERRCallSignature :: DOM_NO_ERRCall
+    @DOM_NO_ERRCallSignature: DOM_NO_ERR DOM_NO_ERRCall\run

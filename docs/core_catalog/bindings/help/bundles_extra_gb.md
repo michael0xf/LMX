@@ -19,6 +19,10 @@ The result is 97, the code for a. This operation works on a single ASCII charact
 
 [`gb_char_to_lower`](#method-capi_c74dca6e262e96e0)
 
+## Practical examples
+
+- [Grow a string that owns its storage](#scenario-more_systems_gb_string_growth)
+
 ## Function examples
 
 [`gb_affinity_destroy`](#worked-capi_2f9649307cb2c4d9) · [`gb_char_is_alphanumeric`](#worked-capi_b9545684c2539ab4) · [`gb_count_set_bits`](#worked-capi_4d253ce1e719ffe9) · [`gb_exit`](#worked-capi_67bdb86ff98eddd6)
@@ -7521,6 +7525,33 @@ text\gb\string_make(input_a input_str)
 Source: [gb.h:1525](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L1525)
 
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: String (computer science)](https://en.wikipedia.org/wiki/String_%28computer_science%29) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: gb: gb_string_make](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L1525)
+
+<a id="scenario-more_systems_gb_string_growth"></a>
+**Grow a string that owns its storage**
+
+Create “Moon” with a gb allocator and append “ base”. Growing the string may move its storage, so retain the returned address.
+
+```lm3
+include: "../bindings/os.lm2"
+include: "../bindings/text.lm2"
+include: "../bindings/standard.lm2"
+
+MoreSystemsGbStringGrowth:
+    return: int
+    run:
+        text\gb\gbString: caption text\gb\string_make(os\memory\gb\heap_allocator() "Moon")
+        Standard\assert(caption != 0)
+        caption := text\gb\string_appendc(caption " base")
+        Standard\assert(caption != 0 && text\gb\string_length(caption) = 9)
+        Standard\assert(Standard\strcmp(caption "Moon base") = 0)
+        text\gb\string_free(caption)
+        Standard\puts("gb string = Moon base; length = 9")
+        return: 0
+```
+
+The result is “Moon base”, nine bytes long. Release it with gb_string_free, which uses the allocator stored with the string.
+
+[C99 prototype](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_gb_string_growth.c&lang=en&ref=main#line-1) · [LMX source](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_gb_string_growth.lm3&lang=en&ref=main#line-1)
 
 
 <a id="method-capi_d98125c1d20d1e5a"></a>

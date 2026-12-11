@@ -1,0 +1,23 @@
+include: "../bindings/standard.lm2"
+include: "../bindings/math.lm2"
+
+SquareEnergyIntegral:
+    return: int
+    run:
+        [8]double: nodes
+        [4]double: weights
+        double: integral 0
+        double: mass 0
+        Standard\assert(math\integrate\lmx_stroud_cn_leg_03_1_size(2) = 4)
+        math\integrate\lmx_stroud_cn_leg_03_1(2 4 @nodes[0] @weights[0])
+        int: i 0
+        while: i < 4
+            double: x nodes[2 * i]
+            double: y nodes[2 * i + 1]
+            integral := integral + weights[i] * (x * x + y * y)
+            mass := mass + weights[i]
+            i := i + 1
+        Standard\assert(math\fabs(mass - 4) < 1e-12)
+        Standard\assert(math\fabs(integral - 8.0 / 3.0) < 1e-12)
+        Standard\puts("square area = 4; integral (x^2+y^2) = 8/3")
+        return: 0

@@ -2241,6 +2241,10 @@ DictionarySize:
 
 [`apr_hash_count`](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_3abbbeae1e474cb4) · [Исходные данные](../../docs/core_catalog/bindings/platform_extra_apr.help.lm2#L48) · [Проверка вызова](../../docs/core_catalog/bindings/platform_extra_apr.help.lm2#L61)
 
+**Практические примеры**
+
+- [Хранить настройки в хеш-таблице пула APR](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#scenario-more_systems_apr_hash_pool)
+
 <a id="purpose-queues"></a>
 ## Очереди, списки и пул ресурсов
 

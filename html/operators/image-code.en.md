@@ -95,39 +95,39 @@ Build a QR symbol from text, bytes or prepared segments. Segments select the enc
 
   Prepare 40 binary bytes, including zero. First allow only QR version 1, then allow versions up to 4.
 
-  ```lm2
+  ```lm3
+  include: "../bindings/standard.lm2"
   include: "../bindings/image.lm2"
-  include: "<stdio.h>"
-  include: "<qrcodegen.h>"
+  include: "../bindings/extensions/qrcodegen.lm2"
 
   QrBinaryCapacity:
       return: int
       run:
-          [c.qrcodegen_BUFFER_LEN_MAX]uint8_t: data
-          [c.qrcodegen_BUFFER_LEN_MAX]uint8_t: code
+          [QrcodeNative\qrcodegen_BUFFER_LEN_MAX()]uint8_t: data
+          [QrcodeNative\qrcodegen_BUFFER_LEN_MAX()]uint8_t: code
           int: i 0
           while: i < 40
               data[i] := (i * 7) & 255
               i += 1
-          if: image\code\qrcodegen_encodeBinary(@data[0] 40 @code[0] c.qrcodegen_Ecc_MEDIUM 1 1 c.qrcodegen_Mask_1 0) != 0
+          if: image\code\qrcodegen_encodeBinary(@data[0] 40 @code[0] QrcodeNative\qrcodegen_Ecc_MEDIUM() 1 1 QrcodeNative\qrcodegen_Mask_1() 0) != 0
               return: 1
           i := 0
           while: i < 40
               data[i] := (i * 7) & 255
               i += 1
-          if: image\code\qrcodegen_encodeBinary(@data[0] 40 @code[0] c.qrcodegen_Ecc_MEDIUM 1 4 c.qrcodegen_Mask_1 0) = 0
+          if: image\code\qrcodegen_encodeBinary(@data[0] 40 @code[0] QrcodeNative\qrcodegen_Ecc_MEDIUM() 1 4 QrcodeNative\qrcodegen_Mask_1() 0) = 0
               return: 1
           if: image\code\qrcodegen_getSize(@code[0]) != 29
               return: 1
           if: image\code\qrcodegen_getModule(@code[0] 28 0) = 0 || image\code\qrcodegen_getModule(@code[0] 27 1) != 0
               return: 1
-          c.puts("qr-binary-capacity: ok")
+          Standard\puts("qr-binary-capacity: ok")
           return: 0
   ```
 
   The first attempt has insufficient capacity. The second selects version 3 with a 29-by-29 grid; the initial zero does not terminate a binary message.
 
-  [C99 prototype](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fqr-binary-capacity.c&lang=en&ref=main#line-1) · [LMX source](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fqr-binary-capacity.lm2&lang=en&ref=main#line-1)
+  [C99 prototype](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fqr-binary-capacity.c&lang=en&ref=main#line-1) · [LMX source](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fqr-binary-capacity.lm3&lang=en&ref=main#line-1)
 
 - [`image\code\qrcodegen_encodeSegments`](../../docs/core_catalog/bindings/image.lm2#L1979)
 
@@ -337,18 +337,18 @@ Build a QR symbol from text, bytes or prepared segments. Segments select the enc
 
   Encode HELLO WORLD as a version-1 QR code with medium error correction and a fixed mask, then read the grid with qrcodegen_getModule.
 
-  ```lm2
+  ```lm3
+  include: "../bindings/standard.lm2"
   include: "../bindings/image.lm2"
-  include: "<stdio.h>"
-  include: "<qrcodegen.h>"
+  include: "../bindings/extensions/qrcodegen.lm2"
 
   QrTextGrid:
       return: int
       run:
           []char: payload "HELLO WORLD\0"
-          [c.qrcodegen_BUFFER_LEN_MAX]uint8_t: work
-          [c.qrcodegen_BUFFER_LEN_MAX]uint8_t: code
-          if: image\code\qrcodegen_encodeText(@payload[0] @work[0] @code[0] c.qrcodegen_Ecc_MEDIUM 1 1 c.qrcodegen_Mask_0 0) = 0
+          [QrcodeNative\qrcodegen_BUFFER_LEN_MAX()]uint8_t: work
+          [QrcodeNative\qrcodegen_BUFFER_LEN_MAX()]uint8_t: code
+          if: image\code\qrcodegen_encodeText(@payload[0] @work[0] @code[0] QrcodeNative\qrcodegen_Ecc_MEDIUM() 1 1 QrcodeNative\qrcodegen_Mask_0() 0) = 0
               return: 1
           int: size image\code\qrcodegen_getSize(@code[0])
           if: size != 21 || image\code\qrcodegen_getModule(@code[0] 0 0) = 0
@@ -365,13 +365,13 @@ Build a QR symbol from text, bytes or prepared segments. Segments select the enc
               y += 1
           if: dark <= 0 || dark >= size * size
               return: 1
-          c.puts("qr-text-grid: ok")
+          Standard\puts("qr-text-grid: ok")
           return: 0
   ```
 
   The grid is 21 by 21. Checks distinguish the dark outer border, light gap and dark center of a corner finder pattern.
 
-  [C99 prototype](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fqr-text-grid.c&lang=en&ref=main#line-1) · [LMX source](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fqr-text-grid.lm2&lang=en&ref=main#line-1)
+  [C99 prototype](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fqr-text-grid.c&lang=en&ref=main#line-1) · [LMX source](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fqr-text-grid.lm3&lang=en&ref=main#line-1)
 
 - [`image\code\qrcodegen_makeAlphanumeric`](../../docs/core_catalog/bindings/image.lm2#L1905)
 
@@ -954,6 +954,63 @@ Numeric and alphanumeric modes accept different character sets. Mode checks help
 
   **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: QR code](https://en.wikipedia.org/wiki/QR_code) · [Repository: quirc: quirc_new](https://github.com/dlbeer/quirc/blob/542848dd6b9b0eaa9587bbf25b9bc67bd8a71fca/lib/quirc.h#L34)
 
+  <a id="scenario-more_systems_quirc_read_code"></a>
+  **Read a QR code from an in-memory image**
+
+  Build a QR code for “LMX” and draw black squares with a white border. quirc receives an ordinary greyscale image with one byte per pixel.
+
+  ```lm3
+  include: "../bindings/image.lm2"
+  include: "../bindings/standard.lm2"
+  include: "../bindings/extensions/extras_quirc.lm2"
+  include: "../bindings/extensions/qrcodegen.lm2"
+
+  MoreSystemsQuircReadCode:
+      return: int
+      run:
+          @image\code\quirc\struct_quirc: reader image\code\quirc\quirc_new()
+          Standard\assert(reader != 0)
+          [QrcodeNative\qrcodegen_BUFFER_LEN_MAX()]uchar: temporary
+          [QrcodeNative\qrcodegen_BUFFER_LEN_MAX()]uchar: qr
+          Standard\assert(image\code\qrcodegen\qrcodegen_encodeText("LMX" @temporary[0] @qr[0] QrcodeNative\qrcodegen_Ecc_LOW() 1 1 QrcodeNative\qrcodegen_Mask_0() 0))
+          int: modules image\code\qrcodegen\qrcodegen_getSize(@qr[0])
+          int: side (modules + 8) * 4
+          Standard\assert(image\code\quirc\quirc_resize(reader side side) = 0)
+          int: width 0
+          int: height 0
+          @uchar: pixels image\code\quirc\quirc_begin(reader @width @height)
+          Standard\assert(pixels != 0 && width = side && height = side)
+          Standard\memset(pixels 255 side * side)
+          int: y 0
+          while: y < modules
+              int: x 0
+              while: x < modules
+                  if: image\code\qrcodegen\qrcodegen_getModule(@qr[0] x y)
+                      int: dy 0
+                      while: dy < 4
+                          int: dx 0
+                          while: dx < 4
+                              pixels[((y + 4) * 4 + dy) * side + (x + 4) * 4 + dx] := 0
+                              dx += 1
+                          dy += 1
+                  x += 1
+              y += 1
+          image\code\quirc\quirc_end(reader)
+          Standard\assert(image\code\quirc\quirc_count(reader) = 1)
+          image\code\quirc\struct_quirc_code: code
+          image\code\quirc\struct_quirc_data: data
+          image\code\quirc\quirc_extract(reader 0 @code)
+          Standard\assert(image\code\quirc\quirc_decode(@code @data) = QuircNative\QUIRC_SUCCESS())
+          Standard\assert(data\payload_len = 3 && Standard\memcmp(data\payload "LMX" 3) = 0)
+          image\code\quirc\quirc_destroy(reader)
+          Standard\puts("QR decoded text = LMX")
+          return: 0
+  ```
+
+  The detector finds one QR code and decoding returns the three original bytes LMX. A 4 × 4 scale makes each module clear.
+
+  [C99 prototype](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_quirc_read_code.c&lang=en&ref=main#line-1) · [LMX source](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_quirc_read_code.lm3&lang=en&ref=main#line-1)
+
 - [`image\code\quirc_strerror`](../../docs/core_catalog/bindings/image.lm2#L2223)
 
   Return a string error message for an error code.
@@ -1041,3 +1098,7 @@ FoundQr:
 The image contains zero codes. There is no item at index 0 to extract.
 
 [`quirc_count`](../../docs/core_catalog/bindings/help/extras_quirc.md#method-capi_ec93b02db9ed6c17) · [Reference inputs](../../docs/core_catalog/bindings/extras_quirc.help.lm2#L47) · [Call check](../../docs/core_catalog/bindings/extras_quirc.help.lm2#L60)
+
+**Practical examples**
+
+- [Read a QR code from an in-memory image](../../docs/core_catalog/bindings/help/extras_quirc.md#scenario-more_systems_quirc_read_code)

@@ -19,6 +19,10 @@ Shifting right by 24 bits leaves 3, the major version of the library.
 
 [`mbedtls_version_get_number`](#method-capi_b30b8cb798a1ae9c)
 
+## Practical examples
+
+- [Represent binary bytes as Base64 text](#scenario-more_systems_mbedtls_base64)
+
 ## Function examples
 
 [`mbedtls_aes_self_test`](#worked-capi_6355911b98313bfc) · [`mbedtls_asn1_get_len`](#worked-capi_e01732b891deb179) · [`mbedtls_asn1_write_len`](#worked-capi_b433f1b00a1f97c1) · [`mbedtls_camellia_self_test`](#worked-capi_e27e9e53b0f35970)
@@ -3054,6 +3058,40 @@ required buffer size in *olen
 Source: [base64.h:26](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/base64.h#L26) · [base64.h:45](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/base64.h#L45)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Transport Layer Security](https://en.wikipedia.org/wiki/Transport_Layer_Security) · [Wikipedia: Mbed TLS](https://en.wikipedia.org/wiki/Mbed_TLS) · [Repository: mbedtls](https://github.com/Mbed-TLS/mbedtls)
+
+<a id="scenario-more_systems_mbedtls_base64"></a>
+**Represent binary bytes as Base64 text**
+
+Encode the bytes 00 FF 41 as Base64. First ask for the required capacity, including space for the terminating zero.
+
+```lm3
+include: "../bindings/crypto.lm2"
+include: "../bindings/standard.lm2"
+include: "../bindings/extensions/base_mbedtls.lm2"
+
+MoreSystemsMbedtlsBase64:
+    return: int
+    run:
+        []uchar: binary [0 255 65]
+        [5]uchar: encoded
+        [3]uchar: restored
+        size_t: required 0
+        size_t: written 0
+        Standard\assert(crypto\mbedtls\mbedtls_base64_encode(0 0 @required @binary[0] 3) = MbedtlsNative\MBEDTLS_ERR_BASE64_BUFFER_TOO_SMALL())
+        Standard\assert(required = 5)
+        Standard\assert(crypto\mbedtls\mbedtls_base64_encode(@encoded[0] 5 @written @binary[0] 3) = 0)
+        Standard\assert(written = 4 && Standard\memcmp(@encoded[0] "AP9B" 5) = 0)
+        Standard\assert(crypto\mbedtls\mbedtls_base64_decode(@restored[0] 3 @written @encoded[0] 4) = 0)
+        Standard\assert(written = 3 && Standard\memcmp(@restored[0] @binary[0] 3) = 0)
+        []uchar: invalid [65 36 57 66]
+        Standard\assert(crypto\mbedtls\mbedtls_base64_decode(@restored[0] 3 @written @invalid[0] 4) = MbedtlsNative\MBEDTLS_ERR_BASE64_INVALID_CHARACTER())
+        Standard\puts("Base64: 00 FF 41 -> AP9B -> 00 FF 41")
+        return: 0
+```
+
+The text is AP9B, and decoding restores all three bytes, including zero. An invalid $ character causes a decoding error.
+
+[C99 prototype](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_mbedtls_base64.c&lang=en&ref=main#line-1) · [LMX source](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_mbedtls_base64.lm3&lang=en&ref=main#line-1)
 
 
 <a id="method-capi_8a9257ac33190176"></a>

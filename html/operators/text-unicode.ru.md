@@ -200,6 +200,39 @@
 
   **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: UTF-8](https://ru.wikipedia.org/wiki/UTF-8) · [Википедия: Юникод](https://ru.wikipedia.org/wiki/%D0%AE%D0%BD%D0%B8%D0%BA%D0%BE%D0%B4) · [Репозиторий: libparserutils](https://github.com/netsurf-browser/libparserutils)
 
+  <a id="scenario-more_data_parserutils_utf8"></a>
+  **Преобразовать кодовую точку UTF-8**
+
+  Декодируем двухбайтовую букву λ в номер кодовой точки Unicode U+03BB и запишем её обратно в UTF-8. Длина в байтах здесь отличается от числа букв.
+
+  ```lm3
+  include: "../bindings/text.lm2"
+  include: "../bindings/standard.lm2"
+  include: "../bindings/extensions/netsurf_extra_libparserutils.lm2"
+
+  ParserutilsUtf8:
+      return: int
+      run:
+          [2]uint8_t: input [0xce, 0xbb]
+          [4]uint8_t: output
+          uint32_t: codepoint 0
+          size_t: length 0
+          Standard\assert(text\unicode\parserutils_charset_utf8_to_ucs4(@input[0], 2, @codepoint, @length) = ParserutilsNative\PARSERUTILS_OK())
+          Standard\assert(codepoint = 0x03bb && length = 2)
+          @uint8_t: cursor @output[0]
+          length := 4
+          Standard\assert(text\unicode\parserutils_charset_utf8_from_ucs4(codepoint, @cursor, @length) = ParserutilsNative\PARSERUTILS_OK())
+          Standard\assert(cursor = @output[2])
+          Standard\assert(length = 2 && Standard\memcmp(@input[0], @output[0], 2) = 0)
+          Standard\assert(text\unicode\parserutils_charset_utf8_to_ucs4(@input[0], 1, @codepoint, @length) = ParserutilsNative\PARSERUTILS_NEEDDATA())
+          Standard\puts("UTF-8 lambda: U+03BB, 2 bytes; truncation detected")
+          return: 0
+  ```
+
+  Оба направления используют два байта. Усечённая однобайтовая последовательность возвращает NEEDDATA: парсеру нужен оставшийся байт.
+
+  [Прототип C99](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_data_parserutils_utf8.c&lang=ru&ref=main#line-1) · [Пример LMX](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_data_parserutils_utf8.lm3&lang=ru&ref=main#line-1)
+
 - [`text\unicode\parserutils_vector_iterate`](../../docs/core_catalog/bindings/text.lm2#L10326)
 
   Перебрать вектор
@@ -1072,6 +1105,33 @@
 
   **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Графема](https://ru.wikipedia.org/wiki/%D0%93%D1%80%D0%B0%D1%84%D0%B5%D0%BC%D0%B0) · [Википедия: Wrapping (text) (англ.)](https://en.wikipedia.org/wiki/Wrapping_%28text%29) · [Википедия: Юникод](https://ru.wikipedia.org/wiki/%D0%AE%D0%BD%D0%B8%D0%BA%D0%BE%D0%B4) · [Репозиторий: libunibreak](https://github.com/adah1972/libunibreak)
 
+  <a id="scenario-more_data_unibreak_graphemes"></a>
+  **Найти границы видимых символов**
+
+  Буква a с отдельным комбинируемым ударением занимает три байта UTF-8, но образует один видимый символ — графемный кластер. Добавим букву b и найдём границы таких кластеров.
+
+  ```lm3
+  include: "../bindings/text.lm2"
+  include: "../bindings/standard.lm2"
+  include: "../bindings/extensions/text_hash_extra_libunibreak.lm2"
+
+  UnibreakGraphemes:
+      return: int
+      run:
+          [4]uint8_t: characters ['a', 0xcc, 0x81, 'b']
+          [4]char: marks
+          text\unicode\init_graphemebreak()
+          text\unicode\set_graphemebreaks_utf8(@characters[0], 4, 0, @marks[0])
+          Standard\assert(marks[0] = UnibreakNative\GRAPHEMEBREAK_NOBREAK() && marks[1] = UnibreakNative\GRAPHEMEBREAK_INSIDEACHAR())
+          Standard\assert(marks[2] = UnibreakNative\GRAPHEMEBREAK_BREAK() && marks[3] = UnibreakNative\GRAPHEMEBREAK_BREAK())
+          Standard\puts("4 UTF-8 bytes: 2 grapheme clusters")
+          return: 0
+  ```
+
+  Граница появляется после ударения и после b; внутри двухбайтового ударения отмечается продолжение символа. Получаем два кластера, не разрывая букву и её ударение.
+
+  [Прототип C99](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_data_unibreak_graphemes.c&lang=ru&ref=main#line-1) · [Пример LMX](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_data_unibreak_graphemes.lm3&lang=ru&ref=main#line-1)
+
 - [`text\unicode\ub_get_next_char_utf16`](../../docs/core_catalog/bindings/text.lm2#L11034)
 
   Получает следующий символ Юникода в последовательности UTF-16 . index будет увеличен до следующего полного символа, если только конец string не будет достигнут в середине суррогатной пары UTF-16 .
@@ -1159,6 +1219,10 @@ CharsetNumber:
 Результат 106 обозначает UTF-8 в реестре кодировок. Программа может сравнивать номера вместо вариантов написания имён.
 
 [`parserutils_charset_mibenum_from_name`](../../docs/core_catalog/bindings/help/netsurf_extra_libparserutils.ru.md#method-capi_3cad491b1a01facf) · [Исходные данные](../../docs/core_catalog/bindings/netsurf_extra_libparserutils.help.lm2#L51) · [Проверка вызова](../../docs/core_catalog/bindings/netsurf_extra_libparserutils.help.lm2#L65)
+
+**Практические примеры**
+
+- [Преобразовать кодовую точку UTF-8](../../docs/core_catalog/bindings/help/netsurf_extra_libparserutils.ru.md#scenario-more_data_parserutils_utf8)
 
 <a id="purpose-strings"></a>
 ## Строковые операции
@@ -3150,3 +3214,7 @@ BetweenLetters:
 Код 2 запрещает перенос. При обычной вёрстке эти буквы останутся на одной строке.
 
 [`is_line_breakable`](../../docs/core_catalog/bindings/help/text_hash_extra_libunibreak.ru.md#method-capi_2478e5bc67112c89) · [Исходные данные](../../docs/core_catalog/bindings/text_hash_extra_libunibreak.help.lm2#L57) · [Проверка вызова](../../docs/core_catalog/bindings/text_hash_extra_libunibreak.help.lm2#L72)
+
+**Практические примеры**
+
+- [Найти границы видимых символов](../../docs/core_catalog/bindings/help/text_hash_extra_libunibreak.ru.md#scenario-more_data_unibreak_graphemes)

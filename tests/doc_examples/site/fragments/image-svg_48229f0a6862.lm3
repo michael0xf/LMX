@@ -1,0 +1,17 @@
+  include: "../bindings/image.lm2"
+  include: "../bindings/standard.lm2"
+  include: "../bindings/extensions/netsurf_extra_libsvgtiny.lm2"
+
+  SvgtinyRectangle:
+      return: int
+      run:
+          []char: svgSource "<svg xmlns='http://www.w3.org/2000/svg' width='100' height='50'><rect x='1' y='2' width='10' height='20' fill='red'/></svg>\0"
+          @image\svg\libsvgtiny\struct_svgtiny_diagram: diagram image\svg\svgtiny_create()
+          Standard\assert(diagram != 0)
+          Standard\assert(image\svg\svgtiny_parse(diagram, @svgSource[0], Standard\strlen(@svgSource[0]), "file:///rectangle.svg", 100, 50) = SvgtinyNative\svgtiny_OK())
+          Standard\assert(diagram\width = 100 && diagram\height = 50 && diagram\shape_count = 1)
+          Standard\assert(diagram\shape[0]\fill = SvgtinyNative\rgb(255, 0, 0))
+          Standard\assert(diagram\shape[0]\path_length > 0 && diagram\shape[0]\path[0] = SvgtinyNative\svgtiny_PATH_MOVE())
+          image\svg\svgtiny_free(diagram)
+          Standard\puts("SVG 100 x 50: one red rectangle path")
+          return: 0

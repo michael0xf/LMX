@@ -1,0 +1,24 @@
+include: "sqlite3.h"
+
+SqliteNative:
+    SQLITE_OKValue:
+        return: int
+        get:
+            return: c.SQLITE_OK
+    ---
+    SQLITE_OKValueSignature :: SQLITE_OKValue
+    @SQLITE_OKValueSignature: SQLITE_OK SQLITE_OKValue\get
+    SQLITE_DONEValue:
+        return: int
+        get:
+            return: c.SQLITE_DONE
+    ---
+    SQLITE_DONEValueSignature :: SQLITE_DONEValue
+    @SQLITE_DONEValueSignature: SQLITE_DONE SQLITE_DONEValue\get
+    SQLITE_ROWValue:
+        return: int
+        get:
+            return: c.SQLITE_ROW
+    ---
+    SQLITE_ROWValueSignature :: SQLITE_ROWValue
+    @SQLITE_ROWValueSignature: SQLITE_ROW SQLITE_ROWValue\get

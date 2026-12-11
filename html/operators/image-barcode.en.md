@@ -138,6 +138,42 @@ Data Matrix encoding starts with an encoder context and input bytes. Options con
 
   **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Data Matrix](https://en.wikipedia.org/wiki/Data_Matrix) · [Repository: libdmtx: dmtxEncodeDataMatrix](https://github.com/dmtx/libdmtx/blob/55720382c55ebe0f6d5a2dacb31ab0faa94c1acc/dmtx.h#L564)
 
+  <a id="scenario-more_data_dmtx_roundtrip"></a>
+  **Recover data from a Data Matrix barcode**
+
+  Encode box-42 as a two-dimensional Data Matrix barcode, then locate its region in the generated image. Give the search a two-second time limit.
+
+  ```lm3
+  include: "../bindings/image.lm2"
+  include: "../bindings/standard.lm2"
+  include: "../bindings/extensions/knowledge_extra_libdmtx.lm2"
+
+  DmtxRoundtrip:
+      return: int
+      run:
+          []char: input "box-42\0"
+          @image\barcode\libdmtx\DmtxEncode: encoder image\barcode\dmtxEncodeCreate()
+          Standard\assert(encoder != 0)
+          Standard\assert(image\barcode\dmtxEncodeDataMatrix(encoder, 6, (cast: (@uchar) @input[0]), DmtxNative\DmtxFalse()) = DmtxNative\DmtxPass())
+          @image\barcode\libdmtx\DmtxDecode: decoder image\barcode\dmtxDecodeCreate(encoder\image, 1)
+          Standard\assert(decoder != 0)
+          image\barcode\libdmtx\DmtxTime: limit image\barcode\dmtxTimeAdd(image\barcode\dmtxTimeNow(), 2000)
+          @image\barcode\libdmtx\DmtxRegion: region image\barcode\dmtxRegionFindNext(decoder, @limit)
+          Standard\assert(region != 0)
+          @image\barcode\libdmtx\DmtxMessage: message image\barcode\dmtxDecodeMatrixRegion(decoder, region, DmtxNative\DmtxUndefined())
+          Standard\assert(message != 0 && message\outputIdx = 6 && Standard\memcmp(message\output, @input[0], 6) = 0)
+          Standard\assert(image\barcode\dmtxMessageDestroy(@message) = DmtxNative\DmtxPass())
+          Standard\assert(image\barcode\dmtxRegionDestroy(@region) = DmtxNative\DmtxPass())
+          Standard\assert(image\barcode\dmtxDecodeDestroy(@decoder) = DmtxNative\DmtxPass())
+          Standard\assert(image\barcode\dmtxEncodeDestroy(@encoder) = DmtxNative\DmtxPass())
+          Standard\puts("Data Matrix: box-42")
+          return: 0
+  ```
+
+  Decoding returns exactly the six original bytes. Release the message, region and decoder before the encoder that owns the image.
+
+  [C99 prototype](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_data_dmtx_roundtrip.c&lang=en&ref=main#line-1) · [LMX source](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_data_dmtx_roundtrip.lm3&lang=en&ref=main#line-1)
+
 - [`image\barcode\dmtxEncodeDataMosaic`](../../docs/core_catalog/bindings/image.lm2#L750)
 
   Convert message into Data Mosaic image
@@ -907,6 +943,10 @@ EdgeLength:
 The edge is 5 pixels long. The magnitude combines both directions of motion.
 
 [`dmtxVector2Mag`](../../docs/core_catalog/bindings/help/knowledge_extra_libdmtx.md#method-capi_8ce0865f63ab68ef) · [Reference inputs](../../docs/core_catalog/bindings/knowledge_extra_libdmtx.help.lm2#L46) · [Call check](../../docs/core_catalog/bindings/knowledge_extra_libdmtx.help.lm2#L59)
+
+**Practical examples**
+
+- [Recover data from a Data Matrix barcode](../../docs/core_catalog/bindings/help/knowledge_extra_libdmtx.md#scenario-more_data_dmtx_roundtrip)
 
 <a id="family-configuration-matrices"></a>
 ### Matrices and transforms

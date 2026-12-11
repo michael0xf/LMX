@@ -1,0 +1,21 @@
+  include: "../bindings/image.lm2"
+  include: "../bindings/standard.lm2"
+  include: "../bindings/extensions/graphics_nanojpeg.lm2"
+  include: "fixtures/more_systems_media.lm3"
+
+  MoreSystemsJpegGray:
+      return: int
+      run:
+          image\nanojpeg\njInit()
+          Standard\assert(image\nanojpeg\njDecode(@SystemsFixtures\jpeg[0] length(SystemsFixtures\jpeg)) = NanojpegNative\NJ_OK())
+          Standard\assert(image\nanojpeg\njGetWidth() = 8 && image\nanojpeg\njGetHeight() = 8 && image\nanojpeg\njIsColor() = 0)
+          Standard\assert(image\nanojpeg\njGetImageSize() = 64)
+          @uchar: pixels image\nanojpeg\njGetImage()
+          Standard\assert(pixels != 0)
+          int: i 0
+          while: i < 64
+              Standard\assert(pixels[i] = 128)
+              i += 1
+          image\nanojpeg\njDone()
+          Standard\puts("JPEG: 8x8 grey, all pixels = 128")
+          return: 0

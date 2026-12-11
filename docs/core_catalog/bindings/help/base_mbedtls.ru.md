@@ -19,6 +19,10 @@ MbedMajorVersion:
 
 [`mbedtls_version_get_number`](#method-capi_b30b8cb798a1ae9c)
 
+## Практические примеры
+
+- [Передать двоичные байты в тексте Base64](#scenario-more_systems_mbedtls_base64)
+
 ## Примеры вызовов
 
 [`mbedtls_aes_self_test`](#worked-capi_6355911b98313bfc) · [`mbedtls_asn1_get_len`](#worked-capi_e01732b891deb179) · [`mbedtls_asn1_write_len`](#worked-capi_b433f1b00a1f97c1) · [`mbedtls_camellia_self_test`](#worked-capi_e27e9e53b0f35970)
@@ -2864,6 +2868,40 @@ crypto\mbedtls\mbedtls_base64_encode(input_dst input_dlen input_olen input_src i
 Источник: [base64.h:26](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/base64.h#L26) · [base64.h:45](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/base64.h#L45)
 
 **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: TLS](https://ru.wikipedia.org/wiki/TLS) · [Википедия: MbedTLS](https://ru.wikipedia.org/wiki/MbedTLS) · [Репозиторий: mbedtls](https://github.com/Mbed-TLS/mbedtls)
+
+<a id="scenario-more_systems_mbedtls_base64"></a>
+**Передать двоичные байты в тексте Base64**
+
+Закодируем байты 00 FF 41 в Base64. Сначала спросим требуемую ёмкость, включая место для завершающего нуля.
+
+```lm3
+include: "../bindings/crypto.lm2"
+include: "../bindings/standard.lm2"
+include: "../bindings/extensions/base_mbedtls.lm2"
+
+MoreSystemsMbedtlsBase64:
+    return: int
+    run:
+        []uchar: binary [0 255 65]
+        [5]uchar: encoded
+        [3]uchar: restored
+        size_t: required 0
+        size_t: written 0
+        Standard\assert(crypto\mbedtls\mbedtls_base64_encode(0 0 @required @binary[0] 3) = MbedtlsNative\MBEDTLS_ERR_BASE64_BUFFER_TOO_SMALL())
+        Standard\assert(required = 5)
+        Standard\assert(crypto\mbedtls\mbedtls_base64_encode(@encoded[0] 5 @written @binary[0] 3) = 0)
+        Standard\assert(written = 4 && Standard\memcmp(@encoded[0] "AP9B" 5) = 0)
+        Standard\assert(crypto\mbedtls\mbedtls_base64_decode(@restored[0] 3 @written @encoded[0] 4) = 0)
+        Standard\assert(written = 3 && Standard\memcmp(@restored[0] @binary[0] 3) = 0)
+        []uchar: invalid [65 36 57 66]
+        Standard\assert(crypto\mbedtls\mbedtls_base64_decode(@restored[0] 3 @written @invalid[0] 4) = MbedtlsNative\MBEDTLS_ERR_BASE64_INVALID_CHARACTER())
+        Standard\puts("Base64: 00 FF 41 -> AP9B -> 00 FF 41")
+        return: 0
+```
+
+Получится текст AP9B; обратное преобразование восстанавливает три байта, включая нулевой. Недопустимый символ $ вызывает ошибку декодирования.
+
+[Прототип C99](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_mbedtls_base64.c&lang=ru&ref=main#line-1) · [Пример LMX](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_mbedtls_base64.lm3&lang=ru&ref=main#line-1)
 
 
 <a id="method-capi_8a9257ac33190176"></a>

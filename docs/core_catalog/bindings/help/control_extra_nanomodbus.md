@@ -21,6 +21,10 @@ The result is 14155 in this library’s byte order. Use the same byte order when
 
 [`nmbs_crc_calc`](#method-capi_bce7824b23c58671)
 
+## Practical examples
+
+- [Check a Modbus request checksum](#scenario-more_systems_modbus_crc)
+
 ## Function examples
 
 [`nmbs_receive_raw_pdu_response`](#worked-capi_c6ee27c00e06ebbe) · [`nmbs_strerror`](#worked-capi_3ba89788dff69a56) · [`nmbs_write_single_coil`](#worked-capi_429f92611ca5076b)
@@ -126,6 +130,31 @@ net\modbus\nanomodbus\nmbs_crc_calc(input_data input_length input_arg)
 Source: [nanomodbus.h:541](https://github.com/debevv/nanoMODBUS/blob/91d6782930ee263bc760f27b0cbc5b82773c5f0d/nanomodbus.h#L541) · [nanomodbus.h:546](https://github.com/debevv/nanoMODBUS/blob/91d6782930ee263bc760f27b0cbc5b82773c5f0d/nanomodbus.h#L546)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Modbus](https://en.wikipedia.org/wiki/Modbus) · [Repository: nanomodbus: nmbs_crc_calc](https://github.com/debevv/nanoMODBUS/blob/91d6782930ee263bc760f27b0cbc5b82773c5f0d/nanomodbus.h#L546)
+
+<a id="scenario-more_systems_modbus_crc"></a>
+**Check a Modbus request checksum**
+
+Use the RTU request 01 03 00 00 00 0A to read ten registers from device 1. Its CRC detects changes to the transmitted bytes.
+
+```lm3
+include: "../bindings/net.lm2"
+include: "../bindings/standard.lm2"
+
+MoreSystemsModbusCrc:
+    return: int
+    run:
+        []uchar: request [1 3 0 0 0 10]
+        ushort: crc net\modbus\nanomodbus\nmbs_crc_calc(@request[0] 6 0)
+        Standard\assert(crc = 0xc5cd)
+        request[5] := 11
+        Standard\assert(net\modbus\nanomodbus\nmbs_crc_calc(@request[0] 6 0) != crc)
+        Standard\puts("Modbus request CRC = C5 CD")
+        return: 0
+```
+
+nanomodbus returns 0xC5CD for this request, with the high result byte sent first. Changing the register count changes the checksum.
+
+[C99 prototype](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_modbus_crc.c&lang=en&ref=main#line-1) · [LMX source](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_modbus_crc.lm3&lang=en&ref=main#line-1)
 
 
 <a id="method-capi_148e00fd8ed9464d"></a>

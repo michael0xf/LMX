@@ -18,6 +18,10 @@ The required alignment is 4 or 8 bytes depending on word size. The starting addr
 
 [`tlsf_align_size`](#method-capi_3fc7eeb5bb58776d)
 
+## Practical examples
+
+- [Resize an allocation inside a private pool](#scenario-more_systems_tlsf_resize)
+
 ## Function examples
 
 [`tlsf_check`](#worked-capi_6cd6e0531a558856) · [`tlsf_size`](#worked-capi_3d226a183b34852d)
@@ -351,6 +355,40 @@ os\memory\tlsf\tlsf_create_with_pool(input_mem input_bytes)
 Source: [tlsf.h:54](https://github.com/mattconte/tlsf/blob/deff9ab509341f264addbd3c8ada533678591905/tlsf.h#L54)
 
 **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Memory management](https://en.wikipedia.org/wiki/Memory_management) · [Repository: tlsf](https://github.com/mattconte/tlsf)
+
+<a id="scenario-more_systems_tlsf_resize"></a>
+**Resize an allocation inside a private pool**
+
+Give TLSF 8192 bytes and store a message in a small allocation. A pool is a memory region from which the allocator supplies individual blocks.
+
+```lm3
+include: "../bindings/os.lm2"
+include: "../bindings/standard.lm2"
+
+MoreSystemsTlsfResize:
+    return: int
+    run:
+        @: storage Standard\malloc(8192)
+        Standard\assert(storage != 0)
+        os\memory\tlsf\tlsf_t: pool os\memory\tlsf\tlsf_create_with_pool(storage 8192)
+        Standard\assert(pool != 0)
+        @char: text os\memory\tlsf\tlsf_malloc(pool 16)
+        Standard\assert(text != 0)
+        Standard\memcpy(text "saved message" 14)
+        @char: larger os\memory\tlsf\tlsf_realloc(pool text 128)
+        Standard\assert(larger != 0 && Standard\strcmp(larger "saved message") = 0)
+        Standard\assert(os\memory\tlsf\tlsf_block_size(larger) >= 128)
+        os\memory\tlsf\tlsf_free(pool larger)
+        Standard\assert(os\memory\tlsf\tlsf_check(pool) = 0)
+        os\memory\tlsf\tlsf_destroy(pool)
+        Standard\free(storage)
+        Standard\puts("TLSF: message preserved after growth")
+        return: 0
+```
+
+Growing the allocation to 128 bytes preserves the message. After freeing it, the pool consistency check reports no errors.
+
+[C99 prototype](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_tlsf_resize.c&lang=en&ref=main#line-1) · [LMX source](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_tlsf_resize.lm3&lang=en&ref=main#line-1)
 
 
 <a id="method-capi_7f5bb61fc008155c"></a>

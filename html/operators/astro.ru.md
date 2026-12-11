@@ -69,6 +69,36 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Астрономия](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D1%82%D1%80%D0%BE%D0%BD%D0%BE%D0%BC%D0%B8%D1%8F) · [Репозиторий: erfa](https://github.com/liberfa/erfa)
 
+  <a id="scenario-more_science_calendar_julian_day"></a>
+  **Календарная дата и юлианский день**
+
+  Преобразуем полночь 1 января 2000 года в двухчастную юлианскую дату. Раздельные части позволяют сохранять точность при работе с малыми временными интервалами.
+
+  ```lm3
+  include: "../bindings/standard.lm2"
+  include: "../bindings/astro.lm2"
+
+  CalendarJulianDay:
+      return: int
+      run:
+          double: base
+          double: day
+          double: fraction
+          int: year
+          int: month
+          int: date
+          Standard\assert(astro\eraCal2jd(2000 1 1 @base @day) = 0)
+          Standard\assert(base + day = 2451544.5)
+          Standard\assert(astro\eraJd2cal(base day @year @month @date @fraction) = 0)
+          Standard\assert(year = 2000 && month = 1 && date = 1 && fraction = 0)
+          Standard\puts("2000-01-01 00:00 = JD 2451544.5; calendar round trip passed")
+          return: 0
+  ```
+
+  Сумма частей равна 2451544.5; обратное преобразование даёт 2000-01-01 и нулевую долю суток.
+
+  [Прототип C99](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_science_calendar_julian_day.c&lang=ru&ref=main#line-1) · [Пример LMX](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_science_calendar_julian_day.lm3&lang=ru&ref=main#line-1)
+
 - [`astro\eraD2dtf`](../../docs/core_catalog/bindings/astro.lm2#L750)
 
   Астрономия/Временные шкалы
@@ -825,6 +855,10 @@ PositiveAngle:
 Добавив полный оборот, получаем примерно 6,183 радиана. Направление при этом сохраняется.
 
 [`eraAnp`](../../docs/core_catalog/bindings/help/science_extra_erfa.ru.md#method-capi_d75e5c4f7bf302fb) · [Исходные данные](../../docs/core_catalog/bindings/science_extra_erfa.help.lm2#L42) · [Проверка вызова](../../docs/core_catalog/bindings/science_extra_erfa.help.lm2#L54)
+
+**Практические примеры**
+
+- [Календарная дата и юлианский день](../../docs/core_catalog/bindings/help/science_extra_erfa.ru.md#scenario-more_science_calendar_julian_day)
 
 <a id="purpose-coordinates"></a>
 ## Небесные координаты и преобразования

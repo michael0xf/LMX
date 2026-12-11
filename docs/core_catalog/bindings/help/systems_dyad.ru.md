@@ -19,6 +19,10 @@ NewStreamBytes:
 
 [`dyad_getBytesSent`](#method-capi_5d416440fd4f8901)
 
+## Практические примеры
+
+- [Снять обработчик до уничтожения потока Dyad](#scenario-more_systems_dyad_listener_lifetime)
+
 ## Примеры вызовов
 
 [`dyad_getTime`](#worked-capi_afb91618be6565a4)
@@ -598,6 +602,39 @@ net\dyad\dyad_init()
 Источник: [dyad.h:68](https://github.com/rxi/dyad/blob/915ae4939529b9aaaf6ebfd2f65c6cff45fc0eac/src/dyad.h#L68) · [echoserv.c:23](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/dyad/example/echoserv.c#L23)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Событийно-ориентированное программирование](https://ru.wikipedia.org/wiki/%D0%A1%D0%BE%D0%B1%D1%8B%D1%82%D0%B8%D0%B9%D0%BD%D0%BE-%D0%BE%D1%80%D0%B8%D0%B5%D0%BD%D1%82%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%BD%D0%BE%D0%B5_%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5) · [Репозиторий: dyad: dyad_init](https://github.com/rxi/dyad/blob/915ae4939529b9aaaf6ebfd2f65c6cff45fc0eac/src/dyad.h#L68)
+
+<a id="scenario-more_systems_dyad_listener_lifetime"></a>
+**Снять обработчик до уничтожения потока Dyad**
+
+Создадим два ещё не подключённых потока и назначим обработчик уничтожения каждому. У второго потока снимем обработчик до прохода цикла событий.
+
+```lm3
+include: "../bindings/net.lm2"
+include: "../bindings/standard.lm2"
+include: "../bindings/extensions/systems_dyad.lm2"
+
+MoreSystemsDyadListenerLifetime:
+    return: int
+    run:
+        int: destroyed 0
+        net\dyad\dyad_init()
+        net\dyad\dyad_setUpdateTimeout(0)
+        @net\dyad\dyad_Stream: first net\dyad\dyad_newStream()
+        @net\dyad\dyad_Stream: second net\dyad\dyad_newStream()
+        Standard\assert(first != 0 && second != 0 && net\dyad\dyad_getStreamCount() = 2)
+        net\dyad\dyad_addListener(first DyadNative\DYAD_EVENT_DESTROY() DyadNative\destroyCallback() @destroyed)
+        net\dyad\dyad_addListener(second DyadNative\DYAD_EVENT_DESTROY() DyadNative\destroyCallback() @destroyed)
+        net\dyad\dyad_removeListener(second DyadNative\DYAD_EVENT_DESTROY() DyadNative\destroyCallback() @destroyed)
+        net\dyad\dyad_update()
+        Standard\assert(net\dyad\dyad_getStreamCount() = 0 && destroyed = 1)
+        net\dyad\dyad_shutdown()
+        Standard\puts("Dyad: 2 streams released, 1 listener called")
+        return: 0
+```
+
+Цикл удаляет оба закрытых потока, но счётчик вызывается только один раз. Регистрация обработчика и время жизни потока учитываются независимо.
+
+[Прототип C99](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_dyad_listener_lifetime.c&lang=ru&ref=main#line-1) · [Пример LMX](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_dyad_listener_lifetime.lm3&lang=ru&ref=main#line-1)
 
 
 <a id="method-capi_03653648ed0903e6"></a>

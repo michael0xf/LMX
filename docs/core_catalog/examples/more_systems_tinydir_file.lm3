@@ -1,0 +1,17 @@
+include: "../bindings/os.lm2"
+include: "../bindings/standard.lm2"
+
+MoreSystemsTinydirFile:
+    return: int
+    run:
+        @Standard\File: output Standard\fopen("report.csv" "wb")
+        Standard\assert(output != 0)
+        Standard\assert(Standard\fputs("name,value\n" output) >= 0)
+        Standard\assert(Standard\fclose(output) = 0)
+        os\path\tinydir\tinydir_file: file
+        Standard\assert(os\path\tinydir\tinydir_file_open(@file "report.csv") = 0)
+        Standard\assert(file\is_reg != 0 && file\is_dir = 0)
+        Standard\assert(Standard\strcmp(file\name "report.csv") = 0 && Standard\strcmp(file\extension "csv") = 0)
+        Standard\assert(Standard\remove("report.csv") = 0)
+        Standard\puts("file = report.csv; extension = csv")
+        return: 0

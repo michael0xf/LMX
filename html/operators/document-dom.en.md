@@ -906,6 +906,38 @@ A DOM string stores bytes and uses reference counting. A collection exposes elem
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
 
+  <a id="scenario-more_data_dom_unicode_string"></a>
+  **Join DOM strings containing Unicode**
+
+  Create α and beta and concatenate them as DOM strings. Each string owns a data copy and counts Unicode characters separately from UTF-8 bytes.
+
+  ```lm3
+  include: "../bindings/document.lm2"
+  include: "../bindings/standard.lm2"
+  include: "../bindings/extensions/netsurf_extra_libdom.lm2"
+
+  DomUnicodeString:
+      return: int
+      run:
+          @document\dom\libdom\dom_string: first
+          @document\dom\libdom\dom_string: second
+          @document\dom\libdom\dom_string: joined
+          Standard\assert(document\dom\dom_string_create((cast: (const_uint8_t_ptr) "α"), 2, @first) = DomNative\DOM_NO_ERR())
+          Standard\assert(document\dom\dom_string_create((cast: (const_uint8_t_ptr) "beta"), 4, @second) = DomNative\DOM_NO_ERR())
+          Standard\assert(document\dom\dom_string_concat(first, second, @joined) = DomNative\DOM_NO_ERR())
+          Standard\assert(document\dom\dom_string_length(joined) = 5 && document\dom\dom_string_byte_length(joined) = 6)
+          Standard\assert(Standard\memcmp(document\dom\dom_string_data(joined), "αbeta", 6) = 0)
+          document\dom\dom_string_unref(joined)
+          document\dom\dom_string_unref(second)
+          document\dom\dom_string_unref(first)
+          Standard\puts("DOM string: 5 characters, 6 UTF-8 bytes")
+          return: 0
+  ```
+
+  The result αbeta contains five characters and six bytes. Compare its bounded content without assuming a terminating zero, then release all three references.
+
+  [C99 prototype](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_data_dom_unicode_string.c&lang=en&ref=main#line-1) · [LMX source](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_data_dom_unicode_string.lm3&lang=en&ref=main#line-1)
+
 - [`document\dom\dom_string_create`](../../docs/core_catalog/bindings/document.lm2#L27453)
 
   Create a DOM string from a string of characters
@@ -1489,6 +1521,10 @@ DomTextBytes:
 The result is 3 bytes. Other alphabets can need more bytes than letters. Release the reference with `dom_string_unref`.
 
 [`dom_string_byte_length`](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_faf6f2a2f9a6c60e) · [Reference inputs](../../docs/core_catalog/bindings/netsurf_extra_libdom.help.lm2#L47) · [Call check](../../docs/core_catalog/bindings/netsurf_extra_libdom.help.lm2#L60)
+
+**Practical examples**
+
+- [Join DOM strings containing Unicode](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#scenario-more_data_dom_unicode_string)
 
 <a id="purpose-events"></a>
 ## Events

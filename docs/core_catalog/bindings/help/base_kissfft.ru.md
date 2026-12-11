@@ -170,10 +170,9 @@ math\transform\kissfft\kiss_fft(input_cfg input_fin input_fout)
 
 Применим фильтр [1,−1] к отсчётам [1,2,3]. Линейная свёртка имеет четыре элемента, поэтому дополним оба входа нулями до длины 4. Преобразуем их в спектры, перемножим комплексные коэффициенты и выполним обратное преобразование.
 
-```lm2
+```lm3
+include: "../bindings/standard.lm2"
 include: "../bindings/math.lm2"
-include: "<assert.h>" "<stdio.h>" "<math.h>" "<stdlib.h>"
-include: "kiss_fft.h"
 
 KissfftLinearConvolution:
     return: int
@@ -196,8 +195,8 @@ KissfftLinearConvolution:
             i := i + 1
         math\transform\kissfft\kiss_fft_cfg: forward math\transform\kiss_fft_alloc(4 0 0 0)
         math\transform\kissfft\kiss_fft_cfg: inverse math\transform\kiss_fft_alloc(4 1 0 0)
-        c.assert(forward != 0)
-        c.assert(inverse != 0)
+        Standard\assert(forward != 0)
+        Standard\assert(inverse != 0)
         math\transform\kiss_fft(forward @input[0] @a[0])
         math\transform\kiss_fft(forward @filter[0] @b[0])
         i := 0
@@ -208,18 +207,18 @@ KissfftLinearConvolution:
         math\transform\kiss_fft(inverse @product[0] @output[0])
         i := 0
         while: i < 4
-            c.assert(c.fabs(output[i]\r / 4.0 - expected[i]) < 1e-5)
-            c.assert(c.fabs(output[i]\i) < 1e-5)
+            Standard\assert(math\fabs(output[i]\r / 4.0 - expected[i]) < 1e-5)
+            Standard\assert(math\fabs(output[i]\i) < 1e-5)
             i := i + 1
-        c.free(inverse)
-        c.free(forward)
-        c.puts("filtered samples = [1, 1, 1, -3]")
+        Standard\free(inverse)
+        Standard\free(forward)
+        Standard\puts("filtered samples = [1, 1, 1, -3]")
         return: 0
 ```
 
 После деления результата обратного преобразования на 4 получаем [1,1,1,−3]. Дополнение нулями сохраняет линейную свёртку, а планы прямого и обратного преобразований освобождаются.
 
-[Прототип C99](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fkissfft-linear-convolution.c&lang=ru&ref=main#line-1) · [Пример LMX](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fkissfft-linear-convolution.lm2&lang=ru&ref=main#line-1)
+[Прототип C99](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fkissfft-linear-convolution.c&lang=ru&ref=main#line-1) · [Пример LMX](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fkissfft-linear-convolution.lm3&lang=ru&ref=main#line-1)
 
 
 <a id="method-capi_8318dc5908d4364d"></a>
@@ -385,10 +384,9 @@ math\transform\kissfft\kiss_fft_stride(input_cfg input_fin input_fout input_fin_
 
 В буфере чередуются отсчёты левого [1,0,−1,0] и правого [2,2,2,2] каналов. stride=2 позволяет читать каждый второй элемент прямо из общего буфера. Для второго канала сдвинем начальный указатель на один элемент.
 
-```lm2
+```lm3
+include: "../bindings/standard.lm2"
 include: "../bindings/math.lm2"
-include: "<assert.h>" "<stdio.h>" "<math.h>" "<stdlib.h>"
-include: "kiss_fft.h"
 
 KissfftInterleavedChannels:
     return: int
@@ -403,25 +401,25 @@ KissfftInterleavedChannels:
             interleaved[i]\i := 0.0
             i := i + 1
         math\transform\kissfft\kiss_fft_cfg: plan math\transform\kiss_fft_alloc(4 0 0 0)
-        c.assert(plan != 0)
+        Standard\assert(plan != 0)
         math\transform\kiss_fft_stride(plan @interleaved[0] @left[0] 2)
         math\transform\kiss_fft_stride(plan @interleaved[1] @right[0] 2)
-        c.assert(c.fabs(left[0]\r) < 1e-5)
-        c.assert(c.fabs(left[1]\r - 2.0) < 1e-5)
-        c.assert(c.fabs(right[0]\r - 8.0) < 1e-5)
+        Standard\assert(math\fabs(left[0]\r) < 1e-5)
+        Standard\assert(math\fabs(left[1]\r - 2.0) < 1e-5)
+        Standard\assert(math\fabs(right[0]\r - 8.0) < 1e-5)
         i := 1
         while: i < 4
-            c.assert(c.fabs(right[i]\r) < 1e-5)
-            c.assert(c.fabs(right[i]\i) < 1e-5)
+            Standard\assert(math\fabs(right[i]\r) < 1e-5)
+            Standard\assert(math\fabs(right[i]\i) < 1e-5)
             i := i + 1
-        c.free(plan)
-        c.puts("left bin 1 = 2; right DC = 8")
+        Standard\free(plan)
+        Standard\puts("left bin 1 = 2; right DC = 8")
         return: 0
 ```
 
 У левого канала коэффициент номер 1 равен 2, у правого постоянная составляющая равна 8. Остальные проверяемые компоненты равны нулю; разделять буфер на две копии не понадобилось.
 
-[Прототип C99](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fkissfft-interleaved-channels.c&lang=ru&ref=main#line-1) · [Пример LMX](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fkissfft-interleaved-channels.lm2&lang=ru&ref=main#line-1)
+[Прототип C99](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fkissfft-interleaved-channels.c&lang=ru&ref=main#line-1) · [Пример LMX](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fkissfft-interleaved-channels.lm3&lang=ru&ref=main#line-1)
 
 
 <a id="method-capi_c4861bb39d1b570d"></a>
@@ -674,10 +672,9 @@ math\transform\kissfft\kiss_fftr(input_cfg input_timedata input_freqdata)
 
 Восемь отсчётов [1,0,−1,0,1,0,−1,0] содержат два периода косинуса. Вещественное быстрое преобразование Фурье переводит их в пять комплексных частотных коэффициентов. Затем обратное преобразование и деление на восемь восстанавливают отсчёты.
 
-```lm2
+```lm3
+include: "../bindings/standard.lm2"
 include: "../bindings/math.lm2"
-include: "<assert.h>" "<stdio.h>" "<math.h>" "<stdlib.h>"
-include: "kiss_fftr.h"
 
 KissfftRealTone:
     return: int
@@ -687,31 +684,31 @@ KissfftRealTone:
         [5]math\transform\kissfft\kiss_fft_cpx: spectrum
         math\transform\kissfft\kiss_fftr_cfg: forward math\transform\kiss_fftr_alloc(8 0 0 0)
         math\transform\kissfft\kiss_fftr_cfg: inverse math\transform\kiss_fftr_alloc(8 1 0 0)
-        c.assert(forward != 0)
-        c.assert(inverse != 0)
+        Standard\assert(forward != 0)
+        Standard\assert(inverse != 0)
         math\transform\kiss_fftr(forward @input[0] @spectrum[0])
         int: k 0
         while: k < 5
             float: expected 0.0
             if: k = 2
                 expected := 4.0
-            c.assert(c.fabs(spectrum[k]\r - expected) < 1e-5)
-            c.assert(c.fabs(spectrum[k]\i) < 1e-5)
+            Standard\assert(math\fabs(spectrum[k]\r - expected) < 1e-5)
+            Standard\assert(math\fabs(spectrum[k]\i) < 1e-5)
             k := k + 1
         math\transform\kiss_fftri(inverse @spectrum[0] @restored[0])
         int: i 0
         while: i < 8
-            c.assert(c.fabs(restored[i] / 8.0 - input[i]) < 1e-5)
+            Standard\assert(math\fabs(restored[i] / 8.0 - input[i]) < 1e-5)
             i := i + 1
-        c.free(inverse)
-        c.free(forward)
-        c.puts("bin 2 = 4; eight samples restored")
+        Standard\free(inverse)
+        Standard\free(forward)
+        Standard\puts("bin 2 = 4; eight samples restored")
         return: 0
 ```
 
 Единственный ненулевой коэффициент в сохранённой половине спектра имеет номер 2 и значение 4. Восстановленные отсчёты совпадают с входными; оба плана преобразования освобождаются после работы.
 
-[Прототип C99](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fkissfft-real-tone.c&lang=ru&ref=main#line-1) · [Пример LMX](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fkissfft-real-tone.lm2&lang=ru&ref=main#line-1)
+[Прототип C99](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fkissfft-real-tone.c&lang=ru&ref=main#line-1) · [Пример LMX](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fkissfft-real-tone.lm3&lang=ru&ref=main#line-1)
 
 
 <a id="method-capi_1bd7eeaf6e1b9b01"></a>

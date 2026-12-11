@@ -20,6 +20,10 @@ There are 5 nodes per axis. Taking every pair produces a full grid of 25 points.
 
 [`lmx_sparse_cce_order`](#method-capi_3f328afa80aba66f)
 
+## Practical examples
+
+- [An integral under a uniform distribution](#scenario-more_science_gaussian_quadrature)
+
 ## Function examples
 
 [`lmx_sparse_ccl_order`](#worked-capi_0bb0caf1568caef1) · [`lmx_sparse_nwspgr_size`](#worked-capi_40334215c1498655)
@@ -446,6 +450,38 @@ math\integrate\sparse_grid_hw\lmx_sparse_gqu(input_n input_x input_w)
 Source: [lmx_sparse_grid_hw.h:20](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_sparse_grid_hw.h#L20) · [sparse_grid_hw.c:1260](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sparse_grid_hw/sparse_grid_hw.c#L1260) · [Quadrature.cmake:46](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Quadrature.cmake#L46) · [QuadratureSymbols.cmake:276](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/QuadratureSymbols.cmake#L276) · [sparse_grid_hw.c:1267](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sparse_grid_hw/sparse_grid_hw.c#L1267) · [sparse_grid_hw.c:1265](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sparse_grid_hw/sparse_grid_hw.c#L1265)
 
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Sparse grid](https://en.wikipedia.org/wiki/Sparse_grid) · [Wikipedia: Numerical integration](https://en.wikipedia.org/wiki/Numerical_integration) · [Author's source: sparse_grid_hw](https://people.sc.fsu.edu/~jburkardt/c_src/sparse_grid_hw/sparse_grid_hw.html)
+
+<a id="scenario-more_science_gaussian_quadrature"></a>
+**An integral under a uniform distribution**
+
+A three-point Gaussian rule on [0,1] supplies nodes and weights for integrating x⁴. Sum the function values multiplied by these weights.
+
+```lm3
+include: "../bindings/standard.lm2"
+include: "../bindings/math.lm2"
+
+GaussianQuadrature:
+    return: int
+    run:
+        [3]double: x
+        [3]double: w
+        double: value 0
+        double: mass 0
+        math\integrate\lmx_sparse_gqu(3 @x[0] @w[0])
+        int: i 0
+        while: i < 3
+            value := value + w[i] * x[i] * x[i] * x[i] * x[i]
+            mass := mass + w[i]
+            i := i + 1
+        Standard\assert(math\fabs(mass - 1.0) < 1e-14)
+        Standard\assert(math\fabs(value - 0.2) < 1e-14)
+        Standard\puts("integral x^4 on [0,1] = 0.2; weight sum = 1")
+        return: 0
+```
+
+The weights sum to 1 and the integral is 1/5 with absolute error below 10⁻¹⁴. On this interval, the integral is also the function’s mean value.
+
+[C99 prototype](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_science_gaussian_quadrature.c&lang=en&ref=main#line-1) · [LMX source](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_science_gaussian_quadrature.lm3&lang=en&ref=main#line-1)
 
 
 <a id="method-capi_bdbbee1ccb7cb112"></a>

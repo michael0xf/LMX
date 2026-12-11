@@ -2106,6 +2106,10 @@ Result 1 indicates a positive number. No conversion to a machine integer is need
 
 [`mp_int_compare_zero`](../../docs/core_catalog/bindings/help/numeric_extra_imath.md#method-capi_c005a5e48cc4df6e) · [Reference inputs](../../docs/core_catalog/bindings/numeric_extra_imath.help.lm2#L47) · [Call check](../../docs/core_catalog/bindings/numeric_extra_imath.help.lm2#L60)
 
+**Practical examples**
+
+- [Adding exact fractions](../../docs/core_catalog/bindings/help/numeric_extra_imath.md#scenario-more_science_exact_fraction_sum)
+
 <a id="purpose-arithmetic"></a>
 ## Arithmetic
 
@@ -3047,6 +3051,39 @@ Integer operations produce an integer or a quotient–remainder pair. Rational o
 
   **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: imath: mp_rat_add](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imrat.h#L139)
 
+  <a id="scenario-more_science_exact_fraction_sum"></a>
+  **Adding exact fractions**
+
+  Add the rational numbers 1/6 and 1/3. Imath stores their numerators and denominators as arbitrary-precision integers and reduces the fraction.
+
+  ```lm3
+  include: "../bindings/standard.lm2"
+  include: "../bindings/extensions/numeric_extra_imath.lm2"
+
+  ExactFractionSum:
+      return: int
+      run:
+          number\bigint\imath\mp_rat: a number\bigint\mp_rat_alloc()
+          number\bigint\imath\mp_rat: b number\bigint\mp_rat_alloc()
+          number\bigint\imath\mp_rat: sum number\bigint\mp_rat_alloc()
+          Standard\assert(a != 0 && b != 0 && sum != 0)
+          [32]char: text
+          Standard\assert(number\bigint\mp_rat_set_value(a 1 6) = ImathNative\okay())
+          Standard\assert(number\bigint\mp_rat_set_value(b 1 3) = ImathNative\okay())
+          Standard\assert(number\bigint\mp_rat_add(a b sum) = ImathNative\okay())
+          Standard\assert(number\bigint\mp_rat_to_string(sum 10 @text[0] 32) = ImathNative\okay())
+          Standard\assert(Standard\strcmp(@text[0] "1/2") = 0)
+          number\bigint\mp_rat_free(sum)
+          number\bigint\mp_rat_free(b)
+          number\bigint\mp_rat_free(a)
+          Standard\puts("1/6 + 1/3 = 1/2")
+          return: 0
+  ```
+
+  The result’s string representation is 1/2. Release all three rational values after checking it.
+
+  [C99 prototype](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_science_exact_fraction_sum.c&lang=en&ref=main#line-1) · [LMX source](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_science_exact_fraction_sum.lm3&lang=en&ref=main#line-1)
+
 - [`number\bigint\mp_rat_add_int`](../../docs/core_catalog/bindings/number.lm2#L436)
 
   Sets `c` to the sum of `a` and integer `b`.
@@ -3567,6 +3604,33 @@ Integer operations produce an integer or a quotient–remainder pair. Rational o
   [Full method reference](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_7bf0305c58d102b4).
 
   **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: libtommath](https://github.com/libtom/libtommath)
+
+  <a id="scenario-more_science_hundred_bit_integer"></a>
+  **An integer wider than 64 bits**
+
+  Compute 2¹⁰⁰ using an arbitrary-precision integer. Convert it to decimal with room for its 31 digits and a terminating zero.
+
+  ```lm3
+  include: "../bindings/standard.lm2"
+  include: "../bindings/extensions/base_libtommath.lm2"
+
+  HundredBitInteger:
+      return: int
+      run:
+          number\bigint\libtommath\mp_int: value
+          [32]char: text
+          Standard\assert(number\bigint\init(@value) = LibTomMathNative\okay())
+          Standard\assert(number\bigint\op_2expt(@value 100) = LibTomMathNative\okay())
+          Standard\assert(number\bigint\to_radix(@value @text[0] 32 0 10) = LibTomMathNative\okay())
+          Standard\assert(Standard\strcmp(@text[0] "1267650600228229401496703205376") = 0)
+          number\bigint\clear(@value)
+          Standard\puts("2^100 = 1267650600228229401496703205376")
+          return: 0
+  ```
+
+  The exact result is 1267650600228229401496703205376. Check the entire string and release the integer’s internal digits.
+
+  [C99 prototype](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_science_hundred_bit_integer.c&lang=en&ref=main#line-1) · [LMX source](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_science_hundred_bit_integer.lm3&lang=en&ref=main#line-1)
 
 - [`number\bigint\expt_d`](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_e51991dbf753d87d)
 
@@ -5006,6 +5070,10 @@ PrimalityRounds:
 The result, 6, is a round count. A separate operation performs the primality test.
 
 [`mp_prime_rabin_miller_trials`](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_b86a2b9115a978ef) · [Reference inputs](../../docs/core_catalog/bindings/base_libtommath.help.lm2#L46) · [Call check](../../docs/core_catalog/bindings/base_libtommath.help.lm2#L58)
+
+**Practical examples**
+
+- [An integer wider than 64 bits](../../docs/core_catalog/bindings/help/base_libtommath.md#scenario-more_science_hundred_bit_integer)
 
 <a id="family-rational-3"></a>
 ### Rational numbers

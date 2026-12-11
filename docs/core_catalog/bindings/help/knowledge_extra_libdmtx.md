@@ -19,6 +19,10 @@ The edge is 5 pixels long. The magnitude combines both directions of motion.
 
 [`dmtxVector2Mag`](#method-capi_8ce0865f63ab68ef)
 
+## Practical examples
+
+- [Recover data from a Data Matrix barcode](#scenario-more_data_dmtx_roundtrip)
+
 ## Function examples
 
 [`dmtxByteListHasCapacity`](#worked-capi_be0ed761f58da80f) · [`dmtxDecodeGetProp`](#worked-capi_13f85e5700306751) · [`dmtxDistanceFromRay2`](#worked-capi_9bf6be919f125d2d) · [`dmtxEncodeGetProp`](#worked-capi_95e595b61076b3d5)
@@ -795,6 +799,42 @@ image\barcode\libdmtx\dmtxEncodeDataMatrix(input_enc input_n input_s input_bRead
 Source: [dmtx.h:564](https://github.com/dmtx/libdmtx/blob/55720382c55ebe0f6d5a2dacb31ab0faa94c1acc/dmtx.h#L564) · [dmtx.h:564](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libdmtx/dmtx.h#L564)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Data Matrix](https://en.wikipedia.org/wiki/Data_Matrix) · [Repository: libdmtx: dmtxEncodeDataMatrix](https://github.com/dmtx/libdmtx/blob/55720382c55ebe0f6d5a2dacb31ab0faa94c1acc/dmtx.h#L564)
+
+<a id="scenario-more_data_dmtx_roundtrip"></a>
+**Recover data from a Data Matrix barcode**
+
+Encode box-42 as a two-dimensional Data Matrix barcode, then locate its region in the generated image. Give the search a two-second time limit.
+
+```lm3
+include: "../bindings/image.lm2"
+include: "../bindings/standard.lm2"
+include: "../bindings/extensions/knowledge_extra_libdmtx.lm2"
+
+DmtxRoundtrip:
+    return: int
+    run:
+        []char: input "box-42\0"
+        @image\barcode\libdmtx\DmtxEncode: encoder image\barcode\dmtxEncodeCreate()
+        Standard\assert(encoder != 0)
+        Standard\assert(image\barcode\dmtxEncodeDataMatrix(encoder, 6, (cast: (@uchar) @input[0]), DmtxNative\DmtxFalse()) = DmtxNative\DmtxPass())
+        @image\barcode\libdmtx\DmtxDecode: decoder image\barcode\dmtxDecodeCreate(encoder\image, 1)
+        Standard\assert(decoder != 0)
+        image\barcode\libdmtx\DmtxTime: limit image\barcode\dmtxTimeAdd(image\barcode\dmtxTimeNow(), 2000)
+        @image\barcode\libdmtx\DmtxRegion: region image\barcode\dmtxRegionFindNext(decoder, @limit)
+        Standard\assert(region != 0)
+        @image\barcode\libdmtx\DmtxMessage: message image\barcode\dmtxDecodeMatrixRegion(decoder, region, DmtxNative\DmtxUndefined())
+        Standard\assert(message != 0 && message\outputIdx = 6 && Standard\memcmp(message\output, @input[0], 6) = 0)
+        Standard\assert(image\barcode\dmtxMessageDestroy(@message) = DmtxNative\DmtxPass())
+        Standard\assert(image\barcode\dmtxRegionDestroy(@region) = DmtxNative\DmtxPass())
+        Standard\assert(image\barcode\dmtxDecodeDestroy(@decoder) = DmtxNative\DmtxPass())
+        Standard\assert(image\barcode\dmtxEncodeDestroy(@encoder) = DmtxNative\DmtxPass())
+        Standard\puts("Data Matrix: box-42")
+        return: 0
+```
+
+Decoding returns exactly the six original bytes. Release the message, region and decoder before the encoder that owns the image.
+
+[C99 prototype](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_data_dmtx_roundtrip.c&lang=en&ref=main#line-1) · [LMX source](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_data_dmtx_roundtrip.lm3&lang=en&ref=main#line-1)
 
 
 <a id="method-capi_01b5a759f523a2c6"></a>

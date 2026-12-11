@@ -178,9 +178,10 @@ Jansson и cJSON строят дерево значений. jsmn выдаёт �
 
   Передадим парсеру только начальную часть документа. Он сообщит, что ввод ещё не завершён; сохраним его состояние и повторим вызов с полной строкой, начинающейся с тех же байтов.
 
-  ```lm2
+  ```lm3
+  include: "../bindings/standard.lm2"
   include: "../bindings/document.lm2"
-  include: "<assert.h>" "<stdio.h>" "<stdlib.h>" "<string.h>"
+  include: "../bindings/extensions/jsmn.lm2"
 
   JsmnIncremental:
       return: int
@@ -188,20 +189,21 @@ Jansson и cJSON строят дерево значений. jsmn выдаёт �
           []char: inputBytes "{\"ok\":true,\"n\":7}\0"
           const_char_ptr: input @inputBytes[0]
           document\json\jsmn\jsmn_parser: parser
-          @document\json\jsmn\jsmntok_t: tokens c.malloc(8 * sizeof(document\json\jsmn\jsmntok_t))
-          c.assert(tokens != 0)
+          @document\json\jsmn\jsmntok_t: tokens Standard\malloc(8 * sizeof(document\json\jsmn\jsmntok_t))
+          Standard\assert(tokens != 0)
           document\json\jsmn_init(@parser)
-          c.assert(document\json\jsmn_parse(@parser, input, 10, tokens, 8) = c.JSMN_ERROR_PART)
-          int: count document\json\jsmn_parse(@parser, input, c.strlen(input), tokens, 8)
-          c.assert(count = 5)
-          c.free(tokens)
-          c.printf("incomplete -> complete: %d tokens\n", count)
+          Standard\assert(document\json\jsmn_parse(@parser, input, 10, tokens, 8) = JsmnNative\JSMN_ERROR_PART())
+          int: count document\json\jsmn_parse(@parser, input, Standard\strlen(input), tokens, 8)
+          Standard\assert(count = 5)
+          Standard\free(tokens)
+          Standard\assert(count = 5)
+          Standard\puts("incomplete -> complete: 5 tokens")
           return: 0
   ```
 
   Первый вызов возвращает JSMN_ERROR_PART, второй — пять токенов полного объекта. Токены описывают участки исходной строки, поэтому и строка, и их буфер живут до конца разбора.
 
-  [Прототип C99](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fdata_jsmn_incremental.c&lang=ru&ref=main#line-1) · [Пример LMX](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fdata_jsmn_incremental.lm2&lang=ru&ref=main#line-1)
+  [Прототип C99](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fdata_jsmn_incremental.c&lang=ru&ref=main#line-1) · [Пример LMX](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fdata_jsmn_incremental.lm3&lang=ru&ref=main#line-1)
 
 - [`document\json\load_callback`](../../docs/core_catalog/bindings/document.lm2#L65005)
 
@@ -304,9 +306,10 @@ Jansson и cJSON строят дерево значений. jsmn выдаёт �
 
   Включим запрет повторяющихся ключей: два поля mode в одном объекте дадут ошибку вместо неявного выбора последнего. Затем разберём корректный документ, содержащий Unicode-последовательность \u03b1.
 
-  ```lm2
+  ```lm3
+  include: "../bindings/standard.lm2"
   include: "../bindings/document.lm2"
-  include: "<assert.h>" "<stdio.h>" "<string.h>"
+  include: "../bindings/extensions/jansson.lm2"
 
   JanssonStrictDecode:
       return: int
@@ -315,21 +318,22 @@ Jansson и cJSON строят дерево значений. jsmn выдаёт �
           []char: validJson "{\"name\":\"\\u03b1\",\"count\":42}\0"
           []char: nameKey "name\0"
           []char: countKey "count\0"
-          @document\json\jansson\json_t: invalid document\json\loads(@duplicateKeysJson[0], c.JSON_REJECT_DUPLICATES, 0)
-          c.assert(invalid = 0)
-          @document\json\jansson\json_t: root document\json\loads(@validJson[0], c.JSON_REJECT_DUPLICATES, 0)
-          c.assert(root != 0)
+          @document\json\jansson\json_t: invalid document\json\loads(@duplicateKeysJson[0], JanssonNative\JSON_REJECT_DUPLICATES(), 0)
+          Standard\assert(invalid = 0)
+          @document\json\jansson\json_t: root document\json\loads(@validJson[0], JanssonNative\JSON_REJECT_DUPLICATES(), 0)
+          Standard\assert(root != 0)
           const_char_ptr: name document\json\string_value(document\json\object_get(root, @nameKey[0]))
-          c.assert(name != 0 && c.strcmp(name, "α") = 0)
-          c.assert(document\json\integer_value(document\json\object_get(root, @countKey[0])) = 42)
-          c.printf("decoded name: %s\n", name)
+          Standard\assert(name != 0 && Standard\strcmp(name, "α") = 0)
+          Standard\assert(document\json\integer_value(document\json\object_get(root, @countKey[0])) = 42)
+          Standard\assert(Standard\strcmp(name "α") = 0)
+          Standard\puts("decoded name: α")
           document\json\decref(root)
           return: 0
   ```
 
   Документ с повторным ключом отвергается. В корректном документе name становится строкой α, count равен 42; строка принадлежит дереву и читается до его освобождения.
 
-  [Прототип C99](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fdata_jansson_strict_decode.c&lang=ru&ref=main#line-1) · [Пример LMX](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fdata_jansson_strict_decode.lm2&lang=ru&ref=main#line-1)
+  [Прототип C99](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fdata_jansson_strict_decode.c&lang=ru&ref=main#line-1) · [Пример LMX](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fdata_jansson_strict_decode.lm3&lang=ru&ref=main#line-1)
 
 <a id="example-capi_b68087f984a35ebb"></a>
 ### Пример на LMX · `jsmn_parse`
@@ -1803,9 +1807,9 @@ ReadJsonObject:
 
   Из документа получим массив цен и обойдём его элементы. Размер берём у самого массива, поэтому тот же цикл подходит для другого числа товаров.
 
-  ```lm2
+  ```lm3
+  include: "../bindings/standard.lm2"
   include: "../bindings/document.lm2"
-  include: "<assert.h>" "<stdio.h>"
 
   JsonArrayTotal:
       return: int
@@ -1813,24 +1817,25 @@ ReadJsonObject:
           []char: pricesJson "{\"prices\":[12,18,7]}\0"
           []char: pricesKey "prices\0"
           @document\json\cjson\cJSON: root document\json\Parse(@pricesJson[0])
-          c.assert(root != 0)
+          Standard\assert(root != 0)
           @document\json\cjson\cJSON: prices document\json\GetObjectItemCaseSensitive(root, @pricesKey[0])
-          c.assert(document\json\IsArray(prices))
+          Standard\assert(document\json\IsArray(prices))
           int: count document\json\GetArraySize(prices)
           double: total 0
           int: i 0
           while: i < count
               total := total + document\json\GetNumberValue(document\json\GetArrayItem(prices, i))
               i := i + 1
-          c.assert(count = 3 && total = 37)
+          Standard\assert(count = 3 && total = 37)
           document\json\Delete(root)
-          c.printf("prices: %d, total: %.0f\n", count, total)
+          Standard\assert(count = 3 && total = 37)
+          Standard\puts("prices: 3, total: 37")
           return: 0
   ```
 
   Сумма 12, 18 и 7 равна 37. Удаление корня освобождает также массив и его элементы; программа печатает prices: 3, total: 37.
 
-  [Прототип C99](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fdata_json_array_total.c&lang=ru&ref=main#line-1) · [Пример LMX](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fdata_json_array_total.lm2&lang=ru&ref=main#line-1)
+  [Прототип C99](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fdata_json_array_total.c&lang=ru&ref=main#line-1) · [Пример LMX](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fdata_json_array_total.lm3&lang=ru&ref=main#line-1)
 
 - [`document\json\GetArraySize`](../../docs/core_catalog/bindings/document.lm2#L64541)
 
@@ -3114,9 +3119,9 @@ JSON различает числа, строки, логические знач�
 
   Создадим объект из отдельных полей и преобразуем его в строку. Кавычки внутри имени библиотека экранирует сама; повторный разбор позволяет сравнить полученное дерево с исходным.
 
-  ```lm2
+  ```lm3
+  include: "../bindings/standard.lm2"
   include: "../bindings/document.lm2"
-  include: "<assert.h>" "<stdio.h>" "<string.h>"
 
   JsonBuildRoundtrip:
       return: int
@@ -3125,15 +3130,15 @@ JSON различает числа, строки, логические знач�
           []char: personName "Ada \"L.\"\0"
           []char: tasksKey "tasks\0"
           @document\json\cjson\cJSON: root document\json\CreateObject()
-          c.assert(root != 0)
-          c.assert(document\json\AddStringToObject(root, @nameKey[0], @personName[0]) != 0)
-          c.assert(document\json\AddNumberToObject(root, @tasksKey[0], 3) != 0)
+          Standard\assert(root != 0)
+          Standard\assert(document\json\AddStringToObject(root, @nameKey[0], @personName[0]) != 0)
+          Standard\assert(document\json\AddNumberToObject(root, @tasksKey[0], 3) != 0)
           @char: encoded document\json\PrintUnformatted(root)
-          c.assert(encoded != 0)
-          c.assert(c.strcmp(encoded, "{\"name\":\"Ada \\\"L.\\\"\",\"tasks\":3}") = 0)
+          Standard\assert(encoded != 0)
+          Standard\assert(Standard\strcmp(encoded, "{\"name\":\"Ada \\\"L.\\\"\",\"tasks\":3}") = 0)
           @document\json\cjson\cJSON: restored document\json\Parse(encoded)
-          c.assert(restored != 0 && document\json\Compare(root, restored, 1))
-          c.puts(encoded)
+          Standard\assert(restored != 0 && document\json\Compare(root, restored, 1))
+          Standard\puts(encoded)
           document\json\Delete(restored)
           document\json\free(encoded)
           document\json\Delete(root)
@@ -3142,7 +3147,7 @@ JSON различает числа, строки, логические знач�
 
   Оба дерева совпадают. Строка и деревья имеют отдельное владение, поэтому после вывода освобождаем каждое из них.
 
-  [Прототип C99](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fdata_json_build_roundtrip.c&lang=ru&ref=main#line-1) · [Пример LMX](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fdata_json_build_roundtrip.lm2&lang=ru&ref=main#line-1)
+  [Прототип C99](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fdata_json_build_roundtrip.c&lang=ru&ref=main#line-1) · [Пример LMX](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fdata_json_build_roundtrip.lm3&lang=ru&ref=main#line-1)
 
 - [`document\json\dump_callback`](../../docs/core_catalog/bindings/document.lm2#L65112)
 
@@ -3612,9 +3617,9 @@ JSON различает числа, строки, логические знач�
 
   JSON Patch описывает изменения отдельным массивом операций. Заменим приоритет задачи и добавим ещё одну метку, не собирая всё дерево заново.
 
-  ```lm2
+  ```lm3
+  include: "../bindings/standard.lm2"
   include: "../bindings/document.lm2"
-  include: "<assert.h>" "<stdio.h>"
 
   JsonPatch:
       return: int
@@ -3625,13 +3630,13 @@ JSON различает числа, строки, логические знач�
           []char: tagsKey "tags\0"
           @document\json\cjson\cJSON: root document\json\Parse(@taskJson[0])
           @document\json\cjson\cJSON: patch document\json\Parse(@changesJson[0])
-          c.assert(root != 0 && patch != 0)
-          c.assert(document\json\cJSONUtils_ApplyPatchesCaseSensitive(root, patch) = 0)
-          c.assert(document\json\GetNumberValue(document\json\GetObjectItemCaseSensitive(root, @priorityKey[0])) = 3)
-          c.assert(document\json\GetArraySize(document\json\GetObjectItemCaseSensitive(root, @tagsKey[0])) = 2)
+          Standard\assert(root != 0 && patch != 0)
+          Standard\assert(document\json\cJSONUtils_ApplyPatchesCaseSensitive(root, patch) = 0)
+          Standard\assert(document\json\GetNumberValue(document\json\GetObjectItemCaseSensitive(root, @priorityKey[0])) = 3)
+          Standard\assert(document\json\GetArraySize(document\json\GetObjectItemCaseSensitive(root, @tagsKey[0])) = 2)
           @char: encoded document\json\PrintUnformatted(root)
-          c.assert(encoded != 0)
-          c.puts(encoded)
+          Standard\assert(encoded != 0)
+          Standard\puts(encoded)
           document\json\free(encoded)
           document\json\Delete(patch)
           document\json\Delete(root)
@@ -3640,7 +3645,7 @@ JSON различает числа, строки, логические знач�
 
   Приоритет становится 3, а массив меток содержит два элемента. Печатаем обновлённый документ и освобождаем как его, так и список изменений.
 
-  [Прототип C99](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fdata_json_patch.c&lang=ru&ref=main#line-1) · [Пример LMX](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fdata_json_patch.lm2&lang=ru&ref=main#line-1)
+  [Прототип C99](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fdata_json_patch.c&lang=ru&ref=main#line-1) · [Пример LMX](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fdata_json_patch.lm3&lang=ru&ref=main#line-1)
 
 - [`document\json\cJSONUtils_GenerateMergePatch`](../../docs/core_catalog/bindings/document.lm2#L63679)
 
@@ -3838,9 +3843,9 @@ JSON различает числа, строки, логические знач�
 
   Сделаем глубокую копию документа с вложенными настройками. Изменение вложенного объекта в копии должно оставить исходный документ прежним; этим глубокая копия отличается от повторного использования того же дерева.
 
-  ```lm2
+  ```lm3
+  include: "../bindings/standard.lm2"
   include: "../bindings/document.lm2"
-  include: "<assert.h>" "<stdio.h>"
 
   JanssonDeepCopy:
       return: int
@@ -3849,25 +3854,25 @@ JSON различает числа, строки, логические знач�
           []char: settingsKey "settings\0"
           []char: retriesKey "retries\0"
           @document\json\jansson\json_t: original document\json\loads(@settingsJson[0], 0, 0)
-          c.assert(original != 0)
+          Standard\assert(original != 0)
           @document\json\jansson\json_t: copy document\json\deep_copy(original)
-          c.assert(copy != 0)
+          Standard\assert(copy != 0)
           @document\json\jansson\json_t: settings document\json\object_get(copy, @settingsKey[0])
-          c.assert(settings != 0)
+          Standard\assert(settings != 0)
           @document\json\jansson\json_t: replacement document\json\integer(7)
-          c.assert(replacement != 0)
-          c.assert(document\json\object_set_new(settings, @retriesKey[0], replacement) = 0)
-          c.assert(document\json\integer_value(document\json\object_get(document\json\object_get(original, @settingsKey[0]), @retriesKey[0])) = 3)
-          c.assert(document\json\integer_value(document\json\object_get(settings, @retriesKey[0])) = 7)
+          Standard\assert(replacement != 0)
+          Standard\assert(document\json\object_set_new(settings, @retriesKey[0], replacement) = 0)
+          Standard\assert(document\json\integer_value(document\json\object_get(document\json\object_get(original, @settingsKey[0]), @retriesKey[0])) = 3)
+          Standard\assert(document\json\integer_value(document\json\object_get(settings, @retriesKey[0])) = 7)
           document\json\decref(copy)
           document\json\decref(original)
-          c.puts("retries: original 3, copy 7")
+          Standard\puts("retries: original 3, copy 7")
           return: 0
   ```
 
   В исходном документе число попыток остаётся 3, в копии становится 7. Обе версии освобождаются отдельно; integer передаётся объекту через set_new вместе с владением.
 
-  [Прототип C99](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fdata_jansson_deep_copy.c&lang=ru&ref=main#line-1) · [Пример LMX](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fdata_jansson_deep_copy.lm2&lang=ru&ref=main#line-1)
+  [Прототип C99](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fdata_jansson_deep_copy.c&lang=ru&ref=main#line-1) · [Пример LMX](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fdata_jansson_deep_copy.lm3&lang=ru&ref=main#line-1)
 
 - [`document\json\equal`](../../docs/core_catalog/bindings/document.lm2#L65638)
 

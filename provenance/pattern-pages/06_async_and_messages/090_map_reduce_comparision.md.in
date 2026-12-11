@@ -1,0 +1,50 @@
+# 090. MapReduce
+
+Сначала каждый элемент превращают в пару из ключа и значения. Затем одинаковые ключи собирают вместе и сводят их значения к общему результату.
+
+## Пример
+
+Две входные части [1,2] и [3,4] группируются по чётности. Map выдаёт (n mod 2,1); reduce считает элементы.
+
+**Результат** — результат {0:2,1:2}. Чтение итогов выполняется после четырёх подтверждённых reduce-операций.
+
+Нет spill-to-disk, сбойного перезапуска map, dedup, сортировки ключей и durable shuffle. Неотрицательные целые ограничены четырьмя значениями; порядок обработки не влияет на сумму.
+
+## LMX
+
+{{listing:LMX}}
+
+У каждого [обработчика сообщений](../MESSAGE_HTTP_PROFILE.md) свои данные. Он обрабатывает запросы по очереди. Метод `post` передаёт запрос адресату и связывает его с ответом.
+
+Хост запускает два MapperMessage и два ReducerMessage. Каждый элемент partition посылается своему mapper. barrier.accepted(int):void считает четыре семантических ответа add; только затем хост запрашивает read у обоих reducers. Barrier не выводится из группировки post автоматически. Go/Erlang используют один reducer для двух ключей — та же агрегация с иным размещением. ReducerMessage повторно использует свой read после изменения count; mapper, отдельные владельцы и подтверждения барьера остаются прежними.
+
+[Отдельный листинг](examples/lmx/090_map_reduce.lm3)
+
+## Go
+
+{{listing:Go}}
+
+[Отдельный листинг](examples/go/090_map_reduce.go)
+
+## Erlang
+
+{{listing:Erlang}}
+
+[Отдельный листинг](examples/erlang/090_map_reduce.erl)
+
+## Сопоставление
+
+LMX выражает shuffle явным выбором Message-владельца ключа; Go channel и Erlang mail переносят ключи. Это раскрывает алгоритм map/group/reduce, но ещё не распределённый движок Google MapReduce.
+
+## Размер исходного кода
+
+{{metrics}}
+
+В таблице указано число непробельных символов, включая комментарии. [Методика подсчёта](../COMPARISON_METHODOLOGY.ru.md).
+
+## Источники
+
+- [Dean and Ghemawat — MapReduce](https://research.google/pubs/mapreduce-simplified-data-processing-on-large-clusters/) — Map порождает ключи, shuffle направляет их владельцам, reduce объединяет значения по ключу.
+- [Go — Pipelines and cancellation](https://go.dev/blog/pipelines) — Map порождает ключи, shuffle направляет их владельцам, reduce объединяет значения по ключу.
+
+[Вызовы и связывание](../../LMX_semantics.ru.md#binding-places) · [Семантика на примерах](../../LMX_semantics_guide.ru.md)

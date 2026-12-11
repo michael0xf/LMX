@@ -1019,6 +1019,10 @@ The result is `0x1234`, or 4660, in a signed 16-bit sample.
 
 [`drwav_bytes_to_s16`](../../docs/core_catalog/bindings/help/media_dr_wav.md#method-capi_019ad58396e9b129) · [Reference inputs](../../docs/core_catalog/bindings/media_dr_wav.help.lm2#L46) · [Call check](../../docs/core_catalog/bindings/media_dr_wav.help.lm2#L59)
 
+**Practical examples**
+
+- [Write and read four WAV samples](../../docs/core_catalog/bindings/help/media_dr_wav.md#scenario-more_systems_wav_memory)
+
 <a id="family-audio-file"></a>
 ### Files and virtual I/O
 

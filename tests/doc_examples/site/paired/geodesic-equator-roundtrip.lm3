@@ -1,0 +1,22 @@
+include: "../bindings/standard.lm2"
+include: "../bindings/geo.lm2"
+include: "../bindings/math.lm2"
+
+GeodesicEquatorRoundtrip:
+    return: int
+    run:
+        geo\geodesic\struct_geod_geodesic: earth
+        double: distance 0.0
+        double: bearing 0.0
+        double: endBearing 0.0
+        double: latitude 0.0
+        double: longitude 0.0
+        geo\geod_init(@earth 6378137.0 1.0 / 298.257223563)
+        geo\geod_inverse(@earth 0.0 0.0 0.0 1.0 @distance @bearing @endBearing)
+        Standard\assert(math\fabs(distance - 111319.49079327357) < 1e-6)
+        Standard\assert(math\fabs(bearing - 90.0) < 1e-12)
+        geo\geod_direct(@earth 0.0 0.0 bearing distance @latitude @longitude @endBearing)
+        Standard\assert(math\fabs(latitude) < 1e-12)
+        Standard\assert(math\fabs(longitude - 1.0) < 1e-12)
+        Standard\puts("equatorial distance = 111319.491 m; endpoint = (0, 1)")
+        return: 0

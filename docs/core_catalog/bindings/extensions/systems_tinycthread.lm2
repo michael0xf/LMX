@@ -1,0 +1,11 @@
+include: "../os.lm2"
+include: "tinycthread.h"
+
+TinycthreadNative:
+    thrd_successCall:
+        return: int
+        run:
+            return: c.thrd_success
+    ---
+    thrd_successCallSignature :: thrd_successCall
+    @thrd_successCallSignature: thrd_success thrd_successCall\run

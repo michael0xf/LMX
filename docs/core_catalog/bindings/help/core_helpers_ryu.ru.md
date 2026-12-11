@@ -20,6 +20,10 @@ ScientificText:
 
 [`d2s_buffered_n`](#method-capi_03546f11cfae0158)
 
+## Практические примеры
+
+- [Записать десятичную цену и малое число](#scenario-more_data_ryu_decimal)
+
 ## Примеры вызовов
 
 [`d2s`](#worked-capi_fd0a3185c5797f11)
@@ -216,6 +220,36 @@ text\ryu\d2fixed_buffered_n(input_d input_precision input_result)
 Источник: [ryu.h:34](https://github.com/ulfjack/ryu/blob/4c0618b0e44f7ef027ebae05d2cc7812048f7c8f/ryu/ryu.h#L34)
 
 **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Число с плавающей запятой](https://ru.wikipedia.org/wiki/%D0%A7%D0%B8%D1%81%D0%BB%D0%BE_%D1%81_%D0%BF%D0%BB%D0%B0%D0%B2%D0%B0%D1%8E%D1%89%D0%B5%D0%B9_%D0%B7%D0%B0%D0%BF%D1%8F%D1%82%D0%BE%D0%B9) · [Репозиторий: ryu: d2fixed_buffered_n](https://github.com/ulfjack/ryu/blob/4c0618b0e44f7ef027ebae05d2cc7812048f7c8f/ryu/ryu.h#L34)
+
+<a id="scenario-more_data_ryu_decimal"></a>
+**Записать десятичную цену и малое число**
+
+Запишем цену с двумя цифрами после точки и отдельно представим малое число в краткой форме. Варианты buffered_n возвращают число записанных байтов без завершающего нуля.
+
+```lm3
+include: "../bindings/text.lm2"
+include: "../bindings/standard.lm2"
+
+RyuDecimal:
+    return: int
+    run:
+        [32]char: price
+        [32]char: small
+        int: priceLength text\d2fixed_buffered_n(12.5, 2, @price[0])
+        int: smallLength text\d2s_buffered_n(0.000000125, @small[0])
+        Standard\assert(priceLength > 0 && priceLength < 32)
+        Standard\assert(smallLength > 0 && smallLength < 32)
+        price[priceLength] := 0
+        small[smallLength] := 0
+        Standard\assert(Standard\strcmp(@price[0], "12.50") = 0)
+        Standard\assert(Standard\strcmp(@small[0], "1.25E-7") = 0)
+        Standard\puts("price 12.50; small 1.25E-7")
+        return: 0
+```
+
+Добавим нуль в свободную ячейку каждого буфера и проверим строки 12.50 и 1.25E-7. Фиксированная точность подходит для вывода цены, краткая запись сохраняет значение числа.
+
+[Прототип C99](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_data_ryu_decimal.c&lang=ru&ref=main#line-1) · [Пример LMX](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_data_ryu_decimal.lm3&lang=ru&ref=main#line-1)
 
 
 <a id="method-capi_fd0a3185c5797f11"></a>

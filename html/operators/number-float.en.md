@@ -1260,6 +1260,30 @@ These operations use explicit binary formats: binary16, binary32, binary64, exte
 
   **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Half-precision floating-point format](https://en.wikipedia.org/wiki/Half-precision_floating-point_format) · [Repository: fp16: fp16_ieee_from_fp32_value](https://github.com/Maratyszcza/FP16/blob/782eea126dc5c755827be751a099eb01826175cf/include/fp16/fp16.h#L256)
 
+  <a id="scenario-more_science_half_precision_storage"></a>
+  **Storing a sample in half precision**
+
+  Pack the sample 1.5 into the 16-bit IEEE 754 binary16 format and restore it to float. This value is exactly representable in both formats.
+
+  ```lm3
+  include: "../bindings/standard.lm2"
+  include: "../bindings/number.lm2"
+
+  HalfPrecisionStorage:
+      return: int
+      run:
+          uint16_t: stored number\float\fp16_ieee_from_fp32_value(1.5)
+          float: restored number\float\fp16_ieee_to_fp32_value(stored)
+          Standard\assert(stored = 0x3E00)
+          Standard\assert(restored = 1.5)
+          Standard\puts("binary16 = 0x3E00; restored = 1.5")
+          return: 0
+  ```
+
+  Its binary16 code is 0x3E00 and the restored sample is 1.5. The checks cover both the stored representation and exact recovery for this input.
+
+  [C99 prototype](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_science_half_precision_storage.c&lang=en&ref=main#line-1) · [LMX source](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_science_half_precision_storage.lm3&lang=en&ref=main#line-1)
+
 - [`number\float\fp16_ieee_to_fp32_bits`](../../docs/core_catalog/bindings/number.lm2#L12853)
 
   Convert a 16-bit floating-point number in IEEE half-precision format, in bit representation, to a 32-bit floating-point number in IEEE single-precision format, in bit representation.
@@ -1405,6 +1429,10 @@ DecodeHalf:
 The value is 1.5. Converting the pattern as an ordinary integer would produce a different number.
 
 [`lmx_fp16_ieee_to_float`](../../docs/core_catalog/bindings/help/numeric_extra_fp16.md#method-capi_e39a35e284e54833) · [Reference inputs](../../docs/core_catalog/bindings/numeric_extra_fp16.help.lm2#L47) · [Call check](../../docs/core_catalog/bindings/numeric_extra_fp16.help.lm2#L60)
+
+**Practical examples**
+
+- [Storing a sample in half precision](../../docs/core_catalog/bindings/help/numeric_extra_fp16.md#scenario-more_science_half_precision_storage)
 
 <a id="family-f32"></a>
 ### binary32 format
@@ -3175,6 +3203,10 @@ The result is true. Their sign bits differ but both values are zero.
 
 [`f32_eq`](../../docs/core_catalog/bindings/help/numeric_extra_softfloat.md#method-capi_fd52152f1afd7d6e) · [Reference inputs](../../docs/core_catalog/bindings/numeric_extra_softfloat.help.lm2#L51) · [Call check](../../docs/core_catalog/bindings/numeric_extra_softfloat.help.lm2#L65)
 
+**Practical examples**
+
+- [Exact addition and IEEE 754 rounding flags](../../docs/core_catalog/bindings/help/numeric_extra_softfloat.md#scenario-more_science_ieee_addition_flags)
+
 <a id="family-f64-2"></a>
 ### binary64 format
 
@@ -3991,6 +4023,42 @@ SoftFloat rounding mode and exception flags belong to its software arithmetic. A
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_softfloat.md#method-capi_6be15be8fda95332).
 
   **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: IEEE 754](https://en.wikipedia.org/wiki/IEEE_754) · [Author's source: softfloat](https://www.jhauser.us/arithmetic/SoftFloat.html)
+
+  <a id="scenario-more_science_ieee_addition_flags"></a>
+  **Exact addition and IEEE 754 rounding flags**
+
+  Add 1.5 and 2.25 in software binary64. Then add 1 and 2⁻⁵³ with nearest-even rounding: this is exactly halfway between adjacent values.
+
+  ```lm3
+  include: "../bindings/standard.lm2"
+  include: "../bindings/extensions/numeric_extra_softfloat.lm2"
+
+  IeeeAdditionFlags:
+      return: int
+      run:
+          uint_fast8_t: old_mode SoftFloatNative\roundingMode()
+          uint_fast8_t: old_flags SoftFloatNative\exceptionFlags()
+          SoftFloatNative\setRoundingMode(SoftFloatNative\roundToNearestEven())
+          SoftFloatNative\setExceptionFlags(0)
+          number\float\softfloat\float64_t: a
+          number\float\softfloat\float64_t: b
+          a\v := 0x3ff8000000000000
+          b\v := 0x4002000000000000
+          number\float\softfloat\float64_t: sum number\float\f64_add(a b)
+          Standard\assert(sum\v = 0x400e000000000000 && SoftFloatNative\exceptionFlags() = 0)
+          a\v := 0x3ff0000000000000
+          b\v := 0x3ca0000000000000
+          sum := number\float\f64_add(a b)
+          Standard\assert(sum\v = a\v && SoftFloatNative\exceptionFlags() = SoftFloatNative\inexactFlag())
+          SoftFloatNative\setRoundingMode(old_mode)
+          SoftFloatNative\setExceptionFlags(old_flags)
+          Standard\puts("binary64: 1.5 + 2.25 = 3.75; 1 + 2^-53 rounds to 1 with Inexact")
+          return: 0
+  ```
+
+  The first sum is 3.75 with no exceptions. The second rounds to 1 and sets Inexact; restore the previous rounding mode and flags afterward.
+
+  [C99 prototype](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_science_ieee_addition_flags.c&lang=en&ref=main#line-1) · [LMX source](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_science_ieee_addition_flags.lm3&lang=en&ref=main#line-1)
 
 - [`number\float\f64_div`](../../docs/core_catalog/bindings/number.lm2#L13529)
 

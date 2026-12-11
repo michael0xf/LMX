@@ -19,6 +19,10 @@ The value is 1.5. Converting the pattern as an ordinary integer would produce a 
 
 [`lmx_fp16_ieee_to_float`](#method-capi_e39a35e284e54833)
 
+## Practical examples
+
+- [Storing a sample in half precision](#scenario-more_science_half_precision_storage)
+
 ## Function examples
 
 [`fp16_ieee_to_fp32_value`](#worked-capi_489e42148ed8b5b6)
@@ -188,6 +192,30 @@ floating-point operations and bitcasts between integer and floating-point variab
 Source: [fp16.h:249](https://github.com/Maratyszcza/FP16/blob/782eea126dc5c755827be751a099eb01826175cf/include/fp16/fp16.h#L249) · [fp16.h:256](https://github.com/Maratyszcza/FP16/blob/782eea126dc5c755827be751a099eb01826175cf/include/fp16/fp16.h#L256)
 
 **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Half-precision floating-point format](https://en.wikipedia.org/wiki/Half-precision_floating-point_format) · [Repository: fp16: fp16_ieee_from_fp32_value](https://github.com/Maratyszcza/FP16/blob/782eea126dc5c755827be751a099eb01826175cf/include/fp16/fp16.h#L256)
+
+<a id="scenario-more_science_half_precision_storage"></a>
+**Storing a sample in half precision**
+
+Pack the sample 1.5 into the 16-bit IEEE 754 binary16 format and restore it to float. This value is exactly representable in both formats.
+
+```lm3
+include: "../bindings/standard.lm2"
+include: "../bindings/number.lm2"
+
+HalfPrecisionStorage:
+    return: int
+    run:
+        uint16_t: stored number\float\fp16_ieee_from_fp32_value(1.5)
+        float: restored number\float\fp16_ieee_to_fp32_value(stored)
+        Standard\assert(stored = 0x3E00)
+        Standard\assert(restored = 1.5)
+        Standard\puts("binary16 = 0x3E00; restored = 1.5")
+        return: 0
+```
+
+Its binary16 code is 0x3E00 and the restored sample is 1.5. The checks cover both the stored representation and exact recovery for this input.
+
+[C99 prototype](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_science_half_precision_storage.c&lang=en&ref=main#line-1) · [LMX source](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_science_half_precision_storage.lm3&lang=en&ref=main#line-1)
 
 
 <a id="method-capi_28c5f578890d1dbf"></a>

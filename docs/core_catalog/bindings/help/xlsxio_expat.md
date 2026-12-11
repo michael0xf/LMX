@@ -19,6 +19,10 @@ Line numbering starts at one. The current line after the closing tag is 3.
 
 [`XML_GetCurrentLineNumber64`](#method-capi_34b7ef32abb4b031)
 
+## Practical examples
+
+- [Read XML through Expat events](#scenario-more_data_expat_events)
+
 ## Function examples
 
 [`XML_GetCurrentByteCount64`](#worked-capi_fa19884b4c447a37) · [`XML_GetSpecifiedAttributeCount`](#worked-capi_7ecae66ef4559ba7) · [`XML_SetHashSalt16Bytes`](#worked-capi_b6cc821d0286eb16)
@@ -1060,6 +1064,38 @@ document\markup\expat\XML_Parse(input_parser input_s input_len input_isFinal)
 Source: [expat.h:786](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/expat/lib/expat.h#L786)
 
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Expat (software)](https://en.wikipedia.org/wiki/Expat_%28software%29) · [Repository: expat](https://github.com/libexpat/libexpat)
+
+<a id="scenario-more_data_expat_events"></a>
+**Read XML through Expat events**
+
+Feed an XML document in two chunks. Callbacks count open elements and collect text while preserving their state between XML_Parse calls.
+
+```lm3
+include: "../bindings/document.lm2"
+include: "../bindings/standard.lm2"
+include: "../bindings/extensions/xlsxio_expat.lm2"
+
+ExpatEvents:
+    return: int
+    run:
+        document\markup\expat\XML_Parser: parser document\markup\XML_ParserCreate(0)
+        ExpatNative\Events: events
+        Standard\memset(@events, 0, sizeof(events))
+        Standard\assert(parser != 0)
+        document\markup\XML_SetUserData(parser, @events)
+        document\markup\XML_SetElementHandler(parser, ExpatNative\startCallback(), ExpatNative\endCallback())
+        document\markup\XML_SetCharacterDataHandler(parser, ExpatNative\textCallback())
+        Standard\assert(document\markup\XML_Parse(parser, "<root><value>4", 14, ExpatNative\XML_FALSE()) = ExpatNative\XML_STATUS_OK())
+        Standard\assert(document\markup\XML_Parse(parser, "2</value></root>", 16, ExpatNative\XML_TRUE()) = ExpatNative\XML_STATUS_OK())
+        Standard\assert(events\starts = 2 && events\depth = 0 && Standard\strcmp(@events\text[0], "42") = 0)
+        document\markup\XML_ParserFree(parser)
+        Standard\puts("Expat: 2 elements, text 42")
+        return: 0
+```
+
+After the final chunk, two elements have been read, depth returns to zero and text equals 42. The final-chunk flag makes the parser verify that the XML is complete.
+
+[C99 prototype](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_data_expat_events.c&lang=en&ref=main#line-1) · [LMX source](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_data_expat_events.lm3&lang=en&ref=main#line-1)
 
 
 <a id="method-capi_5e8706ef1c7c4a01"></a>

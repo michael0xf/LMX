@@ -19,6 +19,10 @@ MatchesModelVersion:
 
 [`rt_nnb_version`](#method-capi_ba13fbc7a4db6d45)
 
+## Практические примеры
+
+- [Применение ReLU к тензору](#scenario-more_science_relu_tensor)
+
 ## Примеры вызовов
 
 [`exec_abs`](#worked-capi_7086e769364ea4bd) · [`exec_batch_matmul`](#worked-capi_1af3c3f7fbccb42f) · [`exec_batch_normalization`](#worked-capi_1c38ae42c07e6d5a) · [`exec_depthwise_convolution`](#worked-capi_f4615defc46f9b8a)
@@ -3941,6 +3945,61 @@ int: matched observed = expectedStatus
 Источник: [functions.h:578](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/functions.h#L578) · [functions.h:579](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/functions.h#L579)
 
 **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Rectified linear unit (англ.)](https://en.wikipedia.org/wiki/Rectified_linear_unit) · [Википедия: Нейронная сеть](https://ru.wikipedia.org/wiki/%D0%9D%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Википедия: Функция активации](https://ru.wikipedia.org/wiki/%D0%A4%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D1%8F_%D0%B0%D0%BA%D1%82%D0%B8%D0%B2%D0%B0%D1%86%D0%B8%D0%B8) · [Репозиторий: nnabla_c_runtime: exec_relu](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/functions.h#L579)
+
+<a id="scenario-more_science_relu_tensor"></a>
+**Применение ReLU к тензору**
+
+Создадим вход и выход для четырёх чисел [−2,0,3,−0.5]. Операция ReLU сохраняет положительные значения и заменяет остальные нулём.
+
+```lm3
+include: "../bindings/standard.lm2"
+include: "../bindings/extensions/nnabla_c_runtime_nnabla_c_runtime.lm2"
+
+ReluTensor:
+    return: int
+    run:
+        [1]int: shape [4]
+        [4]float: values [-2, 0, 3, -0.5]
+        [4]float: result [0, 0, 0, 0]
+        [4]float: expected [0, 0, 3, 0]
+        # Tensor descriptors connect the shapes and storage to this operation.
+        NnablaNative\Variable: input
+        NnablaNative\Variable: output
+        Standard\memset(@input 0 sizeof(input))
+        Standard\memset(@output 0 sizeof(output))
+        input\shape\size := 1
+        input\shape\data := @shape[0]
+        input\type := NnablaNative\floatData()
+        input\data := @values[0]
+        output\shape\size := 1
+        output\shape\data := @shape[0]
+        output\type := NnablaNative\floatData()
+        output\data := @result[0]
+        [1]@NnablaNative\Variable: inputs [@input]
+        [1]@NnablaNative\Variable: outputs [@output]
+        NnablaNative\ReluContext: local
+        ml\nnabla\nnabla_c_runtime\rt_function_t: operation
+        Standard\memset(@local 0 sizeof(local))
+        Standard\memset(@operation 0 sizeof(operation))
+        operation\num_of_inputs := 1
+        operation\inputs := @inputs[0]
+        operation\num_of_outputs := 1
+        operation\outputs := @outputs[0]
+        operation\local_context := @local
+        Standard\assert(ml\nnabla\allocate_relu_local_context(@operation) = NnablaNative\success())
+        Standard\assert(ml\nnabla\exec_relu(@operation) = NnablaNative\success())
+        int: i 0
+        while: i < 4
+            Standard\assert(result[i] = expected[i])
+            i := i + 1
+        Standard\assert(ml\nnabla\free_relu_local_context(@operation) = NnablaNative\success())
+        Standard\puts("NNabla ReLU = [0, 0, 3, 0]")
+        return: 0
+```
+
+Получаем [0,0,3,0]. Проверим статусы подготовки, вычисления и освобождения локального контекста; сами буферы принадлежат вызывающей программе.
+
+[Прототип C99](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_science_relu_tensor.c&lang=ru&ref=main#line-1) · [Пример LMX](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_science_relu_tensor.lm3&lang=ru&ref=main#line-1)
 
 
 <a id="method-capi_8c37f9962ab6d4f4"></a>

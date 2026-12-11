@@ -2934,10 +2934,9 @@ Rotation representation, quaternion composition and interpolation.
 
   Rotate direction (1,0,0) by 90° around the Z axis. A quaternion is four numbers that together represent a spatial rotation. Build it from a unit axis and an angle of π/2 radians, then apply it to the direction.
 
-  ```lm2
+  ```lm3
+  include: "../bindings/standard.lm2"
   include: "../bindings/math.lm2"
-  include: "<assert.h>" "<stdio.h>" "<math.h>"
-  include: "linmath.h"
 
   LinmathQuaternionTurn:
       return: int
@@ -2948,16 +2947,16 @@ Rotation representation, quaternion composition and interpolation.
           math\linear\linmath\quat: rotation [0.0, 0.0, 0.0, 1.0]
           math\linear\linmath\quat_rotate(rotation 1.5707963267948966 axis)
           math\linear\quat_mul_vec3(turned rotation direction)
-          c.assert(c.fabs(turned[0]) < 1e-6)
-          c.assert(c.fabs(turned[1] - 1.0) < 1e-6)
-          c.assert(c.fabs(turned[2]) < 1e-6)
-          c.puts("turned direction = (0, 1, 0)")
+          Standard\assert(math\fabs(turned[0]) < 1e-6)
+          Standard\assert(math\fabs(turned[1] - 1.0) < 1e-6)
+          Standard\assert(math\fabs(turned[2]) < 1e-6)
+          Standard\puts("turned direction = (0, 1, 0)")
           return: 0
   ```
 
   The direction becomes (0,1,0), within float rounding error. The input vector remains separate from the result.
 
-  [C99 prototype](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Flinmath-quaternion-turn.c&lang=en&ref=main#line-1) · [LMX source](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Flinmath-quaternion-turn.lm2&lang=en&ref=main#line-1)
+  [C99 prototype](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Flinmath-quaternion-turn.c&lang=en&ref=main#line-1) · [LMX source](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Flinmath-quaternion-turn.lm3&lang=en&ref=main#line-1)
 
 <a id="family-construction"></a>
 ### Construction and representation

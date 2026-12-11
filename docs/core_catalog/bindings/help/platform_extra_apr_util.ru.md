@@ -19,6 +19,10 @@ Base64Capacity:
 
 [`apr_base64_encode_len`](#method-capi_4995926417c4fdcd)
 
+## Практические примеры
+
+- [Собрать публичный URL из разобранных частей](#scenario-more_systems_apu_uri_components)
+
 ## Примеры вызовов
 
 [`apr_brigade_length`](#worked-capi_94d289b68256a79d) · [`apr_bucket_eos_make`](#worked-capi_e6f00a40ef700cb3) · [`apr_crypto_cleanup`](#worked-capi_d6bb21ee3e862880) · [`apr_crypto_init`](#worked-capi_9fc638f157ca79a3)
@@ -10085,6 +10089,39 @@ net\apr_util\uri_parse(input_p input_uri input_uptr)
 Источник: [apr_uri.h:150](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr-util/include/apr_uri.h#L150) · [apr_uri.h:159](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr-util/include/apr_uri.h#L159)
 
 **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
+
+<a id="scenario-more_systems_apu_uri_components"></a>
+**Собрать публичный URL из разобранных частей**
+
+Разберём URL с именем пользователя, портом и строкой запроса. apr_uri_unparse позволяет выбрать, какие части включать в новую строку.
+
+```lm3
+include: "../bindings/net.lm2"
+include: "../bindings/os.lm2"
+include: "../bindings/standard.lm2"
+include: "../bindings/extensions/platform_extra_apr_util.lm2"
+
+MoreSystemsApuUriComponents:
+    return: int
+    run:
+        Standard\assert(os\apr\initialize() = AprUtilNative\APR_SUCCESS())
+        @os\memory\apr\apr_pool_t: pool 0
+        Standard\assert(os\memory\apr\pool_create_ex(@pool 0 0 0) = AprUtilNative\APR_SUCCESS())
+        net\apr_util\apr_uri_t: parts
+        Standard\assert(net\apr_util\uri_parse(pool "https://user@example.test:8443/a?x=1" @parts) = AprUtilNative\APR_SUCCESS())
+        Standard\assert(Standard\strcmp(parts\hostname "example.test") = 0 && parts\port = 8443)
+        Standard\assert(Standard\strcmp(parts\path "/a") = 0 && Standard\strcmp(parts\query "x=1") = 0)
+        @char: publicUrl net\apr_util\uri_unparse(pool @parts AprUtilNative\APR_URI_UNP_OMITUSERINFO() | AprUtilNative\APR_URI_UNP_OMITQUERY())
+        Standard\assert(publicUrl != 0 && Standard\strcmp(publicUrl "https://example.test:8443/a") = 0)
+        os\memory\apr\pool_destroy(pool)
+        os\apr\terminate()
+        Standard\puts("public URL = https://example.test:8443/a")
+        return: 0
+```
+
+Новая строка https://example.test:8443/a сохраняет узел, порт и путь, а данные пользователя и запрос опускаются. Все строки живут до уничтожения пула.
+
+[Прототип C99](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_apu_uri_components.c&lang=ru&ref=main#line-1) · [Пример LMX](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_apu_uri_components.lm3&lang=ru&ref=main#line-1)
 
 
 <a id="method-capi_91c7f4fd77a10eaf"></a>

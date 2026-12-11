@@ -238,10 +238,9 @@ Source: [monocypher.h:88](https://github.com/LoupVaillant/Monocypher/blob/ab2b16
 
 Encrypt “launch at dawn” while authenticating a four-byte cleartext header. The key and nonce are fixed inputs for this reproducible example.
 
-```lm2
+```lm3
+include: "../bindings/standard.lm2"
 include: "../bindings/crypto.lm2"
-include: "<stdio.h>"
-include: "<string.h>"
 
 MonocypherAuthenticatedMessage:
     return: int
@@ -264,7 +263,7 @@ MonocypherAuthenticatedMessage:
         crypto\crypto_aead_lock(@ciphertext[0] @tag[0] @key[0] @nonce[0] @header[0] 4 @message[0] 14)
         int: ok crypto\crypto_aead_unlock(@restored[0] @tag[0] @key[0] @nonce[0] @header[0] 4 @ciphertext[0] 14) = 0
         if: ok != 0
-            ok := c.memcmp(@restored[0] @message[0] 14) = 0
+            ok := Standard\memcmp(@restored[0] @message[0] 14) = 0
         ciphertext[0] ^= 1
         if: crypto\crypto_aead_unlock(@restored[0] @tag[0] @key[0] @nonce[0] @header[0] 4 @ciphertext[0] 14) = 0
             ok := 0
@@ -276,13 +275,13 @@ MonocypherAuthenticatedMessage:
         crypto\crypto_wipe(@restored[0] 14)
         if: ok = 0
             return: 1
-        c.puts("monocypher-authenticated-message: ok")
+        Standard\puts("monocypher-authenticated-message: ok")
         return: 0
 ```
 
 The original message authenticates and is recovered. Changing one byte of either the ciphertext or header causes authentication to fail.
 
-[C99 prototype](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmonocypher-authenticated-message.c&lang=en&ref=main#line-1) · [LMX source](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmonocypher-authenticated-message.lm2&lang=en&ref=main#line-1)
+[C99 prototype](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmonocypher-authenticated-message.c&lang=en&ref=main#line-1) · [LMX source](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmonocypher-authenticated-message.lm3&lang=en&ref=main#line-1)
 
 
 <a id="method-capi_8a83be9eb1a02676"></a>
@@ -387,9 +386,9 @@ Source: [monocypher.h:126](https://github.com/LoupVaillant/Monocypher/blob/ab2b1
 
 Compute a 32-byte BLAKE2b of “abc” in one call and with two updates: “a”, then “bc”.
 
-```lm2
+```lm3
+include: "../bindings/standard.lm2"
 include: "../bindings/crypto.lm2"
-include: "<stdio.h>"
 
 MonocypherBlake2bStream:
     return: int
@@ -408,13 +407,13 @@ MonocypherBlake2bStream:
             return: 1
         if: crypto\crypto_verify32(@streamed[0] @expected[0]) != 0
             return: 1
-        c.puts("monocypher-blake2b-stream: ok")
+        Standard\puts("monocypher-blake2b-stream: ok")
         return: 0
 ```
 
 Both paths match the known digest beginning BDDD813C. The digest size is chosen at initialization, and final completes the stream state.
 
-[C99 prototype](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmonocypher-blake2b-stream.c&lang=en&ref=main#line-1) · [LMX source](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmonocypher-blake2b-stream.lm2&lang=en&ref=main#line-1)
+[C99 prototype](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmonocypher-blake2b-stream.c&lang=en&ref=main#line-1) · [LMX source](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmonocypher-blake2b-stream.lm3&lang=en&ref=main#line-1)
 
 
 <a id="method-capi_c2e3c77fe7175bf2"></a>
@@ -935,9 +934,9 @@ Source: [monocypher.h:225](https://github.com/LoupVaillant/Monocypher/blob/ab2b1
 
 Derive a Monocypher EdDSA key pair from a fixed seed and sign the four bytes “pay:”. Verification uses only the public key.
 
-```lm2
+```lm3
+include: "../bindings/standard.lm2"
 include: "../bindings/crypto.lm2"
-include: "<stdio.h>"
 
 MonocypherSignedMessage:
     return: int
@@ -965,13 +964,13 @@ MonocypherSignedMessage:
         crypto\crypto_wipe(@seed[0] 32)
         if: ok = 0
             return: 1
-        c.puts("monocypher-signed-message: ok")
+        Standard\puts("monocypher-signed-message: ok")
         return: 0
 ```
 
 The original message is accepted; changing either the message or signature is rejected. Wipe the temporary secret-key buffer afterwards.
 
-[C99 prototype](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmonocypher-signed-message.c&lang=en&ref=main#line-1) · [LMX source](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmonocypher-signed-message.lm2&lang=en&ref=main#line-1)
+[C99 prototype](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmonocypher-signed-message.c&lang=en&ref=main#line-1) · [LMX source](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmonocypher-signed-message.lm3&lang=en&ref=main#line-1)
 
 
 <a id="method-capi_dae24583143a317a"></a>
@@ -1907,9 +1906,9 @@ Source: [monocypher.h:194](https://github.com/LoupVaillant/Monocypher/blob/ab2b1
 
 Derive X25519 public keys for two fixed secret keys. Each peer combines its own secret key with the other peer’s public key.
 
-```lm2
+```lm3
+include: "../bindings/standard.lm2"
 include: "../bindings/crypto.lm2"
-include: "<stdio.h>"
 
 MonocypherSharedSecret:
     return: int
@@ -1946,13 +1945,13 @@ MonocypherSharedSecret:
         crypto\crypto_wipe(@rightKey[0] 32)
         if: ok = 0 || crypto\crypto_verify32(@alice[0] @zero[0]) != 0
             return: 1
-        c.puts("monocypher-shared-secret: ok")
+        Standard\puts("monocypher-shared-secret: ok")
         return: 0
 ```
 
 Both peers obtain the same nonzero shared secret and then the same 32-byte BLAKE2b result. Temporary secret material is wiped after comparison.
 
-[C99 prototype](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmonocypher-shared-secret.c&lang=en&ref=main#line-1) · [LMX source](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmonocypher-shared-secret.lm2&lang=en&ref=main#line-1)
+[C99 prototype](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmonocypher-shared-secret.c&lang=en&ref=main#line-1) · [LMX source](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmonocypher-shared-secret.lm3&lang=en&ref=main#line-1)
 
 
 <a id="method-capi_1016e58fc612ff24"></a>

@@ -1,0 +1,11 @@
+  include: "../bindings/standard.lm2"
+  include: "../bindings/math.lm2"
+
+  CephesNormalTolerance:
+      return: int
+      run:
+          double: sigma 0.5
+          double: probability math\ndtr(1.0 / sigma) - math\ndtr(-1.0 / sigma)
+          Standard\assert(math\fabs(probability - 0.9544997361036416) < 1e-12)
+          Standard\puts("within tolerance = 95.45%")
+          return: 0

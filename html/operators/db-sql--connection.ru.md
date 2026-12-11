@@ -844,6 +844,44 @@
 
   **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: PostgreSQL](https://ru.wikipedia.org/wiki/PostgreSQL) · [Документация: PQconninfoParse](https://www.postgresql.org/docs/18/libpq-connect.html) · [Репозиторий: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
 
+  <a id="scenario-more_data_libpq_conninfo"></a>
+  **Проверить параметры PostgreSQL без соединения**
+
+  Разберём строку параметров PostgreSQL без подключения к серверу. PQconninfoParse выдаёт массив именованных параметров, завершающийся элементом с пустым keyword.
+
+  ```lm3
+  include: "../bindings/db.lm2"
+  include: "../bindings/standard.lm2"
+  include: "../bindings/extensions/postgresql_postgresql_libpq.lm2"
+
+  LibpqConninfo:
+      return: int
+      run:
+          @char: error 0
+          @db\sql\postgresql_libpq\PQconninfoOption: options db\sql\PQconninfoParse("host=localhost dbname=example user=reader", @error)
+          int: databaseFound 0
+          int: userFound 0
+          Standard\assert(options != 0 && error = 0)
+          @db\sql\postgresql_libpq\PQconninfoOption: option options
+          while: option\keyword != 0
+              if: Standard\strcmp(option\keyword, "dbname") = 0
+                  databaseFound := option\val != 0 && Standard\strcmp(option\val, "example") = 0
+              if: Standard\strcmp(option\keyword, "user") = 0
+                  userFound := option\val != 0 && Standard\strcmp(option\val, "reader") = 0
+              option := LibpqNative\nextOption(option)
+          Standard\assert(databaseFound && userFound)
+          db\sql\PQconninfoFree(options)
+          options := db\sql\PQconninfoParse("unknown_example_option=1", @error)
+          Standard\assert(options = 0 && error != 0)
+          db\sql\PQfreemem(error)
+          Standard\puts("PostgreSQL settings: database example, user reader; invalid option rejected")
+          return: 0
+  ```
+
+  Проверим имя базы example и пользователя reader. Неизвестный параметр отвергается; строка ошибки и массив параметров освобождаются разными функциями libpq.
+
+  [Прототип C99](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_data_libpq_conninfo.c&lang=ru&ref=main#line-1) · [Пример LMX](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_data_libpq_conninfo.lm3&lang=ru&ref=main#line-1)
+
 - [`db\sql\PQisBusy`](../../docs/core_catalog/bindings/db.lm2#L23953)
 
   Подпрограммы для управления асинхронным запросом

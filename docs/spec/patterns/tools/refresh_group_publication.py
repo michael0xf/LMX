@@ -1,80 +1,136 @@
 #!/usr/bin/env python3
-"""Regenerate groups01--08 from their current JSON; no old-archive migration.
+"""Render pattern pages without replacing reviewed prose with old agent notes.
 
-Only source/Markdown/catalog mirrors are written. Statistics/PDF/XLSX have their
-own generators. Tiny syntax alternatives remain prose, not duplicate code.
+Code and catalogue descriptions live in each group's patterns.json. Reviewed
+page prose lives in provenance/pattern-pages/<group>/*.md.in; its links are
+relative to the published page. {{listing:LANGUAGE}} and {{metrics}} insert
+complete current listings and their sizes. Statistics/PDF/XLSX summaries
+retain their separate generators.
 """
 from pathlib import Path
-import json,re
-ROOT=Path(__file__).resolve().parents[1]
-LANG={'LMX':('lmx','lm3','lmx'),'Java':('java','java','java'),'Go':('go','go','go'),'Python':('python','py','python'),'C#':('csharp','cs','csharp'),'Erlang':('erlang','erl','erlang'),'Rust':('rust','rs','rust'),'TypeScript':('typescript','ts','typescript')}
-def order(p):return(p.get('paired_with',p['id']),p.get('kind')=='implementation',p['id'])
-def metric(code):return(sum(not c.isspace() for c in code),sum(bool(x.strip()) for x in code.splitlines()))
-def link(p):return f"{p['id']:03d}_{p['slug']}_comparision.md"
-def related(p,by,lang):
- ids=p.get('usage_ids',[]) if p.get('kind')=='implementation' else p.get('implementation_ids',[])
- if not ids:return ''
- title=('Примеры использования' if p.get('kind')=='implementation' else 'Отдельное сравнение реализации') if lang=='ru' else ('Usage examples' if p.get('kind')=='implementation' else 'Separate implementation comparison')
- return '**'+title+':** '+', '.join(f"[{i:03d}. {by[i]['name']}]({link(by[i])})" for i in ids)
-def main():
- count=0
- for f in sorted(ROOT.glob('0[1-8]_*/patterns.json')):
-  group=json.loads(f.read_text());directory=f.parent;by={p['id']:p for p in group['patterns']}
-  rows=[]
-  for p in sorted(group['patterns'],key=order):
-   scope='Реализация библиотеки' if p.get('kind')=='implementation' else 'Использование библиотеки' if p.get('implementation_ids') else {'core':'Ядро сценария','protocol':'Протокол и порты','executable':'Самостоятельный пример'}.get(p['scope'],p['scope'])
-   out=[f"# {p['id']:03d}. {p['name']}",p['summary_ru'],related(p,by,'ru'),'## Общий сценарий',p['scenario_ru'],'**Ожидаемое наблюдение:** '+p['expected_ru'],'**Граница сравнения:** '+scope+'. '+p['limits_ru']]
-   if p.get('implementation_ids'):
-    if p.get('comparison_level')=='shared_implementation_client':
-     out+=['Все клиенты этой узкой пары используют полностью показанный общий компонент из связанной строки реализации. Он учитывается один раз отдельно; асинхронный библиотечный клиент имеет собственный договор.']
+import argparse
+import json
+import re
+
+ROOT = Path(__file__).resolve().parents[1]
+TEMPLATES = ROOT.parents[2] / "provenance/pattern-pages"
+LANG = {
+    "LMX": ("lmx", "lm3", "lmx"), "Java": ("java", "java", "java"),
+    "Go": ("go", "go", "go"), "Python": ("python", "py", "python"),
+    "C#": ("csharp", "cs", "csharp"), "Erlang": ("erlang", "erl", "erlang"),
+    "Rust": ("rust", "rs", "rust"), "TypeScript": ("typescript", "ts", "typescript"),
+}
+
+
+def order(pattern):
+    return (pattern.get("paired_with", pattern["id"]),
+            pattern.get("kind") == "implementation", pattern["id"])
+
+
+def metric(code):
+    return sum(not c.isspace() for c in code), sum(bool(line.strip()) for line in code.splitlines())
+
+
+def link(pattern, language="ru", directory=None):
+    stem = f"{pattern['id']:03d}_{pattern['slug']}_comparision"
+    if language == "en" and directory and (ROOT / directory / (stem + ".en.md")).is_file():
+        return stem + ".en.md"
+    return stem + ".md"
+
+
+def related(pattern, by_id, language, directory):
+    implementation = pattern.get("kind") == "implementation"
+    ids = pattern.get("usage_ids", []) if implementation else pattern.get("implementation_ids", [])
+    if not ids:
+        return ""
+    if language == "ru":
+        title = "Примеры использования" if implementation else "Отдельное сравнение реализации"
     else:
-     out+=['LMX использует существующие средства ядра или явно названную компактную группу, определённую в связанном сравнении реализации. Иностранные клиенты используют настоящие средства языка или установленную библиотеку.']
-   if p.get('kind')=='implementation':
-    shared=any(by[i].get('comparison_level')=='shared_implementation_client' for i in p.get('usage_ids',[]) if i in by)
-    out+=['Это полная общая реализация для связанных клиентов всех трёх языков; её стоимость считается один раз отдельно и в суммарной цене компонента.' if shared else 'Это самостоятельное сравнение реализаций. Весь показанный код считается здесь; связанные иностранные клиенты используют настоящие библиотечные средства. Общие runtime-примитивы и их границы перечислены отдельно.']
-   sizes=[]
-   if p.get('comparison_level')=='shared_implementation_client':scope='Клиент общего компонента'
-   for l in p['listings']:
-    code=l['code'].strip()+'\n';folder,ext,fence=LANG[l['language']]
-    source=f"examples/{folder}/{p['id']:03d}_{p['slug']}.{ext}"
-    (directory/source).parent.mkdir(parents=True,exist_ok=True);(directory/source).write_text(code)
-    out += ['## '+l['language'],f'```{fence}\n{code}```',l.get('notes_ru',''),f'[Отдельный листинг]({source})']
-    sizes.append(metric(code))
-   out += ['## Разбор LMX',p['lmx_notes_ru'],'## Сопоставление',p['comparison_ru']]
-   if p.get('extended_comparison'):out+=['## Отдельный расширенный договор','[Обобщённая или асинхронная пара 23-Nov]('+p['extended_comparison']+'). Она сохраняется отдельно и не включается в размер этой основной строки.']
-   if p.get('minor_alternatives_note_ru'):out += ['### Небольшие варианты записи',p['minor_alternatives_note_ru']]
-   if p.get('post_scope_note_ru'):out += ['### Асинхронная граница',p['post_scope_note_ru']]
-   out += ['## Объём показанного исходника','| Язык | Непробельные символы | Непустые строки |\n| --- | ---: | ---: |\n'+'\n'.join(f"| {l['language']} | {m[0]} | {m[1]} |" for l,m in zip(p['listings'],sizes)),'Подсчёт включает весь показанный код и комментарии; исключаются только пробельные символы. Это размер листинга, не скорость или размер полной системы. [Методика](../COMPARISON_METHODOLOGY.ru.md).','Автор считает явные конечные списки отказов и общий Throws/copy(@Throws) преимуществом LMX: видно, какой метод какие исходы порождает. Основные размеры и отношения сохраняют весь текст. Все объявления, аргументы и ссылки на общий банк ошибок учитываются целиком.','## English explanation',p['summary_en'],related(p,by,'en'),'**Scenario.** '+p['scenario_en'],'**Expected observation.** '+p['expected_en'],'**LMX.** '+p['lmx_notes_en'],'**Comparison.** '+p['comparison_en'],'**Scope and limitations.** '+p['limits_en']]
-   if p.get('post_scope_note_en'):out += [p['post_scope_note_en']]
-   out += ['### Dependencies and execution boundaries','\n'.join('- **'+l['language']+':** '+l.get('notes_en','') for l in p['listings']),'## Источники / Sources','\n'.join(f"- [{s['title']}]({s['url']}) — {s.get('why_ru',s.get('note_ru','Официальный контракт.'))}" for s in p['sources']),'**Норма LMX:** [CORE](../../CORE.md), [семантика](../../LMX_semantics.en.md), [guide](../../LMX_semantics_guide.en.md).']
-   (directory/link(p)).write_text('\n\n'.join(x for x in out if x)+'\n')
-   rows.append('| '+f"{p['id']:03d}"+' | '+f"[{p['name']}]({link(p)})"+' | '+' | '.join(f'{m[0]} / {m[1]}' for m in sizes)+' | '+scope+' |')
-   count+=1
-  # Catalog prose is generated from the same semantic records, without code.
-  for lang in ['ru','en']:
-   title=group['group_title_'+lang]
-   text=[f'# LMX: {title}',group['rationale_'+lang],group['overview_'+lang],'## '+('Файлы' if lang=='ru' else 'Files'),'\n'.join(f'- [{label}](LMX_Comparison_{directory.name}.{ext})' for label,ext in [('Markdown','md'),('Excel','xlsx'),('PDF','pdf'),('CSV','csv')]),'## '+('Каталог' if lang=='ru' else 'Catalog')]
-   for p in sorted(group['patterns'],key=order):
-    text += [f"### {p['id']:03d}. [{p['name']}]({link(p)})",p['summary_'+lang],related(p,by,lang),('**Сценарий:** ' if lang=='ru' else '**Scenario:** ')+p['scenario_'+lang],('**Наблюдение:** ' if lang=='ru' else '**Observation:** ')+p['expected_'+lang],p['comparison_'+lang]]
-   (directory/f'LMX_Design_Patterns.{lang}.md').write_text('\n\n'.join(x for x in text if x)+'\n')
-  cmp=directory/f'LMX_Comparison_{directory.name}.md'
-  lines=cmp.read_text().splitlines();positions=[i for i,l in enumerate(lines) if re.match(r'^\|\s*\d+\s*\|',l)]
-  assert len(positions)==len(rows),(directory,len(positions),len(rows))
-  for pos,row in zip(positions,rows):lines[pos]=row
-  header=next((i for i,l in enumerate(lines) if l.startswith('| ID |')),None)
-  if header is not None:
-   lines[header]='| ID | Паттерн | LMX | '+' | '.join(group['languages'])+' | Граница |'
-   lines[header+1]='| ---: | --- | ---: | ---: | ---: | --- |'
-  cmp.write_text('\n'.join(lines).replace('Дата редакции: 2026-11-22','Дата редакции: 2026-11-23')+'\n')
-  readme=directory/'README.md';s=readme.read_text()
-  if '## Редакция 23 ноября 2026' not in s:
-   s+='\n## Редакция 23 ноября 2026\n\nИностранные clients используют реальные библиотечные средства. Самостоятельные реализации сохранены как отдельные сравнения с ядром LMX. Местные изменения аргументов/return/leaf-вызовов не дублируются целыми листингами. [Реестр этой проверки](../validation/group_library_revision_20261123.json).\n'
-   readme.write_text(s)
- # This sole auxiliary file differed only by the same leaf read expression.
- redundant=ROOT/'07_state_coordination/examples/lmx/070_monitor_object_direct_expression.lm3'
- if redundant.exists():redundant.unlink()
- print(json.dumps({'groups':8,'comparison_records':count,'source_mirrors':count*3}))
-if __name__=='__main__':
- main()
- from full_source_tables import clean_paths
- clean_paths(path for group in ROOT.glob('0[1-8]_*') for path in group.rglob('*') if path.is_file() and path.suffix in {'.md','.csv'})
+        title = "Usage examples" if implementation else "Separate implementation comparison"
+    return "**" + title + ":** " + ", ".join(
+        f"[{i:03d}. {by_id[i]['name']}]({link(by_id[i], language, directory)})" for i in ids)
+
+
+def render_page(pattern, template):
+    result = template
+    sizes = ["| Язык | Непробельные символы | Непустые строки |",
+             "| --- | ---: | ---: |"]
+    for listing in pattern["listings"]:
+        language = listing["language"]
+        code = listing["code"].strip() + "\n"
+        marker = "{{listing:" + language + "}}"
+        if result.count(marker) != 1:
+            raise ValueError(f"Expected one {marker} in {link(pattern)}")
+        result = result.replace(marker, "```" + LANG[language][2] + "\n" + code + "```")
+        chars, lines = metric(code)
+        sizes.append(f"| {language} | {chars} | {lines} |")
+    if result.count("{{metrics}}") != 1:
+        raise ValueError("Expected one metrics table in " + link(pattern))
+    result = result.replace("{{metrics}}", "\n".join(sizes))
+    if re.search(r"\{\{(?:listing:[^}]+|metrics)\}\}", result):
+        raise ValueError("Unexpanded page field in " + link(pattern))
+    return result.rstrip() + "\n"
+
+
+def render_catalogue(group, directory, language):
+    ru = language == "ru"
+    by_id = {p["id"]: p for p in group["patterns"]}
+    parts = ["# LMX: " + group["group_title_" + language], group["rationale_" + language],
+             group["overview_" + language], "## " + ("Файлы" if ru else "Files")]
+    parts.append("\n".join(f"- [{label}](LMX_Comparison_{directory}.{suffix})" for label, suffix in
+                           (("Markdown", "md"), ("Excel", "xlsx"), ("PDF", "pdf"), ("CSV", "csv"))))
+    parts.append("## " + ("Каталог" if ru else "Catalog"))
+    for pattern in sorted(group["patterns"], key=order):
+        parts.append(f"### {pattern['id']:03d}. [{pattern['name']}]({link(pattern, language, directory)})")
+        authored = pattern.get("catalog_text_" + language)
+        if authored:
+            parts.append(authored)
+            continue
+        parts.extend((pattern["summary_" + language], related(pattern, by_id, language, directory),
+                      ("**Сценарий:** " if ru else "**Scenario:** ") + pattern["scenario_" + language],
+                      ("**Наблюдение:** " if ru else "**Observation:** ") + pattern["expected_" + language],
+                      pattern["comparison_" + language]))
+    return "\n\n".join(part for part in parts if part) + "\n"
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--check", action="store_true", help="verify generated files without writing")
+    args = parser.parse_args()
+    mismatches = []
+    records = 0
+
+    def publish(path, content):
+        if path.is_file() and path.read_text() == content:
+            return
+        if args.check:
+            mismatches.append(str(path.relative_to(ROOT)))
+        else:
+            path.parent.mkdir(parents=True, exist_ok=True)
+            path.write_text(content)
+
+    groups = sorted(ROOT.glob("0[1-8]_*/patterns.json"))
+    for source in groups:
+        group = json.loads(source.read_text())
+        directory = source.parent
+        for pattern in group["patterns"]:
+            template = TEMPLATES / directory.name / (link(pattern) + ".in")
+            if not template.is_file():
+                raise ValueError("Add reviewed page prose before publishing: " + str(template))
+            publish(directory / link(pattern), render_page(pattern, template.read_text()))
+            for listing in pattern["listings"]:
+                folder, extension, _ = LANG[listing["language"]]
+                name = f"{pattern['id']:03d}_{pattern['slug']}.{extension}"
+                publish(directory / "examples" / folder / name, listing["code"].strip() + "\n")
+            records += 1
+        for language in ("ru", "en"):
+            publish(directory / f"LMX_Design_Patterns.{language}.md",
+                    render_catalogue(group, directory.name, language))
+    if mismatches:
+        raise SystemExit("Out-of-date pattern pages: " + ", ".join(mismatches))
+    print(json.dumps({"groups": len(groups), "comparison_records": records,
+                      "source_mirrors": records * 3, "mode": "check" if args.check else "write"}))
+
+
+if __name__ == "__main__":
+    main()

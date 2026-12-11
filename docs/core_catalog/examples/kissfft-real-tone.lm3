@@ -1,0 +1,31 @@
+include: "../bindings/standard.lm2"
+include: "../bindings/math.lm2"
+
+KissfftRealTone:
+    return: int
+    run:
+        [8]math\transform\kissfft\kiss_fft_scalar: input [1.0, 0.0, -1.0, 0.0, 1.0, 0.0, -1.0, 0.0]
+        [8]math\transform\kissfft\kiss_fft_scalar: restored
+        [5]math\transform\kissfft\kiss_fft_cpx: spectrum
+        math\transform\kissfft\kiss_fftr_cfg: forward math\transform\kiss_fftr_alloc(8 0 0 0)
+        math\transform\kissfft\kiss_fftr_cfg: inverse math\transform\kiss_fftr_alloc(8 1 0 0)
+        Standard\assert(forward != 0)
+        Standard\assert(inverse != 0)
+        math\transform\kiss_fftr(forward @input[0] @spectrum[0])
+        int: k 0
+        while: k < 5
+            float: expected 0.0
+            if: k = 2
+                expected := 4.0
+            Standard\assert(math\fabs(spectrum[k]\r - expected) < 1e-5)
+            Standard\assert(math\fabs(spectrum[k]\i) < 1e-5)
+            k := k + 1
+        math\transform\kiss_fftri(inverse @spectrum[0] @restored[0])
+        int: i 0
+        while: i < 8
+            Standard\assert(math\fabs(restored[i] / 8.0 - input[i]) < 1e-5)
+            i := i + 1
+        Standard\free(inverse)
+        Standard\free(forward)
+        Standard\puts("bin 2 = 4; eight samples restored")
+        return: 0

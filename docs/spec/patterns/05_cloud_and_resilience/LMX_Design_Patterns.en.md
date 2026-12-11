@@ -13,7 +13,7 @@ All 12 original patterns in this group and the added Backpressure pattern are re
 
 ## Catalog
 
-### 038. [Circuit Breaker](038_circuit_breaker_comparision.md)
+### 038. [Circuit Breaker](038_circuit_breaker_comparision.en.md)
 
 After two consecutive failures the owner temporarily rejects calls, then admits a recovery probe.
 
@@ -23,11 +23,11 @@ After two consecutive failures the owner temporarily rejects calls, then admits 
 
 LMX stores the machine in a Message; Go and C# use an instance. The serial contract, rather than a shared atomic flag, permits only one recovery probe at a time.
 
-### 039. [Retry](039_retry_comparision.md)
+### 039. [Retry](039_retry_comparision.en.md)
 
 Bounded retry of a transient failure with delay between attempts.
 
-**Separate implementation comparison:** [097. Retry Library — Implementation](097_retry_library_implementation_comparision.md)
+**Separate implementation comparison:** [097. Retry Library — Implementation](097_retry_library_implementation_comparision.en.md)
 
 **Scenario:** An idempotent read returns 503,503,200. Allow three attempts and delays of 1 and 2 units.
 
@@ -35,11 +35,11 @@ Bounded retry of a transient failure with delay between attempts.
 
 The synchronous 22-Nov contract retries completed callbacks only on status 503. All clients use the complete helper in 097, counted once separately. The wider asynchronous 23-Nov comparison is retained separately. The LMX implementation is shared and generic; the foreign client retains its stated application profile. The source comparison does not equate the complete general-purpose library coverage.
 
-### 097. [Retry Library — Implementation](097_retry_library_implementation_comparision.md)
+### 097. [Retry Library — Implementation](097_retry_library_implementation_comparision.en.md)
 
 Generic retry preserves the actual result and uses explicit retryOn/delay/limit policies.
 
-**Usage examples:** [039. Retry](039_retry_comparision.md), [045. Ambassador](045_ambassador_comparision.md)
+**Usage examples:** [039. Retry](039_retry_comparision.en.md), [045. Ambassador](045_ambassador_comparision.en.md)
 
 **Scenario:** The first client chooses 3 attempts and a recording delay: request returns 503,503,200. The second chooses 2 attempts without delay: request returns 503,200. Also check immediate completion on 400 and no retry when the limit is 1.
 
@@ -47,7 +47,7 @@ Generic retry preserves the actual result and uses explicit retryOn/delay/limit 
 
 These are complete application implementations of the same API, not an imported retry on one side versus a handwritten loop on another. LMX uses an ordinary operand, Go an exported package function, and C# a static method. The two clients share one library implementation. Client and implementation sizes are reported separately; their sum is not claimed to be smaller than the original standalone listings. The wider 23-Nov contract remains in a separate comparison and does not replace this finite task.
 
-### 040. [Bulkhead](040_bulkhead_comparision.md)
+### 040. [Bulkhead](040_bulkhead_comparision.en.md)
 
 Partitioning concurrent work limits between independent destinations.
 
@@ -57,7 +57,7 @@ Partitioning concurrent work limits between independent destinations.
 
 LMX assigns permits to two owners; Go and C# use independent semaphores. A single Message executing both long operations would not isolate their delays.
 
-### 042. [API Gateway](042_api_gateway_comparision.md)
+### 042. [API Gateway](042_api_gateway_comparision.en.md)
 
 One HTTP endpoint selects an explicit route to an internal service.
 
@@ -67,7 +67,7 @@ One HTTP endpoint selects an explicit route to an internal service.
 
 LMX already supplies the HTTP profile and admission model; an application route table is still needed. Control listings use the same transport contract.
 
-### 043. [Backends for Frontends](043_backends_for_frontends_comparision.md)
+### 043. [Backends for Frontends](043_backends_for_frontends_comparision.en.md)
 
 Different frontends receive separate aggregation operations over a shared backend.
 
@@ -77,7 +77,7 @@ Different frontends receive separate aggregation operations over a shared backen
 
 The difference is frontend-specific aggregation and independent deployment boundaries. Neither a Message nor a short function alone creates a complete BFF.
 
-### 044. [Sidecar](044_sidecar_comparision.md)
+### 044. [Sidecar](044_sidecar_comparision.en.md)
 
 Auxiliary processing runs beside the application in a separate process with a shared deployment lifecycle.
 
@@ -87,11 +87,11 @@ Auxiliary processing runs beside the application in a separate process with a sh
 
 The core is small in every language; Sidecar is primarily deployment: two processes/containers, one lifecycle and an endpoint. A child Message in the same process provides weaker isolation.
 
-### 045. [Ambassador](045_ambassador_comparision.md)
+### 045. [Ambassador](045_ambassador_comparision.en.md)
 
 A local network proxy hides the remote endpoint and retry policy from its client.
 
-**Separate implementation comparison:** [097. Retry Library — Implementation](097_retry_library_implementation_comparision.md)
+**Separate implementation comparison:** [097. Retry Library — Implementation](097_retry_library_implementation_comparision.en.md)
 
 **Scenario:** The client requests a catalog. The ambassador calls its configured endpoint: first status 503, then 200.
 
@@ -99,7 +99,7 @@ A local network proxy hides the remote endpoint and retry policy from its client
 
 The synchronous 22-Nov contract retries completed callbacks only on status 503. All clients use the complete helper in 097, counted once separately. The wider asynchronous 23-Nov comparison is retained separately. The LMX implementation is shared and generic; the foreign client retains its stated application profile. The source comparison does not equate the complete general-purpose library coverage.
 
-### 049. [Cache-Aside](049_cache_aside_comparision.md)
+### 049. [Cache-Aside](049_cache_aside_comparision.en.md)
 
 The application loads a missing value and explicitly invalidates the cache after a store update.
 
@@ -109,7 +109,7 @@ The application loads a missing value and explicitly invalidates the cache after
 
 LMX places the cache in its owner Message, controlling get and put. Control versions have the same confinement; this is not a globally coherent distributed cache.
 
-### 052. [Throttling](052_throttling_comparision.md)
+### 052. [Throttling](052_throttling_comparision.en.md)
 
 Admission limits requests within a fixed time window.
 
@@ -119,7 +119,7 @@ Admission limits requests within a fixed time window.
 
 Algorithm and state are the same; a Message removes concurrent mutation within that owner. Different owners do not automatically share a global quota.
 
-### 053. [Queue-Based Load Leveling](053_queue_based_load_leveling_comparision.md)
+### 053. [Queue-Based Load Leveling](053_queue_based_load_leveling_comparision.en.md)
 
 A queue decouples burst admission from a limited processing rate.
 
@@ -129,7 +129,7 @@ A queue decouples burst admission from a limited processing rate.
 
 The LMX inbox provides delivery; the application buffer and processing rate are explicit. No listing misrepresents an unbounded queue as backpressure.
 
-### 054. [Competing Consumers](054_competing_consumers_comparision.md)
+### 054. [Competing Consumers](054_competing_consumers_comparision.en.md)
 
 Several workers request work from a single queue owner.
 
@@ -139,7 +139,7 @@ Several workers request work from a single queue owner.
 
 Workers never concurrently execute one LMX Thread: take requests compete at QueueMessage, then work runs in distinct Messages. Go and .NET channels provide atomic dequeue.
 
-### 056. [Health Endpoint Monitoring](056_health_endpoint_monitoring_comparision.md)
+### 056. [Health Endpoint Monitoring](056_health_endpoint_monitoring_comparision.en.md)
 
 Separate checks report process liveness and readiness to serve requests.
 
@@ -149,7 +149,7 @@ Separate checks report process liveness and readiness to serve requests.
 
 The existing LMX HTTP profile separates admission from semantic response, so readiness comes from the handler result. Mail acceptance alone does not make the service ready.
 
-### 087. [Backpressure](087_backpressure_comparision.md)
+### 087. [Backpressure](087_backpressure_comparision.en.md)
 
 A producer sends items only within explicit consumer-issued credit.
 

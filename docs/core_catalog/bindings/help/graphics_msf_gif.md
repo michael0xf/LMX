@@ -21,6 +21,10 @@ A result of 1 means frames can be added. Finish with `msf_gif_end` and release t
 
 [`msf_gif_begin`](#method-capi_a98b7ab22c3a203c)
 
+## Practical examples
+
+- [Build a GIF in memory and read its frame](#scenario-more_systems_msf_gif_memory)
+
 ## Function examples
 
 [`msf_gif_end`](#worked-capi_e362bf5394bf3291)
@@ -63,6 +67,44 @@ image\msf_gif\msf_gif_begin(input_handle input_width input_height)
 Source: [msf_gif.h:114](https://github.com/notnullnotvoid/msf_gif/blob/f56d744e0962fdf66f89a8c2e1188c69579d1845/msf_gif.h#L114) · [msf_gif.h:119](https://github.com/notnullnotvoid/msf_gif/blob/f56d744e0962fdf66f89a8c2e1188c69579d1845/msf_gif.h#L119) · [msf_gif.h:119](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/msf_gif/msf_gif.h#L119)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: GIF](https://en.wikipedia.org/wiki/GIF) · [Repository: msf_gif: msf_gif_begin](https://github.com/notnullnotvoid/msf_gif/blob/f56d744e0962fdf66f89a8c2e1188c69579d1845/msf_gif.h#L119)
+
+<a id="scenario-more_systems_msf_gif_memory"></a>
+**Build a GIF in memory and read its frame**
+
+Encode a red 2 × 2 image as GIF with a delay of ten hundredths of a second. Read the result with stb_image, which supports GIF local palettes.
+
+```lm3
+include: "../bindings/image.lm2"
+include: "../bindings/standard.lm2"
+
+MoreSystemsMsfGifMemory:
+    return: int
+    run:
+        []uchar: pixels [255 0 0 255 255 0 0 255 255 0 0 255 255 0 0 255]
+        image\msf_gif\MsfGifState: state
+        Standard\memset(@state 0 sizeof(state))
+        Standard\assert(image\msf_gif\msf_gif_begin(@state 2 2))
+        Standard\assert(image\msf_gif\msf_gif_frame(@state @pixels[0] 10 16 8))
+        image\msf_gif\MsfGifResult: result image\msf_gif\msf_gif_end(@state)
+        Standard\assert(result\data != 0 && result\dataSize > 0)
+        int: width 0
+        int: height 0
+        int: channels 0
+        @uchar: rgb image\stb\stbi_load_from_memory(result\data result\dataSize @width @height @channels 3)
+        Standard\assert(rgb != 0 && width = 2 && height = 2)
+        int: i 0
+        while: i < 4
+            Standard\assert(rgb[3 * i] >= 248 && rgb[3 * i + 1] <= 7 && rgb[3 * i + 2] <= 7)
+            i += 1
+        image\stb\stbi_image_free(rgb)
+        image\msf_gif\msf_gif_free(result)
+        Standard\puts("GIF memory encode: 2x2 red, delay = 10 cs")
+        return: 0
+```
+
+The reader restores a red frame with the expected dimensions. Release the encoded buffer with msf_gif_free.
+
+[C99 prototype](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_msf_gif_memory.c&lang=en&ref=main#line-1) · [LMX source](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_msf_gif_memory.lm3&lang=en&ref=main#line-1)
 
 
 <a id="method-capi_e2465970a924a42c"></a>

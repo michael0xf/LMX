@@ -1,0 +1,22 @@
+  include: "../bindings/db.lm2"
+  include: "../bindings/standard.lm2"
+  include: "../bindings/extensions/databases_hiredis.lm2"
+
+  HiredisResp:
+      return: int
+      run:
+          @db\redis\hiredis\redisReader: reader db\redis\redisReaderCreate()
+          @: decoded 0
+          Standard\assert(reader != 0)
+          Standard\assert(db\redis\redisReaderFeed(reader, "*2\r\n$4\r\nname\r\n:4", 16) = HiredisNative\REDIS_OK())
+          Standard\assert(db\redis\redisReaderGetReply(reader, @decoded) = HiredisNative\REDIS_OK() && decoded = 0)
+          Standard\assert(db\redis\redisReaderFeed(reader, "2\r\n", 3) = HiredisNative\REDIS_OK())
+          Standard\assert(db\redis\redisReaderGetReply(reader, @decoded) = HiredisNative\REDIS_OK() && decoded != 0)
+          @HiredisNative\Reply: reply (cast: (@HiredisNative\Reply) decoded)
+          Standard\assert(reply\type = HiredisNative\REDIS_REPLY_ARRAY() && reply\elements = 2)
+          Standard\assert(reply\element[0]\type = HiredisNative\REDIS_REPLY_STRING() && Standard\strcmp(reply\element[0]\str, "name") = 0)
+          Standard\assert(reply\element[1]\type = HiredisNative\REDIS_REPLY_INTEGER() && reply\element[1]\integer = 42)
+          db\redis\freeReplyObject(reply)
+          db\redis\redisReaderFree(reader)
+          Standard\puts("RESP reply: name, 42")
+          return: 0

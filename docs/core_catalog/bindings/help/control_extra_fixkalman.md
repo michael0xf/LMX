@@ -19,6 +19,10 @@ The result points to a two-element column inside the filter. Keep the filter ali
 
 [`kalman_get_state_vector`](#method-capi_a9346de9013bf90a)
 
+## Practical examples
+
+- [A scalar Kalman measurement update](#scenario-more_science_scalar_measurement_update)
+
 ## Function examples
 
 [`kalman_filter_initialize_uc`](#worked-capi_406ef932083b3559) · [`kalman_get_input_vector`](#worked-capi_dc9d63e9766d5445) · [`kalman_predict_x`](#worked-capi_1f78aa14d54ea612)
@@ -62,6 +66,40 @@ math\filter\fixkalman\kalman_correct(input_kf input_kfm)
 Source: [fixkalman.c:675](https://github.com/sunsided/libfixkalman/blob/fda184f12e4207efbdf8cea2a5deb7a5e4884b2b/fixkalman.c#L675) · [fixkalman.h:263](https://github.com/sunsided/libfixkalman/blob/fda184f12e4207efbdf8cea2a5deb7a5e4884b2b/fixkalman.h#L263) · [fixkalman.h:268](https://github.com/sunsided/libfixkalman/blob/fda184f12e4207efbdf8cea2a5deb7a5e4884b2b/fixkalman.h#L268)
 
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Kalman filter](https://en.wikipedia.org/wiki/Kalman_filter) · [Repository: fixkalman: kalman_correct](https://github.com/sunsided/libfixkalman/blob/fda184f12e4207efbdf8cea2a5deb7a5e4884b2b/fixkalman.h#L268)
+
+<a id="scenario-more_science_scalar_measurement_update"></a>
+**A scalar Kalman measurement update**
+
+The prior estimate is 10 with variance 4, and a new measurement is 14 with the same variance. Observation matrix 1 and equal confidence give Kalman gain 1/2.
+
+```lm3
+include: "../bindings/standard.lm2"
+include: "../bindings/math.lm2"
+include: "../bindings/extensions/numeric_extra_libfixmath.lm2"
+
+ScalarMeasurementUpdate:
+    return: int
+    run:
+        math\filter\fixkalman\kalman16_t: filter
+        math\filter\fixkalman\kalman16_observation_t: observation
+        math\filter\kalman_filter_initialize(@filter 1 0)
+        math\filter\kalman_observation_initialize(@observation 1 1)
+        filter\x\data[0][0] := 10 * LibFixMathNative\one()
+        filter\P\data[0][0] := 4 * LibFixMathNative\one()
+        observation\z\data[0][0] := 14 * LibFixMathNative\one()
+        observation\H\data[0][0] := LibFixMathNative\one()
+        observation\R\data[0][0] := 4 * LibFixMathNative\one()
+        math\filter\kalman_correct(@filter @observation)
+        Standard\assert(filter\x\errors = 0 && filter\P\errors = 0)
+        Standard\assert(math\fabs(number\fixed\fix16_to_dbl(filter\x\data[0][0]) - 12) < 0.001)
+        Standard\assert(math\fabs(number\fixed\fix16_to_dbl(filter\P\data[0][0]) - 2) < 0.001)
+        Standard\puts("Kalman estimate = 12; variance = 2")
+        return: 0
+```
+
+After correction, the estimate is 12 and variance is 2 within 0.001 in Q16.16. Also check for matrix-operation errors.
+
+[C99 prototype](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_science_scalar_measurement_update.c&lang=en&ref=main#line-1) · [LMX source](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_science_scalar_measurement_update.lm3&lang=en&ref=main#line-1)
 
 
 <a id="method-capi_76a11ec9c25b371d"></a>

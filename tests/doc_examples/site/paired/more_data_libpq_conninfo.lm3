@@ -1,0 +1,26 @@
+include: "../bindings/db.lm2"
+include: "../bindings/standard.lm2"
+include: "../bindings/extensions/postgresql_postgresql_libpq.lm2"
+
+LibpqConninfo:
+    return: int
+    run:
+        @char: error 0
+        @db\sql\postgresql_libpq\PQconninfoOption: options db\sql\PQconninfoParse("host=localhost dbname=example user=reader", @error)
+        int: databaseFound 0
+        int: userFound 0
+        Standard\assert(options != 0 && error = 0)
+        @db\sql\postgresql_libpq\PQconninfoOption: option options
+        while: option\keyword != 0
+            if: Standard\strcmp(option\keyword, "dbname") = 0
+                databaseFound := option\val != 0 && Standard\strcmp(option\val, "example") = 0
+            if: Standard\strcmp(option\keyword, "user") = 0
+                userFound := option\val != 0 && Standard\strcmp(option\val, "reader") = 0
+            option := LibpqNative\nextOption(option)
+        Standard\assert(databaseFound && userFound)
+        db\sql\PQconninfoFree(options)
+        options := db\sql\PQconninfoParse("unknown_example_option=1", @error)
+        Standard\assert(options = 0 && error != 0)
+        db\sql\PQfreemem(error)
+        Standard\puts("PostgreSQL settings: database example, user reader; invalid option rejected")
+        return: 0

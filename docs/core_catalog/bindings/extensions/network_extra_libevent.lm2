@@ -1,0 +1,11 @@
+include: "../net.lm2"
+include: "event2/buffer.h"
+
+EventNative:
+    EVBUFFER_EOL_CRLF_STRICTCall:
+        return: net\event\libevent\enum_evbuffer_eol_style
+        run:
+            return: c.EVBUFFER_EOL_CRLF_STRICT
+    ---
+    EVBUFFER_EOL_CRLF_STRICTCallSignature :: EVBUFFER_EOL_CRLF_STRICTCall
+    @EVBUFFER_EOL_CRLF_STRICTCallSignature: EVBUFFER_EOL_CRLF_STRICT EVBUFFER_EOL_CRLF_STRICTCall\run

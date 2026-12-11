@@ -1,0 +1,11 @@
+include: "../net.lm2"
+include: "core_mqtt.h"
+
+MqttNative:
+    MQTTSuccessCall:
+        return: net\mqtt\coremqtt\MQTTStatus_t
+        run:
+            return: c.MQTTSuccess
+    ---
+    MQTTSuccessCallSignature :: MQTTSuccessCall
+    @MQTTSuccessCallSignature: MQTTSuccess MQTTSuccessCall\run

@@ -19,6 +19,10 @@ TriangleCount:
 
 [`tessGetElementCount`](#method-capi_91d3e09bf582cb8b)
 
+## Практические примеры
+
+- [Разбиение квадрата на треугольники](#scenario-more_science_square_triangulation)
+
 ## Примеры вызовов
 
 [`tessGetVertexCount`](#worked-capi_26428dc780dcabde)
@@ -415,3 +419,48 @@ tessTesselate() — мозаичные контуры. parameter: tess — point
 Источник: [tesselator.h:216](https://github.com/memononen/libtess2/blob/8dbd6483e920311a58c9af10a10beb278efebc36/Include/tesselator.h#L216) · [tesselator.h:227](https://github.com/memononen/libtess2/blob/8dbd6483e920311a58c9af10a10beb278efebc36/Include/tesselator.h#L227) · [tesselator.h:220](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtess2/Include/tesselator.h#L220) · [tesselator.h:223](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtess2/Include/tesselator.h#L223) · [tesselator.h:221](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtess2/Include/tesselator.h#L221) · [tesselator.h:218](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtess2/Include/tesselator.h#L218) · [tesselator.h:222](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtess2/Include/tesselator.h#L222) · [tesselator.h:219](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtess2/Include/tesselator.h#L219)
 
 **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Задача о триангуляции многоугольника](https://ru.wikipedia.org/wiki/%D0%97%D0%B0%D0%B4%D0%B0%D1%87%D0%B0_%D0%BE_%D1%82%D1%80%D0%B8%D0%B0%D0%BD%D0%B3%D1%83%D0%BB%D1%8F%D1%86%D0%B8%D0%B8_%D0%BC%D0%BD%D0%BE%D0%B3%D0%BE%D1%83%D0%B3%D0%BE%D0%BB%D1%8C%D0%BD%D0%B8%D0%BA%D0%B0) · [Репозиторий: libtess2: tessTesselate](https://github.com/memononen/libtess2/blob/8dbd6483e920311a58c9af10a10beb278efebc36/Include/tesselator.h#L227)
+
+<a id="scenario-more_science_square_triangulation"></a>
+**Разбиение квадрата на треугольники**
+
+Передадим контур квадрата площадью 4 тесселятору и запросим треугольники. Тесселяция превращает контур в набор простых граней для рисования или расчётов.
+
+```lm3
+include: "../bindings/standard.lm2"
+include: "../bindings/math.lm2"
+include: "../bindings/extensions/text_hash_extra_libtess2.lm2"
+
+SquareTriangulation:
+    return: int
+    run:
+        [8]float: contour [0, 0, 2, 0, 2, 2, 0, 2]
+        @geo\tessellation\libtess2\TESStesselator: tess geo\tessellation\tessNewTess(0)
+        Standard\assert(tess != 0)
+        geo\tessellation\tessAddContour(tess 2 @contour[0] 2 * sizeof(float) 4)
+        Standard\assert(geo\tessellation\tessTesselate(tess LibTess2Native\oddWinding() LibTess2Native\polygonElements() 3 2 0))
+        int: count geo\tessellation\tessGetElementCount(tess)
+        Standard\assert(count = 2)
+        const_float_ptr: vertices geo\tessellation\tessGetVertices(tess)
+        const_int_ptr: indices geo\tessellation\tessGetElements(tess)
+        double: area 0
+        int: i 0
+        while: i < count
+            int: a indices[3 * i]
+            int: b indices[3 * i + 1]
+            int: third indices[3 * i + 2]
+            Standard\assert(a != LibTess2Native\undefinedIndex() && b != LibTess2Native\undefinedIndex() && third != LibTess2Native\undefinedIndex())
+            double: ux vertices[2 * b] - vertices[2 * a]
+            double: uy vertices[2 * b + 1] - vertices[2 * a + 1]
+            double: vx vertices[2 * third] - vertices[2 * a]
+            double: vy vertices[2 * third + 1] - vertices[2 * a + 1]
+            area := area + 0.5 * math\fabs(ux * vy - uy * vx)
+            i := i + 1
+        Standard\assert(math\fabs(area - 4) < 1e-6)
+        geo\tessellation\tessDeleteTess(tess)
+        Standard\puts("square triangulation = 2 triangles; total area = 4")
+        return: 0
+```
+
+Получаем два треугольника. По их вершинам независимо вычисляем площади и проверяем, что сумма равна 4; затем освобождаем тесселятор.
+
+[Прототип C99](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_science_square_triangulation.c&lang=ru&ref=main#line-1) · [Пример LMX](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_science_square_triangulation.lm3&lang=ru&ref=main#line-1)

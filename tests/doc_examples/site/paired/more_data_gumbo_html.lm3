@@ -1,0 +1,19 @@
+include: "../bindings/document.lm2"
+include: "../bindings/standard.lm2"
+include: "../bindings/extensions/documents_gumbo.lm2"
+
+GumboHtml:
+    return: int
+    run:
+        @document\markup\gumbo\GumboOutput: output document\markup\gumbo_parse("<p id='notice'>A&amp;B</p>")
+        Standard\assert(output != 0 && output\root\v\element\tag = GumboNative\GUMBO_TAG_HTML())
+        @GumboNative\Node: body (cast: (@GumboNative\Node) output\root\v\element\children\data[1])
+        @GumboNative\Node: paragraph (cast: (@GumboNative\Node) body\v\element\children\data[0])
+        @GumboNative\Node: text (cast: (@GumboNative\Node) paragraph\v\element\children\data[0])
+        Standard\assert(body\v\element\tag = GumboNative\GUMBO_TAG_BODY() && paragraph\v\element\tag = GumboNative\GUMBO_TAG_P())
+        @document\markup\gumbo\GumboAttribute: id document\markup\gumbo_get_attribute(@paragraph\v\element\attributes, "id")
+        Standard\assert(id != 0 && Standard\strcmp(id\value, "notice") = 0)
+        Standard\assert(text\type = GumboNative\GUMBO_NODE_TEXT() && Standard\strcmp(text\v\text\text, "A&B") = 0)
+        document\markup\gumbo_destroy_output(GumboNative\defaultOptions(), output)
+        Standard\puts("paragraph notice: A&B")
+        return: 0

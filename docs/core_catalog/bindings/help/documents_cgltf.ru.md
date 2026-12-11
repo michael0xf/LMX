@@ -20,6 +20,10 @@ TriangleCoordinates:
 
 [`cgltf_num_components`](#method-capi_0e4d6da9bdb099c2)
 
+## Практические примеры
+
+- [Прочитать преобразование узла glTF](#scenario-more_data_cgltf_transform)
+
 ## Примеры вызовов
 
 [`cgltf_component_size`](#worked-capi_02de531a783504ac) · [`cgltf_mesh_index`](#worked-capi_6fd247c65a86bf2c)
@@ -1027,6 +1031,38 @@ image\scene\cgltf\cgltf_parse(input_options input_data input_size input_out_data
 Источник: [cgltf.h:843](https://github.com/jkuhlmann/cgltf/blob/360db1a95480fe102ae9c69b27c5d101167ff5ba/cgltf.h#L843)
 
 **По теме:** [DevDocs: Структуры: представление данных в C](https://devdocs.io/c/language/struct) · [Википедия: GlTF (англ.)](https://en.wikipedia.org/wiki/GlTF) · [Википедия: Трёхмерная графика](https://ru.wikipedia.org/wiki/%D0%A2%D1%80%D1%91%D1%85%D0%BC%D0%B5%D1%80%D0%BD%D0%B0%D1%8F_%D0%B3%D1%80%D0%B0%D1%84%D0%B8%D0%BA%D0%B0) · [Репозиторий: cgltf: cgltf_parse](https://github.com/jkuhlmann/cgltf/blob/360db1a95480fe102ae9c69b27c5d101167ff5ba/cgltf.h#L843)
+
+<a id="scenario-more_data_cgltf_transform"></a>
+**Прочитать преобразование узла glTF**
+
+Разберём сцену glTF с одним узлом, смещённым на 2, 3 и 4 по трём осям. Мировая матрица объединяет собственное преобразование узла с преобразованиями родителей.
+
+```lm3
+include: "../bindings/image.lm2"
+include: "../bindings/standard.lm2"
+include: "../bindings/extensions/documents_cgltf.lm2"
+
+CgltfTransform:
+    return: int
+    run:
+        []char: json "{\"asset\":{\"version\":\"2.0\"},\"nodes\":[{\"translation\":[2,3,4]}],\"scenes\":[{\"nodes\":[0]}],\"scene\":0}\0"
+        CgltfNative\Options: options
+        Standard\memset(@options, 0, sizeof(options))
+        @image\scene\cgltf\cgltf_data: data 0
+        [16]float: matrix
+        Standard\assert(image\scene\cgltf_parse(@options, @json[0], Standard\strlen(@json[0]), @data) = CgltfNative\cgltf_result_success())
+        Standard\assert(image\scene\cgltf_validate(data) = CgltfNative\cgltf_result_success() && data\nodes_count = 1)
+        image\scene\cgltf_node_transform_world(@data\nodes[0], @matrix[0])
+        Standard\assert(matrix[0] = 1 && matrix[5] = 1 && matrix[10] = 1 && matrix[15] = 1)
+        Standard\assert(matrix[12] = 2 && matrix[13] = 3 && matrix[14] = 4)
+        image\scene\cgltf_free(data)
+        Standard\puts("world translation: 2, 3, 4")
+        return: 0
+```
+
+Проверим сцену и элементы матрицы: диагональ равна единице, смещение равно (2, 3, 4). Весь разобранный документ освобождается одним cgltf_free.
+
+[Прототип C99](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_data_cgltf_transform.c&lang=ru&ref=main#line-1) · [Пример LMX](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_data_cgltf_transform.lm3&lang=ru&ref=main#line-1)
 
 
 <a id="method-capi_0e31ea90af83e755"></a>

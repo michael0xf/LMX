@@ -1,0 +1,12 @@
+# Native additions for numeric_extra:cminpack.
+include: "../math.lm2"
+include: "../../examples/more_science_root_residual.h"
+
+CminpackNative:
+    SquareRootResidualCall:
+        return: math\fit\cminpack\cminpack_func_nn
+        run:
+            return: c.more_science_root_residual
+    ---
+    SquareRootResidualCallSignature :: SquareRootResidualCall
+    @SquareRootResidualCallSignature: squareRootResidual SquareRootResidualCall\run

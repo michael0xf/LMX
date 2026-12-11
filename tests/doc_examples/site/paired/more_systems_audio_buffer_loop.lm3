@@ -1,0 +1,21 @@
+include: "../bindings/audio.lm2"
+include: "../bindings/standard.lm2"
+include: "../bindings/extensions/media_miniaudio.lm2"
+
+MoreSystemsAudioBufferLoop:
+    return: int
+    run:
+        []short: samples [10 20 30 40]
+        [6]short: output
+        audio\miniaudio\ma_audio_buffer_ref: buffer
+        Standard\assert(audio\miniaudio\ma_audio_buffer_ref_init(MiniaudioNative\ma_format_s16() 1 @samples[0] 4 @buffer) = MiniaudioNative\MA_SUCCESS())
+        Standard\assert(audio\miniaudio\ma_audio_buffer_ref_read_pcm_frames(@buffer @output[0] 6 MiniaudioNative\MA_TRUE()) = 6)
+        int: i 0
+        while: i < 6
+            Standard\assert(output[i] = samples[i % 4])
+            i += 1
+        Standard\assert(audio\miniaudio\ma_audio_buffer_ref_seek_to_pcm_frame(@buffer 3) = MiniaudioNative\MA_SUCCESS())
+        Standard\assert(audio\miniaudio\ma_audio_buffer_ref_read_pcm_frames(@buffer @output[0] 2 MiniaudioNative\MA_FALSE()) = 1 && output[0] = 40)
+        audio\miniaudio\ma_audio_buffer_ref_uninit(@buffer)
+        Standard\puts("looped PCM = 10, 20, 30, 40, 10, 20")
+        return: 0

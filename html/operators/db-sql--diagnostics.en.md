@@ -2731,6 +2731,10 @@ The euro sign occupies 3 bytes. Advance that far in a valid string to reach the 
 
 [`PQmblen`](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.md#method-capi_167abcbd36f69441) · [Reference inputs](../../docs/core_catalog/bindings/postgresql_postgresql_libpq.help.lm2#L53) · [Call check](../../docs/core_catalog/bindings/postgresql_postgresql_libpq.help.lm2#L67)
 
+**Practical examples**
+
+- [Validate PostgreSQL connection settings locally](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.md#scenario-more_data_libpq_conninfo)
+
 ### Callbacks, user data and tracing
 
 | Arguments | Meaning and use |

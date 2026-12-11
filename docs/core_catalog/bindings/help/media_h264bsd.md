@@ -20,6 +20,10 @@ Seven zeros precede the first set bit. The same value in a four-bit word would h
 
 [`h264bsdCountLeadingZeros`](#method-capi_d95083c99fbd0633)
 
+## Practical examples
+
+- [Read three numbers from an H.264 bitstream](#scenario-more_systems_h264_golomb)
+
 ## Function examples
 
 [`h264bsdNumMbPart`](#worked-capi_8c122af9a1d95035) · [`h264bsdPicWidth`](#worked-capi_6d5be7998ad2af01)
@@ -1694,6 +1698,43 @@ codeNum         decoded code word is stored here
 Source: [h264bsd_vlc.c:71](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_vlc.c#L71) · [h264bsd_vlc.h:53](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_vlc.h#L53)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Advanced Video Coding](https://en.wikipedia.org/wiki/Advanced_Video_Coding) · [Repository: h264bsd](https://github.com/oneam/h264bsd)
+
+<a id="scenario-more_systems_h264_golomb"></a>
+**Read three numbers from an H.264 bitstream**
+
+An exponential Golomb code represents small integers with short bit sequences. Pack the codes 1, 010 and 011 into the byte 0xA6.
+
+```lm3
+include: "../bindings/video.lm2"
+include: "../bindings/standard.lm2"
+include: "../bindings/extensions/media_h264bsd.lm2"
+
+MoreSystemsH264Golomb:
+    return: int
+    run:
+        []uchar: bytes [0xa6]
+        video\h264bsd\strmData_t: stream
+        stream\pStrmBuffStart := @bytes[0]
+        stream\pStrmCurrPos := @bytes[0]
+        stream\bitPosInWord := 0
+        stream\strmBuffSize := 1
+        stream\strmBuffReadBits := 0
+        uint: value 99
+        uint: expected 0
+        while: expected < 3
+            Standard\assert(video\h264bsd\h264bsdDecodeExpGolombUnsigned(@stream @value) = H264bsdNative\HANTRO_OK())
+            Standard\assert(value = expected)
+            expected += 1
+        Standard\assert(stream\strmBuffReadBits = 7)
+        Standard\assert(video\h264bsd\h264bsdGetBits(@stream 1) = 0)
+        Standard\assert(stream\strmBuffReadBits = 8)
+        Standard\puts("Exp-Golomb values = 0, 1, 2; bits = 7")
+        return: 0
+```
+
+The decoder reads 0, 1 and 2 in order, consuming seven bits. The final zero bit remains unread.
+
+[C99 prototype](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_h264_golomb.c&lang=en&ref=main#line-1) · [LMX source](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_h264_golomb.lm3&lang=en&ref=main#line-1)
 
 
 <a id="method-capi_f127c7289ff61b3f"></a>

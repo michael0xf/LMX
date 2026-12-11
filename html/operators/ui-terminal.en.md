@@ -1278,6 +1278,10 @@ The result is true. Subtracting the code of character `0` would give numeric val
 
 [`ic_char_is_digit`](../../docs/core_catalog/bindings/help/text_hash_extra_isocline.md#method-capi_431c8368cb0a34c1) · [Reference inputs](../../docs/core_catalog/bindings/text_hash_extra_isocline.help.lm2#L53) · [Call check](../../docs/core_catalog/bindings/text_hash_extra_isocline.help.lm2#L67)
 
+**Practical examples**
+
+- [Move through UTF-8 characters](../../docs/core_catalog/bindings/help/text_hash_extra_isocline.md#scenario-more_systems_isocline_utf8_positions)
+
 ### Operations on working state
 
 The following methods operate on the selected family’s state and data.
@@ -1332,6 +1336,35 @@ The following methods operate on the selected family’s state and data.
   [Full method reference](../../docs/core_catalog/bindings/help/text_hash_extra_isocline.md#method-capi_9281e5076b28b044).
 
   **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Command-line interface](https://en.wikipedia.org/wiki/Command-line_interface) · [Repository: isocline: ic_next_char](https://github.com/daanx/isocline/blob/d55a58139badbe83d61c5d89954fa5bddcabe6d7/include/isocline.h#L453)
+
+  <a id="scenario-more_systems_isocline_utf8_positions"></a>
+  **Move through UTF-8 characters**
+
+  The code points in “Aé猫” occupy one, two and three bytes. Ask isocline for the next and previous character boundaries.
+
+  ```lm3
+  include: "../bindings/ui.lm2"
+  include: "../bindings/standard.lm2"
+
+  MoreSystemsIsoclineUtf8Positions:
+      return: int
+      run:
+          []char: text "Aé猫"
+          Standard\assert(ui\terminal\isocline\ic_next_char(@text[0] 0) = 1)
+          Standard\assert(ui\terminal\isocline\ic_next_char(@text[0] 1) = 3)
+          Standard\assert(ui\terminal\isocline\ic_next_char(@text[0] 3) = 6)
+          Standard\assert(ui\terminal\isocline\ic_next_char(@text[0] 6) = -1)
+          Standard\assert(ui\terminal\isocline\ic_prev_char(@text[0] 6) = 3)
+          Standard\assert(ui\terminal\isocline\ic_prev_char(@text[0] 3) = 1)
+          Standard\assert(ui\terminal\isocline\ic_prev_char(@text[0] 1) = 0)
+          Standard\assert(ui\terminal\isocline\ic_prev_char(@text[0] 0) = -1)
+          Standard\puts("UTF-8 boundaries = 0, 1, 3, 6")
+          return: 0
+  ```
+
+  Forward offsets are 1, 3 and 6; backward offsets are 3, 1 and 0. Moving beyond either end returns −1.
+
+  [C99 prototype](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_isocline_utf8_positions.c&lang=en&ref=main#line-1) · [LMX source](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_isocline_utf8_positions.lm3&lang=en&ref=main#line-1)
 
 - [`ui\terminal\ic_prev_char`](../../docs/core_catalog/bindings/ui.lm2#L11682)
 
@@ -1740,6 +1773,10 @@ WriteCaption:
 All 3 bytes are consumed. One position remains free on the first row.
 
 [`vterm_input_write`](../../docs/core_catalog/bindings/help/systems_libvterm.md#method-capi_1c04d5e5b12cc7e6) · [Reference inputs](../../docs/core_catalog/bindings/systems_libvterm.help.lm2#L63) · [Call check](../../docs/core_catalog/bindings/systems_libvterm.help.lm2#L90)
+
+**Practical examples**
+
+- [Apply carriage return to a terminal screen](../../docs/core_catalog/bindings/help/systems_libvterm.md#scenario-more_systems_terminal_cursor)
 
 ### State and parameter queries
 
@@ -3450,6 +3487,44 @@ Ic_term_init/reset take no arguments and initialize/reset terminal presentation.
   [Full method reference](../../docs/core_catalog/bindings/help/systems_libvterm.md#method-capi_89640449f9e1bbb3).
 
   **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Terminal emulator](https://en.wikipedia.org/wiki/Terminal_emulator) · [Author's source: libvterm](https://www.leonerd.org.uk/code/libvterm/)
+
+  <a id="scenario-more_systems_terminal_cursor"></a>
+  **Apply carriage return to a terminal screen**
+
+  Feed a virtual terminal “abc”, a carriage return and “X”. A carriage return moves the cursor to the start of the current row.
+
+  ```lm3
+  include: "../bindings/ui.lm2"
+  include: "../bindings/standard.lm2"
+
+  MoreSystemsTerminalCursor:
+      return: int
+      run:
+          @ui\terminal\libvterm\VTerm: terminal ui\terminal\libvterm\vterm_new(2 8)
+          Standard\assert(terminal != 0)
+          @ui\terminal\libvterm\VTermScreen: screen ui\terminal\libvterm\vterm_obtain_screen(terminal)
+          ui\terminal\libvterm\vterm_screen_reset(screen 1)
+          Standard\assert(ui\terminal\libvterm\vterm_input_write(terminal "abc\rX" 5) = 5)
+          ui\terminal\libvterm\VTermRect: area
+          area\start_row := 0
+          area\end_row := 1
+          area\start_col := 0
+          area\end_col := 3
+          [8]char: text
+          Standard\memset(@text[0] 0 8)
+          Standard\assert(ui\terminal\libvterm\vterm_screen_get_text(screen @text[0] 8 area) = 3)
+          Standard\assert(Standard\memcmp(@text[0] "Xbc" 3) = 0)
+          ui\terminal\libvterm\VTermPos: cursor
+          ui\terminal\libvterm\vterm_state_get_cursorpos(ui\terminal\libvterm\vterm_obtain_state(terminal) @cursor)
+          Standard\assert(cursor\row = 0 && cursor\col = 1)
+          ui\terminal\libvterm\vterm_free(terminal)
+          Standard\puts("terminal text = Xbc; cursor = (0, 1)")
+          return: 0
+  ```
+
+  The screen contains “Xbc” and the cursor is at column 1. The screen lives in memory and requires no terminal window.
+
+  [C99 prototype](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_terminal_cursor.c&lang=en&ref=main#line-1) · [LMX source](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_terminal_cursor.lm3&lang=en&ref=main#line-1)
 
 - [`ui\terminal\vterm_new_with_allocator`](../../docs/core_catalog/bindings/ui.lm2#L12801)
 

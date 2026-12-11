@@ -79,6 +79,39 @@ PCRE2 compiles a pattern with selected options. Suffixes _8, _16 and _32 specify
 
   **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Perl Compatible Regular Expressions](https://en.wikipedia.org/wiki/Perl_Compatible_Regular_Expressions) · [Repository: pcre2](https://github.com/PCRE2Project/pcre2)
 
+  <a id="scenario-more_data_pcre2_capture"></a>
+  **Extract regular-expression capture groups**
+
+  Compile a pattern for a name=number record and match item=42. Parentheses create capture groups; the offset vector locates their boundaries in the original string.
+
+  ```lm3
+  include: "../bindings/text.lm2"
+  include: "../bindings/standard.lm2"
+  include: "../bindings/extensions/knowledge_extra_pcre2.lm2"
+
+  Pcre2Capture:
+      return: int
+      run:
+          int: error
+          size_t: offset
+          @text\regex\pcre2\pcre2_code_8: pattern text\regex\pcre2_compile_8((cast: (text\regex\pcre2\PCRE2_SPTR8) "^([a-z]+)=([0-9]+)$"), Pcre2Native\PCRE2_ZERO_TERMINATED(), 0, @error, @offset, 0)
+          Standard\assert(pattern != 0)
+          @text\regex\pcre2\pcre2_match_data_8: match text\regex\pcre2_match_data_create_from_pattern_8(pattern, 0)
+          Standard\assert(match != 0)
+          Standard\assert(text\regex\pcre2_match_8(pattern, (cast: (text\regex\pcre2\PCRE2_SPTR8) "item=42"), 7, 0, 0, match, 0) = 3)
+          @size_t: bounds text\regex\pcre2_get_ovector_pointer_8(match)
+          Standard\assert(bounds[2] = 0 && bounds[3] = 4 && bounds[4] = 5 && bounds[5] = 7)
+          Standard\assert(text\regex\pcre2_match_8(pattern, (cast: (text\regex\pcre2\PCRE2_SPTR8) "item=x"), 6, 0, 0, match, 0) = Pcre2Native\PCRE2_ERROR_NOMATCH())
+          text\regex\pcre2_match_data_free_8(match)
+          text\regex\pcre2_code_free_8(pattern)
+          Standard\puts("capture groups: item, 42; invalid record rejected")
+          return: 0
+  ```
+
+  The match contains the whole record and two groups, item and 42. Check their offsets and rejection of item=x, then free match data and the compiled pattern.
+
+  [C99 prototype](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_data_pcre2_capture.c&lang=en&ref=main#line-1) · [LMX source](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_data_pcre2_capture.lm3&lang=en&ref=main#line-1)
+
 - [`text\regex\pcre2_compile_context_copy_16`](../../docs/core_catalog/bindings/text.lm2#L6835)
 
   **Call shape [`pcre2_compile_context_copy_16`](../../docs/core_catalog/bindings/text.lm2#L6835):**
@@ -4085,3 +4118,7 @@ CaptureCapacity:
 Two pairs remain for capture groups. Release the data with `pcre2_match_data_free_8` when finished.
 
 [`pcre2_get_ovector_count_8`](../../docs/core_catalog/bindings/help/knowledge_extra_pcre2.md#method-capi_0000e6895c02782f) · [Reference inputs](../../docs/core_catalog/bindings/knowledge_extra_pcre2.help.lm2#L47) · [Call check](../../docs/core_catalog/bindings/knowledge_extra_pcre2.help.lm2#L60)
+
+**Practical examples**
+
+- [Extract regular-expression capture groups](../../docs/core_catalog/bindings/help/knowledge_extra_pcre2.md#scenario-more_data_pcre2_capture)

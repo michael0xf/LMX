@@ -1,0 +1,20 @@
+include: "../bindings/document.lm2"
+include: "../bindings/standard.lm2"
+include: "../bindings/extensions/xlsxio_expat.lm2"
+
+ExpatEvents:
+    return: int
+    run:
+        document\markup\expat\XML_Parser: parser document\markup\XML_ParserCreate(0)
+        ExpatNative\Events: events
+        Standard\memset(@events, 0, sizeof(events))
+        Standard\assert(parser != 0)
+        document\markup\XML_SetUserData(parser, @events)
+        document\markup\XML_SetElementHandler(parser, ExpatNative\startCallback(), ExpatNative\endCallback())
+        document\markup\XML_SetCharacterDataHandler(parser, ExpatNative\textCallback())
+        Standard\assert(document\markup\XML_Parse(parser, "<root><value>4", 14, ExpatNative\XML_FALSE()) = ExpatNative\XML_STATUS_OK())
+        Standard\assert(document\markup\XML_Parse(parser, "2</value></root>", 16, ExpatNative\XML_TRUE()) = ExpatNative\XML_STATUS_OK())
+        Standard\assert(events\starts = 2 && events\depth = 0 && Standard\strcmp(@events\text[0], "42") = 0)
+        document\markup\XML_ParserFree(parser)
+        Standard\puts("Expat: 2 elements, text 42")
+        return: 0

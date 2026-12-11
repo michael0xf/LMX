@@ -1976,6 +1976,10 @@ A return value of 1 leaves bytes `[127, 0, 0, 1]` in network order.
 
 [`ares_inet_pton`](../../docs/core_catalog/bindings/help/network_extra_cares.md#method-capi_fff5ee4c01044ed1) · [Reference inputs](../../docs/core_catalog/bindings/network_extra_cares.help.lm2#L63) · [Call check](../../docs/core_catalog/bindings/network_extra_cares.help.lm2#L102)
 
+**Practical examples**
+
+- [Serialize and parse a DNS question offline](../../docs/core_catalog/bindings/help/network_extra_cares.md#scenario-more_systems_cares_dns_packet)
+
 <a id="purpose-resolver"></a>
 ## Resolver, events and options
 
@@ -2509,6 +2513,46 @@ Creation and initialization prepare working state; reset returns it to the start
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_cares.md#method-capi_3a55036aae11e3df).
 
   **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Domain Name System](https://en.wikipedia.org/wiki/Domain_Name_System) · [Repository: cares](https://github.com/c-ares/c-ares)
+
+  <a id="scenario-more_systems_cares_dns_packet"></a>
+  **Serialize and parse a DNS question offline**
+
+  Create a DNS question of type A for sensor.local with ID 0x1234. Type A asks for an IPv4 address; serializing does not send the packet.
+
+  ```lm3
+  include: "../bindings/net.lm2"
+  include: "../bindings/standard.lm2"
+  include: "../bindings/extensions/network_extra_cares.lm2"
+
+  MoreSystemsCaresDnsPacket:
+      return: int
+      run:
+          Standard\assert(net\dns\cares\ares_library_init(CaresNative\ARES_LIB_INIT_ALL()) = CaresNative\ARES_SUCCESS())
+          @net\dns\cares\ares_dns_record_t: query 0
+          @net\dns\cares\ares_dns_record_t: parsed 0
+          Standard\assert(net\dns\cares\ares_dns_record_create(@query 0x1234 CaresNative\ARES_FLAG_RD() CaresNative\ARES_OPCODE_QUERY() CaresNative\ARES_RCODE_NOERROR()) = CaresNative\ARES_SUCCESS())
+          Standard\assert(net\dns\cares\ares_dns_record_query_add(query "sensor.local" CaresNative\ARES_REC_TYPE_A() CaresNative\ARES_CLASS_IN()) = CaresNative\ARES_SUCCESS())
+          @uchar: wire 0
+          size_t: size 0
+          Standard\assert(net\dns\cares\ares_dns_write(query @wire @size) = CaresNative\ARES_SUCCESS() && size > 12)
+          Standard\assert(net\dns\cares\ares_dns_parse(wire size 0 @parsed) = CaresNative\ARES_SUCCESS())
+          Standard\assert(net\dns\cares\ares_dns_record_get_id(parsed) = 0x1234 && net\dns\cares\ares_dns_record_query_cnt(parsed) = 1)
+          const_char_ptr: name 0
+          net\dns\cares\ares_dns_rec_type_t: type
+          net\dns\cares\ares_dns_class_t: category
+          Standard\assert(net\dns\cares\ares_dns_record_query_get(parsed 0 @name @type @category) = CaresNative\ARES_SUCCESS())
+          Standard\assert(Standard\strcmp(name "sensor.local") = 0 && type = CaresNative\ARES_REC_TYPE_A() && category = CaresNative\ARES_CLASS_IN())
+          net\dns\cares\ares_dns_record_destroy(parsed)
+          net\dns\cares\ares_free_string(wire)
+          net\dns\cares\ares_dns_record_destroy(query)
+          net\dns\cares\ares_library_cleanup()
+          Standard\puts("DNS: sensor.local A IN, ID = 0x1234")
+          return: 0
+  ```
+
+  Parsing preserves the ID, name, type and IN class. Release both message objects and the allocated wire buffer separately.
+
+  [C99 prototype](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_cares_dns_packet.c&lang=en&ref=main#line-1) · [LMX source](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_cares_dns_packet.lm3&lang=en&ref=main#line-1)
 
 - [`net\dns\ares_library_init_android`](../../docs/core_catalog/bindings/net.lm2#L5936)
 

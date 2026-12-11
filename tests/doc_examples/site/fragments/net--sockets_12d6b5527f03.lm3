@@ -1,0 +1,21 @@
+  include: "../bindings/net.lm2"
+  include: "../bindings/standard.lm2"
+  include: "../bindings/extensions/systems_dyad.lm2"
+
+  MoreSystemsDyadListenerLifetime:
+      return: int
+      run:
+          int: destroyed 0
+          net\dyad\dyad_init()
+          net\dyad\dyad_setUpdateTimeout(0)
+          @net\dyad\dyad_Stream: first net\dyad\dyad_newStream()
+          @net\dyad\dyad_Stream: second net\dyad\dyad_newStream()
+          Standard\assert(first != 0 && second != 0 && net\dyad\dyad_getStreamCount() = 2)
+          net\dyad\dyad_addListener(first DyadNative\DYAD_EVENT_DESTROY() DyadNative\destroyCallback() @destroyed)
+          net\dyad\dyad_addListener(second DyadNative\DYAD_EVENT_DESTROY() DyadNative\destroyCallback() @destroyed)
+          net\dyad\dyad_removeListener(second DyadNative\DYAD_EVENT_DESTROY() DyadNative\destroyCallback() @destroyed)
+          net\dyad\dyad_update()
+          Standard\assert(net\dyad\dyad_getStreamCount() = 0 && destroyed = 1)
+          net\dyad\dyad_shutdown()
+          Standard\puts("Dyad: 2 streams released, 1 listener called")
+          return: 0

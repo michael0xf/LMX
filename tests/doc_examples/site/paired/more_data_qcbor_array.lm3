@@ -1,0 +1,31 @@
+include: "../bindings/document.lm2"
+include: "../bindings/standard.lm2"
+include: "../bindings/extensions/storage_extra_qcbor.lm2"
+
+QcborArray:
+    return: int
+    run:
+        [32]uint8_t: bytes
+        document\binary\qcbor\UsefulBuf: storage
+        storage\ptr := @bytes[0]
+        storage\len := 32
+        document\binary\qcbor\UsefulBufC: encoded
+        document\binary\qcbor\QCBOREncodeContext: encoder
+        document\binary\qcbor\QCBORDecodeContext: decoder
+        int64_t: first 0
+        int64_t: second 0
+        document\binary\QCBOREncode_Init(@encoder, storage)
+        document\binary\QCBOREncode_OpenArray(@encoder)
+        document\binary\QCBOREncode_AddInt64(@encoder, 7)
+        document\binary\QCBOREncode_AddInt64(@encoder, -2)
+        document\binary\QCBOREncode_CloseArray(@encoder)
+        Standard\assert(document\binary\QCBOREncode_Finish(@encoder, @encoded) = QcborNative\QCBOR_SUCCESS())
+        Standard\assert(encoded\len = 3 && bytes[0] = 0x82 && bytes[1] = 7 && bytes[2] = 0x21)
+        document\binary\QCBORDecode_Init(@decoder, encoded, QcborNative\QCBOR_DECODE_MODE_NORMAL())
+        document\binary\QCBORDecode_EnterArray(@decoder, 0)
+        document\binary\QCBORDecode_GetInt64(@decoder, @first)
+        document\binary\QCBORDecode_GetInt64(@decoder, @second)
+        document\binary\QCBORDecode_ExitArray(@decoder)
+        Standard\assert(document\binary\QCBORDecode_Finish(@decoder) = QcborNative\QCBOR_SUCCESS() && first = 7 && second = -2)
+        Standard\puts("QCBOR array: 7, -2; 3 bytes")
+        return: 0

@@ -20,6 +20,10 @@ The result is true. Subtracting the code of character `0` would give numeric val
 
 [`ic_char_is_digit`](#method-capi_431c8368cb0a34c1)
 
+## Practical examples
+
+- [Move through UTF-8 characters](#scenario-more_systems_isocline_utf8_positions)
+
 ## Function examples
 
 [`ic_char_is_white`](#worked-capi_d8ef1e0e6a226db6) · [`ic_enable_color`](#worked-capi_24d07236d0cdd56d) · [`ic_enable_hint`](#worked-capi_2322d43fc14d4e73) · [`ic_enable_history_duplicates`](#worked-capi_a2e86ada4ec39d1c)
@@ -1780,6 +1784,35 @@ ui\terminal\isocline\ic_next_char(input_s input_pos)
 Source: [isocline.h:451](https://github.com/daanx/isocline/blob/d55a58139badbe83d61c5d89954fa5bddcabe6d7/include/isocline.h#L451) · [isocline.h:453](https://github.com/daanx/isocline/blob/d55a58139badbe83d61c5d89954fa5bddcabe6d7/include/isocline.h#L453)
 
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Command-line interface](https://en.wikipedia.org/wiki/Command-line_interface) · [Repository: isocline: ic_next_char](https://github.com/daanx/isocline/blob/d55a58139badbe83d61c5d89954fa5bddcabe6d7/include/isocline.h#L453)
+
+<a id="scenario-more_systems_isocline_utf8_positions"></a>
+**Move through UTF-8 characters**
+
+The code points in “Aé猫” occupy one, two and three bytes. Ask isocline for the next and previous character boundaries.
+
+```lm3
+include: "../bindings/ui.lm2"
+include: "../bindings/standard.lm2"
+
+MoreSystemsIsoclineUtf8Positions:
+    return: int
+    run:
+        []char: text "Aé猫"
+        Standard\assert(ui\terminal\isocline\ic_next_char(@text[0] 0) = 1)
+        Standard\assert(ui\terminal\isocline\ic_next_char(@text[0] 1) = 3)
+        Standard\assert(ui\terminal\isocline\ic_next_char(@text[0] 3) = 6)
+        Standard\assert(ui\terminal\isocline\ic_next_char(@text[0] 6) = -1)
+        Standard\assert(ui\terminal\isocline\ic_prev_char(@text[0] 6) = 3)
+        Standard\assert(ui\terminal\isocline\ic_prev_char(@text[0] 3) = 1)
+        Standard\assert(ui\terminal\isocline\ic_prev_char(@text[0] 1) = 0)
+        Standard\assert(ui\terminal\isocline\ic_prev_char(@text[0] 0) = -1)
+        Standard\puts("UTF-8 boundaries = 0, 1, 3, 6")
+        return: 0
+```
+
+Forward offsets are 1, 3 and 6; backward offsets are 3, 1 and 0. Moving beyond either end returns −1.
+
+[C99 prototype](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_isocline_utf8_positions.c&lang=en&ref=main#line-1) · [LMX source](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_isocline_utf8_positions.lm3&lang=en&ref=main#line-1)
 
 
 <a id="method-capi_7bf81d9788fd6f6e"></a>

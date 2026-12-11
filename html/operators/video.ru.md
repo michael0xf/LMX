@@ -567,6 +567,43 @@
 
   **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: H.264](https://ru.wikipedia.org/wiki/H.264) · [Репозиторий: h264bsd](https://github.com/oneam/h264bsd)
 
+  <a id="scenario-more_systems_h264_golomb"></a>
+  **Прочитать три числа из битового потока H.264**
+
+  Код Экспоненциального Голомба записывает малые целые короткими цепочками битов. Поместим коды 1, 010 и 011 в один байт 0xA6.
+
+  ```lm3
+  include: "../bindings/video.lm2"
+  include: "../bindings/standard.lm2"
+  include: "../bindings/extensions/media_h264bsd.lm2"
+
+  MoreSystemsH264Golomb:
+      return: int
+      run:
+          []uchar: bytes [0xa6]
+          video\h264bsd\strmData_t: stream
+          stream\pStrmBuffStart := @bytes[0]
+          stream\pStrmCurrPos := @bytes[0]
+          stream\bitPosInWord := 0
+          stream\strmBuffSize := 1
+          stream\strmBuffReadBits := 0
+          uint: value 99
+          uint: expected 0
+          while: expected < 3
+              Standard\assert(video\h264bsd\h264bsdDecodeExpGolombUnsigned(@stream @value) = H264bsdNative\HANTRO_OK())
+              Standard\assert(value = expected)
+              expected += 1
+          Standard\assert(stream\strmBuffReadBits = 7)
+          Standard\assert(video\h264bsd\h264bsdGetBits(@stream 1) = 0)
+          Standard\assert(stream\strmBuffReadBits = 8)
+          Standard\puts("Exp-Golomb values = 0, 1, 2; bits = 7")
+          return: 0
+  ```
+
+  Декодер последовательно получает 0, 1 и 2 и расходует семь битов. Последний нулевой бит остаётся непрочитанным.
+
+  [Прототип C99](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_h264_golomb.c&lang=ru&ref=main#line-1) · [Пример LMX](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_h264_golomb.lm3&lang=ru&ref=main#line-1)
+
 - [`video\h264bsdDecodeMacroblock`](../../docs/core_catalog/bindings/video.lm2#L498)
 
   ------------------------------------------------------------------------------
@@ -2084,6 +2121,54 @@
 
   **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MPEG-1](https://ru.wikipedia.org/wiki/MPEG-1) · [Репозиторий: pl_mpeg: plm_frame_to_rgb](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece7ef4f64230b4fb8e1fb9eb6023/pl_mpeg.h#L747)
 
+  <a id="scenario-more_systems_plmpeg_yuv_rgb"></a>
+  **Преобразовать плоскости яркости и цвета в RGB**
+
+  Кадр YCbCr хранит яркость отдельно от цветовых разностей. Создадим четыре серых пикселя: две крайние яркости 16 и 235, цветовые компоненты по 128.
+
+  ```lm3
+  include: "../bindings/video.lm2"
+  include: "../bindings/standard.lm2"
+
+  MoreSystemsPlmpegYuvRgb:
+      return: int
+      run:
+          []uchar: luma [16 235 16 235]
+          []uchar: cb [128]
+          []uchar: cr [128]
+          [12]uchar: rgb
+          video\pl_mpeg\plm_frame_t: frame
+          Standard\memset(@frame 0 sizeof(frame))
+          frame\width := 2
+          frame\height := 2
+          frame\y\width := 2
+          frame\y\height := 2
+          frame\y\data := @luma[0]
+          frame\cb\width := 1
+          frame\cb\height := 1
+          frame\cb\data := @cb[0]
+          frame\cr\width := 1
+          frame\cr\height := 1
+          frame\cr\data := @cr[0]
+          video\pl_mpeg\plm_frame_to_rgb(@frame @rgb[0] 6)
+          int: i 0
+          while: i < 4
+              int: expected 0
+              if: i % 2 != 0
+                  expected := 254
+              int: channel 0
+              while: channel < 3
+                  Standard\assert(rgb[3 * i + channel] = expected)
+                  channel += 1
+              i += 1
+          Standard\puts("YCbCr -> RGB: black 0, white 254")
+          return: 0
+  ```
+
+  Преобразование даёт чёрные пиксели (0, 0, 0) и белые (254, 254, 254). Значение 254 возникает при целочисленном округлении преобразования.
+
+  [Прототип C99](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_plmpeg_yuv_rgb.c&lang=ru&ref=main#line-1) · [Пример LMX](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_plmpeg_yuv_rgb.lm3&lang=ru&ref=main#line-1)
+
 - [`video\plm_frame_to_rgba`](../../docs/core_catalog/bindings/video.lm2#L3422)
 
   **Форма вызова [`plm_frame_to_rgba`](../../docs/core_catalog/bindings/video.lm2#L3422):**
@@ -2550,6 +2635,62 @@
   [Полная справка](../../docs/core_catalog/bindings/help/media_jo_mpeg.ru.md#method-capi_4b1df25f0240a045).
 
   **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MPEG-1](https://ru.wikipedia.org/wiki/MPEG-1) · [Исходники автора: jo_mpeg](https://www.jonolick.com/code.html)
+
+  <a id="scenario-more_systems_mpeg_gray_clip"></a>
+  **Закодировать короткий серый ролик MPEG-1**
+
+  Запишем четыре серых кадра RGBX размером 16 × 16 при 25 кадрах в секунду. Затем передадим временный файл низкоуровневому декодеру pl_mpeg.
+
+  ```lm3
+  include: "../bindings/video.lm2"
+  include: "../bindings/standard.lm2"
+
+  MoreSystemsMpegGrayClip:
+      return: int
+      run:
+          [1024]uchar: pixels
+          [768]uchar: rgb
+          int: i 0
+          while: i < 256
+              pixels[4 * i] := 128
+              pixels[4 * i + 1] := 128
+              pixels[4 * i + 2] := 128
+              pixels[4 * i + 3] := 255
+              i += 1
+          @Standard\File: file Standard\tmpfile()
+          Standard\assert(file != 0)
+          int: n 0
+          while: n < 4
+              video\jo_mpeg\jo_write_mpeg(file @pixels[0] 16 16 25)
+              n += 1
+          Standard\assert(Standard\fflush(file) = 0)
+          Standard\rewind(file)
+          @video\pl_mpeg\plm_buffer_t: buffer video\pl_mpeg\plm_buffer_create_with_file(file 0)
+          Standard\assert(buffer != 0)
+          @video\pl_mpeg\plm_video_t: decoder video\pl_mpeg\plm_video_create_with_buffer(buffer 1)
+          Standard\assert(decoder != 0)
+          video\pl_mpeg\plm_video_set_no_delay(decoder 1)
+          n := 0
+          while: n < 4
+              @video\pl_mpeg\plm_frame_t: frame video\pl_mpeg\plm_video_decode(decoder)
+              Standard\assert(frame != 0 && frame\width = 16 && frame\height = 16)
+              Standard\assert(video\pl_mpeg\plm_video_get_framerate(decoder) = 25.0)
+              video\pl_mpeg\plm_frame_to_rgb(frame @rgb[0] 48)
+              i := 0
+              while: i < 768
+                  Standard\assert(rgb[i] >= 126 && rgb[i] <= 130)
+                  i += 1
+              n += 1
+          Standard\assert(video\pl_mpeg\plm_video_decode(decoder) = 0)
+          video\pl_mpeg\plm_video_destroy(decoder)
+          Standard\assert(Standard\fclose(file) = 0)
+          Standard\puts("MPEG-1: 4 grey 16x16 frames at 25 fps")
+          return: 0
+  ```
+
+  Декодер возвращает четыре кадра с теми же размерами и частотой. Все каналы восстановленных пикселей близки к 128; небольшой допуск учитывает потери сжатия.
+
+  [Прототип C99](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_mpeg_gray_clip.c&lang=ru&ref=main#line-1) · [Пример LMX](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_mpeg_gray_clip.lm3&lang=ru&ref=main#line-1)
 
 - [`video\nestegg_free_packet`](../../docs/core_catalog/bindings/video.lm2#L3080)
 
@@ -4364,6 +4505,10 @@ BlackVideoFrame:
 
 [`jo_write_mpeg`](../../docs/core_catalog/bindings/help/media_jo_mpeg.ru.md#method-capi_4b1df25f0240a045) · [Исходные данные](../../docs/core_catalog/bindings/media_jo_mpeg.help.lm2#L75) · [Проверка вызова](../../docs/core_catalog/bindings/media_jo_mpeg.help.lm2#L116)
 
+**Практические примеры**
+
+- [Закодировать короткий серый ролик MPEG-1](../../docs/core_catalog/bindings/help/media_jo_mpeg.ru.md#scenario-more_systems_mpeg_gray_clip)
+
 <a id="example-capi_c159a44fbad96ea6"></a>
 ### Пример на LMX · `plm_buffer_get_remaining`
 
@@ -4381,6 +4526,10 @@ CanReadStartCode:
 Все четыре байта ещё доступны. Проверка длины разрешает чтение, а сами байты определяют значение кода.
 
 [`plm_buffer_get_remaining`](../../docs/core_catalog/bindings/help/media_pl_mpeg.ru.md#method-capi_c159a44fbad96ea6) · [Исходные данные](../../docs/core_catalog/bindings/media_pl_mpeg.help.lm2#L47) · [Проверка вызова](../../docs/core_catalog/bindings/media_pl_mpeg.help.lm2#L60)
+
+**Практические примеры**
+
+- [Преобразовать плоскости яркости и цвета в RGB](../../docs/core_catalog/bindings/help/media_pl_mpeg.ru.md#scenario-more_systems_plmpeg_yuv_rgb)
 
 <a id="purpose-input"></a>
 ## Чтение и позиционирование
@@ -4516,6 +4665,80 @@ CanReadStartCode:
   [Полная справка](../../docs/core_catalog/bindings/help/media_minih264.ru.md#method-capi_456860c95259f83f).
 
   **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: H.264](https://ru.wikipedia.org/wiki/H.264) · [Репозиторий: minih264: H264E_sizeof](https://github.com/lieff/minih264/blob/207dee34b6996cc51570ca3b92f2f98c76176749/minih264e.h#L264)
+
+  <a id="scenario-more_systems_h264_key_frame"></a>
+  **Закодировать ключевой кадр H.264**
+
+  Подадим серый кадр YUV420 размером 16 × 16. Яркость занимает полную плоскость, две цветовые плоскости имеют половинный размер по каждой оси.
+
+  ```lm3
+  include: "../bindings/video.lm2"
+  include: "../bindings/standard.lm2"
+  include: "../bindings/extensions/media_minih264.lm2"
+
+  MoreSystemsH264KeyFrame:
+      return: int
+      run:
+          Minih264Native\CreateOptions: config
+          Standard\memset(@config 0 sizeof(config))
+          config\width := 16
+          config\height := 16
+          config\gop := 1
+          config\const_input_flag := 1
+          config\num_layers := 1
+          int: persistentSize 0
+          int: scratchSize 0
+          Standard\assert(video\minih264\H264E_sizeof(@config @persistentSize @scratchSize) = Minih264Native\H264E_STATUS_SUCCESS())
+          @video\minih264\H264E_persist_t: encoder Standard\malloc(persistentSize)
+          @video\minih264\H264E_scratch_t: scratch Standard\malloc(scratchSize)
+          @uchar: pixels Standard\malloc(384)
+          Standard\assert(encoder != 0 && scratch != 0 && pixels != 0)
+          Standard\memset(pixels 128 384)
+          Standard\assert(video\minih264\H264E_init(encoder @config) = Minih264Native\H264E_STATUS_SUCCESS())
+          video\minih264\H264E_io_yuv_t: frame
+          frame\yuv[0] := pixels
+          frame\yuv[1] := @pixels[256]
+          frame\yuv[2] := @pixels[320]
+          frame\stride[0] := 16
+          frame\stride[1] := 8
+          frame\stride[2] := 8
+          Minih264Native\RunOptions: options
+          Standard\memset(@options 0 sizeof(options))
+          options\frame_type := Minih264Native\H264E_FRAME_TYPE_KEY()
+          options\encode_speed := Minih264Native\H264E_SPEED_FASTEST()
+          options\desired_frame_bytes := 1000
+          options\qp_min := 10
+          options\qp_max := 20
+          @uchar: encoded 0
+          int: size 0
+          int: sps 0
+          int: pps 0
+          int: idr 0
+          Standard\assert(video\minih264\H264E_encode(encoder scratch @options @frame @encoded @size) = Minih264Native\H264E_STATUS_SUCCESS())
+          Standard\assert(encoded != 0 && size > 8)
+          int: i 0
+          while: i + 3 < size
+              if: encoded[i] = 0 && encoded[i + 1] = 0 && encoded[i + 2] = 1
+                  int: kind encoded[i + 3] & 31
+                  sps := sps | (kind = 7)
+                  pps := pps | (kind = 8)
+                  idr := idr | (kind = 5)
+              i += 1
+          Standard\assert(sps && pps && idr)
+          i := 0
+          while: i < 384
+              Standard\assert(pixels[i] = 128)
+              i += 1
+          Standard\free(pixels)
+          Standard\free(scratch)
+          Standard\free(encoder)
+          Standard\puts("H.264 key frame: SPS, PPS and IDR present")
+          return: 0
+  ```
+
+  Кодировщик создаёт параметры последовательности SPS, параметры кадра PPS и ключевой кадр IDR. Исходные пиксели остаются равными 128; выходной буфер принадлежит рабочей памяти кодировщика.
+
+  [Прототип C99](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_h264_key_frame.c&lang=ru&ref=main#line-1) · [Пример LMX](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_h264_key_frame.lm3&lang=ru&ref=main#line-1)
 
 - [`video\abs`](../../docs/core_catalog/bindings/video.lm2#L96)
 
@@ -6912,6 +7135,30 @@ CanReadStartCode:
 
   **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: WebM](https://ru.wikipedia.org/wiki/WebM) · [Репозиторий: nestegg: nestegg_sniff_webm](https://github.com/kinetiknz/nestegg/blob/767aab25013acefbdcc6d68a2a7a2c9081303e3f/include/nestegg/nestegg.h#L559)
 
+  <a id="scenario-more_systems_webm_signature"></a>
+  **Отличить WebM по заголовку EBML**
+
+  EBML хранит поля с идентификатором и длиной; поле DocType сообщает тип контейнера. Передадим минимальный заголовок с DocType=webm.
+
+  ```lm3
+  include: "../bindings/video.lm2"
+  include: "../bindings/standard.lm2"
+
+  MoreSystemsWebmSignature:
+      return: int
+      run:
+          []uchar: header [0x1a 0x45 0xdf 0xa3 0x87 0x42 0x82 0x84 119 101 98 109]
+          Standard\assert(video\nestegg\nestegg_sniff_webm(@header[0] 12) = 1)
+          Standard\assert(video\nestegg\nestegg_sniff_mkv(@header[0] 12) = 0)
+          Standard\assert(video\nestegg\nestegg_sniff_webm(@header[0] 4) = 0)
+          Standard\puts("EBML DocType: WebM accepted, Matroska rejected")
+          return: 0
+  ```
+
+  Проверка WebM принимает заголовок, проверка Matroska его не принимает. Обрезанный до четырёх байтов ввод также не распознаётся как WebM.
+
+  [Прототип C99](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_webm_signature.c&lang=ru&ref=main#line-1) · [Пример LMX](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_webm_signature.lm3&lang=ru&ref=main#line-1)
+
 - [`video\nestegg_tstamp_scale`](../../docs/core_catalog/bindings/video.lm2#L2731)
 
   Запросите масштаб tstamp медиапотока в наносекундах.
@@ -6959,6 +7206,10 @@ OddFrameWidth:
 
 [`H264E_sizeof`](../../docs/core_catalog/bindings/help/media_minih264.ru.md#method-capi_456860c95259f83f) · [Исходные данные](../../docs/core_catalog/bindings/media_minih264.help.lm2#L60) · [Проверка вызова](../../docs/core_catalog/bindings/media_minih264.help.lm2#L87)
 
+**Практические примеры**
+
+- [Закодировать ключевой кадр H.264](../../docs/core_catalog/bindings/help/media_minih264.ru.md#scenario-more_systems_h264_key_frame)
+
 <a id="example-capi_d95083c99fbd0633"></a>
 ### Пример на LMX · `h264bsdCountLeadingZeros`
 
@@ -6977,6 +7228,10 @@ LeadingZeros:
 
 [`h264bsdCountLeadingZeros`](../../docs/core_catalog/bindings/help/media_h264bsd.ru.md#method-capi_d95083c99fbd0633) · [Исходные данные](../../docs/core_catalog/bindings/media_h264bsd.help.lm2#L53) · [Проверка вызова](../../docs/core_catalog/bindings/media_h264bsd.help.lm2#L67)
 
+**Практические примеры**
+
+- [Прочитать три числа из битового потока H.264](../../docs/core_catalog/bindings/help/media_h264bsd.ru.md#scenario-more_systems_h264_golomb)
+
 <a id="example-capi_10edd758cdb5fa82"></a>
 ### Пример на LMX · `nestegg_sniff_webm`
 
@@ -6994,3 +7249,7 @@ DetectWebm:
 Результат 0 означает отсутствие обязательного заголовка EBML, с которого начинается файл WebM.
 
 [`nestegg_sniff_webm`](../../docs/core_catalog/bindings/help/media_nestegg.ru.md#method-capi_10edd758cdb5fa82) · [Исходные данные](../../docs/core_catalog/bindings/media_nestegg.help.lm2#L51) · [Проверка вызова](../../docs/core_catalog/bindings/media_nestegg.help.lm2#L65)
+
+**Практические примеры**
+
+- [Отличить WebM по заголовку EBML](../../docs/core_catalog/bindings/help/media_nestegg.ru.md#scenario-more_systems_webm_signature)

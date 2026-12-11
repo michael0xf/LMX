@@ -1,0 +1,21 @@
+  include: "../bindings/standard.lm2"
+  include: "../bindings/os.lm2"
+  include: "../bindings/extensions/cwalk.lm2"
+
+  PathExtension:
+      return: int
+      run:
+          []char: sourcePath "archive/report.csv\0"
+          []char: newExtension ".json\0"
+          @char: output Standard\malloc(128)
+          const_char_ptr: extension 0
+          size_t: length 0
+          Standard\assert(output != 0)
+          os\path\cwk_path_set_style(CwalkNative\CWK_STYLE_UNIX())
+          Standard\assert(os\path\cwk_path_change_extension(@sourcePath[0], @newExtension[0], output, 128) < 128)
+          Standard\assert(Standard\strcmp(output, "archive/report.json") = 0)
+          Standard\assert(os\path\cwk_path_get_extension(output, @extension, @length))
+          Standard\assert(length = 5 && Standard\memcmp(extension, ".json", length) = 0)
+          Standard\puts(output)
+          Standard\free(output)
+          return: 0

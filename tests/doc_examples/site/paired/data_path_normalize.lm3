@@ -1,0 +1,17 @@
+include: "../bindings/standard.lm2"
+include: "../bindings/os.lm2"
+include: "../bindings/extensions/cwalk.lm2"
+
+PathNormalize:
+    return: int
+    run:
+        []char: sourcePath "/home/ana/./notes/../report.txt\0"
+        @char: normalized Standard\malloc(128)
+        Standard\assert(normalized != 0)
+        os\path\cwk_path_set_style(CwalkNative\CWK_STYLE_UNIX())
+        size_t: length os\path\cwk_path_normalize(@sourcePath[0], normalized, 128)
+        Standard\assert(length < 128 && length = Standard\strlen(normalized))
+        Standard\assert(Standard\strcmp(normalized, "/home/ana/report.txt") = 0)
+        Standard\puts(normalized)
+        Standard\free(normalized)
+        return: 0

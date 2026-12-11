@@ -1,0 +1,13 @@
+include: "../bindings/standard.lm2"
+include: "../bindings/number.lm2"
+
+FixedPointDistance:
+    return: int
+    run:
+        number\fixed\libfixmath\fix16_t: x number\fixed\fix16_from_int(3)
+        number\fixed\libfixmath\fix16_t: y number\fixed\fix16_from_int(4)
+        number\fixed\libfixmath\fix16_t: squared number\fixed\fix16_add(number\fixed\fix16_mul(x x) number\fixed\fix16_mul(y y))
+        number\fixed\libfixmath\fix16_t: length number\fixed\fix16_sqrt(squared)
+        Standard\assert(number\fixed\fix16_to_float(length) = 5.0)
+        Standard\puts("Q16.16 vector length = 5")
+        return: 0

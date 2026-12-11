@@ -1459,10 +1459,9 @@
 
   Дан треугольник A=(0,0,0), B=(3,0,0), C=(0,4,0). Векторное произведение AB×AC перпендикулярно его плоскости; половина длины этого вектора равна площади треугольника. Нормировка даёт направление поверхности.
 
-  ```lm2
+  ```lm3
+  include: "../bindings/standard.lm2"
   include: "../bindings/math.lm2"
-  include: "<assert.h>" "<stdio.h>" "<math.h>"
-  include: "linmath.h"
 
   LinmathTriangleNormal:
       return: int
@@ -1478,19 +1477,19 @@
           math\linear\linmath\vec3_sub(ac c a)
           math\linear\vec3_mul_cross(cross ab ac)
           float: area 0.5 * math\linear\vec3_len(cross)
-          c.assert(area > 0.0)
+          Standard\assert(area > 0.0)
           math\linear\linmath\vec3_norm(normal cross)
-          c.assert(area = 6.0)
-          c.assert(normal[0] = 0.0)
-          c.assert(normal[1] = 0.0)
-          c.assert(normal[2] = 1.0)
-          c.puts("area = 6; normal = (0, 0, 1)")
+          Standard\assert(area = 6.0)
+          Standard\assert(normal[0] = 0.0)
+          Standard\assert(normal[1] = 0.0)
+          Standard\assert(normal[2] = 1.0)
+          Standard\puts("area = 6; normal = (0, 0, 1)")
           return: 0
   ```
 
   Площадь равна 6, единичная нормаль направлена вдоль положительной оси Z: (0,0,1). Порядок вершин определяет знак нормали.
 
-  [Прототип C99](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Flinmath-triangle-normal.c&lang=ru&ref=main#line-1) · [Пример LMX](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Flinmath-triangle-normal.lm2&lang=ru&ref=main#line-1)
+  [Прототип C99](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Flinmath-triangle-normal.c&lang=ru&ref=main#line-1) · [Пример LMX](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Flinmath-triangle-normal.lm3&lang=ru&ref=main#line-1)
 
 - [`math\linear\vec3_mul_inner`](../../docs/core_catalog/bindings/math.lm2#L34930)
 
@@ -1529,10 +1528,9 @@
 
   Объект находится в точке (1,2,3), цель — (4,6,3). Вычтем координаты, измерим расстояние и нормируем вектор: после нормировки его длина равна единице. Умножение на 2 задаст шаг длиной два метра.
 
-  ```lm2
+  ```lm3
+  include: "../bindings/standard.lm2"
   include: "../bindings/math.lm2"
-  include: "<assert.h>" "<stdio.h>" "<math.h>"
-  include: "linmath.h"
 
   LinmathUnitDirection:
       return: int
@@ -1544,20 +1542,20 @@
           math\linear\linmath\vec3: step [0.0, 0.0, 0.0]
           math\linear\linmath\vec3_sub(difference target start)
           float: distance math\linear\vec3_len(difference)
-          c.assert(distance > 0.0)
+          Standard\assert(distance > 0.0)
           math\linear\linmath\vec3_norm(direction difference)
           math\linear\linmath\vec3_scale(step direction 2.0)
-          c.assert(c.fabs(distance - 5.0) < 1e-6)
-          c.assert(c.fabs(math\linear\vec3_len(direction) - 1.0) < 1e-6)
-          c.assert(c.fabs(step[0] - 1.2) < 1e-6)
-          c.assert(c.fabs(step[1] - 1.6) < 1e-6)
-          c.puts("distance = 5; step = (1.2, 1.6, 0)")
+          Standard\assert(math\fabs(distance - 5.0) < 1e-6)
+          Standard\assert(math\fabs(math\linear\vec3_len(direction) - 1.0) < 1e-6)
+          Standard\assert(math\fabs(step[0] - 1.2) < 1e-6)
+          Standard\assert(math\fabs(step[1] - 1.6) < 1e-6)
+          Standard\puts("distance = 5; step = (1.2, 1.6, 0)")
           return: 0
   ```
 
   Расстояние до цели равно 5. Единичное направление — (0,6; 0,8; 0), а смещение на два метра — (1,2; 1,6; 0).
 
-  [Прототип C99](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Flinmath-unit-direction.c&lang=ru&ref=main#line-1) · [Пример LMX](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Flinmath-unit-direction.lm2&lang=ru&ref=main#line-1)
+  [Прототип C99](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Flinmath-unit-direction.c&lang=ru&ref=main#line-1) · [Пример LMX](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Flinmath-unit-direction.lm3&lang=ru&ref=main#line-1)
 
 - [`math\linear\linmath\vec3_reflect`](../../docs/core_catalog/bindings/math.lm2#L34708)
 
@@ -1580,10 +1578,9 @@
 
   Скорость (3,−4,0) направлена к горизонтальной плоскости. Её единичная нормаль равна (0,1,0). Отразим скорость относительно этой нормали и проверим, что длина вектора сохранилась.
 
-  ```lm2
+  ```lm3
+  include: "../bindings/standard.lm2"
   include: "../bindings/math.lm2"
-  include: "<assert.h>" "<stdio.h>" "<math.h>"
-  include: "linmath.h"
 
   LinmathReflection:
       return: int
@@ -1592,17 +1589,17 @@
           math\linear\linmath\vec3: normal [0.0, 1.0, 0.0]
           math\linear\linmath\vec3: reflected [0.0, 0.0, 0.0]
           math\linear\linmath\vec3_reflect(reflected incoming normal)
-          c.assert(reflected[0] = 3.0)
-          c.assert(reflected[1] = 4.0)
-          c.assert(reflected[2] = 0.0)
-          c.assert(math\linear\vec3_len(reflected) = math\linear\vec3_len(incoming))
-          c.puts("reflected velocity = (3, 4, 0); speed = 5")
+          Standard\assert(reflected[0] = 3.0)
+          Standard\assert(reflected[1] = 4.0)
+          Standard\assert(reflected[2] = 0.0)
+          Standard\assert(math\linear\vec3_len(reflected) = math\linear\vec3_len(incoming))
+          Standard\puts("reflected velocity = (3, 4, 0); speed = 5")
           return: 0
   ```
 
   После отражения скорость равна (3,4,0): составляющая вдоль плоскости не меняется, перпендикулярная меняет знак. Модуль скорости остаётся равным 5.
 
-  [Прототип C99](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Flinmath-reflection.c&lang=ru&ref=main#line-1) · [Пример LMX](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Flinmath-reflection.lm2&lang=ru&ref=main#line-1)
+  [Прототип C99](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Flinmath-reflection.c&lang=ru&ref=main#line-1) · [Пример LMX](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Flinmath-reflection.lm3&lang=ru&ref=main#line-1)
 
 - [`math\linear\linmath\vec3_scale`](../../docs/core_catalog/bindings/math.lm2#L34655)
 
@@ -3481,6 +3478,10 @@ DotProduct:
 Скалярное произведение равно 1 × 3 + 2 × 4, то есть 11. В том же формате результат записывается как 720896.
 
 [`v2d_dot`](../../docs/core_catalog/bindings/help/numeric_extra_libfixmatrix.ru.md#method-capi_0200870c1a405c7c) · [Исходные данные](../../docs/core_catalog/bindings/numeric_extra_libfixmatrix.help.lm2#L51) · [Проверка вызова](../../docs/core_catalog/bindings/numeric_extra_libfixmatrix.help.lm2#L65)
+
+**Практические примеры**
+
+- [Масштабирование точки матрицей](../../docs/core_catalog/bindings/help/numeric_extra_libfixmatrix.ru.md#scenario-more_science_fixed_matrix_scale)
 
 <a id="family-v2"></a>
 ### Векторы из двух компонентов

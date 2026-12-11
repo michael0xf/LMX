@@ -1,0 +1,12 @@
+  include: "../bindings/standard.lm2"
+  include: "../bindings/number.lm2"
+
+  HalfPrecisionStorage:
+      return: int
+      run:
+          uint16_t: stored number\float\fp16_ieee_from_fp32_value(1.5)
+          float: restored number\float\fp16_ieee_to_fp32_value(stored)
+          Standard\assert(stored = 0x3E00)
+          Standard\assert(restored = 1.5)
+          Standard\puts("binary16 = 0x3E00; restored = 1.5")
+          return: 0

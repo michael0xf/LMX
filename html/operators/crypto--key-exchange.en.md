@@ -1085,9 +1085,9 @@ The computation uses a local private key and a peer public key; choose group par
 
   Derive X25519 public keys for two fixed secret keys. Each peer combines its own secret key with the other peer’s public key.
 
-  ```lm2
+  ```lm3
+  include: "../bindings/standard.lm2"
   include: "../bindings/crypto.lm2"
-  include: "<stdio.h>"
 
   MonocypherSharedSecret:
       return: int
@@ -1124,13 +1124,13 @@ The computation uses a local private key and a peer public key; choose group par
           crypto\crypto_wipe(@rightKey[0] 32)
           if: ok = 0 || crypto\crypto_verify32(@alice[0] @zero[0]) != 0
               return: 1
-          c.puts("monocypher-shared-secret: ok")
+          Standard\puts("monocypher-shared-secret: ok")
           return: 0
   ```
 
   Both peers obtain the same nonzero shared secret and then the same 32-byte BLAKE2b result. Temporary secret material is wiped after comparison.
 
-  [C99 prototype](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmonocypher-shared-secret.c&lang=en&ref=main#line-1) · [LMX source](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmonocypher-shared-secret.lm2&lang=en&ref=main#line-1)
+  [C99 prototype](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmonocypher-shared-secret.c&lang=en&ref=main#line-1) · [LMX source](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmonocypher-shared-secret.lm3&lang=en&ref=main#line-1)
 
 - [`crypto\crypto_x25519_dirty_fast`](../../docs/core_catalog/bindings/crypto.lm2#L27709)
 

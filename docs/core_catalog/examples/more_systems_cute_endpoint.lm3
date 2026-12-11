@@ -1,0 +1,18 @@
+include: "../bindings/net.lm2"
+include: "../bindings/standard.lm2"
+
+MoreSystemsCuteEndpoint:
+    return: int
+    run:
+        net\cute_net\cn_endpoint_t: first
+        net\cute_net\cn_endpoint_t: restored
+        net\cute_net\cn_endpoint_t: other
+        [128]char: text
+        Standard\assert(net\cute_net\cn_endpoint_init(@first "127.0.0.1:4000") = 0)
+        net\cute_net\cn_endpoint_to_string(first @text[0] 128)
+        Standard\assert(Standard\strcmp(@text[0] "127.0.0.1:4000") = 0)
+        Standard\assert(net\cute_net\cn_endpoint_init(@restored @text[0]) = 0 && net\cute_net\cn_endpoint_equals(first restored))
+        Standard\assert(net\cute_net\cn_endpoint_init(@other "127.0.0.1:4001") = 0 && net\cute_net\cn_endpoint_equals(first other) = 0)
+        Standard\assert(net\cute_net\cn_endpoint_init(@other "invalid") != 0)
+        Standard\puts("endpoint = 127.0.0.1:4000; port change detected")
+        return: 0

@@ -21,6 +21,10 @@ ProportionalResponse:
 
 [`PIDController_Update`](#method-capi_939f3e869425716a)
 
+## Практические примеры
+
+- [Ограниченный сигнал нагревателя](#scenario-more_science_bounded_heater_control)
+
 ## Примеры вызовов
 
 [`PIDController_Init`](#worked-capi_3b81ddd5a532c191)
@@ -104,3 +108,35 @@ control\pid\PIDController_Update(input_pid input_setpoint input_measurement)
 Источник: [PID.h:37](https://github.com/pms67/PID/blob/b871f94ebbeba8879304af916bfd63b07630f270/PID.h#L37)
 
 **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: ПИД-регулятор](https://ru.wikipedia.org/wiki/%D0%9F%D0%98%D0%94-%D1%80%D0%B5%D0%B3%D1%83%D0%BB%D1%8F%D1%82%D0%BE%D1%80) · [Репозиторий: pid: PIDController_Update](https://github.com/pms67/PID/blob/b871f94ebbeba8879304af916bfd63b07630f270/PID.h#L37)
+
+<a id="scenario-more_science_bounded_heater_control"></a>
+**Ограниченный сигнал нагревателя**
+
+Задание температуры равно 25, измерение — 20. Для понятного первого шага включим только пропорциональную часть регулятора с коэффициентом 2 и ограничим выход диапазоном [0,8].
+
+```lm3
+include: "../bindings/standard.lm2"
+include: "../bindings/control.lm2"
+
+BoundedHeaterControl:
+    return: int
+    run:
+        control\pid\PIDController: pid
+        Standard\memset(@pid 0 sizeof(pid))
+        pid\Kp := 2
+        pid\T := 1
+        pid\tau := 1
+        pid\limMin := 0
+        pid\limMax := 8
+        pid\limMinInt := 0
+        pid\limMaxInt := 0
+        control\PIDController_Init(@pid)
+        Standard\assert(control\PIDController_Update(@pid 25 20) = 8)
+        Standard\assert(control\PIDController_Update(@pid 25 24) = 2)
+        Standard\puts("heater commands = 8, 2")
+        return: 0
+```
+
+Ошибка 5 дала бы команду 10, поэтому регулятор ограничивает её до 8. При следующем измерении 24 команда равна 2.
+
+[Прототип C99](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_science_bounded_heater_control.c&lang=ru&ref=main#line-1) · [Пример LMX](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_science_bounded_heater_control.lm3&lang=ru&ref=main#line-1)

@@ -20,6 +20,10 @@ A mono recording reports one channel. The method identifies sources suitable for
 
 [`cs_get_channel_count`](#method-capi_148441c4effa8003)
 
+## Practical examples
+
+- [Load a WAV source without an audio device](#scenario-more_systems_cute_sound_wav)
+
 ## Function examples
 
 [`cs_free_audio_source`](#worked-capi_03bdf989d069450c) · [`cs_init`](#worked-capi_4f9d26ab9acf7975) · [`cs_load_ogg`](#worked-capi_4ad2585d388c7fbc) · [`cs_set_global_pan`](#worked-capi_b76b4c8473298edc)
@@ -932,6 +936,36 @@ audio\cute_sound\cs_read_mem_wav(input_memory input_size input_err)
 Source: [cute_sound.h:240](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_sound.h#L240)
 
 **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Digital audio](https://en.wikipedia.org/wiki/Digital_audio) · [Wikipedia: Digital recording](https://en.wikipedia.org/wiki/Digital_recording) · [Repository: cute_sound](https://github.com/RandyGaul/cute_headers)
+
+<a id="scenario-more_systems_cute_sound_wav"></a>
+**Load a WAV source without an audio device**
+
+Read an in-memory WAV containing four mono samples. Loading a source separately from playback lets an application prepare audio in advance.
+
+```lm3
+include: "../bindings/audio.lm2"
+include: "../bindings/standard.lm2"
+include: "../bindings/extensions/bundles_extra_cute_sound.lm2"
+include: "fixtures/more_systems_media.lm3"
+
+MoreSystemsCuteSoundWav:
+    return: int
+    run:
+        audio\cute_sound\cs_error_t: error
+        @audio\cute_sound\cs_audio_source_t: source audio\cute_sound\cs_read_mem_wav(@SystemsFixtures\wav[0] length(SystemsFixtures\wav) @error)
+        Standard\assert(source != 0 && error = CuteSoundNative\CUTE_SOUND_ERROR_NONE())
+        Standard\assert(audio\cute_sound\cs_get_sample_rate(source) = 8000 && audio\cute_sound\cs_get_channel_count(source) = 1)
+        Standard\assert(audio\cute_sound\cs_get_sample_count(source) = 4)
+        audio\cute_sound\cs_free_audio_source(source)
+        Standard\assert(audio\cute_sound\cs_read_mem_wav(@SystemsFixtures\wav[0] 8 @error) = 0)
+        Standard\assert(error = CuteSoundNative\CUTE_SOUND_ERROR_THE_FILE_IS_NOT_A_WAV_FILE())
+        Standard\puts("cute_sound source: 8000 Hz, mono, 4 samples")
+        return: 0
+```
+
+The source reports 8000 Hz, one channel and four samples. A truncated header is rejected; release the valid source without starting a device.
+
+[C99 prototype](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_cute_sound_wav.c&lang=en&ref=main#line-1) · [LMX source](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_cute_sound_wav.lm3&lang=en&ref=main#line-1)
 
 
 <a id="method-capi_a6eb0537847c77f5"></a>

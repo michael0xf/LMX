@@ -111,9 +111,9 @@ Source: [re.c:72](https://github.com/kokke/tiny-regex-c/blob/f2632c6d9ed25272987
 
 The regular expression describes one or more digits, a decimal point and exactly two following digits. Matching returns the starting offset and writes the match length separately.
 
-```lm2
+```lm3
+include: "../bindings/standard.lm2"
 include: "../bindings/text.lm2"
-include: "<assert.h>" "<stdio.h>" "<string.h>"
 
 RegexExtractPrice:
     return: int
@@ -123,15 +123,16 @@ RegexExtractPrice:
         const_char_ptr: input @inputBytes[0]
         int: length 0
         int: offset text\re_match(@pricePattern[0], input, @length)
-        c.assert(offset = 7 && length = 5)
-        c.assert(c.memcmp(input + offset, "12.50", length) = 0)
-        c.printf("price: %.*s\n", length, input + offset)
+        Standard\assert(offset = 7 && length = 5)
+        Standard\assert(Standard\memcmp(@inputBytes[offset], "12.50", length) = 0)
+        Standard\assert(Standard\memcmp(@inputBytes[offset] "12.50" length) = 0)
+        Standard\puts("price: 12.50")
         return: 0
 ```
 
 In price: 12.50 EUR, the match starts at byte 7 and spans five bytes. Print only the matched slice: price: 12.50.
 
-[C99 prototype](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fdata_regex_extract_price.c&lang=en&ref=main#line-1) · [LMX source](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fdata_regex_extract_price.lm2&lang=en&ref=main#line-1)
+[C99 prototype](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fdata_regex_extract_price.c&lang=en&ref=main#line-1) · [LMX source](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fdata_regex_extract_price.lm3&lang=en&ref=main#line-1)
 
 
 <a id="method-capi_c96d28a23380a292"></a>
@@ -172,9 +173,9 @@ Source: [re.h:53](https://github.com/kokke/tiny-regex-c/blob/f2632c6d9ed25272987
 
 Compile a pattern for two uppercase letters, a dash and three digits once. Anchor both ends so that an extra suffix also makes a code invalid.
 
-```lm2
+```lm3
+include: "../bindings/standard.lm2"
 include: "../bindings/text.lm2"
-include: "<assert.h>" "<stdio.h>"
 
 RegexReusePattern:
     return: int
@@ -186,15 +187,15 @@ RegexReusePattern:
         []char: extendedCode "AB-123x\0"
         text\tiny_regex_c\re_t: pattern text\re_compile(@codePattern[0])
         int: length 0
-        c.assert(pattern != 0)
-        c.assert(text\re_matchp(pattern, @firstCode[0], @length) = 0 && length = 6)
-        c.assert(text\re_matchp(pattern, @secondCode[0], @length) = 0 && length = 6)
-        c.assert(text\re_matchp(pattern, @lowercaseCode[0], @length) = -1)
-        c.assert(text\re_matchp(pattern, @extendedCode[0], @length) = -1)
-        c.puts("codes: 2 accepted, 2 rejected")
+        Standard\assert(pattern != 0)
+        Standard\assert(text\re_matchp(pattern, @firstCode[0], @length) = 0 && length = 6)
+        Standard\assert(text\re_matchp(pattern, @secondCode[0], @length) = 0 && length = 6)
+        Standard\assert(text\re_matchp(pattern, @lowercaseCode[0], @length) = -1)
+        Standard\assert(text\re_matchp(pattern, @extendedCode[0], @length) = -1)
+        Standard\puts("codes: 2 accepted, 2 rejected")
         return: 0
 ```
 
 AB-123 and ZX-009 pass; ab-123 and AB-123x fail. All calls reuse the tiny-regex-c compiled pattern, which requires no separate deallocation.
 
-[C99 prototype](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fdata_regex_reuse_pattern.c&lang=en&ref=main#line-1) · [LMX source](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fdata_regex_reuse_pattern.lm2&lang=en&ref=main#line-1)
+[C99 prototype](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fdata_regex_reuse_pattern.c&lang=en&ref=main#line-1) · [LMX source](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fdata_regex_reuse_pattern.lm3&lang=en&ref=main#line-1)

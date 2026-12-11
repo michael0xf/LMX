@@ -1867,3 +1867,7 @@ SkipRectangle:
 Код 2 означает, что прямоугольник полностью за пределами области. Рисование можно пропустить.
 
 [`mu_check_clip`](../../docs/core_catalog/bindings/help/graphics_microui.ru.md#method-capi_05763b940ffc14fe) · [Исходные данные](../../docs/core_catalog/bindings/graphics_microui.help.lm2#L50) · [Проверка вызова](../../docs/core_catalog/bindings/graphics_microui.help.lm2#L64)
+
+**Практические примеры**
+
+- [Накопить текст и состояние клавиш для интерфейса](../../docs/core_catalog/bindings/help/graphics_microui.ru.md#scenario-more_systems_microui_input)

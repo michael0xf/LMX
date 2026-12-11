@@ -290,6 +290,39 @@ A data source exposes PCM through a common read and seek interface. An audio buf
 
   **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Digital audio](https://en.wikipedia.org/wiki/Digital_audio) · [Wikipedia: Digital recording](https://en.wikipedia.org/wiki/Digital_recording) · [Repository: miniaudio](https://github.com/mackron/miniaudio)
 
+  <a id="scenario-more_systems_audio_buffer_loop"></a>
+  **Read an audio buffer with looping**
+
+  Create a view over four mono PCM samples without copying them. The view tracks the read position while the application owns the original data.
+
+  ```lm3
+  include: "../bindings/audio.lm2"
+  include: "../bindings/standard.lm2"
+  include: "../bindings/extensions/media_miniaudio.lm2"
+
+  MoreSystemsAudioBufferLoop:
+      return: int
+      run:
+          []short: samples [10 20 30 40]
+          [6]short: output
+          audio\miniaudio\ma_audio_buffer_ref: buffer
+          Standard\assert(audio\miniaudio\ma_audio_buffer_ref_init(MiniaudioNative\ma_format_s16() 1 @samples[0] 4 @buffer) = MiniaudioNative\MA_SUCCESS())
+          Standard\assert(audio\miniaudio\ma_audio_buffer_ref_read_pcm_frames(@buffer @output[0] 6 MiniaudioNative\MA_TRUE()) = 6)
+          int: i 0
+          while: i < 6
+              Standard\assert(output[i] = samples[i % 4])
+              i += 1
+          Standard\assert(audio\miniaudio\ma_audio_buffer_ref_seek_to_pcm_frame(@buffer 3) = MiniaudioNative\MA_SUCCESS())
+          Standard\assert(audio\miniaudio\ma_audio_buffer_ref_read_pcm_frames(@buffer @output[0] 2 MiniaudioNative\MA_FALSE()) = 1 && output[0] = 40)
+          audio\miniaudio\ma_audio_buffer_ref_uninit(@buffer)
+          Standard\puts("looped PCM = 10, 20, 30, 40, 10, 20")
+          return: 0
+  ```
+
+  Reading six frames with looping returns 10, 20, 30, 40, 10, 20. Seeking to the fourth frame and reading without looping returns only the one remaining frame.
+
+  [C99 prototype](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_audio_buffer_loop.c&lang=en&ref=main#line-1) · [LMX source](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_audio_buffer_loop.lm3&lang=en&ref=main#line-1)
+
 - [`audio\ma_audio_buffer_ref_map`](../../docs/core_catalog/bindings/audio.lm2#L47105)
 
   **Call shape [`ma_audio_buffer_ref_map`](../../docs/core_catalog/bindings/audio.lm2#L47105):**

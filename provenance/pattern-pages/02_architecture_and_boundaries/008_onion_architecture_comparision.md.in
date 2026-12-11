@@ -1,0 +1,47 @@
+# 008. Onion Architecture
+
+В центре приложения находятся данные и правила предметной области. Для обращения к внешним службам прикладной код задаёт только необходимые ему операции.
+
+## Пример
+
+Сохранить Order(quantity=3, price=10) через переданный репозиторий и получить доменный total.
+
+**Результат** — 30; сохранён именно переданный объект заказа.
+
+In-memory сохранение не обеспечивает долговечность. В fixture quantity положительно, price неотрицательно; SQL mapping и транзакция вне примера.
+
+## LMX
+
+{{listing:LMX}}
+
+Вызов `Application\demo()`. Order не зависит от Repository; save(order:@) сохраняет ссылку в тестовом адаптере. Сокращение: The retained save callback receives the caller order by its declared same-name input.
+
+[Отдельный листинг](examples/lmx/008_onion_architecture.lm3)
+
+## Java
+
+{{listing:Java}}
+
+[Отдельный листинг](examples/java/008_onion_architecture.java)
+
+## Go
+
+{{listing:Go}}
+
+[Отдельный листинг](examples/go/008_onion_architecture.go)
+
+## Сопоставление
+
+Сценарий подчёркивает entity-centric устройство Onion. Это близкий родственник Hexagonal/Clean, но отдельная исходная позиция сохранена.
+
+## Размер исходного кода
+
+{{metrics}}
+
+В таблице указано число непробельных символов, включая комментарии. [Методика подсчёта](../COMPARISON_METHODOLOGY.ru.md).
+
+## Источники
+
+- [Jeffrey Palermo — The Onion Architecture, part 1](https://jeffreypalermo.com/2008/07/the-onion-architecture-part-1/) — Авторское описание отделения инфраструктуры от домена.
+
+[Вызовы и связывание](../../LMX_semantics.ru.md#binding-places) · [Семантика на примерах](../../LMX_semantics_guide.ru.md)

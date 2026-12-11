@@ -1,0 +1,11 @@
+include: "../document.lm2"
+include: "<assert.h>" "<stdio.h>" "<string.h>" "pdfgen.h"
+
+PdfgenNative:
+    PDF_BLACKCall:
+        return: uint32_t
+        run:
+            return: c.PDF_BLACK
+    ---
+    PDF_BLACKCallSignature :: PDF_BLACKCall
+    @PDF_BLACKCallSignature: PDF_BLACK PDF_BLACKCall\run

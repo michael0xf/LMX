@@ -1423,9 +1423,9 @@ At half the time it has covered a quarter of the distance, so its position is 25
 
   Move an object from position 10 to position 30 in four seconds. After one second, a quarter of the time has elapsed. smoothstep reshapes that fraction for a gentle start and finish; lerp maps it to a position.
 
-  ```lm2
+  ```lm3
+  include: "../bindings/standard.lm2"
   include: "../bindings/math.lm2"
-  include: "<assert.h>" "<stdio.h>"
 
   SmoothMotion:
       return: int
@@ -1434,17 +1434,17 @@ At half the time it has covered a quarter of the distance, so its position is 25
           float: duration 4.0
           float: fraction math\linear\smoothstep(0.0 1.0 elapsed / duration)
           float: position math\linear\lerp(10.0 30.0 fraction)
-          c.assert(fraction = 0.15625)
-          c.assert(position = 13.125)
-          c.assert(math\linear\lerp(10.0 30.0 math\linear\smoothstep(0.0 1.0 0.0)) = 10.0)
-          c.assert(math\linear\lerp(10.0 30.0 math\linear\smoothstep(0.0 1.0 1.0)) = 30.0)
-          c.puts("fraction = 0.15625; position = 13.125")
+          Standard\assert(fraction = 0.15625)
+          Standard\assert(position = 13.125)
+          Standard\assert(math\linear\lerp(10.0 30.0 math\linear\smoothstep(0.0 1.0 0.0)) = 10.0)
+          Standard\assert(math\linear\lerp(10.0 30.0 math\linear\smoothstep(0.0 1.0 1.0)) = 30.0)
+          Standard\puts("fraction = 0.15625; position = 13.125")
           return: 0
   ```
 
   After one second, the path fraction is 0.15625 and the position is 13.125. The interval endpoints give exactly 10 and 30.
 
-  [C99 prototype](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fcglm-smooth-motion.c&lang=en&ref=main#line-1) · [LMX source](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fcglm-smooth-motion.lm2&lang=en&ref=main#line-1)
+  [C99 prototype](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fcglm-smooth-motion.c&lang=en&ref=main#line-1) · [LMX source](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fcglm-smooth-motion.lm3&lang=en&ref=main#line-1)
 
 - [`math\linear\glmc_smc`](../../docs/core_catalog/bindings/math.lm2#L14837)
 

@@ -602,6 +602,34 @@ MatrixProduct:
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Цифровая обработка сигналов](https://ru.wikipedia.org/wiki/%D0%A6%D0%B8%D1%84%D1%80%D0%BE%D0%B2%D0%B0%D1%8F_%D0%BE%D0%B1%D1%80%D0%B0%D0%B1%D0%BE%D1%82%D0%BA%D0%B0_%D1%81%D0%B8%D0%B3%D0%BD%D0%B0%D0%BB%D0%BE%D0%B2) · [Репозиторий: liquid_dsp: dotprod_rrrf_execute](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L1404)
 
+  <a id="scenario-more_science_three_tap_smoothing"></a>
+  **Сглаживание тремя коэффициентами**
+
+  Сгладим отсчёты [2,4,6] взвешенной суммой с коэффициентами [0.25,0.5,0.25]. Объект скалярного произведения хранит коэффициенты для повторного применения.
+
+  ```lm3
+  include: "../bindings/standard.lm2"
+  include: "../bindings/extensions/acoustic_liquid_dsp.lm2"
+
+  ThreeTapSmoothing:
+      return: int
+      run:
+          [3]float: weights [0.25, 0.5, 0.25]
+          [3]float: samples [2, 4, 6]
+          float: result
+          audio\dsp\liquid_dsp\dotprod_rrrf: filter audio\dsp\dotprod_rrrf_create(@weights[0] 3)
+          Standard\assert(filter != 0)
+          Standard\assert(audio\dsp\dotprod_rrrf_execute(filter @samples[0] @result) = LiquidDspNative\okay())
+          Standard\assert(result = 4)
+          Standard\assert(audio\dsp\dotprod_rrrf_destroy(filter) = LiquidDspNative\okay())
+          Standard\puts("three-tap smoothed sample = 4")
+          return: 0
+  ```
+
+  Результат равен 4: 0.25·2+0.5·4+0.25·6. Сумма коэффициентов равна 1, поэтому постоянный сигнал сохранял бы свой уровень.
+
+  [Прототип C99](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_science_three_tap_smoothing.c&lang=ru&ref=main#line-1) · [Пример LMX](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_science_three_tap_smoothing.lm3&lang=ru&ref=main#line-1)
+
 - [`audio\dsp\dotprod_rrrf_print`](../../docs/core_catalog/bindings/audio.lm2#L6293)
 
   Распечатать внутренние данные object dotprod на стандартный вывод

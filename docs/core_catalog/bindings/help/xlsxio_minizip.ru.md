@@ -22,6 +22,10 @@ SameEntryName:
 
 [`unzStringFileNameCompare`](#method-capi_7663e78276659375)
 
+## Практические примеры
+
+- [Записать ZIP через классический MiniZip](#scenario-more_data_minizip_entry)
+
 ## Примеры вызовов
 
 [`unzClose`](#worked-capi_e62997b436c6391e)
@@ -1836,6 +1840,41 @@ archive\minizip\zipOpenNewFileInZip(input_file input_filename input_zipfi input_
 Источник: [zip.h:153](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/contrib/minizip/zip.h#L153)
 
 **По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: ZIP](https://ru.wikipedia.org/wiki/ZIP) · [Репозиторий: minizip](https://github.com/madler/zlib)
+
+<a id="scenario-more_data_minizip_entry"></a>
+**Записать ZIP через классический MiniZip**
+
+Создадим сжатую запись value.txt с числом 42 и прочитаем её через интерфейс unz. Запись архива и чтение текущей записи используют разные типы дескрипторов.
+
+```lm3
+include: "../bindings/archive.lm2"
+include: "../bindings/standard.lm2"
+include: "../bindings/extensions/xlsxio_minizip.lm2"
+
+MinizipEntry:
+    return: int
+    run:
+        archive\minizip\zipFile: writer archive\zipOpen("value.zip", MinizipNative\APPEND_STATUS_CREATE())
+        [3]char: text
+        Standard\memset(@text[0], 0, 3)
+        Standard\assert(writer != 0)
+        Standard\assert(archive\zipOpenNewFileInZip(writer, "value.txt", 0, 0, 0, 0, 0, 0, MinizipNative\Z_DEFLATED(), 6) = MinizipNative\ZIP_OK())
+        Standard\assert(archive\zipWriteInFileInZip(writer, "42", 2) = MinizipNative\ZIP_OK())
+        Standard\assert(archive\zipCloseFileInZip(writer) = MinizipNative\ZIP_OK() && archive\zipClose(writer, 0) = MinizipNative\ZIP_OK())
+        archive\minizip\unzFile: reader archive\unzOpen("value.zip")
+        Standard\assert(reader != 0)
+        Standard\assert(archive\unzLocateFile(reader, "value.txt", 1) = MinizipNative\UNZ_OK() && archive\unzOpenCurrentFile(reader) = MinizipNative\UNZ_OK())
+        Standard\assert(archive\unzReadCurrentFile(reader, @text[0], 2) = 2 && Standard\strcmp(@text[0], "42") = 0)
+        Standard\assert(archive\unzReadCurrentFile(reader, @text[2], 1) = 0)
+        Standard\assert(archive\unzCloseCurrentFile(reader) = MinizipNative\UNZ_OK() && archive\unzClose(reader) = MinizipNative\UNZ_OK())
+        Standard\assert(Standard\remove("value.zip") = 0)
+        Standard\puts("MiniZip value.txt: 42; checksum valid")
+        return: 0
+```
+
+Проверим два байта 42 и конец данных записи. Закрытие текущей записи также проверяет её контрольную сумму; затем закроем архив и удалим файл.
+
+[Прототип C99](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_data_minizip_entry.c&lang=ru&ref=main#line-1) · [Пример LMX](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_data_minizip_entry.lm3&lang=ru&ref=main#line-1)
 
 
 <a id="method-capi_84de1cc0699c54b6"></a>

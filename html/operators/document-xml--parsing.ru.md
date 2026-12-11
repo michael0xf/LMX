@@ -2434,6 +2434,36 @@ XML можно разобрать из файла, памяти или пото�
 
   **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Libxml2](https://ru.wikipedia.org/wiki/Libxml2) · [Репозиторий: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
 
+  <a id="scenario-more_data_libxml_attribute"></a>
+  **Прочитать атрибут XML из памяти**
+
+  Разберём небольшой XML из ограниченного диапазона памяти и получим атрибут rate корневого sensor. XML_PARSE_NONET запрещает сетевую загрузку внешних ресурсов при разборе.
+
+  ```lm3
+  include: "../bindings/document.lm2"
+  include: "../bindings/standard.lm2"
+  include: "../bindings/extensions/scientific_formats_libxml2.lm2"
+
+  LibxmlAttribute:
+      return: int
+      run:
+          []char: input "<sensor rate='42'/>\0"
+          @document\xml\libxml2\xmlDoc: xmlDocument document\xml\xmlReadMemory(@input[0], (cast: (int) Standard\strlen(@input[0])), "sensor.xml", 0, LibxmlNative\XML_PARSE_NONET())
+          Standard\assert(xmlDocument != 0)
+          @document\xml\libxml2\xmlNode: root document\xml\xmlDocGetRootElement(xmlDocument)
+          Standard\assert(root != 0 && document\xml\xmlStrEqual(root\name, (cast: (@document\xml\libxml2\const_xmlChar) "sensor")))
+          @document\xml\libxml2\xmlChar: rate document\xml\xmlGetProp(root, (cast: (@document\xml\libxml2\const_xmlChar) "rate"))
+          Standard\assert(rate != 0 && document\xml\xmlStrEqual(rate, (cast: (@document\xml\libxml2\const_xmlChar) "42")))
+          LibxmlNative\freeString(rate)
+          document\xml\xmlFreeDoc(xmlDocument)
+          Standard\puts("XML sensor rate: 42")
+          return: 0
+  ```
+
+  Проверим имя корня и значение 42. xmlGetProp возвращает отдельную выделенную строку: освободим её, затем дерево документа.
+
+  [Прототип C99](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_data_libxml_attribute.c&lang=ru&ref=main#line-1) · [Пример LMX](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_data_libxml_attribute.lm3&lang=ru&ref=main#line-1)
+
 ### События SAX
 
 | Аргументы | Назначение и использование |

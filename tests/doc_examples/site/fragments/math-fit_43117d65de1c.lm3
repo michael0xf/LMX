@@ -1,0 +1,15 @@
+  include: "../bindings/standard.lm2"
+  include: "../bindings/extensions/numeric_extra_cminpack.lm2"
+
+  NonlinearSquareRoot:
+      return: int
+      run:
+          [1]double: x [1]
+          [1]double: residual
+          [8]double: work
+          int: status math\fit\hybrd1(CminpackNative\squareRootResidual() 0 1 @x[0] @residual[0] 1e-10 @work[0] 8)
+          Standard\assert(status = 1)
+          Standard\assert(math\fabs(x[0] - math\sqrt(2.0)) < 1e-10)
+          Standard\assert(math\fabs(residual[0]) < 1e-12)
+          Standard\puts("root of x^2 - 2 = sqrt(2); residual < 1e-12")
+          return: 0

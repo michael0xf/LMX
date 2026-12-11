@@ -1,0 +1,29 @@
+  include: "../bindings/fs.lm2"
+  include: "../bindings/standard.lm2"
+  include: "../bindings/extensions/storage_extra_fatfs.lm2"
+
+  FatfsMemoryDisk:
+      return: int
+      run:
+          fs\fatfs\FATFS: filesystem
+          fs\fatfs\FIL: file
+          FatfsNative\FormatOptions: options
+          Standard\memset(@options, 0, sizeof(options))
+          [4096]uint8_t: work
+          [6]char: output
+          Standard\memset(@output[0], 0, 6)
+          uint: transferred 0
+          options\fmt := FatfsNative\FM_FAT() | FatfsNative\FM_SFD()
+          FatfsNative\resetMemoryDisk()
+          Standard\assert(fs\f_mkfs("0:", @options, @work[0], 4096) = FatfsNative\FR_OK())
+          Standard\assert(fs\f_mount(@filesystem, "0:", 1) = FatfsNative\FR_OK())
+          Standard\assert(fs\f_open(@file, "0:/VALUE.TXT", FatfsNative\FA_CREATE_ALWAYS() | FatfsNative\FA_WRITE()) = FatfsNative\FR_OK())
+          Standard\assert(fs\f_write(@file, "hello", 5, @transferred) = FatfsNative\FR_OK() && transferred = 5)
+          Standard\assert(fs\f_close(@file) = FatfsNative\FR_OK() && fs\f_mount(0, "0:", 0) = FatfsNative\FR_OK())
+          Standard\assert(fs\f_mount(@filesystem, "0:", 1) = FatfsNative\FR_OK())
+          Standard\assert(fs\f_open(@file, "0:/VALUE.TXT", FatfsNative\FA_READ()) = FatfsNative\FR_OK())
+          Standard\assert(fs\f_read(@file, @output[0], 5, @transferred) = FatfsNative\FR_OK() && transferred = 5)
+          Standard\assert(Standard\strcmp(@output[0], "hello") = 0)
+          Standard\assert(fs\f_close(@file) = FatfsNative\FR_OK() && fs\f_mount(0, "0:", 0) = FatfsNative\FR_OK())
+          Standard\puts("FAT memory disk VALUE.TXT: hello")
+          return: 0

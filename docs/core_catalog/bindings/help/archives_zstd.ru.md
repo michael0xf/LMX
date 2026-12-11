@@ -2387,10 +2387,9 @@ archive\zstd\compressCCtx(input_cctx input_dst input_dstCapacity input_src input
 
 Создадим контекст сжатия один раз и последовательно обработаем сообщения разной длины. Для второго сообщения поменяем уровень сжатия.
 
-```lm2
+```lm3
+include: "../bindings/standard.lm2"
 include: "../bindings/archive.lm2"
-include: "<stdio.h>"
-include: "<string.h>"
 
 ZstdReuseContext:
     return: int
@@ -2418,19 +2417,19 @@ ZstdReuseContext:
             if: archive\isError(decoded) != 0 || decoded != messageSize
                 failed := 1
                 break
-            if: c.memcmp(@restored[0] message messageSize) != 0
+            if: Standard\memcmp(@restored[0] message messageSize) != 0
                 failed := 1
                 break
             i += 1
         if: archive\isError(archive\freeCCtx(context)) != 0 || failed != 0
             return: 1
-        c.puts("zstd-reuse-context: ok")
+        Standard\puts("zstd-reuse-context: ok")
         return: 0
 ```
 
 Каждый полученный кадр распаковывается независимо. После двух операций контекст освобождается, а выходные буферы остаются собственностью вызывающего кода.
 
-[Прототип C99](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fzstd-reuse-context.c&lang=ru&ref=main#line-1) · [Пример LMX](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fzstd-reuse-context.lm2&lang=ru&ref=main#line-1)
+[Прототип C99](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fzstd-reuse-context.c&lang=ru&ref=main#line-1) · [Пример LMX](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fzstd-reuse-context.lm3&lang=ru&ref=main#line-1)
 
 
 <a id="method-capi_5ce93dc50fcf0be6"></a>
@@ -5568,11 +5567,10 @@ archive\zstd\getFrameContentSize(input_src input_srcSize)
 
 Сожмём 512 байтов, сохранив размер исходных данных в кадре. Перед распаковкой прочитаем его из заголовка.
 
-```lm2
+```lm3
+include: "../bindings/standard.lm2"
 include: "../bindings/archive.lm2"
-include: "<stdio.h>"
-include: "<string.h>"
-include: "<zstd.h>"
+include: "../bindings/extensions/zstd.lm2"
 
 ZstdFrameSize:
     return: int
@@ -5589,20 +5587,20 @@ ZstdFrameSize:
             return: 1
         if: archive\getFrameContentSize(@packed[0] count) != 512
             return: 1
-        if: archive\getFrameContentSize(@packed[0] 3) != c.ZSTD_CONTENTSIZE_ERROR
+        if: archive\getFrameContentSize(@packed[0] 3) != ZstdNative\ZSTD_CONTENTSIZE_ERROR()
             return: 1
         size_t: decoded archive\decompress(@restored[0] 512 @packed[0] count)
         if: archive\isError(decoded) != 0 || decoded != 512
             return: 1
-        if: c.memcmp(@input[0] @restored[0] 512) != 0
+        if: Standard\memcmp(@input[0] @restored[0] 512) != 0
             return: 1
-        c.puts("zstd-frame-size: ok")
+        Standard\puts("zstd-frame-size: ok")
         return: 0
 ```
 
 Заголовок сообщает 512 байтов, а распакованный блок совпадает с исходным. Незавершённый заголовок распознаётся как ошибка, а не как нулевой размер.
 
-[Прототип C99](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fzstd-frame-size.c&lang=ru&ref=main#line-1) · [Пример LMX](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fzstd-frame-size.lm2&lang=ru&ref=main#line-1)
+[Прототип C99](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fzstd-frame-size.c&lang=ru&ref=main#line-1) · [Пример LMX](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fzstd-frame-size.lm3&lang=ru&ref=main#line-1)
 
 
 <a id="method-capi_a271e91beaeb99ec"></a>

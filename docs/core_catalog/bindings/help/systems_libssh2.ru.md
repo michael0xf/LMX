@@ -20,6 +20,10 @@ IsNonblocking:
 
 [`libssh2_session_get_blocking`](#method-capi_a6a231b558cfc21e)
 
+## Практические примеры
+
+- [Проверить ключ узла по списку known_hosts](#scenario-more_systems_ssh_known_host)
+
 ## Примеры вызовов
 
 [`libssh2_agent_get_identity_path`](#worked-capi_6278d81e00628fa5) · [`libssh2_agent_init`](#worked-capi_227f387c01fc0796) · [`libssh2_agent_set_identity_path`](#worked-capi_ac1ee00684dbfb77) · [`libssh2_channel_eof`](#worked-capi_4bbed693c5d12453)
@@ -2207,6 +2211,41 @@ OPENSSL_add_cipher_algoritms() для OpenSSL
 Источник: [libssh2.h:600](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L600) · [libssh2.h:614](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L614) · [sftp.c:130](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/libssh2/example/sftp.c#L130) · [libssh2.h:600](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libssh2/include/libssh2.h#L600)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: SSH](https://ru.wikipedia.org/wiki/SSH) · [Документация: libssh2_init](https://libssh2.org/libssh2_init.html) · [Репозиторий: libssh2](https://github.com/libssh2/libssh2)
+
+<a id="scenario-more_systems_ssh_known_host"></a>
+**Проверить ключ узла по списку known_hosts**
+
+Загрузим одну строку known_hosts с ключом Ed25519 для example.test. Проверка списка выполняется локально, без SSH-соединения.
+
+```lm3
+include: "../bindings/net.lm2"
+include: "../bindings/standard.lm2"
+include: "../bindings/extensions/systems_libssh2.lm2"
+
+MoreSystemsSshKnownHost:
+    return: int
+    run:
+        []char: key "AAAAC3NzaC1lZDI1NTE5AAAAIAECAwQFBgcICQoLDA0ODxAREhMUFRYXGBkaGxwdHh8g"
+        []char: line "example.test ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIAECAwQFBgcICQoLDA0ODxAREhMUFRYXGBkaGxwdHh8g"
+        Standard\assert(net\ssh\libssh2\init(0) = 0)
+        @net\ssh\libssh2\LIBSSH2_SESSION: session SshNative\createSession()
+        Standard\assert(session != 0)
+        @net\ssh\libssh2\LIBSSH2_KNOWNHOSTS: hosts net\ssh\libssh2\knownhost_init(session)
+        Standard\assert(hosts != 0)
+        Standard\assert(net\ssh\libssh2\knownhost_readline(hosts @line[0] Standard\strlen(@line[0]) SshNative\LIBSSH2_KNOWNHOST_FILE_OPENSSH()) = 0)
+        int: flags SshNative\LIBSSH2_KNOWNHOST_TYPE_PLAIN() | SshNative\LIBSSH2_KNOWNHOST_KEYENC_BASE64() | SshNative\LIBSSH2_KNOWNHOST_KEY_ED25519()
+        Standard\assert(net\ssh\libssh2\knownhost_check(hosts "example.test" @key[0] Standard\strlen(@key[0]) flags 0) = SshNative\LIBSSH2_KNOWNHOST_CHECK_MATCH())
+        Standard\assert(net\ssh\libssh2\knownhost_check(hosts "other.test" @key[0] Standard\strlen(@key[0]) flags 0) = SshNative\LIBSSH2_KNOWNHOST_CHECK_NOTFOUND())
+        net\ssh\libssh2\knownhost_free(hosts)
+        Standard\assert(net\ssh\libssh2\session_free(session) = 0)
+        net\ssh\libssh2\exit()
+        Standard\puts("known_hosts: example.test matches; other.test absent")
+        return: 0
+```
+
+Тот же узел и ключ дают совпадение, другое имя — отсутствие записи. Контейнер известных узлов освобождается перед сессией.
+
+[Прототип C99](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_ssh_known_host.c&lang=ru&ref=main#line-1) · [Пример LMX](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_ssh_known_host.lm3&lang=ru&ref=main#line-1)
 
 
 <a id="method-capi_922b44198dec93cf"></a>

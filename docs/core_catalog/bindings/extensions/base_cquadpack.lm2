@@ -1,0 +1,12 @@
+# Native additions for base:cquadpack.
+include: "../math.lm2"
+include: "../../examples/more_science_infinite_integrand.h"
+
+QuadpackNative:
+    ExponentialIntegrandCall:
+        return: math\integrate\cquadpack\lmx_quadpack_dq_function_type
+        run:
+            return: c.more_science_infinite_integrand
+    ---
+    ExponentialIntegrandCallSignature :: ExponentialIntegrandCall
+    @ExponentialIntegrandCallSignature: exponentialIntegrand ExponentialIntegrandCall\run

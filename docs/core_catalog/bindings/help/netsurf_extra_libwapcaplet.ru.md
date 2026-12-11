@@ -21,6 +21,10 @@ SharedName:
 
 [`lwc_intern_string`](#method-capi_6ed903f5d6d05d4f)
 
+## Практические примеры
+
+- [Сопоставить интернированные имена](#scenario-more_data_wapcaplet_intern)
+
 ## Как читать справку
 
 В форме вызова `input_` обозначает значение из таблицы аргументов. До вызова подготовьте объекты и буферы. Сохраняйте их, пока библиотека ими пользуется.
@@ -71,6 +75,39 @@ text\libwapcaplet\lwc_intern_string(input_s input_slen input_ret)
 Источник: [libwapcaplet.h:67](https://github.com/netsurf-browser/libwapcaplet/blob/74e49210e9c56381c1e60aea309dc80074a54ede/include/libwapcaplet/libwapcaplet.h#L67) · [libwapcaplet.h:90](https://github.com/netsurf-browser/libwapcaplet/blob/74e49210e9c56381c1e60aea309dc80074a54ede/include/libwapcaplet/libwapcaplet.h#L90)
 
 **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Пул строк](https://ru.wikipedia.org/wiki/%D0%9F%D1%83%D0%BB_%D1%81%D1%82%D1%80%D0%BE%D0%BA) · [Репозиторий: libwapcaplet: lwc_intern_string](https://github.com/netsurf-browser/libwapcaplet/blob/74e49210e9c56381c1e60aea309dc80074a54ede/include/libwapcaplet/libwapcaplet.h#L90)
+
+<a id="scenario-more_data_wapcaplet_intern"></a>
+**Сопоставить интернированные имена**
+
+Интернирование хранит одинаковые строки в общей записи. Получим два имени color и одно COLOR, затем сравним имена без учёта регистра.
+
+```lm3
+include: "../bindings/text.lm2"
+include: "../bindings/standard.lm2"
+include: "../bindings/extensions/netsurf_extra_libwapcaplet.lm2"
+
+WapcapletIntern:
+    return: int
+    run:
+        @text\libwapcaplet\lwc_string: first
+        @text\libwapcaplet\lwc_string: again
+        @text\libwapcaplet\lwc_string: upper
+        native_bool: equal false
+        Standard\assert(text\lwc_intern_string("color", 5, @first) = WapcapletNative\lwc_error_ok())
+        Standard\assert(text\lwc_intern_string("color", 5, @again) = WapcapletNative\lwc_error_ok())
+        Standard\assert(text\lwc_intern_string("COLOR", 5, @upper) = WapcapletNative\lwc_error_ok())
+        Standard\assert(first = again)
+        Standard\assert(text\lwc_string_caseless_isequal(first, upper, @equal) = WapcapletNative\lwc_error_ok() && equal)
+        WapcapletNative\unref(first)
+        WapcapletNative\unref(again)
+        WapcapletNative\unref(upper)
+        Standard\puts("shared name: color; case-insensitive match")
+        return: 0
+```
+
+Одинаковые имена имеют один адрес, а сравнение с COLOR возвращает истину. Каждую полученную ссылку освобождаем; общая запись удаляется при последней ссылке.
+
+[Прототип C99](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_data_wapcaplet_intern.c&lang=ru&ref=main#line-1) · [Пример LMX](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_data_wapcaplet_intern.lm3&lang=ru&ref=main#line-1)
 
 
 <a id="method-capi_6572edc5705ca087"></a>

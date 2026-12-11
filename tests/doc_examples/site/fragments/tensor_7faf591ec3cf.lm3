@@ -1,0 +1,25 @@
+  include: "../bindings/standard.lm2"
+  include: "../bindings/extensions/tensors_utensil.lm2"
+
+  UtensilMatrixProduct:
+      return: int
+      run:
+          [2]int: shape [2, 2]
+          [4]float: av [1, 2, 3, 4]
+          [4]float: bv [2, 0, 1, 2]
+          [4]float: expected [4, 4, 10, 8]
+          @tensor\utensil\ut_tensor: a tensor\ut_from_data(2 @shape[0] @av[0] UtensilNative\cpuDevice())
+          @tensor\utensil\ut_tensor: b tensor\ut_from_data(2 @shape[0] @bv[0] UtensilNative\cpuDevice())
+          Standard\assert(a != 0 && b != 0)
+          @tensor\utensil\ut_tensor: out tensor\ut_matmul(a b)
+          Standard\assert(out != 0)
+          Standard\assert(out\shape\ndim = 2 && out\shape\shape[0] = 2 && out\shape\shape[1] = 2)
+          int: i 0
+          while: i < 4
+              Standard\assert(out\data[i] = expected[i])
+              i := i + 1
+          tensor\ut_free(out)
+          tensor\ut_free(b)
+          tensor\ut_free(a)
+          Standard\puts("matrix product = [[4, 4], [10, 8]]")
+          return: 0

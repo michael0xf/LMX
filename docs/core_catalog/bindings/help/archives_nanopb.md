@@ -20,6 +20,10 @@ On success the buffer contains hexadecimal `96 01`. The high bit of the first by
 
 [`pb_encode_varint`](#method-capi_c147d1fb808842eb)
 
+## Practical examples
+
+- [Encode a Protocol Buffers field explicitly](#scenario-more_data_nanopb_varint)
+
 ## Function examples
 
 [`pb_decode_bool`](#worked-capi_d09f8c7bad46bb3c) · [`pb_skip_field`](#worked-capi_ce05218773a74065) · [`pb_validate_utf8`](#worked-capi_a91b7bd7b30e865e)
@@ -824,6 +828,42 @@ document\binary\nanopb\pb_encode_tag(input_stream input_wiretype input_field_num
 Source: [pb_encode.h:145](https://github.com/nanopb/nanopb/blob/93550bb52a6216a7396d0a168a42b3a88223d811/pb_encode.h#L145) · [pb_encode.h:147](https://github.com/nanopb/nanopb/blob/93550bb52a6216a7396d0a168a42b3a88223d811/pb_encode.h#L147)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Protocol Buffers](https://en.wikipedia.org/wiki/Protocol_Buffers) · [Repository: nanopb: pb_encode_tag](https://github.com/nanopb/nanopb/blob/93550bb52a6216a7396d0a168a42b3a88223d811/pb_encode.h#L147)
+
+<a id="scenario-more_data_nanopb_varint"></a>
+**Encode a Protocol Buffers field explicitly**
+
+Build one field with field number 1 and integer value 150. Its tag describes the field number and encoding, while varint uses a variable byte count for small integers.
+
+```lm3
+include: "../bindings/document.lm2"
+include: "../bindings/standard.lm2"
+include: "../bindings/extensions/archives_nanopb.lm2"
+
+NanopbVarint:
+    return: int
+    run:
+        [16]uint8_t: bytes
+        document\binary\nanopb\pb_ostream_t: output document\binary\pb_ostream_from_buffer(@bytes[0], 16)
+        document\binary\nanopb\pb_istream_t: input
+        document\binary\nanopb\pb_wire_type_t: wire
+        uint32_t: field
+        uint64_t: value
+        native_bool: eof
+        Standard\assert(document\binary\pb_encode_tag(@output, NanopbNative\PB_WT_VARINT(), 1))
+        Standard\assert(document\binary\pb_encode_varint(@output, 150))
+        Standard\assert(output\bytes_written = 3 && bytes[0] = 8 && bytes[1] = 150 && bytes[2] = 1)
+        input := document\binary\pb_istream_from_buffer(@bytes[0], output\bytes_written)
+        Standard\assert(document\binary\pb_decode_tag(@input, @wire, @field, @eof))
+        Standard\assert(!eof && wire = NanopbNative\PB_WT_VARINT() && field = 1)
+        Standard\assert(document\binary\pb_decode_varint(@input, @value))
+        Standard\assert(value = 150 && input\bytes_left = 0)
+        Standard\puts("field 1: 150; encoded bytes: 3")
+        return: 0
+```
+
+The exact bytes are 08 96 01; decoding recovers the tag and value 150 and consumes the input. Both streams borrow the caller’s buffer.
+
+[C99 prototype](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_data_nanopb_varint.c&lang=en&ref=main#line-1) · [LMX source](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_data_nanopb_varint.lm3&lang=en&ref=main#line-1)
 
 
 <a id="method-capi_cc645e2bce8325eb"></a>

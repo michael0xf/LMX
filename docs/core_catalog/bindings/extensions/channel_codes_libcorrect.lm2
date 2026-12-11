@@ -1,0 +1,11 @@
+include: "../code.lm2"
+include: "correct.h"
+
+CorrectNative:
+    correct_rs_primitive_polynomial_8_4_3_2_0Call:
+        return: ushort
+        run:
+            return: c.correct_rs_primitive_polynomial_8_4_3_2_0
+    ---
+    correct_rs_primitive_polynomial_8_4_3_2_0CallSignature :: correct_rs_primitive_polynomial_8_4_3_2_0Call
+    @correct_rs_primitive_polynomial_8_4_3_2_0CallSignature: correct_rs_primitive_polynomial_8_4_3_2_0 correct_rs_primitive_polynomial_8_4_3_2_0Call\run

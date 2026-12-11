@@ -3852,6 +3852,10 @@ ReadThreeBytes:
 
 [`SPIFFS_read`](../../docs/core_catalog/bindings/help/storage_extra_spiffs.ru.md#method-capi_5066c634cb8c45e1) · [Исходные данные](../../docs/core_catalog/bindings/storage_extra_spiffs.help.lm2#L67) · [Проверка вызова](../../docs/core_catalog/bindings/storage_extra_spiffs.help.lm2#L89)
 
+**Практические примеры**
+
+- [Сохранить файл SPIFFS в модели флеш-памяти](../../docs/core_catalog/bindings/help/storage_extra_spiffs.ru.md#scenario-more_data_spiffs_remount)
+
 <a id="example-capi_59fbb6e1ff4223b9"></a>
 ### Пример на LMX · `f_read`
 
@@ -3871,6 +3875,10 @@ ReadShortFile:
 Код `FR_OK` (0) подтверждает успех. В `bytesRead` записано 3, потому что достигнут конец файла. Обрабатывать следует только эти три байта.
 
 [`f_read`](../../docs/core_catalog/bindings/help/storage_extra_fatfs.ru.md#method-capi_59fbb6e1ff4223b9) · [Исходные данные](../../docs/core_catalog/bindings/storage_extra_fatfs.help.lm2#L68) · [Проверка вызова](../../docs/core_catalog/bindings/storage_extra_fatfs.help.lm2#L96)
+
+**Практические примеры**
+
+- [Сохранить файл FAT на диске в памяти](../../docs/core_catalog/bindings/help/storage_extra_fatfs.ru.md#scenario-more_data_fatfs_memory_disk)
 
 <a id="purpose-writing"></a>
 ## Запись и изменение файлов
@@ -4108,6 +4116,62 @@ ReadShortFile:
   [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_spiffs.ru.md#method-capi_9d3ee9e9dc17d877).
 
   **По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Файл](https://ru.wikipedia.org/wiki/%D0%A4%D0%B0%D0%B9%D0%BB) · [Википедия: Flash file system (англ.)](https://en.wikipedia.org/wiki/Flash_file_system) · [Википедия: Файловая система](https://ru.wikipedia.org/wiki/%D0%A4%D0%B0%D0%B9%D0%BB%D0%BE%D0%B2%D0%B0%D1%8F_%D1%81%D0%B8%D1%81%D1%82%D0%B5%D0%BC%D0%B0) · [Репозиторий: spiffs: SPIFFS_write](https://github.com/pellepl/spiffs/blob/3a4cf8ba5ed241867fdaeb6291bef17d2960d689/src/spiffs.h#L471)
+
+  <a id="scenario-more_data_spiffs_remount"></a>
+  **Сохранить файл SPIFFS в модели флеш-памяти**
+
+  Подключим SPIFFS к массиву памяти через обработчики чтения, программирования и стирания. Первое монтирование сообщает, что пустое устройство ещё не содержит файловой системы; после этого его можно форматировать.
+
+  ```lm3
+  include: "../bindings/fs.lm2"
+  include: "../bindings/standard.lm2"
+  include: "../bindings/extensions/storage_extra_spiffs.lm2"
+
+  SpiffsRemount:
+      return: int
+      run:
+          fs\spiffs\spiffs: filesystem
+          fs\spiffs\spiffs_config: options
+          fs\spiffs\spiffs_file: file
+          [512]uint8_t: work
+          [6]char: output
+          Standard\memset(@output[0], 0, 6)
+          @: descriptors Standard\malloc(4096)
+          @: cache Standard\malloc(4096)
+          Standard\assert(descriptors != 0 && cache != 0)
+          Standard\memset(@filesystem, 0, sizeof(filesystem))
+          Standard\memset(@options, 0, sizeof(options))
+          SpiffsNative\resetMemoryDevice()
+          options\phys_size := SpiffsNative\memoryDeviceSize()
+          options\phys_erase_block := 4096
+          options\log_block_size := 4096
+          options\log_page_size := 256
+          options\hal_read_f := SpiffsNative\readCallback()
+          options\hal_write_f := SpiffsNative\writeCallback()
+          options\hal_erase_f := SpiffsNative\eraseCallback()
+          Standard\assert(fs\SPIFFS_mount(@filesystem, @options, @work[0], descriptors, 4096, cache, 4096, 0) = SpiffsNative\SPIFFS_ERR_NOT_A_FS())
+          Standard\assert(fs\SPIFFS_format(@filesystem) = SpiffsNative\SPIFFS_OK())
+          Standard\assert(fs\SPIFFS_mount(@filesystem, @options, @work[0], descriptors, 4096, cache, 4096, 0) = SpiffsNative\SPIFFS_OK())
+          file := fs\SPIFFS_open(@filesystem, "sample", SpiffsNative\SPIFFS_CREAT() | SpiffsNative\SPIFFS_RDWR(), 0)
+          Standard\assert(file >= 0)
+          Standard\assert(fs\SPIFFS_write(@filesystem, file, "flash", 5) = 5)
+          Standard\assert(fs\SPIFFS_close(@filesystem, file) = SpiffsNative\SPIFFS_OK())
+          fs\SPIFFS_unmount(@filesystem)
+          Standard\assert(fs\SPIFFS_mount(@filesystem, @options, @work[0], descriptors, 4096, cache, 4096, 0) = SpiffsNative\SPIFFS_OK())
+          file := fs\SPIFFS_open(@filesystem, "sample", SpiffsNative\SPIFFS_RDONLY(), 0)
+          Standard\assert(file >= 0)
+          Standard\assert(fs\SPIFFS_read(@filesystem, file, @output[0], 5) = 5 && Standard\strcmp(@output[0], "flash") = 0)
+          Standard\assert(fs\SPIFFS_close(@filesystem, file) = SpiffsNative\SPIFFS_OK())
+          fs\SPIFFS_unmount(@filesystem)
+          Standard\free(cache)
+          Standard\free(descriptors)
+          Standard\puts("SPIFFS after remount: flash")
+          return: 0
+  ```
+
+  Запишем flash, размонтируем устройство и прочитаем то же значение после нового монтирования. Буферы дескрипторов и кэша выделяются с подходящим выравниванием через malloc и освобождаются после размонтирования.
+
+  [Прототип C99](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_data_spiffs_remount.c&lang=ru&ref=main#line-1) · [Пример LMX](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_data_spiffs_remount.lm3&lang=ru&ref=main#line-1)
 
 - [`fs\file_copy`](../../docs/core_catalog/bindings/fs.lm2#L318)
 
@@ -4572,6 +4636,47 @@ ReadShortFile:
 
   **По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Файл](https://ru.wikipedia.org/wiki/%D0%A4%D0%B0%D0%B9%D0%BB) · [Википедия: FAT](https://ru.wikipedia.org/wiki/FAT) · [Исходники автора: fatfs](https://elm-chan.org/fsw/ff/)
 
+  <a id="scenario-more_data_fatfs_memory_disk"></a>
+  **Сохранить файл FAT на диске в памяти**
+
+  Отформатируем массив как FAT-том и подключим его через обработчики секторов. Каждый сектор занимает 512 байтов; проверки границ ограничивают доступ выделенным диском.
+
+  ```lm3
+  include: "../bindings/fs.lm2"
+  include: "../bindings/standard.lm2"
+  include: "../bindings/extensions/storage_extra_fatfs.lm2"
+
+  FatfsMemoryDisk:
+      return: int
+      run:
+          fs\fatfs\FATFS: filesystem
+          fs\fatfs\FIL: file
+          FatfsNative\FormatOptions: options
+          Standard\memset(@options, 0, sizeof(options))
+          [4096]uint8_t: work
+          [6]char: output
+          Standard\memset(@output[0], 0, 6)
+          uint: transferred 0
+          options\fmt := FatfsNative\FM_FAT() | FatfsNative\FM_SFD()
+          FatfsNative\resetMemoryDisk()
+          Standard\assert(fs\f_mkfs("0:", @options, @work[0], 4096) = FatfsNative\FR_OK())
+          Standard\assert(fs\f_mount(@filesystem, "0:", 1) = FatfsNative\FR_OK())
+          Standard\assert(fs\f_open(@file, "0:/VALUE.TXT", FatfsNative\FA_CREATE_ALWAYS() | FatfsNative\FA_WRITE()) = FatfsNative\FR_OK())
+          Standard\assert(fs\f_write(@file, "hello", 5, @transferred) = FatfsNative\FR_OK() && transferred = 5)
+          Standard\assert(fs\f_close(@file) = FatfsNative\FR_OK() && fs\f_mount(0, "0:", 0) = FatfsNative\FR_OK())
+          Standard\assert(fs\f_mount(@filesystem, "0:", 1) = FatfsNative\FR_OK())
+          Standard\assert(fs\f_open(@file, "0:/VALUE.TXT", FatfsNative\FA_READ()) = FatfsNative\FR_OK())
+          Standard\assert(fs\f_read(@file, @output[0], 5, @transferred) = FatfsNative\FR_OK() && transferred = 5)
+          Standard\assert(Standard\strcmp(@output[0], "hello") = 0)
+          Standard\assert(fs\f_close(@file) = FatfsNative\FR_OK() && fs\f_mount(0, "0:", 0) = FatfsNative\FR_OK())
+          Standard\puts("FAT memory disk VALUE.TXT: hello")
+          return: 0
+  ```
+
+  Запишем hello в VALUE.TXT, повторно смонтируем том и прочитаем пять байтов. Число переданных байтов проверяется отдельно от кода успешной операции.
+
+  [Прототип C99](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_data_fatfs_memory_disk.c&lang=ru&ref=main#line-1) · [Пример LMX](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_data_fatfs_memory_disk.lm3&lang=ru&ref=main#line-1)
+
 - [`fs\gb\file_copy`](../../docs/core_catalog/bindings/fs.lm2#L2236)
 
   **Форма вызова [`gb_file_copy`](../../docs/core_catalog/bindings/fs.lm2#L2236):**
@@ -4745,6 +4850,41 @@ ReadShortFile:
   [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_littlefs.ru.md#method-capi_9de086690de004a7).
 
   **По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Файл](https://ru.wikipedia.org/wiki/%D0%A4%D0%B0%D0%B9%D0%BB) · [Википедия: Flash file system (англ.)](https://en.wikipedia.org/wiki/Flash_file_system) · [Википедия: Файловая система](https://ru.wikipedia.org/wiki/%D0%A4%D0%B0%D0%B9%D0%BB%D0%BE%D0%B2%D0%B0%D1%8F_%D1%81%D0%B8%D1%81%D1%82%D0%B5%D0%BC%D0%B0) · [Репозиторий: littlefs: lfs_file_write](https://github.com/littlefs-project/littlefs/blob/6cb4e86540eca0d9ba62500a298385c9d863c8be/lfs.h#L624)
+
+  <a id="scenario-more_data_littlefs_remount"></a>
+  **Сохранить файл littlefs после повторного монтирования**
+
+  Создадим littlefs на модели флеш-памяти в обычном массиве байтов. Обработчики чтения, записи и стирания проверяют границы; программирование меняет биты только из единицы в нуль.
+
+  ```lm3
+  include: "../bindings/fs.lm2"
+  include: "../bindings/standard.lm2"
+  include: "../bindings/extensions/storage_extra_littlefs.lm2"
+
+  LittlefsRemount:
+      return: int
+      run:
+          fs\littlefs\lfs_t: filesystem
+          fs\littlefs\lfs_file_t: file
+          [7]char: output
+          Standard\memset(@output[0], 0, 7)
+          LittlefsNative\resetMemoryDevice()
+          Standard\assert(fs\lfs_format(@filesystem, LittlefsNative\memoryDeviceConfig()) = 0)
+          Standard\assert(fs\lfs_mount(@filesystem, LittlefsNative\memoryDeviceConfig()) = 0)
+          Standard\assert(fs\lfs_file_open(@filesystem, @file, "sample", LittlefsNative\LFS_O_CREAT() | LittlefsNative\LFS_O_WRONLY()) = 0)
+          Standard\assert(fs\lfs_file_write(@filesystem, @file, "abc123", 6) = 6)
+          Standard\assert(fs\lfs_file_close(@filesystem, @file) = 0 && fs\lfs_unmount(@filesystem) = 0)
+          Standard\assert(fs\lfs_mount(@filesystem, LittlefsNative\memoryDeviceConfig()) = 0)
+          Standard\assert(fs\lfs_file_open(@filesystem, @file, "sample", LittlefsNative\LFS_O_RDONLY()) = 0)
+          Standard\assert(fs\lfs_file_read(@filesystem, @file, @output[0], 6) = 6 && Standard\strcmp(@output[0], "abc123") = 0)
+          Standard\assert(fs\lfs_file_close(@filesystem, @file) = 0 && fs\lfs_unmount(@filesystem) = 0)
+          Standard\puts("littlefs after remount: abc123")
+          return: 0
+  ```
+
+  После записи abc123 размонтируем и заново смонтируем файловую систему. Чтение возвращает те же шесть байтов, что подтверждает сохранение данных в модели устройства.
+
+  [Прототип C99](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_data_littlefs_remount.c&lang=ru&ref=main#line-1) · [Пример LMX](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_data_littlefs_remount.lm3&lang=ru&ref=main#line-1)
 
 - [`fs\lfs_remove`](../../docs/core_catalog/bindings/fs.lm2#L2656)
 
@@ -6074,3 +6214,7 @@ CrcState:
 Состояние расчёта равно 873187033. Функция оставляет его без завершающей инверсии, поэтому можно продолжить вычисление на следующей порции.
 
 [`lfs_crc`](../../docs/core_catalog/bindings/help/storage_extra_littlefs.ru.md#method-capi_f288d7d026fe4d39) · [Исходные данные](../../docs/core_catalog/bindings/storage_extra_littlefs.help.lm2#L58) · [Проверка вызова](../../docs/core_catalog/bindings/storage_extra_littlefs.help.lm2#L73)
+
+**Практические примеры**
+
+- [Сохранить файл littlefs после повторного монтирования](../../docs/core_catalog/bindings/help/storage_extra_littlefs.ru.md#scenario-more_data_littlefs_remount)

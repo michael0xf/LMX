@@ -1,0 +1,49 @@
+include: "../document.lm2"
+include: "<assert.h>" "<stdio.h>" "<string.h>" "gumbo.h"
+
+GumboNative:
+    Node:
+        []char: lmxType "Node"
+        []char: cType "GumboNode"
+        []char: cRole "any"
+        []char: header "gumbo.h"
+        []char: binding "native_alias"
+        []char: component "documents:gumbo"
+        []char: target "LMX::gumbo"
+        []char: source "third_party/lmx_c99_compact/vendor/gumbo/src/gumbo.h"
+        []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+    DefaultOptionsCall:
+        return: @document\markup\gumbo\const_GumboOptions
+        run:
+            return: @c.kGumboDefaultOptions
+    ---
+    DefaultOptionsCallSignature :: DefaultOptionsCall
+    @DefaultOptionsCallSignature: defaultOptions DefaultOptionsCall\run
+    GUMBO_NODE_TEXTCall:
+        return: int
+        run:
+            return: c.GUMBO_NODE_TEXT
+    ---
+    GUMBO_NODE_TEXTCallSignature :: GUMBO_NODE_TEXTCall
+    @GUMBO_NODE_TEXTCallSignature: GUMBO_NODE_TEXT GUMBO_NODE_TEXTCall\run
+    GUMBO_TAG_BODYCall:
+        return: document\markup\gumbo\GumboTag
+        run:
+            return: c.GUMBO_TAG_BODY
+    ---
+    GUMBO_TAG_BODYCallSignature :: GUMBO_TAG_BODYCall
+    @GUMBO_TAG_BODYCallSignature: GUMBO_TAG_BODY GUMBO_TAG_BODYCall\run
+    GUMBO_TAG_HTMLCall:
+        return: document\markup\gumbo\GumboTag
+        run:
+            return: c.GUMBO_TAG_HTML
+    ---
+    GUMBO_TAG_HTMLCallSignature :: GUMBO_TAG_HTMLCall
+    @GUMBO_TAG_HTMLCallSignature: GUMBO_TAG_HTML GUMBO_TAG_HTMLCall\run
+    GUMBO_TAG_PCall:
+        return: document\markup\gumbo\GumboTag
+        run:
+            return: c.GUMBO_TAG_P
+    ---
+    GUMBO_TAG_PCallSignature :: GUMBO_TAG_PCall
+    @GUMBO_TAG_PCallSignature: GUMBO_TAG_P GUMBO_TAG_PCall\run

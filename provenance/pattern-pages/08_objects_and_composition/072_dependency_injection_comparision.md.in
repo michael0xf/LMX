@@ -1,0 +1,51 @@
+# 072. Dependency Injection
+
+Компоненту передают готовую зависимость. Тот, кто собирает приложение, выбирает её реализацию.
+
+## Пример
+
+Один клиент читает число из двух переданных источников и удваивает его. Источники возвращают 5 и 7.
+
+**Результат** — 10 + 14 = 24.
+
+Scope dependency — один client/call. Контейнер DI, автоматическое сканирование, lifetime scopes и циклы зависимостей в задачу не входят.
+
+## LMX
+
+{{listing:LMX}}
+
+Вызов `Client\demo()`. Именованный actual read явно задаёт зависимость; это не неявное автодозаполнение и не скрытый registry.
+
+[Отдельный листинг](examples/lmx/072_dependency_injection.lm3)
+
+## Java
+
+{{listing:Java}}
+
+Вызов `Example.demo()`.
+
+[Отдельный листинг](examples/java/072_dependency_injection.java)
+
+## Python
+
+{{listing:Python}}
+
+Вызов `demo()`.
+
+[Отдельный листинг](examples/python/072_dependency_injection.py)
+
+## Сопоставление
+
+LMX показывает injection при вызове, Java/Python — через конструктор объекта. Контракт источника одинаков: ()→int без дополнительных эффектов.
+
+## Размер исходного кода
+
+{{metrics}}
+
+В таблице указано число непробельных символов, включая комментарии. [Методика подсчёта](../COMPARISON_METHODOLOGY.ru.md).
+
+## Источники
+
+- [Martin Fowler — Inversion of Control Containers and Dependency Injection](https://martinfowler.com/articles/injection.html) — Разделение конфигурации и использования зависимости.
+
+[Вызовы и связывание](../../LMX_semantics.ru.md#binding-places) · [Семантика на примерах](../../LMX_semantics_guide.ru.md)

@@ -159,10 +159,11 @@
 
   Части «1234» и «56789» могли быть прочитаны независимо. Рассчитаем CRC-32 каждой части и объединим их, указав длину второй части.
 
-  ```lm2
+  ```lm3
+  include: "../bindings/standard.lm2"
   include: "../bindings/archive.lm2"
+
   # Adapter: ../bindings/archive.lm2; reference: ../bindings/help/base_zlib.md.
-  include: "<stdio.h>"
   ZlibCombineChecksums:
       return: int
       run:
@@ -176,13 +177,13 @@
               return: 1
           if: archive\crc32_combine(left right 4) = combined
               return: 1
-          c.puts("zlib-combine-checksums: ok")
+          Standard\puts("zlib-combine-checksums: ok")
           return: 0
   ```
 
   Результат совпадает с CRC-32 целой строки «123456789»: 0xCBF43926. Для объединения не требуется повторно читать сами данные.
 
-  [Прототип C99](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fzlib-combine-checksums.c&lang=ru&ref=main#line-1) · [Пример LMX](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fzlib-combine-checksums.lm2&lang=ru&ref=main#line-1)
+  [Прототип C99](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fzlib-combine-checksums.c&lang=ru&ref=main#line-1) · [Пример LMX](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fzlib-combine-checksums.lm3&lang=ru&ref=main#line-1)
 
 - [`archive\crc32_combine64`](../../docs/core_catalog/bindings/archive.lm2#L12655)
 
@@ -440,6 +441,10 @@ BlockChecksum:
 
 [`CrcCalc`](../../docs/core_catalog/bindings/help/archives_lzma_sdk.ru.md#method-capi_bbee104113a18a45) · [Исходные данные](../../docs/core_catalog/bindings/archives_lzma_sdk.help.lm2#L54) · [Проверка вызова](../../docs/core_catalog/bindings/archives_lzma_sdk.help.lm2#L68)
 
+**Практические примеры**
+
+- [Подготовить отсчёты дельта-фильтром](../../docs/core_catalog/bindings/help/archives_lzma_sdk.ru.md#scenario-more_data_lzma_delta)
+
 <a id="example-capi_21c948acc80dbbdd"></a>
 #### Пример на LMX · `mz_crc32`
 
@@ -633,9 +638,9 @@ ZipChecksum:
 
   Получим строку «Wikipedia» тремя порциями: «Wi», «kipe» и «dia». Перед каждой новой порцией сохраним состояние Adler-32 предыдущей.
 
-  ```lm2
+  ```lm3
+  include: "../bindings/standard.lm2"
   include: "../bindings/archive.lm2"
-  include: "<stdio.h>"
 
   ZlibIncrementalAdler:
       return: int
@@ -650,13 +655,13 @@ ZipChecksum:
           state := archive\zlib\adler32(state @message[6] 3)
           if: state != archive\zlib\adler32(1 @message[0] 9) || state != 0x11e60398
               return: 1
-          c.puts("zlib-incremental-adler: ok")
+          Standard\puts("zlib-incremental-adler: ok")
           return: 0
   ```
 
   Итоговая сумма 0x11E60398 совпадает с расчётом для целого сообщения. Пустая порция не меняет состояние.
 
-  [Прототип C99](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fzlib-incremental-adler.c&lang=ru&ref=main#line-1) · [Пример LMX](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fzlib-incremental-adler.lm2&lang=ru&ref=main#line-1)
+  [Прототип C99](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fzlib-incremental-adler.c&lang=ru&ref=main#line-1) · [Пример LMX](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fzlib-incremental-adler.lm3&lang=ru&ref=main#line-1)
 
 ### Хеширование xxHash
 

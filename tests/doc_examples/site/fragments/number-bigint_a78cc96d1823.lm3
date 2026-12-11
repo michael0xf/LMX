@@ -1,0 +1,21 @@
+  include: "../bindings/standard.lm2"
+  include: "../bindings/extensions/numeric_extra_imath.lm2"
+
+  ExactFractionSum:
+      return: int
+      run:
+          number\bigint\imath\mp_rat: a number\bigint\mp_rat_alloc()
+          number\bigint\imath\mp_rat: b number\bigint\mp_rat_alloc()
+          number\bigint\imath\mp_rat: sum number\bigint\mp_rat_alloc()
+          Standard\assert(a != 0 && b != 0 && sum != 0)
+          [32]char: text
+          Standard\assert(number\bigint\mp_rat_set_value(a 1 6) = ImathNative\okay())
+          Standard\assert(number\bigint\mp_rat_set_value(b 1 3) = ImathNative\okay())
+          Standard\assert(number\bigint\mp_rat_add(a b sum) = ImathNative\okay())
+          Standard\assert(number\bigint\mp_rat_to_string(sum 10 @text[0] 32) = ImathNative\okay())
+          Standard\assert(Standard\strcmp(@text[0] "1/2") = 0)
+          number\bigint\mp_rat_free(sum)
+          number\bigint\mp_rat_free(b)
+          number\bigint\mp_rat_free(a)
+          Standard\puts("1/6 + 1/3 = 1/2")
+          return: 0

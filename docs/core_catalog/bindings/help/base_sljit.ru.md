@@ -20,6 +20,10 @@ ReadyToCompile:
 
 [`sljit_get_compiler_error`](#method-capi_b9a63a4225f0c477)
 
+## Практические примеры
+
+- [Скомпилировать сложение двух аргументов в памяти](#scenario-more_systems_sljit_sum)
+
 ## Примеры вызовов
 
 [`sljit_emit_fcopy`](#worked-capi_57c4dfc0095f6ae5) · [`sljit_emit_label`](#worked-capi_d88ccb833f6ff19b) · [`sljit_emit_op0`](#worked-capi_3d0c4359f8810532) · [`sljit_emit_simd_mov`](#worked-capi_fe406532e63186fd)
@@ -334,6 +338,38 @@ code\jit\sljit\sljit_create_compiler(input_allocator_data)
 Источник: [sljitLir.h:663](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa51d774a01459770f7e1b68d371/sljit_src/sljitLir.h#L663) · [sljitLir.h:670](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa51d774a01459770f7e1b68d371/sljit_src/sljitLir.h#L670)
 
 **По теме:** [DevDocs: Функции: справочник C](https://devdocs.io/c/language/functions) · [Википедия: JIT-компиляция](https://ru.wikipedia.org/wiki/JIT-%D0%BA%D0%BE%D0%BC%D0%BF%D0%B8%D0%BB%D1%8F%D1%86%D0%B8%D1%8F) · [Репозиторий: sljit: sljit_create_compiler](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa51d774a01459770f7e1b68d371/sljit_src/sljitLir.h#L670)
+
+<a id="scenario-more_systems_sljit_sum"></a>
+**Скомпилировать сложение двух аргументов в памяти**
+
+SLJIT создаёт машинный код во время работы программы. Опишем функцию с двумя целыми аргументами, сложением и возвратом результата.
+
+```lm3
+include: "../bindings/code.lm2"
+include: "../bindings/standard.lm2"
+include: "../bindings/extensions/base_sljit.lm2"
+
+MoreSystemsSljitSum:
+    return: int
+    run:
+        @code\jit\sljit\struct_sljit_compiler: compiler code\jit\sljit\sljit_create_compiler(0)
+        Standard\assert(compiler != 0)
+        Standard\assert(code\jit\sljit\sljit_emit_enter(compiler 0 SljitNative\MORE_SYSTEMS_SUM_SIGNATURE() 1 2 0) = SljitNative\SLJIT_SUCCESS())
+        Standard\assert(code\jit\sljit\sljit_emit_op2(compiler SljitNative\SLJIT_ADD() SljitNative\SLJIT_R0() 0 SljitNative\SLJIT_S0() 0 SljitNative\SLJIT_S1() 0) = SljitNative\SLJIT_SUCCESS())
+        Standard\assert(code\jit\sljit\sljit_emit_return(compiler SljitNative\SLJIT_MOV() SljitNative\SLJIT_R0() 0) = SljitNative\SLJIT_SUCCESS())
+        @: machineCode code\jit\sljit\sljit_generate_code(compiler 0 0)
+        Standard\assert(machineCode != 0)
+        code\jit\sljit\sljit_free_compiler(compiler)
+        Standard\assert(SljitNative\callSum(machineCode 20 22) = 42)
+        Standard\assert(SljitNative\callSum(machineCode, -3, 4) = 1)
+        code\jit\sljit\sljit_free_code(machineCode 0)
+        Standard\puts("JIT sums: 20 + 22 = 42; -3 + 4 = 1")
+        return: 0
+```
+
+Сгенерированный код вычисляет 20 + 22 = 42 и −3 + 4 = 1. Память компилятора и исполняемый код освобождаются отдельными вызовами.
+
+[Прототип C99](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_sljit_sum.c&lang=ru&ref=main#line-1) · [Пример LMX](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_sljit_sum.lm3&lang=ru&ref=main#line-1)
 
 
 <a id="method-capi_872a5a2a475c00bb"></a>

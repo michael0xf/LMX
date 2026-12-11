@@ -1,0 +1,14 @@
+include: "../bindings/document.lm2"
+include: "../bindings/standard.lm2"
+include: "../bindings/extensions/text_hash_extra_inih.lm2"
+
+IniSettings:
+    return: int
+    run:
+        InihNative\Settings: settings
+        Standard\memset(@settings, 0, sizeof(settings))
+        Standard\assert(document\config\ini_parse_string("[sensor]\nname=north\nrate=42\n", InihNative\settingsCallback(), @settings) = 0)
+        Standard\assert(settings\rate = 42 && Standard\strcmp(@settings\name[0], "north") = 0 && settings\fields = 2)
+        Standard\assert(document\config\ini_parse_string("[sensor]\ninvalid\n", InihNative\settingsCallback(), @settings) = 2)
+        Standard\puts("INI sensor north: rate 42; invalid line 2")
+        return: 0

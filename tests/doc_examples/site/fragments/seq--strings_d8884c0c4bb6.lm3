@@ -1,0 +1,18 @@
+  include: "../bindings/seq.lm2"
+  include: "../bindings/standard.lm2"
+
+  KlibString:
+      return: int
+      run:
+          seq\klib\kstring_t: text
+          text\l := 0
+          text\m := 0
+          text\s := 0
+          Standard\assert(seq\kputs("sensor-", @text) >= 0)
+          Standard\assert(seq\kputw(42, @text) >= 0)
+          Standard\assert(seq\ks_len(@text) = 9 && Standard\strcmp(seq\ks_str(@text), "sensor-42") = 0)
+          @char: owned seq\ks_release(@text)
+          Standard\assert(owned != 0 && text\s = 0 && text\l = 0)
+          Standard\puts(owned)
+          Standard\free(owned)
+          return: 0

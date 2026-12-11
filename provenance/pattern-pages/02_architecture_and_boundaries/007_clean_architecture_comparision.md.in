@@ -1,0 +1,47 @@
+# 007. Clean Architecture
+
+Входные данные сначала приводят к виду, с которым работают правила предметной области. Поэтому один сценарий можно вызвать из разных интерфейсов.
+
+## Пример
+
+При доходе 100 и расходах 60 правило требует остаток не менее 30; внешний presenter переводит решение в код 200.
+
+**Результат** — 200; при доходе 70 и расходах 60 — 422.
+
+Числовой ответ — работа presenter, не отправка HTTP. Аутентификация, хранилище и compile-time module enforcement не показаны.
+
+## LMX
+
+{{listing:LMX}}
+
+Вызов `UseCase\demo()`. output(decision:int)→int — внешний порт отображения; бизнес-правило не читает HTTP-профиль или GUI. Сокращение: income/expense use ordinary autofill; the predicate still sees both actual values.
+
+[Отдельный листинг](examples/lmx/007_clean_architecture.lm3)
+
+## Java
+
+{{listing:Java}}
+
+[Отдельный листинг](examples/java/007_clean_architecture.java)
+
+## Go
+
+{{listing:Go}}
+
+[Отдельный листинг](examples/go/007_clean_architecture.go)
+
+## Сопоставление
+
+Важна направленность зависимостей к policy/use case. Один файл показывает связи; отсутствие ссылок внутрь UI проверяется по выделенным модулям реального проекта.
+
+## Размер исходного кода
+
+{{metrics}}
+
+В таблице указано число непробельных символов, включая комментарии. [Методика подсчёта](../COMPARISON_METHODOLOGY.ru.md).
+
+## Источники
+
+- [Robert C. Martin — The Clean Architecture](https://blog.cleancoder.com/uncle-bob/2012/08/13/the-clean-architecture.html) — Правило направления зависимостей и use cases.
+
+[Вызовы и связывание](../../LMX_semantics.ru.md#binding-places) · [Семантика на примерах](../../LMX_semantics_guide.ru.md)

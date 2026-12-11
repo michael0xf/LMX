@@ -20,6 +20,10 @@ The library returns −1 for the unknown name, which distinguishes it from a set
 
 [`tinyfd_getGlobalInt`](#method-capi_5ac89950768b6cae)
 
+## Practical examples
+
+- [Temporarily select console dialog mode](#scenario-more_systems_tinyfd_console_settings)
+
 ## Function examples
 
 [`tinyfd_getGlobalChar`](#worked-capi_2f500e747cc363d4) · [`tinyfd_setGlobalInt`](#worked-capi_320c029b6afce95d)
@@ -262,6 +266,33 @@ ui\tinyfiledialogs\tinyfd_getGlobalInt(input_aIntVariableName)
 Source: [tinyfiledialogs.h:92](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/tinyfiledialogs/tinyfiledialogs.h#L92) · [tinyfiledialogs.c:498](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/tinyfiledialogs/tinyfiledialogs.c#L498)
 
 **Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: File dialog](https://en.wikipedia.org/wiki/File_dialog) · [Wikipedia: Graphical user interface](https://en.wikipedia.org/wiki/Graphical_user_interface) · [Repository: tinyfiledialogs](https://sourceforge.net/p/tinyfiledialogs/code/ci/5a93c0931fd3d298f9e045ce1d4cd37fa1ed8b2f/tree/)
+
+<a id="scenario-more_systems_tinyfd_console_settings"></a>
+**Temporarily select console dialog mode**
+
+Save tinyfd_forceConsole and enable console mode for a later dialog call. Access by name configures the library through its public functions.
+
+```lm3
+include: "../bindings/ui.lm2"
+include: "../bindings/standard.lm2"
+
+MoreSystemsTinyfdConsoleSettings:
+    return: int
+    run:
+        int: original ui\tinyfiledialogs\tinyfd_getGlobalInt("tinyfd_forceConsole")
+        Standard\assert(original >= 0)
+        Standard\assert(ui\tinyfiledialogs\tinyfd_setGlobalInt("tinyfd_forceConsole" 1) = 1)
+        Standard\assert(ui\tinyfiledialogs\tinyfd_getGlobalInt("tinyfd_forceConsole") = 1)
+        Standard\assert(ui\tinyfiledialogs\tinyfd_setGlobalInt("unknown_setting" 1) = -1)
+        Standard\assert(ui\tinyfiledialogs\tinyfd_setGlobalInt("tinyfd_forceConsole" original) = original)
+        Standard\assert(ui\tinyfiledialogs\tinyfd_getGlobalInt("tinyfd_forceConsole") = original)
+        Standard\puts("dialog console preference set and restored")
+        return: 0
+```
+
+Reading returns the selected value 1. An unknown setting is rejected with −1, and the original setting is restored.
+
+[C99 prototype](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_tinyfd_console_settings.c&lang=en&ref=main#line-1) · [LMX source](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_tinyfd_console_settings.lm3&lang=en&ref=main#line-1)
 
 
 <a id="method-capi_bcc1bd1be52c7ed5"></a>

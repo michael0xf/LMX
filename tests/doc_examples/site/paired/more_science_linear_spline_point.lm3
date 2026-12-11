@@ -1,0 +1,18 @@
+include: "../bindings/standard.lm2"
+include: "../bindings/extensions/base_tinyspline.lm2"
+
+LinearSplinePoint:
+    return: int
+    run:
+        math\spline\tinyspline\tsBSpline: spline math\spline\ts_bspline_init()
+        math\spline\tinyspline\tsDeBoorNet: net math\spline\ts_deboornet_init()
+        [4]double: control [0, 0, 4, 8]
+        Standard\assert(math\spline\ts_bspline_new(2 2 1 TinySplineNative\clampedSpline() @spline 0) = TinySplineNative\success())
+        Standard\assert(math\spline\ts_bspline_set_control_points(@spline @control[0] 0) = TinySplineNative\success())
+        Standard\assert(math\spline\ts_bspline_eval(@spline 0.25 @net 0) = TinySplineNative\success())
+        const_double_ptr: point math\spline\ts_deboornet_result_ptr(@net)
+        Standard\assert(math\fabs(point[0] - 1) < 1e-12 && math\fabs(point[1] - 2) < 1e-12)
+        math\spline\ts_deboornet_free(@net)
+        math\spline\ts_bspline_free(@spline)
+        Standard\puts("spline(0.25) = (1, 2)")
+        return: 0

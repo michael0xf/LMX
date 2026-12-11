@@ -434,10 +434,9 @@ These methods operate on the whole matrix. Their dimensions, result profiles and
 
   A sensor has a working range from 20 to 80. Convert readings 10, 35, and 90 to progress fractions. percentc limits each fraction to zero through one, and lerpc maps it to a bar length of 0 through 200 pixels.
 
-  ```lm2
+  ```lm3
+  include: "../bindings/standard.lm2"
   include: "../bindings/math.lm2"
-  include: "<assert.h>" "<stdio.h>" "<math.h>"
-  include: "cglm/cglm.h"
 
   CglmBoundedProgress:
       return: int
@@ -448,15 +447,15 @@ These methods operate on the whole matrix. Their dimensions, result profiles and
           while: i < 3
               float: fraction math\linear\percentc(20.0 80.0 readings[i])
               float: pixels math\linear\lerpc(0.0 200.0 fraction)
-              c.assert(pixels = expected[i])
+              Standard\assert(pixels = expected[i])
               i := i + 1
-          c.puts("progress bars = 0, 50, 200 pixels")
+          Standard\puts("progress bars = 0, 50, 200 pixels")
           return: 0
   ```
 
   The fractions are 0, 0.25, and 1, producing bar lengths 0, 50, and 200 pixels. Out-of-range readings keep the indicator within its bounds.
 
-  [C99 prototype](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fcglm-bounded-progress.c&lang=en&ref=main#line-1) · [LMX source](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fcglm-bounded-progress.lm2&lang=en&ref=main#line-1)
+  [C99 prototype](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fcglm-bounded-progress.c&lang=en&ref=main#line-1) · [LMX source](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fcglm-bounded-progress.lm3&lang=en&ref=main#line-1)
 
 - [`math\linear\pow2`](../../docs/core_catalog/bindings/math.lm2#L10219)
 

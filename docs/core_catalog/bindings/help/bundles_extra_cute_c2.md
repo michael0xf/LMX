@@ -20,6 +20,10 @@ The centres are one unit apart and the radii sum to two. The result 1 confirms o
 
 [`c2CircletoCircle`](#method-capi_c7c06695b6a0cf60)
 
+## Practical examples
+
+- [Find the penetration depth of two circles](#scenario-more_systems_circle_contact)
+
 ## Function examples
 
 [`c2CircletoCapsule`](#worked-capi_c819d89ca70b8a41) · [`c2Dot`](#worked-capi_88ea02d6ebf2df28) · [`c2Project`](#worked-capi_6ae29fa33ad71b6d)
@@ -664,6 +668,41 @@ geo\collision\cute_c2\c2CircletoCircle(input_A input_B)
 Source: [cute_c2.h:284](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_c2.h#L284) · [cute_c2.h:286](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_c2.h#L286)
 
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Collision detection](https://en.wikipedia.org/wiki/Collision_detection) · [Repository: cute_c2](https://github.com/RandyGaul/cute_headers)
+
+<a id="scenario-more_systems_circle_contact"></a>
+**Find the penetration depth of two circles**
+
+Place two unit circles 1.5 units apart. Test overlap and obtain a contact: its normal gives the separation direction and its depth measures penetration.
+
+```lm3
+include: "../bindings/geo.lm2"
+include: "../bindings/standard.lm2"
+
+MoreSystemsCircleContact:
+    return: int
+    run:
+        geo\collision\cute_c2\c2Circle: a
+        geo\collision\cute_c2\c2Circle: b
+        geo\collision\cute_c2\c2Manifold: contact
+        a\p\x := 0
+        a\p\y := 0
+        a\r := 1
+        b\p\x := 1.5
+        b\p\y := 0
+        b\r := 1
+        Standard\assert(geo\collision\cute_c2\c2CircletoCircle(a b))
+        geo\collision\cute_c2\c2CircletoCircleManifold(a b @contact)
+        Standard\assert(contact\count = 1 && contact\depths[0] > 0.49999 && contact\depths[0] < 0.50001)
+        Standard\assert(contact\n\x > 0.99999 && contact\n\x < 1.00001 && contact\n\y = 0)
+        b\p\x := 3
+        Standard\assert(geo\collision\cute_c2\c2CircletoCircle(a b) = 0)
+        Standard\puts("circle penetration = 0.5; moved circles are disjoint")
+        return: 0
+```
+
+The penetration depth is 0.5. Moving the second centre to (3, 0) makes the circles disjoint.
+
+[C99 prototype](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_circle_contact.c&lang=en&ref=main#line-1) · [LMX source](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_circle_contact.lm3&lang=en&ref=main#line-1)
 
 
 <a id="method-capi_61ba49f01970b4b9"></a>

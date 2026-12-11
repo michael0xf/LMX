@@ -13,7 +13,7 @@ The seven original entries remain distinct. MVC, MVP, MVVM, and Redux differ in 
 
 ## Catalog
 
-### 001. [MVC (Model-View-Controller)](001_mvc_comparision.md)
+### 001. [MVC (Model-View-Controller)](001_mvc_comparision.en.md)
 
 The model owns state, the controller handles input, and the view reads the model.
 
@@ -23,7 +23,7 @@ The model owns state, the controller handles input, and the view reads the model
 
 All variants preserve the three roles. LMX stores model references in DATA; the controls use instance fields.
 
-### 002. [MVP (Model-View-Presenter)](002_mvp_comparision.md)
+### 002. [MVP (Model-View-Presenter)](002_mvp_comparision.en.md)
 
 A passive view receives the final display value from its presenter.
 
@@ -33,7 +33,7 @@ A passive view receives the final display value from its presenter.
 
 Unlike the MVC example, the screen never reads the model. Its view contract can be replaced with a recording test view.
 
-### 003. [MVVM (Model-View-ViewModel)](003_mvvm_comparision.md)
+### 003. [MVVM (Model-View-ViewModel)](003_mvvm_comparision.en.md)
 
 A view model exposes presentation state and notifies a binding when it changes.
 
@@ -43,7 +43,7 @@ A view model exposes presentation state and notifies a binding when it changes.
 
 LMX and TypeScript show one explicit notification binding; C# uses INotifyPropertyChanged. No language is credited with an unimplemented binding engine.
 
-### 004. [Flux / Redux](004_flux_redux_comparision.md)
+### 004. [Flux / Redux](004_flux_redux_comparision.en.md)
 
 Actions pass through one store and a pure reducer.
 
@@ -53,7 +53,7 @@ Actions pass through one store and a pure reducer.
 
 TypeScript uses an action object, C# a value record, and LMX a structural call with named delta. This is unidirectional flow without a mandatory Redux dependency.
 
-### 035. [Front Controller](035_front_controller_comparision.md)
+### 035. [Front Controller](035_front_controller_comparision.en.md)
 
 One entry applies common policy and dispatches to a request handler.
 
@@ -63,7 +63,7 @@ One entry applies common policy and dispatches to a request handler.
 
 Common policy precedes endpoint selection. All listings measure the same dispatch core, excluding the HTTP host, decoding, and real authentication.
 
-### 036. [Page Controller](036_page_controller_comparision.md)
+### 036. [Page Controller](036_page_controller_comparision.en.md)
 
 A dedicated handler belongs to a specific page or action.
 
@@ -73,7 +73,7 @@ A dedicated handler belongs to a specific page or action.
 
 A page controller belongs to one page/action. A shared web router may precede it; it can coexist with a front controller.
 
-### 037. [Application Controller](037_application_controller_comparision.md)
+### 037. [Application Controller](037_application_controller_comparision.en.md)
 
 One place decides navigation between screens.
 

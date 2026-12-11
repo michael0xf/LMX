@@ -1,0 +1,12 @@
+  include: "../bindings/standard.lm2"
+  include: "../bindings/math.lm2"
+
+  CephesGammaFactorial:
+      return: int
+      run:
+          double: orders math\gamma(6.0)
+          double: half math\gamma(0.5)
+          Standard\assert(orders = 120.0)
+          Standard\assert(math\fabs(half - math\sqrt(3.14159265358979323846)) < 1e-12)
+          Standard\puts("permutations of five tasks = 120")
+          return: 0

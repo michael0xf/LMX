@@ -1,0 +1,13 @@
+include: "../bindings/standard.lm2"
+include: "../bindings/math.lm2"
+
+CephesSmallRelativeChange:
+    return: int
+    run:
+        double: relativeChange 1e-12
+        double: logarithmicChange math\log1p(relativeChange)
+        double: recovered math\expm1(logarithmicChange)
+        Standard\assert(logarithmicChange > 0.0)
+        Standard\assert(math\fabs(recovered - relativeChange) < 1e-27)
+        Standard\puts("relative change recovered = 1e-12")
+        return: 0

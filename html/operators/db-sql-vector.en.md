@@ -37,6 +37,35 @@ Initializing sqlite-vec adds vector functions and virtual tables to an SQLite co
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Vector database](https://en.wikipedia.org/wiki/Vector_database) · [Wikipedia: Database](https://en.wikipedia.org/wiki/Database) · [Repository: sqlite_vec](https://github.com/asg017/sqlite-vec)
 
+  <a id="scenario-more_data_sqlite_vec_distance"></a>
+  **Compute vector distance in SQLite**
+
+  Register sqlite-vec in an in-memory SQLite database. L2 distance between [1, 2] and [4, 6] is the square root of the summed squared coordinate differences.
+
+  ```lm3
+  include: "../bindings/db.lm2"
+  include: "../bindings/standard.lm2"
+  include: "../bindings/extensions/sqlite3.lm2"
+
+  SqliteVecDistance:
+      return: int
+      run:
+          @db\sql\sqlite3\sqlite3: database 0
+          @db\sql\sqlite3\sqlite3_stmt: query 0
+          Standard\assert(db\sql\open(":memory:", @database) = SqliteNative\SQLITE_OK())
+          Standard\assert(db\sql\vector\sqlite3_vec_init(database, 0, 0) = SqliteNative\SQLITE_OK())
+          Standard\assert(db\sql\prepare_v2(database, "SELECT vec_distance_L2('[1,2]', '[4,6]')", -1, @query, 0) = SqliteNative\SQLITE_OK())
+          Standard\assert(db\sql\step(query) = SqliteNative\SQLITE_ROW() && db\sql\column_double(query, 0) = 5.0)
+          Standard\assert(db\sql\step(query) = SqliteNative\SQLITE_DONE())
+          Standard\assert(db\sql\finalize(query) = SqliteNative\SQLITE_OK() && db\sql\close(database) = SqliteNative\SQLITE_OK())
+          Standard\puts("SQLite vector L2 distance: 5")
+          return: 0
+  ```
+
+  The query returns 5 because the coordinate differences are 3 and 4. Finish reading, finalize the prepared statement and close the database.
+
+  [C99 prototype](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_data_sqlite_vec_distance.c&lang=en&ref=main#line-1) · [LMX source](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_data_sqlite_vec_distance.lm3&lang=en&ref=main#line-1)
+
 - [`db\sql\vector\sqlite3_vec_numpy_init`](../../docs/core_catalog/bindings/db.lm2#L31563)
 
   **Call shape [`sqlite3_vec_numpy_init`](../../docs/core_catalog/bindings/db.lm2#L31563):**
@@ -99,3 +128,7 @@ EnableVectors:
 Status 0 means success. On the same connection `vec_distance_L2('[0,0]', '[3,4]')` now gives distance 5.
 
 [`sqlite3_vec_init`](../../docs/core_catalog/bindings/help/sqlite_vec_sqlite_vec.md#method-capi_ed587c8c4b279f1f) · [Reference inputs](../../docs/core_catalog/bindings/sqlite_vec_sqlite_vec.help.lm2#L62) · [Call check](../../docs/core_catalog/bindings/sqlite_vec_sqlite_vec.help.lm2#L83)
+
+**Practical examples**
+
+- [Compute vector distance in SQLite](../../docs/core_catalog/bindings/help/sqlite_vec_sqlite_vec.md#scenario-more_data_sqlite_vec_distance)

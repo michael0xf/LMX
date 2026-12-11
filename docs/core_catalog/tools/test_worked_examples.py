@@ -21,7 +21,7 @@ class WorkedExamplesTests(unittest.TestCase):
         self.row = {"id": "sample", "component": "test:library", "method": "capi_sample", "methods": [],
                     "title": {"ru": "Сумма", "en": "Sum"}, "ru": ["Сложим числа.", "Сумма равна трём."],
                     "en": ["Add two numbers.", "The sum is three."],
-                    "c99": "docs/core_catalog/examples/sample.c", "lmx": "docs/core_catalog/examples/sample.lm2",
+                    "c99": "docs/core_catalog/examples/sample.c", "lmx": "docs/core_catalog/examples/sample.lm3",
                     "build": {}, "stdout": ""}
         (self.project / self.row["c99"]).write_text("#include <assert.h>\nint main(void) { assert(1+2==3); return 0; }\n")
         (self.project / self.row["lmx"]).write_text("int: result sample\\sum(1 2)\n")
@@ -50,6 +50,35 @@ class WorkedExamplesTests(unittest.TestCase):
 
     def test_changed_standalone_code_cannot_keep_an_obsolete_method_association(self):
         (self.project / self.row["lmx"]).write_text("int: result different\\operation(1 2)\n")
+        with self.assertRaisesRegex(ValueError, "does not call"):
+            load_examples(self.catalog, self.records)
+
+    def test_l3_rejects_a_foreign_door_but_allows_its_name_in_text(self):
+        path = self.project / self.row["lmx"]
+        path.write_text('[]char: label "c.name"\nint: result sample\\sum(1 2)\n')
+        self.assertEqual(len(load_examples(self.catalog, self.records)), 1)
+        with path.open("a") as stream:
+            stream.write("c.puts(label)\n")
+        with self.assertRaisesRegex(ValueError, "L3 example must use LMX adapters"):
+            load_examples(self.catalog, self.records)
+
+    def test_callback_evidence_comes_from_the_used_authored_adapter(self):
+        extension = self.catalog / "bindings/extensions/sample.lm2"
+        extension.parent.mkdir(parents=True)
+        extension.write_text("SampleNative:\n    callback:\n        return: c.sample_callback\n")
+        (self.project / self.row["lmx"]).write_text(
+            'include: "../bindings/extensions/sample.lm2"\n'
+            'int: result sample\\sum(1 2)\n'
+            'SampleNative\\callback()\n')
+        self.row["methods"] = ["capi_callback"]
+        self.records["capi_callback"] = {"available": True, "component": "test:library",
+                                         "binding_path": "sample\\callback", "symbol": "sample_callback"}
+        self.save()
+        snapshots = {}
+        example, = load_examples(self.catalog, self.records, snapshots)
+        self.assertIn(extension, snapshots)
+        self.assertEqual(example["support"], ["docs/core_catalog/bindings/extensions/sample.lm2"])
+        extension.write_text("SampleNative:\n    callback:\n        return: c.unrelated_callback\n")
         with self.assertRaisesRegex(ValueError, "does not call"):
             load_examples(self.catalog, self.records)
 

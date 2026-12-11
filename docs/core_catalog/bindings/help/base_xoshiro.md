@@ -19,6 +19,10 @@ The result is 11520. The call advances the state, so repeating the sequence requ
 
 [`lmx_rng_next`](#method-capi_7976a554554eb93e)
 
+## Practical examples
+
+- [Repeating random coordinates](#scenario-more_science_repeatable_uniform)
+
 ## Reading the reference
 
 In a call shape, a name starting with `input_` stands for a value in the argument table. Prepare objects and buffers before calling and keep them alive while the library uses them.
@@ -265,3 +269,37 @@ random\xoshiro\lmx_rng_uniform(input_rng)
 Source: [lmx_rng.h:16](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_rng.h#L16) · [lmx_rng.h:17](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_rng.h#L17)
 
 **Further reading:** [DevDocs: Pseudo-random numbers (related C reference)](https://devdocs.io/c/numeric/random) · [Wikipedia: Continuous uniform distribution](https://en.wikipedia.org/wiki/Continuous_uniform_distribution) · [Wikipedia: Xorshift](https://en.wikipedia.org/wiki/Xorshift) · [Author's source: xoshiro](https://prng.di.unimi.it/)
+
+<a id="scenario-more_science_repeatable_uniform"></a>
+**Repeating random coordinates**
+
+Seed two xoshiro256** generators with 2026. Compare eight uniform coordinates in the half-open interval [0,1).
+
+```lm3
+include: "../bindings/standard.lm2"
+include: "../bindings/random.lm2"
+
+RepeatableUniform:
+    return: int
+    run:
+        random\xoshiro\lmx_rng: a
+        random\xoshiro\lmx_rng: b
+        random\lmx_rng_seed(@a 2026)
+        random\lmx_rng_seed(@b 2026)
+        double: first 0
+        int: i 0
+        while: i < 8
+            double: x random\lmx_rng_uniform(@a)
+            double: y random\lmx_rng_uniform(@b)
+            Standard\assert(x = y && x >= 0 && x < 1)
+            if: i = 0
+                first := x
+            i := i + 1
+        Standard\assert(first = 0.5737315027932676)
+        Standard\puts("8 uniform coordinates reproduced in [0,1)")
+        return: 0
+```
+
+All eight pairs match and stay within the bounds. The first sample is also checked against 0.5737315027932676; reusing the seed reproduces the whole set.
+
+[C99 prototype](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_science_repeatable_uniform.c&lang=en&ref=main#line-1) · [LMX source](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_science_repeatable_uniform.lm3&lang=en&ref=main#line-1)

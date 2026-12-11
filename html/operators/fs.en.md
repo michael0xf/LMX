@@ -4027,6 +4027,10 @@ The result is 3, the actual length read. The buffer holds the letters L, M and X
 
 [`SPIFFS_read`](../../docs/core_catalog/bindings/help/storage_extra_spiffs.md#method-capi_5066c634cb8c45e1) · [Reference inputs](../../docs/core_catalog/bindings/storage_extra_spiffs.help.lm2#L67) · [Call check](../../docs/core_catalog/bindings/storage_extra_spiffs.help.lm2#L89)
 
+**Practical examples**
+
+- [Persist a SPIFFS file in a flash model](../../docs/core_catalog/bindings/help/storage_extra_spiffs.md#scenario-more_data_spiffs_remount)
+
 <a id="example-capi_59fbb6e1ff4223b9"></a>
 ### LMX example · `f_read`
 
@@ -4046,6 +4050,10 @@ ReadShortFile:
 Status `FR_OK` (0) means success. The count is 3 because the read reached end of file. Process only those three bytes.
 
 [`f_read`](../../docs/core_catalog/bindings/help/storage_extra_fatfs.md#method-capi_59fbb6e1ff4223b9) · [Reference inputs](../../docs/core_catalog/bindings/storage_extra_fatfs.help.lm2#L68) · [Call check](../../docs/core_catalog/bindings/storage_extra_fatfs.help.lm2#L96)
+
+**Practical examples**
+
+- [Store a FAT file on a memory-backed disk](../../docs/core_catalog/bindings/help/storage_extra_fatfs.md#scenario-more_data_fatfs_memory_disk)
 
 <a id="purpose-writing"></a>
 ## Writing and modifying files
@@ -4306,6 +4314,62 @@ Writing transfers bytes to a file and reports its result. Flush or sync persists
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_spiffs.md#method-capi_9d3ee9e9dc17d877).
 
   **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Computer file](https://en.wikipedia.org/wiki/Computer_file) · [Wikipedia: Flash file system](https://en.wikipedia.org/wiki/Flash_file_system) · [Wikipedia: File system](https://en.wikipedia.org/wiki/File_system) · [Repository: spiffs: SPIFFS_write](https://github.com/pellepl/spiffs/blob/3a4cf8ba5ed241867fdaeb6291bef17d2960d689/src/spiffs.h#L471)
+
+  <a id="scenario-more_data_spiffs_remount"></a>
+  **Persist a SPIFFS file in a flash model**
+
+  Connect SPIFFS to a memory array through read, program and erase callbacks. The first mount reports an unformatted device, which can then be formatted.
+
+  ```lm3
+  include: "../bindings/fs.lm2"
+  include: "../bindings/standard.lm2"
+  include: "../bindings/extensions/storage_extra_spiffs.lm2"
+
+  SpiffsRemount:
+      return: int
+      run:
+          fs\spiffs\spiffs: filesystem
+          fs\spiffs\spiffs_config: options
+          fs\spiffs\spiffs_file: file
+          [512]uint8_t: work
+          [6]char: output
+          Standard\memset(@output[0], 0, 6)
+          @: descriptors Standard\malloc(4096)
+          @: cache Standard\malloc(4096)
+          Standard\assert(descriptors != 0 && cache != 0)
+          Standard\memset(@filesystem, 0, sizeof(filesystem))
+          Standard\memset(@options, 0, sizeof(options))
+          SpiffsNative\resetMemoryDevice()
+          options\phys_size := SpiffsNative\memoryDeviceSize()
+          options\phys_erase_block := 4096
+          options\log_block_size := 4096
+          options\log_page_size := 256
+          options\hal_read_f := SpiffsNative\readCallback()
+          options\hal_write_f := SpiffsNative\writeCallback()
+          options\hal_erase_f := SpiffsNative\eraseCallback()
+          Standard\assert(fs\SPIFFS_mount(@filesystem, @options, @work[0], descriptors, 4096, cache, 4096, 0) = SpiffsNative\SPIFFS_ERR_NOT_A_FS())
+          Standard\assert(fs\SPIFFS_format(@filesystem) = SpiffsNative\SPIFFS_OK())
+          Standard\assert(fs\SPIFFS_mount(@filesystem, @options, @work[0], descriptors, 4096, cache, 4096, 0) = SpiffsNative\SPIFFS_OK())
+          file := fs\SPIFFS_open(@filesystem, "sample", SpiffsNative\SPIFFS_CREAT() | SpiffsNative\SPIFFS_RDWR(), 0)
+          Standard\assert(file >= 0)
+          Standard\assert(fs\SPIFFS_write(@filesystem, file, "flash", 5) = 5)
+          Standard\assert(fs\SPIFFS_close(@filesystem, file) = SpiffsNative\SPIFFS_OK())
+          fs\SPIFFS_unmount(@filesystem)
+          Standard\assert(fs\SPIFFS_mount(@filesystem, @options, @work[0], descriptors, 4096, cache, 4096, 0) = SpiffsNative\SPIFFS_OK())
+          file := fs\SPIFFS_open(@filesystem, "sample", SpiffsNative\SPIFFS_RDONLY(), 0)
+          Standard\assert(file >= 0)
+          Standard\assert(fs\SPIFFS_read(@filesystem, file, @output[0], 5) = 5 && Standard\strcmp(@output[0], "flash") = 0)
+          Standard\assert(fs\SPIFFS_close(@filesystem, file) = SpiffsNative\SPIFFS_OK())
+          fs\SPIFFS_unmount(@filesystem)
+          Standard\free(cache)
+          Standard\free(descriptors)
+          Standard\puts("SPIFFS after remount: flash")
+          return: 0
+  ```
+
+  Write flash, unmount and recover the value after mounting again. Allocate descriptor and cache buffers with malloc for suitable alignment and release them after unmounting.
+
+  [C99 prototype](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_data_spiffs_remount.c&lang=en&ref=main#line-1) · [LMX source](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_data_spiffs_remount.lm3&lang=en&ref=main#line-1)
 
 - [`fs\file_copy`](../../docs/core_catalog/bindings/fs.lm2#L318)
 
@@ -4776,6 +4840,47 @@ Writing transfers bytes to a file and reports its result. Flush or sync persists
 
   **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Computer file](https://en.wikipedia.org/wiki/Computer_file) · [Wikipedia: File Allocation Table](https://en.wikipedia.org/wiki/File_Allocation_Table) · [Author's source: fatfs](https://elm-chan.org/fsw/ff/)
 
+  <a id="scenario-more_data_fatfs_memory_disk"></a>
+  **Store a FAT file on a memory-backed disk**
+
+  Format an array as a FAT volume and attach it through sector callbacks. Each sector contains 512 bytes and bounds checks keep access within the allocated disk.
+
+  ```lm3
+  include: "../bindings/fs.lm2"
+  include: "../bindings/standard.lm2"
+  include: "../bindings/extensions/storage_extra_fatfs.lm2"
+
+  FatfsMemoryDisk:
+      return: int
+      run:
+          fs\fatfs\FATFS: filesystem
+          fs\fatfs\FIL: file
+          FatfsNative\FormatOptions: options
+          Standard\memset(@options, 0, sizeof(options))
+          [4096]uint8_t: work
+          [6]char: output
+          Standard\memset(@output[0], 0, 6)
+          uint: transferred 0
+          options\fmt := FatfsNative\FM_FAT() | FatfsNative\FM_SFD()
+          FatfsNative\resetMemoryDisk()
+          Standard\assert(fs\f_mkfs("0:", @options, @work[0], 4096) = FatfsNative\FR_OK())
+          Standard\assert(fs\f_mount(@filesystem, "0:", 1) = FatfsNative\FR_OK())
+          Standard\assert(fs\f_open(@file, "0:/VALUE.TXT", FatfsNative\FA_CREATE_ALWAYS() | FatfsNative\FA_WRITE()) = FatfsNative\FR_OK())
+          Standard\assert(fs\f_write(@file, "hello", 5, @transferred) = FatfsNative\FR_OK() && transferred = 5)
+          Standard\assert(fs\f_close(@file) = FatfsNative\FR_OK() && fs\f_mount(0, "0:", 0) = FatfsNative\FR_OK())
+          Standard\assert(fs\f_mount(@filesystem, "0:", 1) = FatfsNative\FR_OK())
+          Standard\assert(fs\f_open(@file, "0:/VALUE.TXT", FatfsNative\FA_READ()) = FatfsNative\FR_OK())
+          Standard\assert(fs\f_read(@file, @output[0], 5, @transferred) = FatfsNative\FR_OK() && transferred = 5)
+          Standard\assert(Standard\strcmp(@output[0], "hello") = 0)
+          Standard\assert(fs\f_close(@file) = FatfsNative\FR_OK() && fs\f_mount(0, "0:", 0) = FatfsNative\FR_OK())
+          Standard\puts("FAT memory disk VALUE.TXT: hello")
+          return: 0
+  ```
+
+  Write hello to VALUE.TXT, remount the volume and read back five bytes. Verify transferred byte counts separately from each operation’s success code.
+
+  [C99 prototype](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_data_fatfs_memory_disk.c&lang=en&ref=main#line-1) · [LMX source](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_data_fatfs_memory_disk.lm3&lang=en&ref=main#line-1)
+
 - [`fs\gb\file_copy`](../../docs/core_catalog/bindings/fs.lm2#L2236)
 
   **Call shape [`gb_file_copy`](../../docs/core_catalog/bindings/fs.lm2#L2236):**
@@ -4950,6 +5055,41 @@ Writing transfers bytes to a file and reports its result. Flush or sync persists
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_littlefs.md#method-capi_9de086690de004a7).
 
   **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Computer file](https://en.wikipedia.org/wiki/Computer_file) · [Wikipedia: Flash file system](https://en.wikipedia.org/wiki/Flash_file_system) · [Wikipedia: File system](https://en.wikipedia.org/wiki/File_system) · [Repository: littlefs: lfs_file_write](https://github.com/littlefs-project/littlefs/blob/6cb4e86540eca0d9ba62500a298385c9d863c8be/lfs.h#L624)
+
+  <a id="scenario-more_data_littlefs_remount"></a>
+  **Keep a littlefs file across remounting**
+
+  Create littlefs on a flash-memory model backed by a byte array. Read, program and erase callbacks check bounds; programming changes bits only from one to zero.
+
+  ```lm3
+  include: "../bindings/fs.lm2"
+  include: "../bindings/standard.lm2"
+  include: "../bindings/extensions/storage_extra_littlefs.lm2"
+
+  LittlefsRemount:
+      return: int
+      run:
+          fs\littlefs\lfs_t: filesystem
+          fs\littlefs\lfs_file_t: file
+          [7]char: output
+          Standard\memset(@output[0], 0, 7)
+          LittlefsNative\resetMemoryDevice()
+          Standard\assert(fs\lfs_format(@filesystem, LittlefsNative\memoryDeviceConfig()) = 0)
+          Standard\assert(fs\lfs_mount(@filesystem, LittlefsNative\memoryDeviceConfig()) = 0)
+          Standard\assert(fs\lfs_file_open(@filesystem, @file, "sample", LittlefsNative\LFS_O_CREAT() | LittlefsNative\LFS_O_WRONLY()) = 0)
+          Standard\assert(fs\lfs_file_write(@filesystem, @file, "abc123", 6) = 6)
+          Standard\assert(fs\lfs_file_close(@filesystem, @file) = 0 && fs\lfs_unmount(@filesystem) = 0)
+          Standard\assert(fs\lfs_mount(@filesystem, LittlefsNative\memoryDeviceConfig()) = 0)
+          Standard\assert(fs\lfs_file_open(@filesystem, @file, "sample", LittlefsNative\LFS_O_RDONLY()) = 0)
+          Standard\assert(fs\lfs_file_read(@filesystem, @file, @output[0], 6) = 6 && Standard\strcmp(@output[0], "abc123") = 0)
+          Standard\assert(fs\lfs_file_close(@filesystem, @file) = 0 && fs\lfs_unmount(@filesystem) = 0)
+          Standard\puts("littlefs after remount: abc123")
+          return: 0
+  ```
+
+  After writing abc123, unmount and remount the filesystem. Reading recovers the same six bytes, confirming persistence in the device model.
+
+  [C99 prototype](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_data_littlefs_remount.c&lang=en&ref=main#line-1) · [LMX source](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_data_littlefs_remount.lm3&lang=en&ref=main#line-1)
 
 - [`fs\lfs_remove`](../../docs/core_catalog/bindings/fs.lm2#L2656)
 
@@ -6294,3 +6434,7 @@ CrcState:
 The accumulator is 873187033. No final inversion is applied, so it can be passed directly to the next update.
 
 [`lfs_crc`](../../docs/core_catalog/bindings/help/storage_extra_littlefs.md#method-capi_f288d7d026fe4d39) · [Reference inputs](../../docs/core_catalog/bindings/storage_extra_littlefs.help.lm2#L58) · [Call check](../../docs/core_catalog/bindings/storage_extra_littlefs.help.lm2#L73)
+
+**Practical examples**
+
+- [Keep a littlefs file across remounting](../../docs/core_catalog/bindings/help/storage_extra_littlefs.md#scenario-more_data_littlefs_remount)

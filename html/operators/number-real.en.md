@@ -2100,6 +2100,10 @@ The comparison returns −1, so the first value is smaller.
 
 [`bf_cmp`](../../docs/core_catalog/bindings/help/numeric_extra_libbf.md#method-capi_da0b7b16007e4fd2) · [Reference inputs](../../docs/core_catalog/bindings/numeric_extra_libbf.help.lm2#L52) · [Call check](../../docs/core_catalog/bindings/numeric_extra_libbf.help.lm2#L66)
 
+**Practical examples**
+
+- [Preserving a tiny increment](../../docs/core_catalog/bindings/help/numeric_extra_libbf.md#scenario-more_science_retain_tiny_increment)
+
 <a id="example-capi_48095c3c0ba9665c"></a>
 ### LMX example · `mpf_cmp`
 
@@ -2117,6 +2121,10 @@ ComparePrecise:
 The negative result −1 places the first number before the second in ascending order.
 
 [`mpf_cmp`](../../docs/core_catalog/bindings/help/numeric_extra_libtomfloat.md#method-capi_48095c3c0ba9665c) · [Reference inputs](../../docs/core_catalog/bindings/numeric_extra_libtomfloat.help.lm2#L52) · [Call check](../../docs/core_catalog/bindings/numeric_extra_libtomfloat.help.lm2#L66)
+
+**Practical examples**
+
+- [An increment at extended precision](../../docs/core_catalog/bindings/help/numeric_extra_libtomfloat.md#scenario-more_science_extended_precision_increment)
 
 <a id="purpose-arithmetic"></a>
 ## Arithmetic
@@ -2149,6 +2157,46 @@ The negative result −1 places the first number before the second in ascending 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libbf.md#method-capi_40fbf3b4bdad0bea).
 
   **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Author's source: libbf](https://bellard.org/libbf/)
+
+  <a id="scenario-more_science_retain_tiny_increment"></a>
+  **Preserving a tiny increment**
+
+  At 256-bit precision, compute (1+2⁻¹⁰⁰)−1. The increment is too small to survive addition to 1 in ordinary binary64.
+
+  ```lm3
+  include: "../bindings/standard.lm2"
+  include: "../bindings/extensions/numeric_extra_libbf.lm2"
+
+  RetainTinyIncrement:
+      return: int
+      run:
+          number\real\libbf\bf_context_t: context
+          number\real\libbf\bf_t: one
+          number\real\libbf\bf_t: epsilon
+          number\real\libbf\bf_t: sum
+          number\real\libbf\bf_t: difference
+          number\real\context_init(@context LibBfNative\reallocator() 0)
+          number\real\init(@context @one)
+          number\real\init(@context @epsilon)
+          number\real\init(@context @sum)
+          number\real\init(@context @difference)
+          Standard\assert(number\real\set_ui(@one 1) = 0 && number\real\set_ui(@epsilon 1) = 0)
+          Standard\assert(number\real\mul_2exp(@epsilon, -100, 256, LibBfNative\roundToNearest()) = 0)
+          Standard\assert(number\real\add(@sum @one @epsilon 256 LibBfNative\roundToNearest()) = 0)
+          Standard\assert(number\real\sub(@difference @sum @one 256 LibBfNative\roundToNearest()) = 0)
+          Standard\assert(! number\real\is_zero(@difference) && number\real\cmp_eq(@difference @epsilon))
+          number\real\delete(@difference)
+          number\real\delete(@sum)
+          number\real\delete(@epsilon)
+          number\real\delete(@one)
+          number\real\context_end(@context)
+          Standard\puts("256-bit real: (1 + 2^-100) - 1 = 2^-100")
+          return: 0
+  ```
+
+  LibBF returns a nonzero value exactly equal to 2⁻¹⁰⁰. Check operation statuses, then delete the numbers and their allocation context.
+
+  [C99 prototype](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_science_retain_tiny_increment.c&lang=en&ref=main#line-1) · [LMX source](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_science_retain_tiny_increment.lm3&lang=en&ref=main#line-1)
 
 - [`number\real\add_si`](../../docs/core_catalog/bindings/number.lm2#L16414)
 
@@ -2534,6 +2582,42 @@ The negative result −1 places the first number before the second in ascending 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libtomfloat.md#method-capi_ffcea5ccf6129986).
 
   **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: libtomfloat: mpf_add](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/tomfloat.h#L69)
+
+  <a id="scenario-more_science_extended_precision_increment"></a>
+  **An increment at extended precision**
+
+  Give LibTomFloat a 256-bit mantissa and form 2⁻¹⁰⁰ by reducing the binary exponent of one. Add it to 1, then subtract 1.
+
+  ```lm3
+  include: "../bindings/standard.lm2"
+  include: "../bindings/extensions/numeric_extra_libtomfloat.lm2"
+
+  ExtendedPrecisionIncrement:
+      return: int
+      run:
+          number\real\libtomfloat\mp_float: one
+          number\real\libtomfloat\mp_float: epsilon
+          number\real\libtomfloat\mp_float: sum
+          number\real\libtomfloat\mp_float: difference
+          Standard\assert(number\real\mpf_init(@one 256) = LibTomFloatNative\okay() && number\real\mpf_init(@epsilon 256) = LibTomFloatNative\okay())
+          Standard\assert(number\real\mpf_init(@sum 256) = LibTomFloatNative\okay() && number\real\mpf_init(@difference 256) = LibTomFloatNative\okay())
+          Standard\assert(number\real\mpf_const_d(@one 1) = LibTomFloatNative\okay() && number\real\mpf_const_d(@epsilon 1) = LibTomFloatNative\okay())
+          epsilon\exp := epsilon\exp - 100
+          Standard\assert(number\real\mpf_add(@one @epsilon @sum) = LibTomFloatNative\okay())
+          Standard\assert(number\real\mpf_sub(@sum @one @difference) = LibTomFloatNative\okay())
+          Standard\assert(number\real\mpf_cmp(@difference @epsilon) = LibTomFloatNative\equal())
+          Standard\assert(LibTomFloatNative\isZero(@difference) = LibTomFloatNative\no())
+          number\real\mpf_clear(@difference)
+          number\real\mpf_clear(@sum)
+          number\real\mpf_clear(@epsilon)
+          number\real\mpf_clear(@one)
+          Standard\puts("LibTomFloat: 2^-100 survives addition to and subtraction from 1")
+          return: 0
+  ```
+
+  The recovered increment exactly matches the original nonzero value. This checks preservation of bits that binary64 would lose; clear all four numbers afterward.
+
+  [C99 prototype](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_science_extended_precision_increment.c&lang=en&ref=main#line-1) · [LMX source](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_science_extended_precision_increment.lm3&lang=en&ref=main#line-1)
 
 - [`number\real\mpf_add_d`](../../docs/core_catalog/bindings/number.lm2#L17942)
 

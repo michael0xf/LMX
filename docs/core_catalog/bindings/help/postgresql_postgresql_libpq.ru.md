@@ -20,6 +20,10 @@ FirstCharacter:
 
 [`PQmblen`](#method-capi_167abcbd36f69441)
 
+## Практические примеры
+
+- [Проверить параметры PostgreSQL без соединения](#scenario-more_data_libpq_conninfo)
+
 ## Примеры вызовов
 
 [`PQfullProtocolVersion`](#worked-capi_020b185303706717) · [`PQinitSSL`](#worked-capi_6c1fe25e5e449290) · [`PQnotifies`](#worked-capi_1c54b57dc0028e9e) · [`PQresultMemorySize`](#worked-capi_0c74532658c20014)
@@ -1310,6 +1314,44 @@ PQconninfoParse
 Источник: [fe-connect.c:6165](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/fe-connect.c#L6165) · [libpq-fe.h:348](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h#L348) · [libpq-fe.h:349](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h#L349)
 
 **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: PostgreSQL](https://ru.wikipedia.org/wiki/PostgreSQL) · [Документация: PQconninfoParse](https://www.postgresql.org/docs/18/libpq-connect.html) · [Репозиторий: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
+
+<a id="scenario-more_data_libpq_conninfo"></a>
+**Проверить параметры PostgreSQL без соединения**
+
+Разберём строку параметров PostgreSQL без подключения к серверу. PQconninfoParse выдаёт массив именованных параметров, завершающийся элементом с пустым keyword.
+
+```lm3
+include: "../bindings/db.lm2"
+include: "../bindings/standard.lm2"
+include: "../bindings/extensions/postgresql_postgresql_libpq.lm2"
+
+LibpqConninfo:
+    return: int
+    run:
+        @char: error 0
+        @db\sql\postgresql_libpq\PQconninfoOption: options db\sql\PQconninfoParse("host=localhost dbname=example user=reader", @error)
+        int: databaseFound 0
+        int: userFound 0
+        Standard\assert(options != 0 && error = 0)
+        @db\sql\postgresql_libpq\PQconninfoOption: option options
+        while: option\keyword != 0
+            if: Standard\strcmp(option\keyword, "dbname") = 0
+                databaseFound := option\val != 0 && Standard\strcmp(option\val, "example") = 0
+            if: Standard\strcmp(option\keyword, "user") = 0
+                userFound := option\val != 0 && Standard\strcmp(option\val, "reader") = 0
+            option := LibpqNative\nextOption(option)
+        Standard\assert(databaseFound && userFound)
+        db\sql\PQconninfoFree(options)
+        options := db\sql\PQconninfoParse("unknown_example_option=1", @error)
+        Standard\assert(options = 0 && error != 0)
+        db\sql\PQfreemem(error)
+        Standard\puts("PostgreSQL settings: database example, user reader; invalid option rejected")
+        return: 0
+```
+
+Проверим имя базы example и пользователя reader. Неизвестный параметр отвергается; строка ошибки и массив параметров освобождаются разными функциями libpq.
+
+[Прототип C99](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_data_libpq_conninfo.c&lang=ru&ref=main#line-1) · [Пример LMX](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_data_libpq_conninfo.lm3&lang=ru&ref=main#line-1)
 
 
 <a id="method-capi_821206aeb06f01c3"></a>

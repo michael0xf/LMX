@@ -20,6 +20,10 @@ In the standard palette index 8 denotes black, with red, green and blue all zero
 
 [`xls_getColor`](#method-capi_ae34785fdcd44863)
 
+## Practical examples
+
+- [Read cells from a legacy XLS workbook](#scenario-more_data_xls_cells)
+
 ## Function examples
 
 [`xls_getVersion`](#worked-capi_30011475b41714eb)
@@ -602,6 +606,39 @@ document\sheet\libxls\xls_open_buffer(input_data input_data_len input_charset in
 Source: [xls.h:78](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxls/include/xls.h#L78)
 
 **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Microsoft Excel](https://en.wikipedia.org/wiki/Microsoft_Excel) · [Repository: libxls](https://github.com/libxls/libxls)
+
+<a id="scenario-more_data_xls_cells"></a>
+**Read cells from a legacy XLS workbook**
+
+Open a small embedded XLS from the library’s retained test fixtures and parse its first worksheet. Row and column numbers passed to xls_cell start at zero.
+
+```lm3
+include: "../bindings/document.lm2"
+include: "../bindings/standard.lm2"
+include: "../bindings/extensions/knowledge_extra_libxls.lm2"
+include: "fixtures/more_data_xls_cells.lm3"
+
+XlsCells:
+    return: int
+    run:
+        document\sheet\libxls\xls_error_t: error XlsNative\LIBXLS_OK()
+        @document\sheet\libxls\xlsWorkBook: book document\sheet\xls_open_buffer(@XlsCellsFixture\bytes[0], 35840, "UTF-8", @error)
+        Standard\assert(book != 0 && error = XlsNative\LIBXLS_OK() && book\sheets\count > 0)
+        @document\sheet\libxls\xlsWorkSheet: worksheet document\sheet\xls_getWorkSheet(book, 0)
+        Standard\assert(worksheet != 0 && document\sheet\xls_parseWorkSheet(worksheet) = XlsNative\LIBXLS_OK())
+        @document\sheet\libxls\xlsCell: first document\sheet\xls_cell(worksheet, 0, 0)
+        @document\sheet\libxls\xlsCell: eighth document\sheet\xls_cell(worksheet, 0, 7)
+        Standard\assert(first != 0 && first\str != 0 && Standard\strcmp(first\str, "a") = 0)
+        Standard\assert(eighth != 0 && eighth\str != 0 && Standard\strcmp(eighth\str, "h") = 0)
+        document\sheet\xls_close_WS(worksheet)
+        document\sheet\xls_close_WB(book)
+        Standard\puts("XLS cells: A1=a, H1=h")
+        return: 0
+```
+
+Check a in A1 and h in H1. Cell pointers belong to the worksheet: finish reading them before closing the worksheet and workbook.
+
+[C99 prototype](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_data_xls_cells.c&lang=en&ref=main#line-1) · [LMX source](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_data_xls_cells.lm3&lang=en&ref=main#line-1)
 
 
 <a id="method-capi_c3173d4f986fb965"></a>

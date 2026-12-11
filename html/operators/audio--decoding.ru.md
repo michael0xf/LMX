@@ -691,6 +691,36 @@
 
   **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Digital audio (англ.)](https://en.wikipedia.org/wiki/Digital_audio) · [Википедия: Цифровая звукозапись](https://ru.wikipedia.org/wiki/%D0%A6%D0%B8%D1%84%D1%80%D0%BE%D0%B2%D0%B0%D1%8F_%D0%B7%D0%B2%D1%83%D0%BA%D0%BE%D0%B7%D0%B0%D0%BF%D0%B8%D1%81%D1%8C) · [Репозиторий: cute_sound](https://github.com/RandyGaul/cute_headers)
 
+  <a id="scenario-more_systems_cute_sound_wav"></a>
+  **Загрузить WAV-источник без звукового устройства**
+
+  Прочитаем из памяти WAV с четырьмя монофоническими отсчётами. Загрузка источника отдельно от воспроизведения позволяет подготовить звук заранее.
+
+  ```lm3
+  include: "../bindings/audio.lm2"
+  include: "../bindings/standard.lm2"
+  include: "../bindings/extensions/bundles_extra_cute_sound.lm2"
+  include: "fixtures/more_systems_media.lm3"
+
+  MoreSystemsCuteSoundWav:
+      return: int
+      run:
+          audio\cute_sound\cs_error_t: error
+          @audio\cute_sound\cs_audio_source_t: source audio\cute_sound\cs_read_mem_wav(@SystemsFixtures\wav[0] length(SystemsFixtures\wav) @error)
+          Standard\assert(source != 0 && error = CuteSoundNative\CUTE_SOUND_ERROR_NONE())
+          Standard\assert(audio\cute_sound\cs_get_sample_rate(source) = 8000 && audio\cute_sound\cs_get_channel_count(source) = 1)
+          Standard\assert(audio\cute_sound\cs_get_sample_count(source) = 4)
+          audio\cute_sound\cs_free_audio_source(source)
+          Standard\assert(audio\cute_sound\cs_read_mem_wav(@SystemsFixtures\wav[0] 8 @error) = 0)
+          Standard\assert(error = CuteSoundNative\CUTE_SOUND_ERROR_THE_FILE_IS_NOT_A_WAV_FILE())
+          Standard\puts("cute_sound source: 8000 Hz, mono, 4 samples")
+          return: 0
+  ```
+
+  Источник сообщает частоту 8000 Гц, один канал и четыре отсчёта. Обрезанный заголовок отвергается; успешный источник освобождается без запуска устройства.
+
+  [Прототип C99](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_cute_sound_wav.c&lang=ru&ref=main#line-1) · [Пример LMX](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_cute_sound_wav.lm3&lang=ru&ref=main#line-1)
+
 - [`audio\drwav_open_and_read_pcm_frames_f32`](../../docs/core_catalog/bindings/audio.lm2#L3328)
 
   **Форма вызова [`drwav_open_and_read_pcm_frames_f32`](../../docs/core_catalog/bindings/audio.lm2#L3328):**
@@ -1752,6 +1782,34 @@
 
   **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: FLAC](https://ru.wikipedia.org/wiki/FLAC) · [Репозиторий: dr_flac: drflac_open_memory](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_flac.h#L1120)
 
+  <a id="scenario-more_systems_flac_samples"></a>
+  **Восстановить четыре отсчёта FLAC**
+
+  Декодируем из памяти короткий FLAC с монофоническим звуком 8000 Гц. FLAC сохраняет целые звуковые отсчёты без потерь.
+
+  ```lm3
+  include: "../bindings/audio.lm2"
+  include: "../bindings/standard.lm2"
+  include: "fixtures/more_systems_media.lm3"
+
+  MoreSystemsFlacSamples:
+      return: int
+      run:
+          @audio\dr_flac\drflac: decoder audio\dr_flac\drflac_open_memory(@SystemsFixtures\flac[0] length(SystemsFixtures\flac) 0)
+          Standard\assert(decoder != 0 && decoder\channels = 1 && decoder\sampleRate = 8000)
+          [4]short: pcm
+          Standard\assert(audio\dr_flac\drflac_read_pcm_frames_s16(decoder 4 @pcm[0]) = 4)
+          Standard\assert(pcm[0] = -1000 && pcm[1] = 0 && pcm[2] = 1000 && pcm[3] = 2000)
+          Standard\assert(audio\dr_flac\drflac_read_pcm_frames_s16(decoder 1 @pcm[0]) = 0)
+          audio\dr_flac\drflac_close(decoder)
+          Standard\puts("FLAC samples = -1000, 0, 1000, 2000")
+          return: 0
+  ```
+
+  Чтение выдаёт −1000, 0, 1000 и 2000; следующее чтение возвращает ноль кадров. Закроем декодер после проверки конца потока.
+
+  [Прототип C99](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_flac_samples.c&lang=ru&ref=main#line-1) · [Пример LMX](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_flac_samples.lm3&lang=ru&ref=main#line-1)
+
 - [`audio\drflac_open_memory_and_read_pcm_frames_f32`](../../docs/core_catalog/bindings/audio.lm2#L1817)
 
   То же, что и drflac_open_memory_and_read_pcm_frames_s32(), за исключением того, что возвращает 32-битные выборки с плавающей запятой.
@@ -2206,6 +2264,10 @@ RestartFlac:
 Успешный переход даёт 1. Следующее чтение начнётся с кадра 0. Храните буфер до закрытия декодера.
 
 [`drflac_seek_to_pcm_frame`](../../docs/core_catalog/bindings/help/media_dr_flac.ru.md#method-capi_f08afdc52770e901) · [Исходные данные](../../docs/core_catalog/bindings/media_dr_flac.help.lm2#L57) · [Проверка вызова](../../docs/core_catalog/bindings/media_dr_flac.help.lm2#L77)
+
+**Практические примеры**
+
+- [Восстановить четыре отсчёта FLAC](../../docs/core_catalog/bindings/help/media_dr_flac.ru.md#scenario-more_systems_flac_samples)
 
 <a id="family-audio-mp3"></a>
 ### Данные MPEG Audio
@@ -2806,6 +2868,31 @@ RestartFlac:
 
   **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Импульсно-кодовая модуляция](https://ru.wikipedia.org/wiki/%D0%98%D0%BC%D0%BF%D1%83%D0%BB%D1%8C%D1%81%D0%BD%D0%BE-%D0%BA%D0%BE%D0%B4%D0%BE%D0%B2%D0%B0%D1%8F_%D0%BC%D0%BE%D0%B4%D1%83%D0%BB%D1%8F%D1%86%D0%B8%D1%8F) · [Википедия: MP3](https://ru.wikipedia.org/wiki/MP3) · [Репозиторий: dr_mp3: drmp3dec_f32_to_s16](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_mp3.h#L312)
 
+  <a id="scenario-more_systems_mp3_pcm_quantize"></a>
+  **Перевести звуковые отсчёты в 16-битный PCM**
+
+  Преобразуем плавающие отсчёты от −1 до 1 в целые отсчёты PCM. PCM хранит амплитуду каждого момента времени без сжатия.
+
+  ```lm3
+  include: "../bindings/audio.lm2"
+  include: "../bindings/standard.lm2"
+
+  MoreSystemsMp3PcmQuantize:
+      return: int
+      run:
+          []float: samples [-1.0, -0.5, 0.0, 0.5, 1.0]
+          [5]short: pcm
+          audio\dr_mp3\drmp3dec_f32_to_s16(@samples[0] @pcm[0] 5)
+          Standard\assert(pcm[0] = -32768 && pcm[1] = -16384 && pcm[2] = 0)
+          Standard\assert(pcm[3] = 16384 && pcm[4] = 32767)
+          Standard\puts("PCM16 = -32768, -16384, 0, 16384, 32767")
+          return: 0
+  ```
+
+  Ноль остаётся нулём, крайние значения становятся −32768 и 32767, а половинные амплитуды — −16384 и 16384.
+
+  [Прототип C99](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_mp3_pcm_quantize.c&lang=ru&ref=main#line-1) · [Пример LMX](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_mp3_pcm_quantize.lm3&lang=ru&ref=main#line-1)
+
 - [`audio\drmp3dec_init`](../../docs/core_catalog/bindings/audio.lm2#L2826)
 
   Инициализирует декодер низкого уровня.
@@ -3074,6 +3161,42 @@ RestartFlac:
 
   **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: MP3](https://ru.wikipedia.org/wiki/MP3) · [Репозиторий: minimp3: mp3dec_init](https://github.com/lieff/minimp3/blob/48e3a085f0e1a99446b34614e1e7f17f09dc2e82/minimp3.h#L29)
 
+  <a id="scenario-more_systems_mp3_silent_frame"></a>
+  **Декодировать бесшумный кадр MP3**
+
+  Составим кадр MPEG-1 Layer III с частотой 44,1 кГц и нулевыми аудиоданными. Декодер получает один целый кадр из 417 байтов.
+
+  ```lm3
+  include: "../bindings/audio.lm2"
+  include: "../bindings/standard.lm2"
+
+  MoreSystemsMp3SilentFrame:
+      return: int
+      run:
+          [417]uchar: frame
+          Standard\memset(@frame[0] 0 417)
+          frame[0] := 0xff
+          frame[1] := 0xfb
+          frame[2] := 0x90
+          audio\minimp3\mp3dec_t: decoder
+          audio\minimp3\mp3dec_frame_info_t: info
+          [2304]short: pcm
+          audio\minimp3\mp3dec_init(@decoder)
+          int: samples audio\minimp3\mp3dec_decode_frame(@decoder @frame[0] 417 @pcm[0] @info)
+          Standard\assert(samples = 1152 && info\channels = 2 && info\hz = 44100)
+          Standard\assert(info\frame_bytes = 417)
+          int: i 0
+          while: i < samples * info\channels
+              Standard\assert(pcm[i] = 0)
+              i += 1
+          Standard\puts("MP3: 1152 silent stereo samples at 44100 Hz")
+          return: 0
+  ```
+
+  Результат — 1152 стереоотсчёта на канал, все значения PCM равны нулю. Метаданные показывают два канала и частоту 44100 Гц.
+
+  [Прототип C99](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_mp3_silent_frame.c&lang=ru&ref=main#line-1) · [Пример LMX](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_mp3_silent_frame.lm3&lang=ru&ref=main#line-1)
+
 - [`audio\mp3dec_iterate`](../../docs/core_catalog/bindings/audio.lm2#L56442)
 
   **Форма вызова [`mp3dec_iterate`](../../docs/core_catalog/bindings/audio.lm2#L56442):**
@@ -3227,6 +3350,10 @@ ReadMp3Frame:
 
 [`drmp3dec_decode_frame`](../../docs/core_catalog/bindings/help/media_dr_mp3.ru.md#method-capi_decf731eafcbadf0) · [Исходные данные](../../docs/core_catalog/bindings/media_dr_mp3.help.lm2#L68) · [Проверка вызова](../../docs/core_catalog/bindings/media_dr_mp3.help.lm2#L91)
 
+**Практические примеры**
+
+- [Перевести звуковые отсчёты в 16-битный PCM](../../docs/core_catalog/bindings/help/media_dr_mp3.ru.md#scenario-more_systems_mp3_pcm_quantize)
+
 <a id="example-capi_7e39e65659d399ff"></a>
 #### Пример на LMX · `mp3dec_detect_buf`
 
@@ -3244,6 +3371,10 @@ DetectMp3:
 Результат −4 сообщает, что не найдено ни метки ID3, ни звукового кадра MP3. Такой буфер нельзя принять за начало записи.
 
 [`mp3dec_detect_buf`](../../docs/core_catalog/bindings/help/media_minimp3.ru.md#method-capi_7e39e65659d399ff) · [Исходные данные](../../docs/core_catalog/bindings/media_minimp3.help.lm2#L51) · [Проверка вызова](../../docs/core_catalog/bindings/media_minimp3.help.lm2#L65)
+
+**Практические примеры**
+
+- [Декодировать бесшумный кадр MP3](../../docs/core_catalog/bindings/help/media_minimp3.ru.md#scenario-more_systems_mp3_silent_frame)
 
 <a id="family-audio-buffer"></a>
 ### Буферы PCM

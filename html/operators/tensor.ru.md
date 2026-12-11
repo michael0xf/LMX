@@ -1255,6 +1255,10 @@ TensorElements:
 
 [`mt_tensor_count_element`](../../docs/core_catalog/bindings/help/tensors_mint.ru.md#method-capi_8ec8ab463f0558b0) · [Исходные данные](../../docs/core_catalog/bindings/tensors_mint.help.lm2#L51) · [Проверка вызова](../../docs/core_catalog/bindings/tensors_mint.help.lm2#L64)
 
+**Практические примеры**
+
+- [Произведение матриц Mint](../../docs/core_catalog/bindings/help/tensors_mint.ru.md#scenario-more_science_mint_matrix_product)
+
 <a id="family-nn-matrix"></a>
 ### Матричные произведения
 
@@ -1320,6 +1324,43 @@ TensorElements:
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Tensor (machine learning) (англ.)](https://en.wikipedia.org/wiki/Tensor_%28machine_learning%29) · [Википедия: Нейронная сеть](https://ru.wikipedia.org/wiki/%D0%9D%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Репозиторий: mint: mt_matmul](https://github.com/ariaghora/mint/blob/8002e1adf8cfbe3b1886b8b69b924a768e3a9705/mint.h#L256)
 
+  <a id="scenario-more_science_mint_matrix_product"></a>
+  **Произведение матриц Mint**
+
+  Перемножим матрицы [[1,2],[3,4]] и [[2,0],[1,2]], обе размером 2×2. Их элементы записаны по строкам.
+
+  ```lm3
+  include: "../bindings/standard.lm2"
+  include: "../bindings/tensor.lm2"
+
+  MintMatrixProduct:
+      return: int
+      run:
+          [2]int: shape [2, 2]
+          [4]float: av [1, 2, 3, 4]
+          [4]float: bv [2, 0, 1, 2]
+          [4]float: expected [4, 4, 10, 8]
+          @tensor\mint\mt_tensor: a tensor\mt_tensor_alloc_values(@shape[0] 2 @av[0])
+          @tensor\mint\mt_tensor: b tensor\mt_tensor_alloc_values(@shape[0] 2 @bv[0])
+          Standard\assert(a != 0 && b != 0)
+          @tensor\mint\mt_tensor: out tensor\mt_matmul(a b)
+          Standard\assert(out != 0)
+          Standard\assert(out\ndim = 2 && out\shape[0] = 2 && out\shape[1] = 2)
+          int: i 0
+          while: i < 4
+              Standard\assert(out\data[i] = expected[i])
+              i := i + 1
+          tensor\mt_tensor_free(out)
+          tensor\mt_tensor_free(b)
+          tensor\mt_tensor_free(a)
+          Standard\puts("matrix product = [[4, 4], [10, 8]]")
+          return: 0
+  ```
+
+  Получаем [[4,4],[10,8]]. Проверим каждую координату и освободим оба входных тензора и отдельный результат.
+
+  [Прототип C99](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_science_mint_matrix_product.c&lang=ru&ref=main#line-1) · [Пример LMX](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_science_mint_matrix_product.lm3&lang=ru&ref=main#line-1)
+
 - [`tensor\ut_matmul`](../../docs/core_catalog/bindings/tensor.lm2#L2552)
 
   **Условия сборки**
@@ -1340,6 +1381,43 @@ TensorElements:
   [Полная справка](../../docs/core_catalog/bindings/help/tensors_utensil.ru.md#method-capi_e277d14a04d4b4e4).
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Tensor (machine learning) (англ.)](https://en.wikipedia.org/wiki/Tensor_%28machine_learning%29) · [Википедия: Нейронная сеть](https://ru.wikipedia.org/wiki/%D0%9D%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Репозиторий: utensil: ut_matmul](https://github.com/zserge/utensil/blob/e6e77dd4eef2c5e9df336c2aa629096dc3ffa143/utensil.h#L1250)
+
+  <a id="scenario-more_science_utensil_matrix_product"></a>
+  **Произведение матриц Utensil**
+
+  Перемножим матрицы [[1,2],[3,4]] и [[2,0],[1,2]], обе размером 2×2. Их элементы записаны по строкам.
+
+  ```lm3
+  include: "../bindings/standard.lm2"
+  include: "../bindings/extensions/tensors_utensil.lm2"
+
+  UtensilMatrixProduct:
+      return: int
+      run:
+          [2]int: shape [2, 2]
+          [4]float: av [1, 2, 3, 4]
+          [4]float: bv [2, 0, 1, 2]
+          [4]float: expected [4, 4, 10, 8]
+          @tensor\utensil\ut_tensor: a tensor\ut_from_data(2 @shape[0] @av[0] UtensilNative\cpuDevice())
+          @tensor\utensil\ut_tensor: b tensor\ut_from_data(2 @shape[0] @bv[0] UtensilNative\cpuDevice())
+          Standard\assert(a != 0 && b != 0)
+          @tensor\utensil\ut_tensor: out tensor\ut_matmul(a b)
+          Standard\assert(out != 0)
+          Standard\assert(out\shape\ndim = 2 && out\shape\shape[0] = 2 && out\shape\shape[1] = 2)
+          int: i 0
+          while: i < 4
+              Standard\assert(out\data[i] = expected[i])
+              i := i + 1
+          tensor\ut_free(out)
+          tensor\ut_free(b)
+          tensor\ut_free(a)
+          Standard\puts("matrix product = [[4, 4], [10, 8]]")
+          return: 0
+  ```
+
+  Получаем [[4,4],[10,8]]. Проверим каждую координату и освободим оба входных тензора и отдельный результат.
+
+  [Прототип C99](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_science_utensil_matrix_product.c&lang=ru&ref=main#line-1) · [Пример LMX](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_science_utensil_matrix_product.lm3&lang=ru&ref=main#line-1)
 
 - [`tensor\ut_matmul_t`](../../docs/core_catalog/bindings/tensor.lm2#L2170)
 
@@ -3686,6 +3764,10 @@ MeanSquareLoss:
 Квадраты разностей равны 0 и 4. Их среднее равно 2.
 
 [`ut_mse`](../../docs/core_catalog/bindings/help/tensors_utensil.ru.md#method-capi_39f1c95ba963d9cb) · [Исходные данные](../../docs/core_catalog/bindings/tensors_utensil.help.lm2#L59) · [Проверка вызова](../../docs/core_catalog/bindings/tensors_utensil.help.lm2#L74)
+
+**Практические примеры**
+
+- [Произведение матриц Utensil](../../docs/core_catalog/bindings/help/tensors_utensil.ru.md#scenario-more_science_utensil_matrix_product)
 
 <a id="purpose-utilities"></a>
 ## Генерация случайных значений

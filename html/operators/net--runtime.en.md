@@ -1378,6 +1378,10 @@ The function counts 3 nodes, excluding the list’s sentinel.
 
 [`enet_list_size`](../../docs/core_catalog/bindings/help/systems_enet.md#method-capi_7c035c48814806b1) · [Reference inputs](../../docs/core_catalog/bindings/systems_enet.help.lm2#L48) · [Call check](../../docs/core_catalog/bindings/systems_enet.help.lm2#L61)
 
+**Practical examples**
+
+- [Extend an ENet packet before sending it](../../docs/core_catalog/bindings/help/systems_enet.md#scenario-more_systems_enet_packet_resize)
+
 ### Timers and time
 
 A timer schedules handling after an interval; time queries help determine the next step.

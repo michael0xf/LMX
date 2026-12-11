@@ -1280,6 +1280,10 @@ IsDigit:
 
 [`ic_char_is_digit`](../../docs/core_catalog/bindings/help/text_hash_extra_isocline.ru.md#method-capi_431c8368cb0a34c1) · [Исходные данные](../../docs/core_catalog/bindings/text_hash_extra_isocline.help.lm2#L53) · [Проверка вызова](../../docs/core_catalog/bindings/text_hash_extra_isocline.help.lm2#L67)
 
+**Практические примеры**
+
+- [Перемещаться по символам строки UTF-8](../../docs/core_catalog/bindings/help/text_hash_extra_isocline.ru.md#scenario-more_systems_isocline_utf8_positions)
+
 ### Операции над рабочим состоянием
 
 Следующие методы выполняют действия над состоянием и данными выбранного семейства.
@@ -1334,6 +1338,35 @@ IsDigit:
   [Полная справка](../../docs/core_catalog/bindings/help/text_hash_extra_isocline.ru.md#method-capi_9281e5076b28b044).
 
   **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Интерфейс командной строки](https://ru.wikipedia.org/wiki/%D0%98%D0%BD%D1%82%D0%B5%D1%80%D1%84%D0%B5%D0%B9%D1%81_%D0%BA%D0%BE%D0%BC%D0%B0%D0%BD%D0%B4%D0%BD%D0%BE%D0%B9_%D1%81%D1%82%D1%80%D0%BE%D0%BA%D0%B8) · [Репозиторий: isocline: ic_next_char](https://github.com/daanx/isocline/blob/d55a58139badbe83d61c5d89954fa5bddcabe6d7/include/isocline.h#L453)
+
+  <a id="scenario-more_systems_isocline_utf8_positions"></a>
+  **Перемещаться по символам строки UTF-8**
+
+  В строке «Aé猫» кодовые точки занимают один, два и три байта. Попросим isocline найти границы следующего и предыдущего символа.
+
+  ```lm3
+  include: "../bindings/ui.lm2"
+  include: "../bindings/standard.lm2"
+
+  MoreSystemsIsoclineUtf8Positions:
+      return: int
+      run:
+          []char: text "Aé猫"
+          Standard\assert(ui\terminal\isocline\ic_next_char(@text[0] 0) = 1)
+          Standard\assert(ui\terminal\isocline\ic_next_char(@text[0] 1) = 3)
+          Standard\assert(ui\terminal\isocline\ic_next_char(@text[0] 3) = 6)
+          Standard\assert(ui\terminal\isocline\ic_next_char(@text[0] 6) = -1)
+          Standard\assert(ui\terminal\isocline\ic_prev_char(@text[0] 6) = 3)
+          Standard\assert(ui\terminal\isocline\ic_prev_char(@text[0] 3) = 1)
+          Standard\assert(ui\terminal\isocline\ic_prev_char(@text[0] 1) = 0)
+          Standard\assert(ui\terminal\isocline\ic_prev_char(@text[0] 0) = -1)
+          Standard\puts("UTF-8 boundaries = 0, 1, 3, 6")
+          return: 0
+  ```
+
+  Смещения вперёд равны 1, 3 и 6, назад — 3, 1 и 0. Попытка выйти за конец или начало возвращает −1.
+
+  [Прототип C99](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_isocline_utf8_positions.c&lang=ru&ref=main#line-1) · [Пример LMX](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_isocline_utf8_positions.lm3&lang=ru&ref=main#line-1)
 
 - [`ui\terminal\ic_prev_char`](../../docs/core_catalog/bindings/ui.lm2#L11682)
 
@@ -1742,6 +1775,10 @@ WriteCaption:
 Терминал принимает все 3 байта. В первой строке остаётся ещё одна свободная позиция.
 
 [`vterm_input_write`](../../docs/core_catalog/bindings/help/systems_libvterm.ru.md#method-capi_1c04d5e5b12cc7e6) · [Исходные данные](../../docs/core_catalog/bindings/systems_libvterm.help.lm2#L63) · [Проверка вызова](../../docs/core_catalog/bindings/systems_libvterm.help.lm2#L90)
+
+**Практические примеры**
+
+- [Применить возврат каретки к экрану терминала](../../docs/core_catalog/bindings/help/systems_libvterm.ru.md#scenario-more_systems_terminal_cursor)
 
 ### Чтение состояния и параметров
 
@@ -3451,6 +3488,44 @@ Ic_term_init/reset вызываются без аргументов и подг�
   [Полная справка](../../docs/core_catalog/bindings/help/systems_libvterm.ru.md#method-capi_89640449f9e1bbb3).
 
   **По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: Эмулятор терминала](https://ru.wikipedia.org/wiki/%D0%AD%D0%BC%D1%83%D0%BB%D1%8F%D1%82%D0%BE%D1%80_%D1%82%D0%B5%D1%80%D0%BC%D0%B8%D0%BD%D0%B0%D0%BB%D0%B0) · [Исходники автора: libvterm](https://www.leonerd.org.uk/code/libvterm/)
+
+  <a id="scenario-more_systems_terminal_cursor"></a>
+  **Применить возврат каретки к экрану терминала**
+
+  Передадим виртуальному терминалу «abc», возврат каретки и «X». Возврат каретки переводит курсор в начало текущей строки.
+
+  ```lm3
+  include: "../bindings/ui.lm2"
+  include: "../bindings/standard.lm2"
+
+  MoreSystemsTerminalCursor:
+      return: int
+      run:
+          @ui\terminal\libvterm\VTerm: terminal ui\terminal\libvterm\vterm_new(2 8)
+          Standard\assert(terminal != 0)
+          @ui\terminal\libvterm\VTermScreen: screen ui\terminal\libvterm\vterm_obtain_screen(terminal)
+          ui\terminal\libvterm\vterm_screen_reset(screen 1)
+          Standard\assert(ui\terminal\libvterm\vterm_input_write(terminal "abc\rX" 5) = 5)
+          ui\terminal\libvterm\VTermRect: area
+          area\start_row := 0
+          area\end_row := 1
+          area\start_col := 0
+          area\end_col := 3
+          [8]char: text
+          Standard\memset(@text[0] 0 8)
+          Standard\assert(ui\terminal\libvterm\vterm_screen_get_text(screen @text[0] 8 area) = 3)
+          Standard\assert(Standard\memcmp(@text[0] "Xbc" 3) = 0)
+          ui\terminal\libvterm\VTermPos: cursor
+          ui\terminal\libvterm\vterm_state_get_cursorpos(ui\terminal\libvterm\vterm_obtain_state(terminal) @cursor)
+          Standard\assert(cursor\row = 0 && cursor\col = 1)
+          ui\terminal\libvterm\vterm_free(terminal)
+          Standard\puts("terminal text = Xbc; cursor = (0, 1)")
+          return: 0
+  ```
+
+  На экране остаётся «Xbc», а курсор стоит в столбце 1. Экран хранится в памяти и не требует настоящего терминального окна.
+
+  [Прототип C99](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_terminal_cursor.c&lang=ru&ref=main#line-1) · [Пример LMX](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_terminal_cursor.lm3&lang=ru&ref=main#line-1)
 
 - [`ui\terminal\vterm_new_with_allocator`](../../docs/core_catalog/bindings/ui.lm2#L12801)
 

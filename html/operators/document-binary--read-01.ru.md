@@ -5253,6 +5253,10 @@ FirstTag:
 
 [`QCBORDecode_GetNthTag`](../../docs/core_catalog/bindings/help/storage_extra_qcbor.ru.md#method-capi_d5ae757195ca7bc1) · [Исходные данные](../../docs/core_catalog/bindings/storage_extra_qcbor.help.lm2#L58) · [Проверка вызова](../../docs/core_catalog/bindings/storage_extra_qcbor.help.lm2#L73)
 
+**Практические примеры**
+
+- [Записать и прочитать массив CBOR через QCBOR](../../docs/core_catalog/bindings/help/storage_extra_qcbor.ru.md#scenario-more_data_qcbor_array)
+
 ### Состояние, буферы и завершение
 
 | Аргументы | Назначение и использование |

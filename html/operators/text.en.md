@@ -839,6 +839,33 @@ A string buffer has length and capacity; an owning string releases allocated mem
 
   **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: String (computer science)](https://en.wikipedia.org/wiki/String_%28computer_science%29) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: gb: gb_string_make](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L1525)
 
+  <a id="scenario-more_systems_gb_string_growth"></a>
+  **Grow a string that owns its storage**
+
+  Create “Moon” with a gb allocator and append “ base”. Growing the string may move its storage, so retain the returned address.
+
+  ```lm3
+  include: "../bindings/os.lm2"
+  include: "../bindings/text.lm2"
+  include: "../bindings/standard.lm2"
+
+  MoreSystemsGbStringGrowth:
+      return: int
+      run:
+          text\gb\gbString: caption text\gb\string_make(os\memory\gb\heap_allocator() "Moon")
+          Standard\assert(caption != 0)
+          caption := text\gb\string_appendc(caption " base")
+          Standard\assert(caption != 0 && text\gb\string_length(caption) = 9)
+          Standard\assert(Standard\strcmp(caption "Moon base") = 0)
+          text\gb\string_free(caption)
+          Standard\puts("gb string = Moon base; length = 9")
+          return: 0
+  ```
+
+  The result is “Moon base”, nine bytes long. Release it with gb_string_free, which uses the allocator stored with the string.
+
+  [C99 prototype](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_gb_string_growth.c&lang=en&ref=main#line-1) · [LMX source](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_gb_string_growth.lm3&lang=en&ref=main#line-1)
+
 - [`text\string_make_length`](../../docs/core_catalog/bindings/text.lm2#L3566)
 
   **Call shape [`gb_string_make_length`](../../docs/core_catalog/bindings/text.lm2#L3566):**
@@ -1054,6 +1081,39 @@ A string buffer has length and capacity; an owning string releases allocated mem
 
   **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: String interning](https://en.wikipedia.org/wiki/String_interning) · [Repository: libwapcaplet: lwc_intern_string](https://github.com/netsurf-browser/libwapcaplet/blob/74e49210e9c56381c1e60aea309dc80074a54ede/include/libwapcaplet/libwapcaplet.h#L90)
 
+  <a id="scenario-more_data_wapcaplet_intern"></a>
+  **Compare interned names**
+
+  Interning stores equal strings in a shared entry. Obtain two color names and one COLOR name, then compare the names without case sensitivity.
+
+  ```lm3
+  include: "../bindings/text.lm2"
+  include: "../bindings/standard.lm2"
+  include: "../bindings/extensions/netsurf_extra_libwapcaplet.lm2"
+
+  WapcapletIntern:
+      return: int
+      run:
+          @text\libwapcaplet\lwc_string: first
+          @text\libwapcaplet\lwc_string: again
+          @text\libwapcaplet\lwc_string: upper
+          native_bool: equal false
+          Standard\assert(text\lwc_intern_string("color", 5, @first) = WapcapletNative\lwc_error_ok())
+          Standard\assert(text\lwc_intern_string("color", 5, @again) = WapcapletNative\lwc_error_ok())
+          Standard\assert(text\lwc_intern_string("COLOR", 5, @upper) = WapcapletNative\lwc_error_ok())
+          Standard\assert(first = again)
+          Standard\assert(text\lwc_string_caseless_isequal(first, upper, @equal) = WapcapletNative\lwc_error_ok() && equal)
+          WapcapletNative\unref(first)
+          WapcapletNative\unref(again)
+          WapcapletNative\unref(upper)
+          Standard\puts("shared name: color; case-insensitive match")
+          return: 0
+  ```
+
+  Equal names share an address and the comparison with COLOR succeeds. Release every acquired reference; the shared entry is removed with its last reference.
+
+  [C99 prototype](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_data_wapcaplet_intern.c&lang=en&ref=main#line-1) · [LMX source](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_data_wapcaplet_intern.lm3&lang=en&ref=main#line-1)
+
 - [`text\lwc_iterate_strings`](../../docs/core_catalog/bindings/text.lm2#L3957)
 
   Iterate the context and return every string in it.
@@ -1164,6 +1224,10 @@ SharedName:
 Status 0 indicates that `result` holds a string reference. Release it with `lwc_string_unref` when finished.
 
 [`lwc_intern_string`](../../docs/core_catalog/bindings/help/netsurf_extra_libwapcaplet.md#method-capi_6ed903f5d6d05d4f) · [Reference inputs](../../docs/core_catalog/bindings/netsurf_extra_libwapcaplet.help.lm2#L63) · [Call check](../../docs/core_catalog/bindings/netsurf_extra_libwapcaplet.help.lm2#L90)
+
+**Practical examples**
+
+- [Compare interned names](../../docs/core_catalog/bindings/help/netsurf_extra_libwapcaplet.md#scenario-more_data_wapcaplet_intern)
 
 <a id="purpose-classification"></a>
 ## Character classes and case
@@ -2857,6 +2921,33 @@ Comparison determines string order; search locates a character or substring. Len
 
   **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: String (computer science)](https://en.wikipedia.org/wiki/String_%28computer_science%29) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: ea_libc](https://github.com/embeddedartistry/libc)
 
+  <a id="scenario-more_systems_ea_overlap_move"></a>
+  **Remove a prefix using overlapping memory ranges**
+
+  Find the colon in “prefix:value” and move the value to the beginning. memmove handles overlapping source and destination ranges.
+
+  ```lm3
+  include: "../bindings/os.lm2"
+  include: "../bindings/text.lm2"
+  include: "../bindings/standard.lm2"
+
+  MoreSystemsEaOverlapMove:
+      return: int
+      run:
+          []char: buffer "prefix:value"
+          size_t: prefix text\ea_libc\lmx_ea_strcspn(@buffer[0] ":")
+          Standard\assert(prefix = 6)
+          size_t: remaining text\ea_libc\lmx_ea_strlen(@buffer[0]) - prefix
+          Standard\assert(os\memory\ea_libc\lmx_ea_memmove(@buffer[0] @buffer[prefix + 1] remaining) = @buffer[0])
+          Standard\assert(text\ea_libc\lmx_ea_strlen(@buffer[0]) = 5 && Standard\strcmp(@buffer[0] "value") = 0)
+          Standard\puts("overlapping move: prefix:value -> value")
+          return: 0
+  ```
+
+  The result is “value”, five bytes long. Move the terminating zero byte together with the content.
+
+  [C99 prototype](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_ea_overlap_move.c&lang=en&ref=main#line-1) · [LMX source](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_ea_overlap_move.lm3&lang=en&ref=main#line-1)
+
 - [`text\lmx_ea_strncmp`](../../docs/core_catalog/bindings/text.lm2#L1535)
 
   **Call shape [`lmx_ea_strncmp`](../../docs/core_catalog/bindings/text.lm2#L1535):**
@@ -2990,9 +3081,9 @@ Comparison determines string order; search locates a character or substring. Len
 
   The regular expression describes one or more digits, a decimal point and exactly two following digits. Matching returns the starting offset and writes the match length separately.
 
-  ```lm2
+  ```lm3
+  include: "../bindings/standard.lm2"
   include: "../bindings/text.lm2"
-  include: "<assert.h>" "<stdio.h>" "<string.h>"
 
   RegexExtractPrice:
       return: int
@@ -3002,15 +3093,16 @@ Comparison determines string order; search locates a character or substring. Len
           const_char_ptr: input @inputBytes[0]
           int: length 0
           int: offset text\re_match(@pricePattern[0], input, @length)
-          c.assert(offset = 7 && length = 5)
-          c.assert(c.memcmp(input + offset, "12.50", length) = 0)
-          c.printf("price: %.*s\n", length, input + offset)
+          Standard\assert(offset = 7 && length = 5)
+          Standard\assert(Standard\memcmp(@inputBytes[offset], "12.50", length) = 0)
+          Standard\assert(Standard\memcmp(@inputBytes[offset] "12.50" length) = 0)
+          Standard\puts("price: 12.50")
           return: 0
   ```
 
   In price: 12.50 EUR, the match starts at byte 7 and spans five bytes. Print only the matched slice: price: 12.50.
 
-  [C99 prototype](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fdata_regex_extract_price.c&lang=en&ref=main#line-1) · [LMX source](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fdata_regex_extract_price.lm2&lang=en&ref=main#line-1)
+  [C99 prototype](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fdata_regex_extract_price.c&lang=en&ref=main#line-1) · [LMX source](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fdata_regex_extract_price.lm3&lang=en&ref=main#line-1)
 
 - [`text\re_matchp`](../../docs/core_catalog/bindings/text.lm2#L9604)
 
@@ -3035,9 +3127,9 @@ Comparison determines string order; search locates a character or substring. Len
 
   Compile a pattern for two uppercase letters, a dash and three digits once. Anchor both ends so that an extra suffix also makes a code invalid.
 
-  ```lm2
+  ```lm3
+  include: "../bindings/standard.lm2"
   include: "../bindings/text.lm2"
-  include: "<assert.h>" "<stdio.h>"
 
   RegexReusePattern:
       return: int
@@ -3049,18 +3141,18 @@ Comparison determines string order; search locates a character or substring. Len
           []char: extendedCode "AB-123x\0"
           text\tiny_regex_c\re_t: pattern text\re_compile(@codePattern[0])
           int: length 0
-          c.assert(pattern != 0)
-          c.assert(text\re_matchp(pattern, @firstCode[0], @length) = 0 && length = 6)
-          c.assert(text\re_matchp(pattern, @secondCode[0], @length) = 0 && length = 6)
-          c.assert(text\re_matchp(pattern, @lowercaseCode[0], @length) = -1)
-          c.assert(text\re_matchp(pattern, @extendedCode[0], @length) = -1)
-          c.puts("codes: 2 accepted, 2 rejected")
+          Standard\assert(pattern != 0)
+          Standard\assert(text\re_matchp(pattern, @firstCode[0], @length) = 0 && length = 6)
+          Standard\assert(text\re_matchp(pattern, @secondCode[0], @length) = 0 && length = 6)
+          Standard\assert(text\re_matchp(pattern, @lowercaseCode[0], @length) = -1)
+          Standard\assert(text\re_matchp(pattern, @extendedCode[0], @length) = -1)
+          Standard\puts("codes: 2 accepted, 2 rejected")
           return: 0
   ```
 
   AB-123 and ZX-009 pass; ab-123 and AB-123x fail. All calls reuse the tiny-regex-c compiled pattern, which requires no separate deallocation.
 
-  [C99 prototype](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fdata_regex_reuse_pattern.c&lang=en&ref=main#line-1) · [LMX source](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fdata_regex_reuse_pattern.lm2&lang=en&ref=main#line-1)
+  [C99 prototype](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fdata_regex_reuse_pattern.c&lang=en&ref=main#line-1) · [LMX source](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fdata_regex_reuse_pattern.lm3&lang=en&ref=main#line-1)
 
 <a id="example-capi_25f09bf8f4ed9160"></a>
 ### LMX example · `re_match`
@@ -5239,6 +5331,36 @@ Numbers can be formatted or parsed with a chosen base and format. Ryū supports 
 
   **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Floating-point arithmetic](https://en.wikipedia.org/wiki/Floating-point_arithmetic) · [Repository: ryu: d2fixed_buffered_n](https://github.com/ulfjack/ryu/blob/4c0618b0e44f7ef027ebae05d2cc7812048f7c8f/ryu/ryu.h#L34)
 
+  <a id="scenario-more_data_ryu_decimal"></a>
+  **Format a decimal price and a small number**
+
+  Format a price with two decimal places and a small number in a short representation. The buffered_n variants return the byte count without a terminating zero.
+
+  ```lm3
+  include: "../bindings/text.lm2"
+  include: "../bindings/standard.lm2"
+
+  RyuDecimal:
+      return: int
+      run:
+          [32]char: price
+          [32]char: small
+          int: priceLength text\d2fixed_buffered_n(12.5, 2, @price[0])
+          int: smallLength text\d2s_buffered_n(0.000000125, @small[0])
+          Standard\assert(priceLength > 0 && priceLength < 32)
+          Standard\assert(smallLength > 0 && smallLength < 32)
+          price[priceLength] := 0
+          small[smallLength] := 0
+          Standard\assert(Standard\strcmp(@price[0], "12.50") = 0)
+          Standard\assert(Standard\strcmp(@small[0], "1.25E-7") = 0)
+          Standard\puts("price 12.50; small 1.25E-7")
+          return: 0
+  ```
+
+  Add a zero in each buffer’s remaining space and verify 12.50 and 1.25E-7. Fixed precision suits a price display, while the short representation preserves the numeric value.
+
+  [C99 prototype](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_data_ryu_decimal.c&lang=en&ref=main#line-1) · [LMX source](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_data_ryu_decimal.lm3&lang=en&ref=main#line-1)
+
 - [`text\d2s`](../../docs/core_catalog/bindings/text.lm2#L8134)
 
   **Call shape [`d2s`](../../docs/core_catalog/bindings/text.lm2#L8134):**
@@ -5364,6 +5486,10 @@ ScientificText:
 The first three bytes contain `1E0`. The function returns length 3 and omits the terminating zero.
 
 [`d2s_buffered_n`](../../docs/core_catalog/bindings/help/core_helpers_ryu.md#method-capi_03546f11cfae0158) · [Reference inputs](../../docs/core_catalog/bindings/core_helpers_ryu.help.lm2#L56) · [Call check](../../docs/core_catalog/bindings/core_helpers_ryu.help.lm2#L76)
+
+**Practical examples**
+
+- [Format a decimal price and a small number](../../docs/core_catalog/bindings/help/core_helpers_ryu.md#scenario-more_data_ryu_decimal)
 
 ### Formatting into buffers or new strings
 
@@ -6451,9 +6577,9 @@ UTF-8 represents a code point with one or more bytes. Iteration, length and copy
 
   A, Greek omega and a smiley use different byte lengths in UTF-8. The decoder returns the next code-point address, so the caller need not compute character widths.
 
-  ```lm2
+  ```lm3
+  include: "../bindings/standard.lm2"
   include: "../bindings/text.lm2"
-  include: "<assert.h>" "<stdio.h>"
 
   Utf8Walk:
       return: int
@@ -6461,20 +6587,20 @@ UTF-8 represents a code point with one or more bytes. Iteration, length and copy
           []char: cursorBytes "AΩ🙂\0"
           @text\utf8\const_utf8_int8_t: cursor @cursorBytes[0]
           text\utf8\utf8_int32_t: codepoint 0
-          c.assert(text\utf8valid(cursor) = 0)
+          Standard\assert(text\utf8valid(cursor) = 0)
           cursor := text\utf8codepoint(cursor, @codepoint)
-          c.assert(codepoint = 0x41)
+          Standard\assert(codepoint = 0x41)
           cursor := text\utf8codepoint(cursor, @codepoint)
-          c.assert(codepoint = 0x3A9)
+          Standard\assert(codepoint = 0x3A9)
           cursor := text\utf8codepoint(cursor, @codepoint)
-          c.assert(codepoint = 0x1F642 && cursor[0] = 0)
-          c.puts("U+0041 U+03A9 U+1F642")
+          Standard\assert(codepoint = 0x1F642 && cursor[0] = 0)
+          Standard\puts("U+0041 U+03A9 U+1F642")
           return: 0
   ```
 
   The decoded values are U+0041, U+03A9 and U+1F642, followed by the terminating zero. Walking the input does not modify it.
 
-  [C99 prototype](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fdata_utf8_walk.c&lang=en&ref=main#line-1) · [LMX source](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fdata_utf8_walk.lm2&lang=en&ref=main#line-1)
+  [C99 prototype](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fdata_utf8_walk.c&lang=en&ref=main#line-1) · [LMX source](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fdata_utf8_walk.lm3&lang=en&ref=main#line-1)
 
 - [`text\utf8codepointcalcsize`](../../docs/core_catalog/bindings/text.lm2#L12107)
 
@@ -6663,26 +6789,27 @@ UTF-8 represents a code point with one or more bytes. Iteration, length and copy
 
   Validate UTF-8 and then measure the string in two ways. Code-point count describes its Unicode contents, while byte count determines the buffer size.
 
-  ```lm2
+  ```lm3
+  include: "../bindings/standard.lm2"
   include: "../bindings/text.lm2"
-  include: "<assert.h>" "<stdio.h>"
 
   Utf8Lengths:
       return: int
       run:
           []char: inputBytes "Привет, LMX!\0"
           @text\utf8\const_utf8_int8_t: input @inputBytes[0]
-          c.assert(text\utf8valid(input) = 0)
+          Standard\assert(text\utf8valid(input) = 0)
           size_t: characters text\utf8len(input)
           size_t: bytes text\utf8size_lazy(input)
-          c.assert(characters = 12 && bytes = 18)
-          c.printf("code points: %zu, bytes: %zu\n", characters, bytes)
+          Standard\assert(characters = 12 && bytes = 18)
+          Standard\assert(characters = 12 && bytes = 18)
+          Standard\puts("code points: 12, bytes: 18")
           return: 0
   ```
 
   Привет, LMX! contains 12 code points and occupies 18 bytes without the terminating zero. Each code point is a separate visible character in this example.
 
-  [C99 prototype](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fdata_utf8_lengths.c&lang=en&ref=main#line-1) · [LMX source](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fdata_utf8_lengths.lm2&lang=en&ref=main#line-1)
+  [C99 prototype](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fdata_utf8_lengths.c&lang=en&ref=main#line-1) · [LMX source](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fdata_utf8_lengths.lm3&lang=en&ref=main#line-1)
 
 - [`text\utf8lwr`](../../docs/core_catalog/bindings/text.lm2#L12243)
 
@@ -6707,9 +6834,9 @@ UTF-8 represents a code point with one or more bytes. Iteration, length and copy
 
   First compare two Cyrillic strings without regard to case. Make a separate copy before lowercasing, because the original string literal is read-only.
 
-  ```lm2
+  ```lm3
+  include: "../bindings/standard.lm2"
   include: "../bindings/text.lm2"
-  include: "<assert.h>" "<stdio.h>" "<stdlib.h>"
 
   Utf8Case:
       return: int
@@ -6717,18 +6844,18 @@ UTF-8 represents a code point with one or more bytes. Iteration, length and copy
           []char: upperWord "ПРИВЕТ\0"
           []char: lowerWord "привет\0"
           @text\utf8\utf8_int8_t: lower text\utf8dup(@upperWord[0])
-          c.assert(lower != 0)
-          c.assert(text\utf8casecmp(@upperWord[0], @lowerWord[0]) = 0)
+          Standard\assert(lower != 0)
+          Standard\assert(text\utf8casecmp(@upperWord[0], @lowerWord[0]) = 0)
           text\utf8lwr(lower)
-          c.assert(text\utf8cmp(lower, @lowerWord[0]) = 0)
-          c.puts(lower)
-          c.free(lower)
+          Standard\assert(text\utf8cmp(lower, @lowerWord[0]) = 0)
+          Standard\puts(lower)
+          Standard\free(lower)
           return: 0
   ```
 
   ПРИВЕТ and привет compare equal in this mode. The lowercased copy contains привет and is released after printing.
 
-  [C99 prototype](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fdata_utf8_case.c&lang=en&ref=main#line-1) · [LMX source](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fdata_utf8_case.lm2&lang=en&ref=main#line-1)
+  [C99 prototype](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fdata_utf8_case.c&lang=en&ref=main#line-1) · [LMX source](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fdata_utf8_case.lm3&lang=en&ref=main#line-1)
 
 - [`text\utf8lwrcodepoint`](../../docs/core_catalog/bindings/text.lm2#L12196)
 

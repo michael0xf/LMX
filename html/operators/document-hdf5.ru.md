@@ -1791,6 +1791,10 @@ DataPoints:
 
 [`H5Sget_simple_extent_npoints`](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_ca1d117fae20616d) · [Исходные данные](../../docs/core_catalog/bindings/scientific_formats_hdf5.help.lm2#L47) · [Проверка вызова](../../docs/core_catalog/bindings/scientific_formats_hdf5.help.lm2#L60)
 
+**Практические примеры**
+
+- [Сохранить набор данных HDF5](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#scenario-more_data_hdf5_dataset)
+
 <a id="purpose-attributes"></a>
 ## Атрибуты
 

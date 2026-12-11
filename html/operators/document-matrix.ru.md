@@ -956,6 +956,43 @@
 
   **По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: MATLAB](https://ru.wikipedia.org/wiki/MATLAB) · [Репозиторий: matio](https://github.com/tbeu/matio)
 
+  <a id="scenario-more_data_matio_matrix"></a>
+  **Сохранить матрицу в MAT-файл**
+
+  Создадим MAT-файл с матрицей 2×2 из чисел double. Значения передаются в порядке столбцов, принятом в MAT: [1, 2] — первый столбец, [3, 4] — второй.
+
+  ```lm3
+  include: "../bindings/document.lm2"
+  include: "../bindings/standard.lm2"
+  include: "../bindings/extensions/knowledge_extra_matio.lm2"
+
+  MatioMatrix:
+      return: int
+      run:
+          [2]size_t: dimensions [2, 2]
+          [4]double: values [1, 2, 3, 4]
+          @document\matrix\matio\mat_t: file document\matrix\Mat_CreateVer("matrix.mat", "Example matrix", MatioNative\MAT_FT_MAT5())
+          Standard\assert(file != 0)
+          @document\matrix\matio\matvar_t: variable document\matrix\Mat_VarCreate("samples", MatioNative\MAT_C_DOUBLE(), MatioNative\MAT_T_DOUBLE(), 2, @dimensions[0], @values[0], 0)
+          Standard\assert(variable != 0 && document\matrix\Mat_VarWrite(file, variable, MatioNative\MAT_COMPRESSION_NONE()) = 0)
+          document\matrix\Mat_VarFree(variable)
+          Standard\assert(document\matrix\Mat_Close(file) = 0)
+          file := document\matrix\Mat_Open("matrix.mat", MatioNative\MAT_ACC_RDONLY())
+          Standard\assert(file != 0)
+          variable := document\matrix\Mat_VarRead(file, "samples")
+          Standard\assert(variable != 0 && variable\rank = 2 && variable\dims[0] = 2 && variable\dims[1] = 2)
+          Standard\assert(variable\class_type = MatioNative\MAT_C_DOUBLE() && Standard\memcmp(variable\data, @values[0], 4 * sizeof(values[0])) = 0)
+          document\matrix\Mat_VarFree(variable)
+          Standard\assert(document\matrix\Mat_Close(file) = 0)
+          Standard\assert(Standard\remove("matrix.mat") = 0)
+          Standard\puts("MAT samples: 2 x 2 matrix restored")
+          return: 0
+  ```
+
+  После повторного открытия проверим имя переменной, тип, размеры и все четыре значения. Переменная владеет копией данных и освобождается отдельно от файла.
+
+  [Прототип C99](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_data_matio_matrix.c&lang=ru&ref=main#line-1) · [Пример LMX](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_data_matio_matrix.lm3&lang=ru&ref=main#line-1)
+
 - [`document\matrix\Mat_VarWriteAppend`](../../docs/core_catalog/bindings/document.lm2#L69724)
 
   Записывает/добавляет данную переменную MAT в файл версии 7.3 MAT .
@@ -1737,3 +1774,7 @@ LastMatrixOffset:
 Линейный отсчёт начинается с нуля. Для шестой ячейки смещение равно 5.
 
 [`Mat_CalcSingleSubscript`](../../docs/core_catalog/bindings/help/knowledge_extra_matio.ru.md#method-capi_4b7870784a51d670) · [Исходные данные](../../docs/core_catalog/bindings/knowledge_extra_matio.help.lm2#L55) · [Проверка вызова](../../docs/core_catalog/bindings/knowledge_extra_matio.help.lm2#L70)
+
+**Практические примеры**
+
+- [Сохранить матрицу в MAT-файл](../../docs/core_catalog/bindings/help/knowledge_extra_matio.ru.md#scenario-more_data_matio_matrix)

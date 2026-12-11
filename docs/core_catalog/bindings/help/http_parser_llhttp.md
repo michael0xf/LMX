@@ -219,11 +219,10 @@ Source: [llhttp.h:662](https://github.com/nodejs/llhttp/blob/816485216511b86459b
 
 Feed a GET request in two pieces: the first ends with “Ho”, and the second completes the Host header. Keep the same parser between pieces.
 
-```lm2
+```lm3
+include: "../bindings/standard.lm2"
 include: "../bindings/net.lm2"
-include: "<stdio.h>"
-include: "<string.h>"
-include: "<llhttp.h>"
+include: "../bindings/extensions/llhttp.lm2"
 
 HttpRequestInPieces:
     return: int
@@ -233,24 +232,24 @@ HttpRequestInPieces:
         net\http\llhttp\llhttp_t: parser
         net\http\llhttp\llhttp_settings_t: settings
         net\http\llhttp_settings_init(@settings)
-        net\http\llhttp_init(@parser c.HTTP_REQUEST @settings)
-        if: net\http\llhttp_execute(@parser @first[0] length(first)) != c.HPE_OK
+        net\http\llhttp_init(@parser LlhttpNative\HTTP_REQUEST() @settings)
+        if: net\http\llhttp_execute(@parser @first[0] length(first)) != LlhttpNative\HPE_OK()
             return: 1
-        if: net\http\llhttp_execute(@parser @second[0] length(second)) != c.HPE_OK
+        if: net\http\llhttp_execute(@parser @second[0] length(second)) != LlhttpNative\HPE_OK()
             return: 1
-        if: net\http\llhttp_get_method(@parser) != c.HTTP_GET
+        if: net\http\llhttp_get_method(@parser) != LlhttpNative\HTTP_GET()
             return: 1
         if: net\http\llhttp_get_http_major(@parser) != 1 || net\http\llhttp_get_http_minor(@parser) != 1
             return: 1
-        if: net\http\llhttp_finish(@parser) != c.HPE_OK
+        if: net\http\llhttp_finish(@parser) != LlhttpNative\HPE_OK()
             return: 1
-        c.puts("http-request-in-pieces: ok")
+        Standard\puts("http-request-in-pieces: ok")
         return: 0
 ```
 
 After the second piece, the method is GET and the version is HTTP/1.1. End-of-input succeeds because the final line ending already completed the request.
 
-[C99 prototype](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fhttp-request-in-pieces.c&lang=en&ref=main#line-1) · [LMX source](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fhttp-request-in-pieces.lm2&lang=en&ref=main#line-1)
+[C99 prototype](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fhttp-request-in-pieces.c&lang=en&ref=main#line-1) · [LMX source](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fhttp-request-in-pieces.lm3&lang=en&ref=main#line-1)
 
 
 <a id="method-capi_9dded0483d0a4c93"></a>
@@ -389,11 +388,10 @@ Source: [llhttp.h:729](https://github.com/nodejs/llhttp/blob/816485216511b86459b
 
 Feed a request containing Content-Length: cats instead of a number. After rejection, reset the parser and supply a valid request.
 
-```lm2
+```lm3
+include: "../bindings/standard.lm2"
 include: "../bindings/net.lm2"
-include: "<stdio.h>"
-include: "<string.h>"
-include: "<llhttp.h>"
+include: "../bindings/extensions/llhttp.lm2"
 
 HttpInvalidLength:
     return: int
@@ -403,25 +401,25 @@ HttpInvalidLength:
         net\http\llhttp\llhttp_t: parser
         net\http\llhttp\llhttp_settings_t: settings
         net\http\llhttp_settings_init(@settings)
-        net\http\llhttp_init(@parser c.HTTP_REQUEST @settings)
-        if: net\http\llhttp_execute(@parser @bad[0] length(bad)) != c.HPE_INVALID_CONTENT_LENGTH
+        net\http\llhttp_init(@parser LlhttpNative\HTTP_REQUEST() @settings)
+        if: net\http\llhttp_execute(@parser @bad[0] length(bad)) != LlhttpNative\HPE_INVALID_CONTENT_LENGTH()
             return: 1
-        if: net\http\llhttp_get_errno(@parser) != c.HPE_INVALID_CONTENT_LENGTH
+        if: net\http\llhttp_get_errno(@parser) != LlhttpNative\HPE_INVALID_CONTENT_LENGTH()
             return: 1
         if: net\http\llhttp_get_error_reason(@parser) = 0
             return: 1
         net\http\llhttp_reset(@parser)
-        if: net\http\llhttp_execute(@parser @good[0] length(good)) != c.HPE_OK
+        if: net\http\llhttp_execute(@parser @good[0] length(good)) != LlhttpNative\HPE_OK()
             return: 1
-        if: net\http\llhttp_get_errno(@parser) != c.HPE_OK || net\http\llhttp_finish(@parser) != c.HPE_OK
+        if: net\http\llhttp_get_errno(@parser) != LlhttpNative\HPE_OK() || net\http\llhttp_finish(@parser) != LlhttpNative\HPE_OK()
             return: 1
-        c.puts("http-invalid-length: ok")
+        Standard\puts("http-invalid-length: ok")
         return: 0
 ```
 
 The first parse reports HPE_INVALID_CONTENT_LENGTH and an error reason. After reset, the new request succeeds without inheriting the previous error.
 
-[C99 prototype](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fhttp-invalid-length.c&lang=en&ref=main#line-1) · [LMX source](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fhttp-invalid-length.lm2&lang=en&ref=main#line-1)
+[C99 prototype](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fhttp-invalid-length.c&lang=en&ref=main#line-1) · [LMX source](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fhttp-invalid-length.lm3&lang=en&ref=main#line-1)
 
 
 <a id="method-capi_2652da1b85bbb3c2"></a>
@@ -627,11 +625,10 @@ Source: [llhttp.h:647](https://github.com/nodejs/llhttp/blob/816485216511b86459b
 
 Parse a 200 response whose chunked body spells “Wikipedia”. Feed it one byte at a time so transport reads do not align with HTTP chunks.
 
-```lm2
+```lm3
+include: "../bindings/standard.lm2"
 include: "../bindings/net.lm2"
-include: "<stdio.h>"
-include: "<string.h>"
-include: "<llhttp.h>"
+include: "../bindings/extensions/llhttp.lm2"
 
 HttpChunkedResponse:
     return: int
@@ -640,29 +637,29 @@ HttpChunkedResponse:
         net\http\llhttp\llhttp_t: parser
         net\http\llhttp\llhttp_settings_t: settings
         net\http\llhttp_settings_init(@settings)
-        net\http\llhttp_init(@parser c.HTTP_RESPONSE @settings)
+        net\http\llhttp_init(@parser LlhttpNative\HTTP_RESPONSE() @settings)
         size_t: count length(message)
         size_t: i 0
         while: i < count
-            if: net\http\llhttp_execute(@parser @message[i] 1) != c.HPE_OK
+            if: net\http\llhttp_execute(@parser @message[i] 1) != LlhttpNative\HPE_OK()
                 return: 1
             i += 1
         if: net\http\llhttp_get_status_code(@parser) != 200
             return: 1
         []char: following "HTTP/1.1 204 No Content\r\n\r\n"
-        if: net\http\llhttp_execute(@parser @following[0] length(following)) != c.HPE_OK
+        if: net\http\llhttp_execute(@parser @following[0] length(following)) != LlhttpNative\HPE_OK()
             return: 1
         if: net\http\llhttp_get_status_code(@parser) != 204
             return: 1
-        if: net\http\llhttp_finish(@parser) != c.HPE_OK
+        if: net\http\llhttp_finish(@parser) != LlhttpNative\HPE_OK()
             return: 1
-        c.puts("http-chunked-response: ok")
+        Standard\puts("http-chunked-response: ok")
         return: 0
 ```
 
 The parser accepts all bytes, recognizes the final zero-length chunk and reports status 200. The same parser accepts a following 204 response without being initialized again.
 
-[C99 prototype](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fhttp-chunked-response.c&lang=en&ref=main#line-1) · [LMX source](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fhttp-chunked-response.lm2&lang=en&ref=main#line-1)
+[C99 prototype](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fhttp-chunked-response.c&lang=en&ref=main#line-1) · [LMX source](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fhttp-chunked-response.lm3&lang=en&ref=main#line-1)
 
 
 <a id="method-capi_a7b3dc8ff7a08572"></a>

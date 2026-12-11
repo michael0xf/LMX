@@ -1725,11 +1725,9 @@ image\lodepng\lodepng_encode32(input_out input_outsize input_image input_w input
 
 Создадим изображение 2×2 из четырёх RGBA-пикселей: у каждого по три цветовых канала и канал прозрачности. Сохраним PNG в память и прочитаем его обратно.
 
-```lm2
+```lm3
+include: "../bindings/standard.lm2"
 include: "../bindings/image.lm2"
-include: "<stdio.h>"
-include: "<stdlib.h>"
-include: "<string.h>"
 
 PngRgbaRoundtrip:
     return: int
@@ -1742,24 +1740,24 @@ PngRgbaRoundtrip:
         uint: height 0
         uint: error image\lodepng_encode32(@png @size @pixels[0] 2 2)
         if: error != 0
-            c.free(png)
+            Standard\free(png)
             return: 1
         error := image\lodepng_decode32(@restored @width @height png size)
-        c.free(png)
+        Standard\free(png)
         if: error != 0
-            c.free(restored)
+            Standard\free(restored)
             return: 1
-        int: ok width = 2 && height = 2 && c.memcmp(restored @pixels[0] 16) = 0
-        c.free(restored)
+        int: ok width = 2 && height = 2 && Standard\memcmp(restored @pixels[0] 16) = 0
+        Standard\free(restored)
         if: ok = 0
             return: 1
-        c.puts("png-rgba-roundtrip: ok")
+        Standard\puts("png-rgba-roundtrip: ok")
         return: 0
 ```
 
 Восстанавливаются размеры 2×2 и все 16 байтов, включая полупрозрачный пиксель. Оба буфера, выделенные LodePNG, освобождаются.
 
-[Прототип C99](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fpng-rgba-roundtrip.c&lang=ru&ref=main#line-1) · [Пример LMX](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fpng-rgba-roundtrip.lm2&lang=ru&ref=main#line-1)
+[Прототип C99](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fpng-rgba-roundtrip.c&lang=ru&ref=main#line-1) · [Пример LMX](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fpng-rgba-roundtrip.lm3&lang=ru&ref=main#line-1)
 
 
 <a id="method-capi_83cc33ae18519da7"></a>
@@ -1912,11 +1910,10 @@ image\lodepng\lodepng_encode_memory(input_out input_outsize input_image input_w 
 
 Сохраним четыре уровня серого: 0, 85, 170 и 255. Сначала прочитаем только размеры PNG из заголовка, затем запросим полное изображение RGBA.
 
-```lm2
+```lm3
+include: "../bindings/standard.lm2"
 include: "../bindings/image.lm2"
-include: "<stdio.h>"
-include: "<stdlib.h>"
-include: "<lodepng.h>"
+include: "../bindings/extensions/lodepng.lm2"
 
 PngGrayToRgba:
     return: int
@@ -1927,21 +1924,21 @@ PngGrayToRgba:
         size_t: size 0
         uint: width 0
         uint: height 0
-        uint: error image\lodepng_encode_memory(@png @size @gray[0] 4 1 c.LCT_GREY 8)
+        uint: error image\lodepng_encode_memory(@png @size @gray[0] 4 1 LodepngNative\LCT_GREY() 8)
         if: error != 0
-            c.free(png)
+            Standard\free(png)
             return: 1
         image\lodepng\LodePNGState: state
         image\lodepng_state_init(@state)
         error := image\lodepng_inspect(@width @height @state png size)
         image\lodepng_state_cleanup(@state)
         if: error != 0 || width != 4 || height != 1
-            c.free(png)
+            Standard\free(png)
             return: 1
         error := image\lodepng_decode32(@rgba @width @height png size)
-        c.free(png)
+        Standard\free(png)
         if: error != 0
-            c.free(rgba)
+            Standard\free(rgba)
             return: 1
         int: ok width = 4 && height = 1
         uint: i 0
@@ -1949,16 +1946,16 @@ PngGrayToRgba:
             if: rgba[4 * i] != gray[i] || rgba[4 * i + 1] != gray[i] || rgba[4 * i + 2] != gray[i] || rgba[4 * i + 3] != 255
                 ok := 0
             i += 1
-        c.free(rgba)
+        Standard\free(rgba)
         if: ok = 0
             return: 1
-        c.puts("png-gray-to-rgba: ok")
+        Standard\puts("png-gray-to-rgba: ok")
         return: 0
 ```
 
 Размер равен 4×1. Каждый серый уровень повторяется в красном, зелёном и синем каналах; добавленный альфа-канал равен 255.
 
-[Прототип C99](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fpng-gray-to-rgba.c&lang=ru&ref=main#line-1) · [Пример LMX](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fpng-gray-to-rgba.lm2&lang=ru&ref=main#line-1)
+[Прототип C99](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fpng-gray-to-rgba.c&lang=ru&ref=main#line-1) · [Пример LMX](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fpng-gray-to-rgba.lm3&lang=ru&ref=main#line-1)
 
 
 <a id="method-capi_088c0b6c09bb3563"></a>

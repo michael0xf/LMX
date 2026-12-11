@@ -19,6 +19,10 @@ LowercaseLetter:
 
 [`gb_char_to_lower`](#method-capi_c74dca6e262e96e0)
 
+## Практические примеры
+
+- [Нарастить строку с принадлежащей ей памятью](#scenario-more_systems_gb_string_growth)
+
 ## Примеры вызовов
 
 [`gb_affinity_destroy`](#worked-capi_2f9649307cb2c4d9) · [`gb_char_is_alphanumeric`](#worked-capi_b9545684c2539ab4) · [`gb_count_set_bits`](#worked-capi_4d253ce1e719ffe9) · [`gb_exit`](#worked-capi_67bdb86ff98eddd6)
@@ -7521,6 +7525,33 @@ text\gb\string_make(input_a input_str)
 Источник: [gb.h:1525](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L1525)
 
 **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Строковый тип](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D1%80%D0%BE%D0%BA%D0%BE%D0%B2%D1%8B%D0%B9_%D1%82%D0%B8%D0%BF) · [Википедия: Стандартная библиотека языка Си](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B0%D0%BD%D0%B4%D0%B0%D1%80%D1%82%D0%BD%D0%B0%D1%8F_%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%D1%8F%D0%B7%D1%8B%D0%BA%D0%B0_%D0%A1%D0%B8) · [Репозиторий: gb: gb_string_make](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L1525)
+
+<a id="scenario-more_systems_gb_string_growth"></a>
+**Нарастить строку с принадлежащей ей памятью**
+
+Создадим строку «Moon» распределителем памяти gb и допишем « base». При увеличении строка может переместиться, поэтому сохраним возвращённый адрес.
+
+```lm3
+include: "../bindings/os.lm2"
+include: "../bindings/text.lm2"
+include: "../bindings/standard.lm2"
+
+MoreSystemsGbStringGrowth:
+    return: int
+    run:
+        text\gb\gbString: caption text\gb\string_make(os\memory\gb\heap_allocator() "Moon")
+        Standard\assert(caption != 0)
+        caption := text\gb\string_appendc(caption " base")
+        Standard\assert(caption != 0 && text\gb\string_length(caption) = 9)
+        Standard\assert(Standard\strcmp(caption "Moon base") = 0)
+        text\gb\string_free(caption)
+        Standard\puts("gb string = Moon base; length = 9")
+        return: 0
+```
+
+Результат — «Moon base» длиной 9 байтов. Освободим строку функцией gb_string_free, которая использует сохранённый распределитель.
+
+[Прототип C99](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_gb_string_growth.c&lang=ru&ref=main#line-1) · [Пример LMX](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_gb_string_growth.lm3&lang=ru&ref=main#line-1)
 
 
 <a id="method-capi_d98125c1d20d1e5a"></a>

@@ -20,6 +20,10 @@ OverlappingDiscs:
 
 [`c2CircletoCircle`](#method-capi_c7c06695b6a0cf60)
 
+## Практические примеры
+
+- [Найти глубину пересечения двух кругов](#scenario-more_systems_circle_contact)
+
 ## Примеры вызовов
 
 [`c2CircletoCapsule`](#worked-capi_c819d89ca70b8a41) · [`c2Dot`](#worked-capi_88ea02d6ebf2df28) · [`c2Project`](#worked-capi_6ae29fa33ad71b6d)
@@ -664,6 +668,41 @@ geo\collision\cute_c2\c2CircletoCircle(input_A input_B)
 Источник: [cute_c2.h:284](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_c2.h#L284) · [cute_c2.h:286](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_c2.h#L286)
 
 **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Обнаружение столкновений](https://ru.wikipedia.org/wiki/%D0%9E%D0%B1%D0%BD%D0%B0%D1%80%D1%83%D0%B6%D0%B5%D0%BD%D0%B8%D0%B5_%D1%81%D1%82%D0%BE%D0%BB%D0%BA%D0%BD%D0%BE%D0%B2%D0%B5%D0%BD%D0%B8%D0%B9) · [Репозиторий: cute_c2](https://github.com/RandyGaul/cute_headers)
+
+<a id="scenario-more_systems_circle_contact"></a>
+**Найти глубину пересечения двух кругов**
+
+Два круга радиуса 1 стоят на расстоянии 1,5. Проверим пересечение и получим контакт: нормаль указывает направление раздвижения, глубина — величину наложения.
+
+```lm3
+include: "../bindings/geo.lm2"
+include: "../bindings/standard.lm2"
+
+MoreSystemsCircleContact:
+    return: int
+    run:
+        geo\collision\cute_c2\c2Circle: a
+        geo\collision\cute_c2\c2Circle: b
+        geo\collision\cute_c2\c2Manifold: contact
+        a\p\x := 0
+        a\p\y := 0
+        a\r := 1
+        b\p\x := 1.5
+        b\p\y := 0
+        b\r := 1
+        Standard\assert(geo\collision\cute_c2\c2CircletoCircle(a b))
+        geo\collision\cute_c2\c2CircletoCircleManifold(a b @contact)
+        Standard\assert(contact\count = 1 && contact\depths[0] > 0.49999 && contact\depths[0] < 0.50001)
+        Standard\assert(contact\n\x > 0.99999 && contact\n\x < 1.00001 && contact\n\y = 0)
+        b\p\x := 3
+        Standard\assert(geo\collision\cute_c2\c2CircletoCircle(a b) = 0)
+        Standard\puts("circle penetration = 0.5; moved circles are disjoint")
+        return: 0
+```
+
+Глубина равна 0,5. После переноса второго центра в точку (3, 0) круги больше не пересекаются.
+
+[Прототип C99](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_circle_contact.c&lang=ru&ref=main#line-1) · [Пример LMX](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_circle_contact.lm3&lang=ru&ref=main#line-1)
 
 
 <a id="method-capi_61ba49f01970b4b9"></a>

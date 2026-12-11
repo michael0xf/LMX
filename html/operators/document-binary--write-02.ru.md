@@ -828,6 +828,10 @@ WriteCounter:
 
 [`pb_encode_varint`](../../docs/core_catalog/bindings/help/archives_nanopb.ru.md#method-capi_c147d1fb808842eb) · [Исходные данные](../../docs/core_catalog/bindings/archives_nanopb.help.lm2#L58) · [Проверка вызова](../../docs/core_catalog/bindings/archives_nanopb.help.lm2#L84)
 
+**Практические примеры**
+
+- [Записать поле Protocol Buffers вручную](../../docs/core_catalog/bindings/help/archives_nanopb.ru.md#scenario-more_data_nanopb_varint)
+
 ### Строки, байты и специальные значения
 
 | Аргументы | Назначение и использование |
@@ -1394,9 +1398,10 @@ WriteCounter:
 
   Бинарное значение MessagePack получает явную длину. Поэтому последовательность A, ноль, B, ! сохраняется целиком, хотя строковые функции остановились бы на втором байте.
 
-  ```lm2
+  ```lm3
+  include: "../bindings/standard.lm2"
   include: "../bindings/document.lm2"
-  include: "<assert.h>" "<stdio.h>" "<stdlib.h>" "<string.h>"
+  include: "../bindings/extensions/mpack.lm2"
 
   MpackBinary:
       return: int
@@ -1409,22 +1414,22 @@ WriteCounter:
           size_t: bytes 0
           document\binary\mpack_writer_init_growable(@writer, @data, @bytes)
           document\binary\mpack_write_bin(@writer, payload, 4)
-          c.assert(document\binary\mpack_writer_destroy(@writer) = c.mpack_ok)
+          Standard\assert(document\binary\mpack_writer_destroy(@writer) = MpackNative\mpack_ok())
           document\binary\mpack_tree_init_data(@tree, data, bytes)
           document\binary\mpack_tree_parse(@tree)
-          c.assert(document\binary\mpack_tree_error(@tree) = c.mpack_ok)
+          Standard\assert(document\binary\mpack_tree_error(@tree) = MpackNative\mpack_ok())
           document\binary\mpack\mpack_node_t: value document\binary\mpack_tree_root(@tree)
-          c.assert(document\binary\mpack_node_bin_size(value) = 4)
-          c.assert(c.memcmp(document\binary\mpack_node_bin_data(value), payload, 4) = 0)
-          c.assert(document\binary\mpack_tree_destroy(@tree) = c.mpack_ok)
-          c.free(data)
-          c.puts("binary bytes: 4, zero preserved")
+          Standard\assert(document\binary\mpack_node_bin_size(value) = 4)
+          Standard\assert(Standard\memcmp(document\binary\mpack_node_bin_data(value), payload, 4) = 0)
+          Standard\assert(document\binary\mpack_tree_destroy(@tree) = MpackNative\mpack_ok())
+          Standard\free(data)
+          Standard\puts("binary bytes: 4, zero preserved")
           return: 0
   ```
 
   После чтения размер снова равен 4, а побайтовое сравнение подтверждает совпадение всей последовательности. Дерево чтения удаляем до освобождения закодированных данных.
 
-  [Прототип C99](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fdata_mpack_binary.c&lang=ru&ref=main#line-1) · [Пример LMX](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fdata_mpack_binary.lm2&lang=ru&ref=main#line-1)
+  [Прототип C99](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fdata_mpack_binary.c&lang=ru&ref=main#line-1) · [Пример LMX](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fdata_mpack_binary.lm3&lang=ru&ref=main#line-1)
 
 - [`document\binary\mpack_write_bytes`](../../docs/core_catalog/bindings/document.lm2#L5003)
 
@@ -1871,6 +1876,42 @@ WriteCounter:
   [Полная справка](../../docs/core_catalog/bindings/help/archives_nanopb.ru.md#method-capi_a54e4a7cd9436da1).
 
   **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Protocol Buffers](https://ru.wikipedia.org/wiki/Protocol_Buffers) · [Репозиторий: nanopb: pb_encode_tag](https://github.com/nanopb/nanopb/blob/93550bb52a6216a7396d0a168a42b3a88223d811/pb_encode.h#L147)
+
+  <a id="scenario-more_data_nanopb_varint"></a>
+  **Записать поле Protocol Buffers вручную**
+
+  Соберём одно поле: номер 1, целое значение 150. Тег задаёт номер поля и способ записи, а varint хранит небольшие целые в переменном числе байтов.
+
+  ```lm3
+  include: "../bindings/document.lm2"
+  include: "../bindings/standard.lm2"
+  include: "../bindings/extensions/archives_nanopb.lm2"
+
+  NanopbVarint:
+      return: int
+      run:
+          [16]uint8_t: bytes
+          document\binary\nanopb\pb_ostream_t: output document\binary\pb_ostream_from_buffer(@bytes[0], 16)
+          document\binary\nanopb\pb_istream_t: input
+          document\binary\nanopb\pb_wire_type_t: wire
+          uint32_t: field
+          uint64_t: value
+          native_bool: eof
+          Standard\assert(document\binary\pb_encode_tag(@output, NanopbNative\PB_WT_VARINT(), 1))
+          Standard\assert(document\binary\pb_encode_varint(@output, 150))
+          Standard\assert(output\bytes_written = 3 && bytes[0] = 8 && bytes[1] = 150 && bytes[2] = 1)
+          input := document\binary\pb_istream_from_buffer(@bytes[0], output\bytes_written)
+          Standard\assert(document\binary\pb_decode_tag(@input, @wire, @field, @eof))
+          Standard\assert(!eof && wire = NanopbNative\PB_WT_VARINT() && field = 1)
+          Standard\assert(document\binary\pb_decode_varint(@input, @value))
+          Standard\assert(value = 150 && input\bytes_left = 0)
+          Standard\puts("field 1: 150; encoded bytes: 3")
+          return: 0
+  ```
+
+  Получаем точные байты 08 96 01; чтение восстанавливает тег и значение 150 и исчерпывает вход. Оба потока используют буфер вызывающей стороны.
+
+  [Прототип C99](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_data_nanopb_varint.c&lang=ru&ref=main#line-1) · [Пример LMX](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_data_nanopb_varint.lm3&lang=ru&ref=main#line-1)
 
 - [`document\binary\pb_encode_tag_for_field`](../../docs/core_catalog/bindings/document.lm2#L8052)
 

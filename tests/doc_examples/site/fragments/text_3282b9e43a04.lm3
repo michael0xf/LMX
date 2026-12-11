@@ -1,0 +1,16 @@
+  include: "../bindings/standard.lm2"
+  include: "../bindings/text.lm2"
+
+  Utf8Case:
+      return: int
+      run:
+          []char: upperWord "ПРИВЕТ\0"
+          []char: lowerWord "привет\0"
+          @text\utf8\utf8_int8_t: lower text\utf8dup(@upperWord[0])
+          Standard\assert(lower != 0)
+          Standard\assert(text\utf8casecmp(@upperWord[0], @lowerWord[0]) = 0)
+          text\utf8lwr(lower)
+          Standard\assert(text\utf8cmp(lower, @lowerWord[0]) = 0)
+          Standard\puts(lower)
+          Standard\free(lower)
+          return: 0

@@ -5619,6 +5619,10 @@ The tag number is 1000. An application can use the tag to decide how to interpre
 
 [`QCBORDecode_GetNthTag`](../../docs/core_catalog/bindings/help/storage_extra_qcbor.md#method-capi_d5ae757195ca7bc1) · [Reference inputs](../../docs/core_catalog/bindings/storage_extra_qcbor.help.lm2#L58) · [Call check](../../docs/core_catalog/bindings/storage_extra_qcbor.help.lm2#L73)
 
+**Practical examples**
+
+- [Write and read a CBOR array with QCBOR](../../docs/core_catalog/bindings/help/storage_extra_qcbor.md#scenario-more_data_qcbor_array)
+
 ### State, buffers and completion
 
 | Arguments | Meaning and use |

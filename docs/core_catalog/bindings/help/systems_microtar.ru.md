@@ -20,6 +20,10 @@ EndOfArchive:
 
 [`mtar_read_header`](#method-capi_77ed8f2eca2347c3)
 
+## Практические примеры
+
+- [Записать именованный файл в TAR и найти его](#scenario-more_systems_tar_member)
+
 ## Как читать справку
 
 В форме вызова `input_` обозначает значение из таблицы аргументов. До вызова подготовьте объекты и буферы. Сохраняйте их, пока библиотека ими пользуется.
@@ -180,6 +184,44 @@ archive\microtar\mtar_open(input_tar input_filename input_mode)
 Источник: [microtar.h:65](https://github.com/rxi/microtar/blob/956791770defa4d06696b30db276e88a09ad3538/src/microtar.h#L65)
 
 **По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Tar](https://ru.wikipedia.org/wiki/Tar) · [Репозиторий: microtar: mtar_open](https://github.com/rxi/microtar/blob/956791770defa4d06696b30db276e88a09ad3538/src/microtar.h#L65)
+
+<a id="scenario-more_systems_tar_member"></a>
+**Записать именованный файл в TAR и найти его**
+
+Создадим TAR с файлом notes.txt и строкой «milk, bread». Завершение архива записывает конечные пустые блоки формата.
+
+```lm3
+include: "../bindings/archive.lm2"
+include: "../bindings/standard.lm2"
+include: "../bindings/extensions/systems_microtar.lm2"
+
+MoreSystemsTarMember:
+    return: int
+    run:
+        archive\microtar\mtar_t: tar
+        archive\microtar\mtar_header_t: header
+        []char: text "milk, bread"
+        [12]char: restored
+        Standard\memset(@restored[0] 0 12)
+        Standard\assert(archive\microtar\mtar_open(@tar "notes.tar" "w") = MicrotarNative\MTAR_ESUCCESS())
+        Standard\assert(archive\microtar\mtar_write_file_header(@tar "notes.txt" 11) = MicrotarNative\MTAR_ESUCCESS())
+        Standard\assert(archive\microtar\mtar_write_data(@tar @text[0] 11) = MicrotarNative\MTAR_ESUCCESS())
+        Standard\assert(archive\microtar\mtar_finalize(@tar) = MicrotarNative\MTAR_ESUCCESS())
+        Standard\assert(archive\microtar\mtar_close(@tar) = MicrotarNative\MTAR_ESUCCESS())
+        Standard\assert(archive\microtar\mtar_open(@tar "notes.tar" "r") = MicrotarNative\MTAR_ESUCCESS())
+        Standard\assert(archive\microtar\mtar_find(@tar "notes.txt" @header) = MicrotarNative\MTAR_ESUCCESS())
+        Standard\assert(header\size = 11)
+        Standard\assert(archive\microtar\mtar_read_data(@tar @restored[0] 11) = MicrotarNative\MTAR_ESUCCESS())
+        Standard\assert(Standard\strcmp(@restored[0] @text[0]) = 0)
+        Standard\assert(archive\microtar\mtar_close(@tar) = MicrotarNative\MTAR_ESUCCESS())
+        Standard\assert(Standard\remove("notes.tar") = 0)
+        Standard\puts("TAR: notes.txt contains 11 bytes")
+        return: 0
+```
+
+Поиск по имени возвращает правильную длину; чтение восстанавливает все 11 байтов. Закроем архив и удалим временный файл.
+
+[Прототип C99](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_tar_member.c&lang=ru&ref=main#line-1) · [Пример LMX](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_tar_member.lm3&lang=ru&ref=main#line-1)
 
 
 <a id="method-capi_423c7d59fa1ed388"></a>

@@ -1,0 +1,20 @@
+include: "../bindings/standard.lm2"
+include: "../bindings/hash.lm2"
+include: "../bindings/extensions/xxhash_modern.lm2"
+
+XxhashCanonical128:
+    return: int
+    run:
+        []char: name "asset/texture.png"
+        hash\xxhash_modern\XXH128_hash_t: value hash\XXH3_128bits(@name[0] 17)
+        XxhashNative\Canonical128: bytes
+        hash\XXH128_canonicalFromHash(@bytes value)
+        hash\xxhash_modern\XXH128_hash_t: restored hash\XXH128_hashFromCanonical(@bytes)
+        if: restored\low64 != value\low64 || restored\high64 != value\high64
+            return: 1
+        if: bytes\digest[0] != ((value\high64 >> 56) & 255)
+            return: 1
+        if: bytes\digest[15] != (value\low64 & 255)
+            return: 1
+        Standard\puts("xxhash-canonical-128: ok")
+        return: 0

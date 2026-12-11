@@ -524,10 +524,9 @@ An archive contains named entries with sizes and data. Open the archive, then se
 
   Create an in-memory ZIP and add config.txt containing “mode=offline”. Open the finished archive for reading and locate the entry by name.
 
-  ```lm2
+  ```lm3
+  include: "../bindings/standard.lm2"
   include: "../bindings/archive.lm2"
-  include: "<stdio.h>"
-  include: "<string.h>"
 
   MinizMemoryZip:
       return: int
@@ -537,8 +536,8 @@ An archive contains named entries with sizes and data. Open the archive, then se
           []char: missingName "missing.txt\0"
           archive\miniz\mz_zip_archive: writer
           archive\miniz\mz_zip_archive: reader
-          c.memset(@writer 0 sizeof(writer))
-          c.memset(@reader 0 sizeof(reader))
+          Standard\memset(@writer 0 sizeof(writer))
+          Standard\memset(@reader 0 sizeof(reader))
           @: zipData 0
           size_t: zipSize 0
           if: archive\mz_zip_writer_init_heap(@writer 0 0) = 0
@@ -559,20 +558,20 @@ An archive contains named entries with sizes and data. Open the archive, then se
           if: ok != 0
               ok := archive\mz_zip_reader_extract_to_mem(@reader index @restored[0] 12 0)
           if: ok != 0
-              ok := c.memcmp(@restored[0] @payload[0] 12) = 0
+              ok := Standard\memcmp(@restored[0] @payload[0] 12) = 0
           if: archive\mz_zip_reader_locate_file(@reader @missingName[0] 0 0) >= 0
               ok := 0
           closed := archive\mz_zip_reader_end(@reader)
           archive\mz_free(zipData)
           if: ok = 0 || closed = 0
               return: 1
-          c.puts("miniz-memory-zip: ok")
+          Standard\puts("miniz-memory-zip: ok")
           return: 0
   ```
 
   The extracted 12 bytes match the input, and a missing filename is not found. The writer, reader and archive buffer are released separately.
 
-  [C99 prototype](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fminiz-memory-zip.c&lang=en&ref=main#line-1) · [LMX source](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fminiz-memory-zip.lm2&lang=en&ref=main#line-1)
+  [C99 prototype](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fminiz-memory-zip.c&lang=en&ref=main#line-1) · [LMX source](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fminiz-memory-zip.lm3&lang=en&ref=main#line-1)
 
 - [`archive\mz_zip_writer_add_mem_ex`](../../docs/core_catalog/bindings/archive.lm2#L9034)
 
@@ -779,6 +778,41 @@ An archive contains named entries with sizes and data. Open the archive, then se
   [Full method reference](../../docs/core_catalog/bindings/help/xlsxio_minizip.md#method-capi_7a03b01b20c55bee).
 
   **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: ZIP (file format)](https://en.wikipedia.org/wiki/ZIP_%28file_format%29) · [Repository: minizip](https://github.com/madler/zlib)
+
+  <a id="scenario-more_data_minizip_entry"></a>
+  **Write ZIP with classic MiniZip**
+
+  Create a compressed value.txt entry containing 42 and read it through the unz interface. Archive writing and current-entry reading use distinct handle types.
+
+  ```lm3
+  include: "../bindings/archive.lm2"
+  include: "../bindings/standard.lm2"
+  include: "../bindings/extensions/xlsxio_minizip.lm2"
+
+  MinizipEntry:
+      return: int
+      run:
+          archive\minizip\zipFile: writer archive\zipOpen("value.zip", MinizipNative\APPEND_STATUS_CREATE())
+          [3]char: text
+          Standard\memset(@text[0], 0, 3)
+          Standard\assert(writer != 0)
+          Standard\assert(archive\zipOpenNewFileInZip(writer, "value.txt", 0, 0, 0, 0, 0, 0, MinizipNative\Z_DEFLATED(), 6) = MinizipNative\ZIP_OK())
+          Standard\assert(archive\zipWriteInFileInZip(writer, "42", 2) = MinizipNative\ZIP_OK())
+          Standard\assert(archive\zipCloseFileInZip(writer) = MinizipNative\ZIP_OK() && archive\zipClose(writer, 0) = MinizipNative\ZIP_OK())
+          archive\minizip\unzFile: reader archive\unzOpen("value.zip")
+          Standard\assert(reader != 0)
+          Standard\assert(archive\unzLocateFile(reader, "value.txt", 1) = MinizipNative\UNZ_OK() && archive\unzOpenCurrentFile(reader) = MinizipNative\UNZ_OK())
+          Standard\assert(archive\unzReadCurrentFile(reader, @text[0], 2) = 2 && Standard\strcmp(@text[0], "42") = 0)
+          Standard\assert(archive\unzReadCurrentFile(reader, @text[2], 1) = 0)
+          Standard\assert(archive\unzCloseCurrentFile(reader) = MinizipNative\UNZ_OK() && archive\unzClose(reader) = MinizipNative\UNZ_OK())
+          Standard\assert(Standard\remove("value.zip") = 0)
+          Standard\puts("MiniZip value.txt: 42; checksum valid")
+          return: 0
+  ```
+
+  Verify the two bytes 42 and the entry’s end of data. Closing the current entry also checks its checksum; then close the archive and delete the file.
+
+  [C99 prototype](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_data_minizip_entry.c&lang=en&ref=main#line-1) · [LMX source](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_data_minizip_entry.lm3&lang=en&ref=main#line-1)
 
 - [`archive\zipOpenNewFileInZip2`](../../docs/core_catalog/bindings/archive.lm2#L11430)
 
@@ -1326,6 +1360,41 @@ An archive contains named entries with sizes and data. Open the archive, then se
 
   **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: ZIP (file format)](https://en.wikipedia.org/wiki/ZIP_%28file_format%29) · [Repository: kuba_zip: zip_entry_write](https://github.com/kuba--/zip/blob/5f68005531b1505129baa27de2dfbf26c0d4172a/src/zip.h#L401)
 
+  <a id="scenario-more_data_kuba_zip_entry"></a>
+  **Store a named file in ZIP**
+
+  Create a ZIP containing one notes.txt entry, then reopen it for reading. An entry name locates its content without extracting other files.
+
+  ```lm3
+  include: "../bindings/archive.lm2"
+  include: "../bindings/standard.lm2"
+
+  KubaZipEntry:
+      return: int
+      run:
+          @archive\kuba_zip\struct_zip_t: zipArchive archive\zip_open("notes.zip", 6, 'w')
+          [6]char: text
+          Standard\memset(@text[0], 0, 6)
+          Standard\assert(zipArchive != 0)
+          Standard\assert(archive\zip_entry_open(zipArchive, "notes.txt") = 0)
+          Standard\assert(archive\zip_entry_write(zipArchive, "hello", 5) = 0)
+          Standard\assert(archive\zip_entry_close(zipArchive) = 0)
+          archive\zip_close(zipArchive)
+          zipArchive := archive\zip_open("notes.zip", 0, 'r')
+          Standard\assert(zipArchive != 0 && archive\zip_entry_open(zipArchive, "notes.txt") = 0)
+          Standard\assert(archive\zip_entry_size(zipArchive) = 5)
+          Standard\assert(archive\zip_entry_noallocread(zipArchive, @text[0], 5) = 5 && Standard\strcmp(@text[0], "hello") = 0)
+          Standard\assert(archive\zip_entry_close(zipArchive) = 0)
+          archive\zip_close(zipArchive)
+          Standard\assert(Standard\remove("notes.zip") = 0)
+          Standard\puts("ZIP notes.txt: hello")
+          return: 0
+  ```
+
+  The entry contains five bytes and reads back as hello. Close the entry before the archive and remove the temporary ZIP after checking it.
+
+  [C99 prototype](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_data_kuba_zip_entry.c&lang=en&ref=main#line-1) · [LMX source](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_data_kuba_zip_entry.lm3&lang=en&ref=main#line-1)
+
 <a id="example-capi_77ed8f2eca2347c3"></a>
 #### LMX example · `mtar_read_header`
 
@@ -1343,6 +1412,10 @@ EndOfArchive:
 Code −7 marks the normal end of the archive. Do not interpret the output header as a file entry in this case.
 
 [`mtar_read_header`](../../docs/core_catalog/bindings/help/systems_microtar.md#method-capi_77ed8f2eca2347c3) · [Reference inputs](../../docs/core_catalog/bindings/systems_microtar.help.lm2#L52) · [Call check](../../docs/core_catalog/bindings/systems_microtar.help.lm2#L66)
+
+**Practical examples**
+
+- [Write and locate a named TAR member](../../docs/core_catalog/bindings/help/systems_microtar.md#scenario-more_systems_tar_member)
 
 ### Entry names, sizes and lookup
 
@@ -2223,6 +2296,10 @@ The comparison returns 0. The method treats the names as equal independently of 
 
 [`unzStringFileNameCompare`](../../docs/core_catalog/bindings/help/xlsxio_minizip.md#method-capi_7663e78276659375) · [Reference inputs](../../docs/core_catalog/bindings/xlsxio_minizip.help.lm2#L56) · [Call check](../../docs/core_catalog/bindings/xlsxio_minizip.help.lm2#L71)
 
+**Practical examples**
+
+- [Write ZIP with classic MiniZip](../../docs/core_catalog/bindings/help/xlsxio_minizip.md#scenario-more_data_minizip_entry)
+
 <a id="example-capi_f65ca532064869ff"></a>
 #### LMX example · `zip_entry_size`
 
@@ -2240,6 +2317,10 @@ EntryFitsBuffer:
 The uncompressed size is 3. This is the required capacity even if the entry takes more space in the archive.
 
 [`zip_entry_size`](../../docs/core_catalog/bindings/help/archives_kuba_zip.md#method-capi_f65ca532064869ff) · [Reference inputs](../../docs/core_catalog/bindings/archives_kuba_zip.help.lm2#L47) · [Call check](../../docs/core_catalog/bindings/archives_kuba_zip.help.lm2#L60)
+
+**Practical examples**
+
+- [Store a named file in ZIP](../../docs/core_catalog/bindings/help/archives_kuba_zip.md#scenario-more_data_kuba_zip_entry)
 
 ### Archive state and diagnostics
 
@@ -3210,6 +3291,44 @@ The uncompressed size is 3. This is the required capacity even if the entry take
   [Full method reference](../../docs/core_catalog/bindings/help/systems_microtar.md#method-capi_0ee291788cf66b28).
 
   **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Tar (computing)](https://en.wikipedia.org/wiki/Tar_%28computing%29) · [Repository: microtar: mtar_open](https://github.com/rxi/microtar/blob/956791770defa4d06696b30db276e88a09ad3538/src/microtar.h#L65)
+
+  <a id="scenario-more_systems_tar_member"></a>
+  **Write and locate a named TAR member**
+
+  Create a TAR archive containing notes.txt and the text “milk, bread”. Finalizing writes the format’s terminating empty blocks.
+
+  ```lm3
+  include: "../bindings/archive.lm2"
+  include: "../bindings/standard.lm2"
+  include: "../bindings/extensions/systems_microtar.lm2"
+
+  MoreSystemsTarMember:
+      return: int
+      run:
+          archive\microtar\mtar_t: tar
+          archive\microtar\mtar_header_t: header
+          []char: text "milk, bread"
+          [12]char: restored
+          Standard\memset(@restored[0] 0 12)
+          Standard\assert(archive\microtar\mtar_open(@tar "notes.tar" "w") = MicrotarNative\MTAR_ESUCCESS())
+          Standard\assert(archive\microtar\mtar_write_file_header(@tar "notes.txt" 11) = MicrotarNative\MTAR_ESUCCESS())
+          Standard\assert(archive\microtar\mtar_write_data(@tar @text[0] 11) = MicrotarNative\MTAR_ESUCCESS())
+          Standard\assert(archive\microtar\mtar_finalize(@tar) = MicrotarNative\MTAR_ESUCCESS())
+          Standard\assert(archive\microtar\mtar_close(@tar) = MicrotarNative\MTAR_ESUCCESS())
+          Standard\assert(archive\microtar\mtar_open(@tar "notes.tar" "r") = MicrotarNative\MTAR_ESUCCESS())
+          Standard\assert(archive\microtar\mtar_find(@tar "notes.txt" @header) = MicrotarNative\MTAR_ESUCCESS())
+          Standard\assert(header\size = 11)
+          Standard\assert(archive\microtar\mtar_read_data(@tar @restored[0] 11) = MicrotarNative\MTAR_ESUCCESS())
+          Standard\assert(Standard\strcmp(@restored[0] @text[0]) = 0)
+          Standard\assert(archive\microtar\mtar_close(@tar) = MicrotarNative\MTAR_ESUCCESS())
+          Standard\assert(Standard\remove("notes.tar") = 0)
+          Standard\puts("TAR: notes.txt contains 11 bytes")
+          return: 0
+  ```
+
+  Looking up the member by name returns its length, and reading restores all 11 bytes. Close the archive and remove the temporary file.
+
+  [C99 prototype](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_tar_member.c&lang=en&ref=main#line-1) · [LMX source](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_tar_member.lm3&lang=en&ref=main#line-1)
 
 - [`archive\mtar_rewind`](../../docs/core_catalog/bindings/archive.lm2#L8344)
 

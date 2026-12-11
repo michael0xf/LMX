@@ -19,6 +19,10 @@ XmlLine:
 
 [`XML_GetCurrentLineNumber64`](#method-capi_34b7ef32abb4b031)
 
+## Практические примеры
+
+- [Читать XML событиями Expat](#scenario-more_data_expat_events)
+
 ## Примеры вызовов
 
 [`XML_GetCurrentByteCount64`](#worked-capi_fa19884b4c447a37) · [`XML_GetSpecifiedAttributeCount`](#worked-capi_7ecae66ef4559ba7) · [`XML_SetHashSalt16Bytes`](#worked-capi_b6cc821d0286eb16)
@@ -1060,6 +1064,38 @@ document\markup\expat\XML_Parse(input_parser input_s input_len input_isFinal)
 Источник: [expat.h:786](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/expat/lib/expat.h#L786)
 
 **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Expat](https://ru.wikipedia.org/wiki/Expat) · [Репозиторий: expat](https://github.com/libexpat/libexpat)
+
+<a id="scenario-more_data_expat_events"></a>
+**Читать XML событиями Expat**
+
+Передадим документ XML двумя частями. Обработчики считают открытые элементы и собирают текст; они сохраняют состояние между вызовами XML_Parse.
+
+```lm3
+include: "../bindings/document.lm2"
+include: "../bindings/standard.lm2"
+include: "../bindings/extensions/xlsxio_expat.lm2"
+
+ExpatEvents:
+    return: int
+    run:
+        document\markup\expat\XML_Parser: parser document\markup\XML_ParserCreate(0)
+        ExpatNative\Events: events
+        Standard\memset(@events, 0, sizeof(events))
+        Standard\assert(parser != 0)
+        document\markup\XML_SetUserData(parser, @events)
+        document\markup\XML_SetElementHandler(parser, ExpatNative\startCallback(), ExpatNative\endCallback())
+        document\markup\XML_SetCharacterDataHandler(parser, ExpatNative\textCallback())
+        Standard\assert(document\markup\XML_Parse(parser, "<root><value>4", 14, ExpatNative\XML_FALSE()) = ExpatNative\XML_STATUS_OK())
+        Standard\assert(document\markup\XML_Parse(parser, "2</value></root>", 16, ExpatNative\XML_TRUE()) = ExpatNative\XML_STATUS_OK())
+        Standard\assert(events\starts = 2 && events\depth = 0 && Standard\strcmp(@events\text[0], "42") = 0)
+        document\markup\XML_ParserFree(parser)
+        Standard\puts("Expat: 2 elements, text 42")
+        return: 0
+```
+
+После последней части прочитаны два элемента, глубина вернулась к нулю, а текст равен 42. Флаг последней части заставляет парсер проверить завершённость XML.
+
+[Прототип C99](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_data_expat_events.c&lang=ru&ref=main#line-1) · [Пример LMX](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_data_expat_events.lm3&lang=ru&ref=main#line-1)
 
 
 <a id="method-capi_5e8706ef1c7c4a01"></a>

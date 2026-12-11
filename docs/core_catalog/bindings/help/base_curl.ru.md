@@ -20,6 +20,10 @@ SameProtocol:
 
 [`curl_strequal`](#method-capi_24a6fc47304e058f)
 
+## Практические примеры
+
+- [Изменить путь URL с правильным экранированием](#scenario-more_systems_curl_url_parts)
+
 ## Примеры вызовов
 
 [`curl_easy_getinfo_activesocket`](#worked-capi_041bb469d3981de5) · [`curl_easy_getinfo_certinfo`](#worked-capi_71867c21a4060fd2) · [`curl_easy_getinfo_cookielist`](#worked-capi_5bd8bd198bc578b7) · [`curl_easy_getinfo_effective_url`](#worked-capi_7b203014f78d8912)
@@ -291,7 +295,7 @@ net\curl\curl_easy_getinfo_activesocket(input_easy input_socket)
 ```lm2
 net\curl\curl_socket_t: socket
 net\curl\CURLcode: status net\curl\curl_easy_getinfo_activesocket(easy, @socket)
-int: connected status = 0 && socket != c.CURL_SOCKET_BAD
+int: connected status = 0 && socket != CurlNative\CURL_SOCKET_BAD()
 ```
 
 Даже при успешном запросе libcurl может вернуть `CURL_SOCKET_BAD`. Тогда у цикла событий нет сокета для наблюдения.
@@ -1290,7 +1294,7 @@ net\curl\curl_easy_setopt_conv_from_network_function(input_easy input_convert)
 
 ```lm2
 net\curl\CURLcode: status net\curl\curl_easy_setopt_conv_from_network_function(easy convert)
-int: unsupported status = c.CURLE_UNKNOWN_OPTION
+int: unsupported status = CurlNative\CURLE_UNKNOWN_OPTION()
 ```
 
 Здесь библиотека возвращает `CURLE_UNKNOWN_OPTION`. Поэтому приложение должно само преобразовать полученные байты.
@@ -6041,6 +6045,41 @@ net\curl\curl_url()
 Источник: [urlapi.h:110](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/urlapi.h#L110) · [urlapi.h:114](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/urlapi.h#L114) · [urlapi.c:46](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/curl/docs/examples/urlapi.c#L46)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTTP](https://ru.wikipedia.org/wiki/HTTP) · [Википедия: CURL](https://ru.wikipedia.org/wiki/CURL) · [Документация: curl_url](https://curl.se/libcurl/c/curl_url.html) · [Репозиторий: curl](https://github.com/curl/curl)
+
+<a id="scenario-more_systems_curl_url_parts"></a>
+**Изменить путь URL с правильным экранированием**
+
+Разберём URL с переходом a/../b, затем заменим путь на «/red blue». curl хранит части URL отдельно и кодирует пробел при записи пути.
+
+```lm3
+include: "../bindings/net.lm2"
+include: "../bindings/standard.lm2"
+include: "../bindings/extensions/base_curl.lm2"
+
+MoreSystemsCurlUrlParts:
+    return: int
+    run:
+        @net\curl\CURLU: url net\curl\curl_url()
+        Standard\assert(url != 0)
+        Standard\assert(net\curl\curl_url_set(url CurlNative\CURLUPART_URL() "https://example.test/a/../b" 0) = CurlNative\CURLUE_OK())
+        @char: text 0
+        Standard\assert(net\curl\curl_url_get(url CurlNative\CURLUPART_PATH() @text 0) = CurlNative\CURLUE_OK() && Standard\strcmp(text "/b") = 0)
+        net\curl\curl_free(text)
+        Standard\assert(net\curl\curl_url_set(url CurlNative\CURLUPART_PATH() "/red blue" CurlNative\CURLU_URLENCODE()) = CurlNative\CURLUE_OK())
+        Standard\assert(net\curl\curl_url_get(url CurlNative\CURLUPART_URL() @text 0) = CurlNative\CURLUE_OK())
+        Standard\assert(Standard\strcmp(text "https://example.test/red%20blue") = 0)
+        net\curl\curl_free(text)
+        Standard\assert(net\curl\curl_url_get(url CurlNative\CURLUPART_PATH() @text CurlNative\CURLU_URLDECODE()) = CurlNative\CURLUE_OK())
+        Standard\assert(Standard\strcmp(text "/red blue") = 0)
+        net\curl\curl_free(text)
+        net\curl\curl_url_cleanup(url)
+        Standard\puts("URL = https://example.test/red%20blue")
+        return: 0
+```
+
+Начальный путь нормализуется до /b. Полный URL становится https://example.test/red%20blue, а запрос декодированного пути возвращает «/red blue».
+
+[Прототип C99](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_curl_url_parts.c&lang=ru&ref=main#line-1) · [Пример LMX](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_curl_url_parts.lm3&lang=ru&ref=main#line-1)
 
 
 <a id="method-capi_4c6a748e9b425ef1"></a>

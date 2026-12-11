@@ -19,6 +19,10 @@ Columns start at one. For B1 the function returns 2.
 
 [`xlsxioread_sheet_last_column_index`](#method-capi_85ce5360743d7f46)
 
+## Practical examples
+
+- [Write and read a numeric XLSX row](#scenario-more_data_xlsxio_cells)
+
 ## Function examples
 
 [`xlsxioread_sheetlist_next`](#worked-capi_a10b1e417d45444b) · [`xlsxiowrite_set_row_height`](#worked-capi_4157a6593ace0f67)
@@ -1079,6 +1083,45 @@ sa: xlsxiowrite_next_row()
 Source: [xlsxio_write.h:133](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/xlsxio/include/xlsxio_write.h#L133) · [xlsxio_write.h:138](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/xlsxio/include/xlsxio_write.h#L138)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Office Open XML](https://en.wikipedia.org/wiki/Office_Open_XML) · [Repository: xlsxio](https://github.com/brechtsanders/xlsxio)
+
+<a id="scenario-more_data_xlsxio_cells"></a>
+**Write and read a numeric XLSX row**
+
+Create a Measures worksheet with two integers in its first row. Ending the row and closing the writer finishes the workbook before it is read.
+
+```lm3
+include: "../bindings/document.lm2"
+include: "../bindings/standard.lm2"
+include: "../bindings/extensions/xlsxio_xlsxio.lm2"
+
+XlsxioCells:
+    return: int
+    run:
+        document\sheet\xlsxio\xlsxiowriter: writer document\sheet\xlsxiowrite_open("values.xlsx", "Measures")
+        int64_t: first
+        int64_t: second
+        Standard\assert(writer != 0)
+        document\sheet\xlsxiowrite_add_cell_int(writer, 12)
+        document\sheet\xlsxiowrite_add_cell_int(writer, 30)
+        document\sheet\xlsxiowrite_next_row(writer)
+        Standard\assert(document\sheet\xlsxiowrite_close(writer) = 0)
+        document\sheet\xlsxio\xlsxioreader: reader document\sheet\xlsxioread_open("values.xlsx")
+        Standard\assert(reader != 0)
+        document\sheet\xlsxio\xlsxioreadersheet: worksheet document\sheet\xlsxioread_sheet_open(reader, "Measures", XlsxioNative\XLSXIOREAD_SKIP_EMPTY_ROWS())
+        Standard\assert(worksheet != 0 && document\sheet\xlsxioread_sheet_next_row(worksheet))
+        Standard\assert(document\sheet\xlsxioread_sheet_next_cell_int(worksheet, @first) && first = 12)
+        Standard\assert(document\sheet\xlsxioread_sheet_next_cell_int(worksheet, @second) && second = 30)
+        Standard\assert(first + second = 42)
+        document\sheet\xlsxioread_sheet_close(worksheet)
+        document\sheet\xlsxioread_close(reader)
+        Standard\assert(Standard\remove("values.xlsx") = 0)
+        Standard\puts("XLSX Measures: 12 + 30 = 42")
+        return: 0
+```
+
+The sequential reader returns 12 and 30, summing to 42. Close the worksheet and workbook and remove the temporary XLSX.
+
+[C99 prototype](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_data_xlsxio_cells.c&lang=en&ref=main#line-1) · [LMX source](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_data_xlsxio_cells.lm3&lang=en&ref=main#line-1)
 
 
 <a id="method-capi_b8cc93078719cbc4"></a>

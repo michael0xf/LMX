@@ -19,6 +19,10 @@ The count is 2. Each object contributes one entry regardless of its area.
 
 [`rtree_count`](#method-capi_d9aef1298360f406)
 
+## Practical examples
+
+- [Finding objects in a rectangle](#scenario-more_science_rectangle_search)
+
 ## Function examples
 
 [`rtree_delete`](#worked-capi_7a3095ca44af00de)
@@ -503,6 +507,43 @@ Returning false from the iter will stop the search.
 Source: [rtree.h:62](https://github.com/tidwall/rtree.c/blob/eebc774929f89fd5f4095f7c8835a87f2d2fb73f/rtree.h#L62) · [rtree.h:66](https://github.com/tidwall/rtree.c/blob/eebc774929f89fd5f4095f7c8835a87f2d2fb73f/rtree.h#L66)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: R-tree](https://en.wikipedia.org/wiki/R-tree) · [Repository: rtree: rtree_search](https://github.com/tidwall/rtree.c/blob/eebc774929f89fd5f4095f7c8835a87f2d2fb73f/rtree.h#L66)
+
+<a id="scenario-more_science_rectangle_search"></a>
+**Finding objects in a rectangle**
+
+Insert two rectangles with IDs 7 and 9 into an R-tree. Query [0.5,0.5]–[1.5,1.5] intersects only the first; a callback counts matches and their IDs.
+
+```lm3
+include: "../bindings/standard.lm2"
+include: "../bindings/extensions/geospatial_rtree.lm2"
+
+RectangleSearch:
+    return: int
+    run:
+        @geo\rtree\struct_rtree: tree geo\rtree_new()
+        Standard\assert(tree != 0)
+        [2]double: amin [0, 0]
+        [2]double: amax [1, 1]
+        [2]double: bmin [3, 3]
+        [2]double: bmax [4, 4]
+        [2]double: qmin [0.5, 0.5]
+        [2]double: qmax [1.5, 1.5]
+        int: first 7
+        int: second 9
+        [2]int: result [0, 0]
+        Standard\assert(geo\rtree_insert(tree @amin[0] @amax[0] @first))
+        Standard\assert(geo\rtree_insert(tree @bmin[0] @bmax[0] @second))
+        Standard\assert(geo\rtree_count(tree) = 2)
+        geo\rtree_search(tree @qmin[0] @qmax[0] RtreeNative\collectMatchedIds() @result[0])
+        Standard\assert(result[0] = 1 && result[1] = 7)
+        geo\rtree_free(tree)
+        Standard\puts("R-tree: 2 objects; query matched ID 7")
+        return: 0
+```
+
+The tree contains two objects and the query returns one object with ID 7. It stores pointers to application data, so the local IDs remain alive until the tree is freed.
+
+[C99 prototype](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_science_rectangle_search.c&lang=en&ref=main#line-1) · [LMX source](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_science_rectangle_search.lm3&lang=en&ref=main#line-1)
 
 
 <a id="method-capi_28d05c0f42570c11"></a>

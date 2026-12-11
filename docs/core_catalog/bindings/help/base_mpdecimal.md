@@ -19,6 +19,10 @@ The radix is 10. Moving left twice multiplies the place value by 10 twice, givin
 
 [`mpd_radix`](#method-capi_f065b1982630f0cd)
 
+## Practical examples
+
+- [Rounding a monetary amount to cents](#scenario-more_science_round_money_to_cents)
+
 ## Function examples
 
 [`mpd_digits_to_size`](#worked-capi_d2ebf9001f6855f8) · [`mpd_exp_digits`](#worked-capi_fae44d789ee3a2fa) · [`mpd_qnew_size`](#worked-capi_745e861197f94930) · [`mpd_qshiftr_inplace`](#worked-capi_749f22bbac3b28ab)
@@ -7092,6 +7096,48 @@ number\decimal\mpdecimal\qquantize(input_result input_a input_b input_ctx input_
 Source: [mpdecimal.h.in:484](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mpdecimal/libmpdec/mpdecimal.h.in#L484) · [mpdecimal.c:7104](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mpdecimal/libmpdec/mpdecimal.c#L7104) · [mpdecimal.h.in:1](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mpdecimal/libmpdec/mpdecimal.h.in#L1)
 
 **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Rounding](https://en.wikipedia.org/wiki/Rounding) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: mpdecimal](https://www.bytereef.org/mpdecimal/download.html)
+
+<a id="scenario-more_science_round_money_to_cents"></a>
+**Rounding a monetary amount to cents**
+
+Round decimal 1.005 to two places. HALF_EVEN rounds an exact midpoint to the nearest value whose final digit is even.
+
+```lm3
+include: "../bindings/standard.lm2"
+include: "../bindings/extensions/base_mpdecimal.lm2"
+
+RoundMoneyToCents:
+    return: int
+    run:
+        number\decimal\mpdecimal\mpd_context_t: context
+        uint32_t: status 0
+        number\decimal\defaultcontext(@context)
+        context\prec := 28
+        context\round := MpDecimalNative\roundHalfEven()
+        context\traps := 0
+        @number\decimal\mpdecimal\mpd_t: amount number\decimal\qnew()
+        @number\decimal\mpdecimal\mpd_t: quantum number\decimal\qnew()
+        @number\decimal\mpdecimal\mpd_t: rounded number\decimal\qnew()
+        Standard\assert(amount != 0 && quantum != 0 && rounded != 0)
+        number\decimal\qset_string(amount "1.005" @context @status)
+        number\decimal\qset_string(quantum "0.01" @context @status)
+        Standard\assert(status = 0)
+        number\decimal\qquantize(rounded amount quantum @context @status)
+        Standard\assert(status = (MpDecimalNative\roundedFlag() | MpDecimalNative\inexactFlag()))
+        @char: text number\decimal\to_sci(rounded 1)
+        Standard\assert(text != 0)
+        Standard\assert(Standard\strcmp(text "1.00") = 0)
+        MpDecimalNative\freeText(text)
+        number\decimal\del(rounded)
+        number\decimal\del(quantum)
+        number\decimal\del(amount)
+        Standard\puts("HALF_EVEN: 1.005 -> 1.00; Rounded + Inexact")
+        return: 0
+```
+
+The result is 1.00. Rounded and Inexact flags show that rounding occurred and changed the value; free the string and decimal objects.
+
+[C99 prototype](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_science_round_money_to_cents.c&lang=en&ref=main#line-1) · [LMX source](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_science_round_money_to_cents.lm3&lang=en&ref=main#line-1)
 
 
 <a id="method-capi_e485cf6bd2ae63ed"></a>

@@ -1,0 +1,28 @@
+include: "../net.lm2"
+include: "../os.lm2"
+include: "apr_general.h"
+include: "apr_pools.h"
+include: "apr_uri.h"
+
+AprUtilNative:
+    APR_SUCCESSCall:
+        return: int
+        run:
+            return: c.APR_SUCCESS
+    ---
+    APR_SUCCESSCallSignature :: APR_SUCCESSCall
+    @APR_SUCCESSCallSignature: APR_SUCCESS APR_SUCCESSCall\run
+    APR_URI_UNP_OMITUSERINFOCall:
+        return: uint
+        run:
+            return: c.APR_URI_UNP_OMITUSERINFO
+    ---
+    APR_URI_UNP_OMITUSERINFOCallSignature :: APR_URI_UNP_OMITUSERINFOCall
+    @APR_URI_UNP_OMITUSERINFOCallSignature: APR_URI_UNP_OMITUSERINFO APR_URI_UNP_OMITUSERINFOCall\run
+    APR_URI_UNP_OMITQUERYCall:
+        return: uint
+        run:
+            return: c.APR_URI_UNP_OMITQUERY
+    ---
+    APR_URI_UNP_OMITQUERYCallSignature :: APR_URI_UNP_OMITQUERYCall
+    @APR_URI_UNP_OMITQUERYCallSignature: APR_URI_UNP_OMITQUERY APR_URI_UNP_OMITQUERYCall\run

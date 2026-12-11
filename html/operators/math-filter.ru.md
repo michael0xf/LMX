@@ -497,6 +497,40 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Фильтр Калмана](https://ru.wikipedia.org/wiki/%D0%A4%D0%B8%D0%BB%D1%8C%D1%82%D1%80_%D0%9A%D0%B0%D0%BB%D0%BC%D0%B0%D0%BD%D0%B0) · [Репозиторий: fixkalman: kalman_correct](https://github.com/sunsided/libfixkalman/blob/fda184f12e4207efbdf8cea2a5deb7a5e4884b2b/fixkalman.h#L268)
 
+  <a id="scenario-more_science_scalar_measurement_update"></a>
+  **Уточнение скалярной оценки Калманом**
+
+  Начальная оценка равна 10 с дисперсией 4, новое измерение — 14 с такой же дисперсией. Матрица наблюдения равна 1, поэтому равная уверенность даёт коэффициент Калмана 1/2.
+
+  ```lm3
+  include: "../bindings/standard.lm2"
+  include: "../bindings/math.lm2"
+  include: "../bindings/extensions/numeric_extra_libfixmath.lm2"
+
+  ScalarMeasurementUpdate:
+      return: int
+      run:
+          math\filter\fixkalman\kalman16_t: filter
+          math\filter\fixkalman\kalman16_observation_t: observation
+          math\filter\kalman_filter_initialize(@filter 1 0)
+          math\filter\kalman_observation_initialize(@observation 1 1)
+          filter\x\data[0][0] := 10 * LibFixMathNative\one()
+          filter\P\data[0][0] := 4 * LibFixMathNative\one()
+          observation\z\data[0][0] := 14 * LibFixMathNative\one()
+          observation\H\data[0][0] := LibFixMathNative\one()
+          observation\R\data[0][0] := 4 * LibFixMathNative\one()
+          math\filter\kalman_correct(@filter @observation)
+          Standard\assert(filter\x\errors = 0 && filter\P\errors = 0)
+          Standard\assert(math\fabs(number\fixed\fix16_to_dbl(filter\x\data[0][0]) - 12) < 0.001)
+          Standard\assert(math\fabs(number\fixed\fix16_to_dbl(filter\P\data[0][0]) - 2) < 0.001)
+          Standard\puts("Kalman estimate = 12; variance = 2")
+          return: 0
+  ```
+
+  После коррекции оценка равна 12, дисперсия — 2 с допуском 0,001 в Q16.16. Проверим также отсутствие ошибок матричных операций.
+
+  [Прототип C99](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_science_scalar_measurement_update.c&lang=ru&ref=main#line-1) · [Пример LMX](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_science_scalar_measurement_update.lm3&lang=ru&ref=main#line-1)
+
 <a id="purpose-state"></a>
 ## Состояние и параметры
 
@@ -792,3 +826,7 @@ CurrentEstimate:
 Получаем указатель на столбец из двух чисел внутри фильтра. Он действителен, пока существует фильтр. Для сохранения старой оценки скопируйте значения.
 
 [`kalman_get_state_vector`](../../docs/core_catalog/bindings/help/control_extra_fixkalman.ru.md#method-capi_a9346de9013bf90a) · [Исходные данные](../../docs/core_catalog/bindings/control_extra_fixkalman.help.lm2#L57) · [Проверка вызова](../../docs/core_catalog/bindings/control_extra_fixkalman.help.lm2#L106)
+
+**Практические примеры**
+
+- [Уточнение скалярной оценки Калманом](../../docs/core_catalog/bindings/help/control_extra_fixkalman.ru.md#scenario-more_science_scalar_measurement_update)

@@ -20,6 +20,10 @@ TextWidth:
 
 [`pdf_width`](#method-capi_69504dbf1022ce9e)
 
+## Практические примеры
+
+- [Собрать страницу PDF с текстом](#scenario-more_data_pdfgen_page)
+
 ## Примеры вызовов
 
 [`pdf_add_bookmark`](#worked-capi_03b8acb9845478f8) · [`pdf_height`](#worked-capi_0664010e65fe2217)
@@ -801,6 +805,42 @@ document\pdf\pdfgen\pdf_create(input_width input_height input_info)
 Источник: [pdfgen.h:174](https://github.com/AndreRenaud/PDFGen/blob/e75438983ab0fb66f51b2cfb71b78d038b680045/pdfgen.h#L174) · [pdfgen.h:182](https://github.com/AndreRenaud/PDFGen/blob/e75438983ab0fb66f51b2cfb71b78d038b680045/pdfgen.h#L182)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Portable Document Format](https://ru.wikipedia.org/wiki/Portable_Document_Format) · [Репозиторий: pdfgen: pdf_create](https://github.com/AndreRenaud/PDFGen/blob/e75438983ab0fb66f51b2cfb71b78d038b680045/pdfgen.h#L182)
+
+<a id="scenario-more_data_pdfgen_page"></a>
+**Собрать страницу PDF с текстом**
+
+Создадим страницу 200 на 100 пунктов и поместим слово Hello шрифтом Courier. Пункт — единица длины PDF, равная 1/72 дюйма; ширину текста вычислим тем же шрифтом.
+
+```lm3
+include: "../bindings/document.lm2"
+include: "../bindings/standard.lm2"
+include: "../bindings/extensions/documents_pdfgen.lm2"
+
+PdfgenPage:
+    return: int
+    run:
+        @document\pdf\pdfgen\struct_pdf_doc: pdfDocument document\pdf\pdf_create(200, 100, 0)
+        float: width
+        [5]char: signature
+        @Standard\File: file Standard\tmpfile()
+        Standard\assert(pdfDocument != 0 && file != 0)
+        Standard\assert(document\pdf\pdf_set_font(pdfDocument, "Courier") = 0)
+        @document\pdf\pdfgen\struct_pdf_object: page document\pdf\pdf_append_page(pdfDocument)
+        Standard\assert(page != 0)
+        Standard\assert(document\pdf\pdf_add_text(pdfDocument, page, "Hello", 10, 20, 50, PdfgenNative\PDF_BLACK()) = 0)
+        Standard\assert(document\pdf\pdf_get_font_text_width(pdfDocument, "Courier", "Hello", 10, @width) = 0 && width > 29.95 && width < 29.97)
+        Standard\assert(document\pdf\pdf_save_file(pdfDocument, file) = 0)
+        Standard\rewind(file)
+        Standard\assert(Standard\fread(@signature[0], 1, 5, file) = 5 && Standard\memcmp(@signature[0], "%PDF-", 5) = 0)
+        Standard\assert(Standard\fclose(file) = 0)
+        document\pdf\pdf_destroy(pdfDocument)
+        Standard\puts("PDF page: 200 x 100; text width: 29.96")
+        return: 0
+```
+
+При размере шрифта 10 вычисленная ширина Hello составляет около 29.96 пункта. Записанный поток начинается с %PDF-, после проверки закроем файл и освободим документ.
+
+[Прототип C99](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_data_pdfgen_page.c&lang=ru&ref=main#line-1) · [Пример LMX](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_data_pdfgen_page.lm3&lang=ru&ref=main#line-1)
 
 
 <a id="method-capi_3c5cd83b84fc9838"></a>

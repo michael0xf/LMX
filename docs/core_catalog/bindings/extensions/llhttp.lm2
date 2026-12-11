@@ -1,0 +1,38 @@
+include: "llhttp.h"
+
+LlhttpNative:
+    HTTP_REQUESTValue:
+        return: int
+        get:
+            return: c.HTTP_REQUEST
+    ---
+    HTTP_REQUESTValueSignature :: HTTP_REQUESTValue
+    @HTTP_REQUESTValueSignature: HTTP_REQUEST HTTP_REQUESTValue\get
+    HTTP_RESPONSEValue:
+        return: int
+        get:
+            return: c.HTTP_RESPONSE
+    ---
+    HTTP_RESPONSEValueSignature :: HTTP_RESPONSEValue
+    @HTTP_RESPONSEValueSignature: HTTP_RESPONSE HTTP_RESPONSEValue\get
+    HTTP_GETValue:
+        return: int
+        get:
+            return: c.HTTP_GET
+    ---
+    HTTP_GETValueSignature :: HTTP_GETValue
+    @HTTP_GETValueSignature: HTTP_GET HTTP_GETValue\get
+    HPE_OKValue:
+        return: int
+        get:
+            return: c.HPE_OK
+    ---
+    HPE_OKValueSignature :: HPE_OKValue
+    @HPE_OKValueSignature: HPE_OK HPE_OKValue\get
+    HPE_INVALID_CONTENT_LENGTHValue:
+        return: int
+        get:
+            return: c.HPE_INVALID_CONTENT_LENGTH
+    ---
+    HPE_INVALID_CONTENT_LENGTHValueSignature :: HPE_INVALID_CONTENT_LENGTHValue
+    @HPE_INVALID_CONTENT_LENGTHValueSignature: HPE_INVALID_CONTENT_LENGTH HPE_INVALID_CONTENT_LENGTHValue\get

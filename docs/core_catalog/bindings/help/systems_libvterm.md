@@ -21,6 +21,10 @@ All 3 bytes are consumed. One position remains free on the first row.
 
 [`vterm_input_write`](#method-capi_1c04d5e5b12cc7e6)
 
+## Practical examples
+
+- [Apply carriage return to a terminal screen](#scenario-more_systems_terminal_cursor)
+
 ## Function examples
 
 [`vterm_color_is_equal`](#worked-capi_227a9c57f3389ea0) · [`vterm_keyboard_end_paste`](#worked-capi_90536870260477b1) · [`vterm_output_get_buffer_size`](#worked-capi_4189fea112c1b213) · [`vterm_output_set_callback`](#worked-capi_fcb66b4b84a3f48b)
@@ -696,6 +700,44 @@ ui\terminal\libvterm\vterm_new(input_rows input_cols)
 Source: [vterm.h:340](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libvterm/include/vterm.h#L340) · [vterm.h:341](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libvterm/include/vterm.h#L341) · [vterm-dump.c:228](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/libvterm/bin/vterm-dump.c#L228)
 
 **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Terminal emulator](https://en.wikipedia.org/wiki/Terminal_emulator) · [Author's source: libvterm](https://www.leonerd.org.uk/code/libvterm/)
+
+<a id="scenario-more_systems_terminal_cursor"></a>
+**Apply carriage return to a terminal screen**
+
+Feed a virtual terminal “abc”, a carriage return and “X”. A carriage return moves the cursor to the start of the current row.
+
+```lm3
+include: "../bindings/ui.lm2"
+include: "../bindings/standard.lm2"
+
+MoreSystemsTerminalCursor:
+    return: int
+    run:
+        @ui\terminal\libvterm\VTerm: terminal ui\terminal\libvterm\vterm_new(2 8)
+        Standard\assert(terminal != 0)
+        @ui\terminal\libvterm\VTermScreen: screen ui\terminal\libvterm\vterm_obtain_screen(terminal)
+        ui\terminal\libvterm\vterm_screen_reset(screen 1)
+        Standard\assert(ui\terminal\libvterm\vterm_input_write(terminal "abc\rX" 5) = 5)
+        ui\terminal\libvterm\VTermRect: area
+        area\start_row := 0
+        area\end_row := 1
+        area\start_col := 0
+        area\end_col := 3
+        [8]char: text
+        Standard\memset(@text[0] 0 8)
+        Standard\assert(ui\terminal\libvterm\vterm_screen_get_text(screen @text[0] 8 area) = 3)
+        Standard\assert(Standard\memcmp(@text[0] "Xbc" 3) = 0)
+        ui\terminal\libvterm\VTermPos: cursor
+        ui\terminal\libvterm\vterm_state_get_cursorpos(ui\terminal\libvterm\vterm_obtain_state(terminal) @cursor)
+        Standard\assert(cursor\row = 0 && cursor\col = 1)
+        ui\terminal\libvterm\vterm_free(terminal)
+        Standard\puts("terminal text = Xbc; cursor = (0, 1)")
+        return: 0
+```
+
+The screen contains “Xbc” and the cursor is at column 1. The screen lives in memory and requires no terminal window.
+
+[C99 prototype](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_terminal_cursor.c&lang=en&ref=main#line-1) · [LMX source](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_terminal_cursor.lm3&lang=en&ref=main#line-1)
 
 
 <a id="method-capi_492ac9a7dec72247"></a>

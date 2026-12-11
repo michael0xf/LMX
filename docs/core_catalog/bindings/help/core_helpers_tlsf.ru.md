@@ -18,6 +18,10 @@ PoolAlignment:
 
 [`tlsf_align_size`](#method-capi_3fc7eeb5bb58776d)
 
+## Практические примеры
+
+- [Изменить размер блока в собственном пуле](#scenario-more_systems_tlsf_resize)
+
 ## Примеры вызовов
 
 [`tlsf_check`](#worked-capi_6cd6e0531a558856) · [`tlsf_size`](#worked-capi_3d226a183b34852d)
@@ -351,6 +355,40 @@ os\memory\tlsf\tlsf_create_with_pool(input_mem input_bytes)
 Источник: [tlsf.h:54](https://github.com/mattconte/tlsf/blob/deff9ab509341f264addbd3c8ada533678591905/tlsf.h#L54)
 
 **По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: Менеджер памяти](https://ru.wikipedia.org/wiki/%D0%9C%D0%B5%D0%BD%D0%B5%D0%B4%D0%B6%D0%B5%D1%80_%D0%BF%D0%B0%D0%BC%D1%8F%D1%82%D0%B8) · [Репозиторий: tlsf](https://github.com/mattconte/tlsf)
+
+<a id="scenario-more_systems_tlsf_resize"></a>
+**Изменить размер блока в собственном пуле**
+
+Отдадим TLSF область из 8192 байтов и запишем сообщение в небольшой блок. Пул — область памяти, из которой распределитель выдаёт отдельные блоки.
+
+```lm3
+include: "../bindings/os.lm2"
+include: "../bindings/standard.lm2"
+
+MoreSystemsTlsfResize:
+    return: int
+    run:
+        @: storage Standard\malloc(8192)
+        Standard\assert(storage != 0)
+        os\memory\tlsf\tlsf_t: pool os\memory\tlsf\tlsf_create_with_pool(storage 8192)
+        Standard\assert(pool != 0)
+        @char: text os\memory\tlsf\tlsf_malloc(pool 16)
+        Standard\assert(text != 0)
+        Standard\memcpy(text "saved message" 14)
+        @char: larger os\memory\tlsf\tlsf_realloc(pool text 128)
+        Standard\assert(larger != 0 && Standard\strcmp(larger "saved message") = 0)
+        Standard\assert(os\memory\tlsf\tlsf_block_size(larger) >= 128)
+        os\memory\tlsf\tlsf_free(pool larger)
+        Standard\assert(os\memory\tlsf\tlsf_check(pool) = 0)
+        os\memory\tlsf\tlsf_destroy(pool)
+        Standard\free(storage)
+        Standard\puts("TLSF: message preserved after growth")
+        return: 0
+```
+
+Увеличение до 128 байтов сохраняет сообщение. После освобождения блока проверка внутренних связей пула завершается без ошибок.
+
+[Прототип C99](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_tlsf_resize.c&lang=ru&ref=main#line-1) · [Пример LMX](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_tlsf_resize.lm3&lang=ru&ref=main#line-1)
 
 
 <a id="method-capi_7f5bb61fc008155c"></a>

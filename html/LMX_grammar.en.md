@@ -153,13 +153,11 @@ In executable code, variable and Structure names **without backticks** start wit
 [A-Za-z_][A-Za-z0-9_]*
 ```
 
-**Backtick-quoted names may contain any characters except the zero byte (NUL), including in executable code.** Spaces, operation signs and line breaks inside the backticks belong to the name. The digit `0` is allowed: it differs from the character with code 0. The exact spelling rules follow below.
-
 Access to a data field preserves its written name. The restriction on ordinary declarations in code does not rename data fields.
 
 #### Exact names
 
-Backticks delimit an **exact identifier** when a name needs spaces, punctuation or another spelling that ordinary syntax would split:
+**Backtick-quoted names may contain any characters except the zero byte (NUL), including in executable code.** Spaces, operation signs and line breaks inside the backticks belong to the name. The digit `0` is allowed: it differs from the character with code 0. For example:
 
 ```lmx
 plainName
@@ -179,7 +177,7 @@ Names:
 
 `Names` contains three Frames with different heads. The third head is one exact name containing a space; its body contains only the atom `third`.
 
-Case, Unicode, spaces and line breaks remain as written. A backslash inside the name is an ordinary character. The closing backtick is required; the character with code 0 is not allowed in a name.
+Names are compared with their case and original Unicode form preserved. A backslash inside the name is an ordinary character. The closing backtick is required.
 
 The structural grammar has no reserved names: `node` is parsed in the same way as `field`. Semantics determines a name's meaning during execution; this section determines its spelling and boundaries.
 

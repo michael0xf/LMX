@@ -1,0 +1,15 @@
+include: "../bindings/ui.lm2"
+include: "../bindings/standard.lm2"
+
+MoreSystemsTinyfdConsoleSettings:
+    return: int
+    run:
+        int: original ui\tinyfiledialogs\tinyfd_getGlobalInt("tinyfd_forceConsole")
+        Standard\assert(original >= 0)
+        Standard\assert(ui\tinyfiledialogs\tinyfd_setGlobalInt("tinyfd_forceConsole" 1) = 1)
+        Standard\assert(ui\tinyfiledialogs\tinyfd_getGlobalInt("tinyfd_forceConsole") = 1)
+        Standard\assert(ui\tinyfiledialogs\tinyfd_setGlobalInt("unknown_setting" 1) = -1)
+        Standard\assert(ui\tinyfiledialogs\tinyfd_setGlobalInt("tinyfd_forceConsole" original) = original)
+        Standard\assert(ui\tinyfiledialogs\tinyfd_getGlobalInt("tinyfd_forceConsole") = original)
+        Standard\puts("dialog console preference set and restored")
+        return: 0

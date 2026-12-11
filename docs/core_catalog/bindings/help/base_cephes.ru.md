@@ -334,25 +334,24 @@ math\cephes\bdtr(input_k input_n input_p)
 
 В партии проверяют 10 независимых изделий; вероятность дефекта у каждого равна 0,1. Партию принимают, если найдут не более одного дефекта. Биномиальная функция распределения bdtr суммирует вероятности нуля и одного дефекта.
 
-```lm2
+```lm3
+include: "../bindings/standard.lm2"
 include: "../bindings/math.lm2"
-include: "<assert.h>" "<stdio.h>" "<math.h>"
-include: "lmx_cephes.h"
 
 CephesBinomialInspection:
     return: int
     run:
         double: accepted math\bdtr(1 10 0.1)
         double: rejected math\bdtrc(1 10 0.1)
-        c.assert(c.fabs(accepted - 0.7360989291) < 1e-12)
-        c.assert(c.fabs(accepted + rejected - 1.0) < 1e-12)
-        c.puts("accept = 0.7360989291; reject = 0.2639010709")
+        Standard\assert(math\fabs(accepted - 0.7360989291) < 1e-12)
+        Standard\assert(math\fabs(accepted + rejected - 1.0) < 1e-12)
+        Standard\puts("accept = 0.7360989291; reject = 0.2639010709")
         return: 0
 ```
 
 Вероятность приёмки равна 0,7360989291, отказа — 0,2639010709. Их сумма равна единице.
 
-[Прототип C99](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fcephes-binomial-inspection.c&lang=ru&ref=main#line-1) · [Пример LMX](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fcephes-binomial-inspection.lm2&lang=ru&ref=main#line-1)
+[Прототип C99](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fcephes-binomial-inspection.c&lang=ru&ref=main#line-1) · [Пример LMX](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fcephes-binomial-inspection.lm3&lang=ru&ref=main#line-1)
 
 
 <a id="method-capi_cade60fb8ada0294"></a>
@@ -2121,25 +2120,24 @@ Permutations:
 
 Пять различных задач можно расставить в 5! порядках. Для положительного целого n гамма-функция удовлетворяет Γ(n+1)=n!, поэтому вычислим Γ(6). Дополнительно проверим значение Γ(1/2), равное √π.
 
-```lm2
+```lm3
+include: "../bindings/standard.lm2"
 include: "../bindings/math.lm2"
-include: "<assert.h>" "<stdio.h>" "<math.h>"
-include: "lmx_cephes.h"
 
 CephesGammaFactorial:
     return: int
     run:
         double: orders math\gamma(6.0)
         double: half math\gamma(0.5)
-        c.assert(orders = 120.0)
-        c.assert(c.fabs(half - c.sqrt(3.14159265358979323846)) < 1e-12)
-        c.puts("permutations of five tasks = 120")
+        Standard\assert(orders = 120.0)
+        Standard\assert(math\fabs(half - math\sqrt(3.14159265358979323846)) < 1e-12)
+        Standard\puts("permutations of five tasks = 120")
         return: 0
 ```
 
 Получается 120 порядков. Проверка полуцелого аргумента показывает, что гамма-функция продолжает факториал на нецелые значения.
 
-[Прототип C99](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fcephes-gamma-factorial.c&lang=ru&ref=main#line-1) · [Пример LMX](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fcephes-gamma-factorial.lm2&lang=ru&ref=main#line-1)
+[Прототип C99](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fcephes-gamma-factorial.c&lang=ru&ref=main#line-1) · [Пример LMX](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fcephes-gamma-factorial.lm3&lang=ru&ref=main#line-1)
 
 
 <a id="method-capi_41ebe945bc9f9968"></a>
@@ -2769,26 +2767,25 @@ math\cephes\j0(input_x)
 
 Радиальный профиль круглой мембраны описан функцией Бесселя J₀. В центре его нормированная амплитуда равна единице. Проверим первый узел профиля при безразмерном радиусе 2,4048255577 и смену знака по обе стороны от него.
 
-```lm2
+```lm3
+include: "../bindings/standard.lm2"
 include: "../bindings/math.lm2"
-include: "<assert.h>" "<stdio.h>" "<math.h>"
-include: "lmx_cephes.h"
 
 CephesBesselRadialNode:
     return: int
     run:
         double: node 2.4048255576957728
-        c.assert(math\j0(0.0) = 1.0)
-        c.assert(c.fabs(math\j0(node)) < 1e-12)
-        c.assert(math\j0(2.0) > 0.0)
-        c.assert(math\j0(3.0) < 0.0)
-        c.puts("first radial node = 2.4048255577")
+        Standard\assert(math\j0(0.0) = 1.0)
+        Standard\assert(math\fabs(math\j0(node)) < 1e-12)
+        Standard\assert(math\j0(2.0) > 0.0)
+        Standard\assert(math\j0(3.0) < 0.0)
+        Standard\puts("first radial node = 2.4048255577")
         return: 0
 ```
 
 J₀(0)=1, значение в узле близко к нулю, а между радиусами 2 и 3 знак меняется с плюса на минус. Это позволяет отделить центральную область профиля от следующего кольца.
 
-[Прототип C99](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fcephes-bessel-radial-node.c&lang=ru&ref=main#line-1) · [Пример LMX](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fcephes-bessel-radial-node.lm2&lang=ru&ref=main#line-1)
+[Прототип C99](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fcephes-bessel-radial-node.c&lang=ru&ref=main#line-1) · [Пример LMX](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fcephes-bessel-radial-node.lm3&lang=ru&ref=main#line-1)
 
 
 <a id="method-capi_fde57f70be327a65"></a>
@@ -3311,10 +3308,9 @@ math\cephes\log1p(input_x)
 
 Относительное изменение величины равно 10⁻¹². Переведём его в логарифмическую шкалу с помощью log1p, а затем восстановим исходное изменение через expm1. Эти функции вычисляют log(1+x) и exp(x)−1 непосредственно, без вычитания почти одинаковых чисел.
 
-```lm2
+```lm3
+include: "../bindings/standard.lm2"
 include: "../bindings/math.lm2"
-include: "<assert.h>" "<stdio.h>" "<math.h>"
-include: "lmx_cephes.h"
 
 CephesSmallRelativeChange:
     return: int
@@ -3322,15 +3318,15 @@ CephesSmallRelativeChange:
         double: relativeChange 1e-12
         double: logarithmicChange math\log1p(relativeChange)
         double: recovered math\expm1(logarithmicChange)
-        c.assert(logarithmicChange > 0.0)
-        c.assert(c.fabs(recovered - relativeChange) < 1e-27)
-        c.puts("relative change recovered = 1e-12")
+        Standard\assert(logarithmicChange > 0.0)
+        Standard\assert(math\fabs(recovered - relativeChange) < 1e-27)
+        Standard\puts("relative change recovered = 1e-12")
         return: 0
 ```
 
 Обратное преобразование сохраняет относительное изменение с погрешностью меньше 10⁻²⁷. Такой приём полезен для накопления очень малых изменений.
 
-[Прототип C99](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fcephes-small-relative-change.c&lang=ru&ref=main#line-1) · [Пример LMX](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fcephes-small-relative-change.lm2&lang=ru&ref=main#line-1)
+[Прототип C99](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fcephes-small-relative-change.c&lang=ru&ref=main#line-1) · [Пример LMX](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fcephes-small-relative-change.lm3&lang=ru&ref=main#line-1)
 
 
 <a id="method-capi_8e816e1b7f7cfe00"></a>
@@ -3566,24 +3562,23 @@ BelowAverage:
 
 Погрешность измерения имеет нормальное распределение со средним 0 и стандартным отклонением 0,5 мм. Найдём долю измерений в пределах ±1 мм: переведём границы в единицы стандартного отклонения и вычтем два значения функции распределения.
 
-```lm2
+```lm3
+include: "../bindings/standard.lm2"
 include: "../bindings/math.lm2"
-include: "<assert.h>" "<stdio.h>" "<math.h>"
-include: "lmx_cephes.h"
 
 CephesNormalTolerance:
     return: int
     run:
         double: sigma 0.5
         double: probability math\ndtr(1.0 / sigma) - math\ndtr(-1.0 / sigma)
-        c.assert(c.fabs(probability - 0.9544997361036416) < 1e-12)
-        c.puts("within tolerance = 95.45%")
+        Standard\assert(math\fabs(probability - 0.9544997361036416) < 1e-12)
+        Standard\puts("within tolerance = 95.45%")
         return: 0
 ```
 
 В допуск попадает около 95,45% измерений. Функция ndtr возвращает накопленную вероятность слева от границы, поэтому для интервала нужны два вызова.
 
-[Прототип C99](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fcephes-normal-tolerance.c&lang=ru&ref=main#line-1) · [Пример LMX](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fcephes-normal-tolerance.lm2&lang=ru&ref=main#line-1)
+[Прототип C99](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fcephes-normal-tolerance.c&lang=ru&ref=main#line-1) · [Пример LMX](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fcephes-normal-tolerance.lm3&lang=ru&ref=main#line-1)
 
 
 <a id="method-capi_f95e398fdfa64a9a"></a>
@@ -3635,25 +3630,24 @@ MedianPosition:
 
 Распределение результатов имеет среднее 100 и стандартное отклонение 15. Найдём границу, выше которой лежат 5% результатов. Обратная функция распределения ndtri даёт стандартную координату для вероятности 0,95; затем вернёмся к исходной шкале.
 
-```lm2
+```lm3
+include: "../bindings/standard.lm2"
 include: "../bindings/math.lm2"
-include: "<assert.h>" "<stdio.h>" "<math.h>"
-include: "lmx_cephes.h"
 
 CephesNormalQuantile:
     return: int
     run:
         double: z math\ndtri(0.95)
         double: cutoff 100.0 + 15.0 * z
-        c.assert(c.fabs(cutoff - 124.67280440427209) < 1e-10)
-        c.assert(c.fabs(math\ndtr(z) - 0.95) < 1e-12)
-        c.puts("95th percentile = 124.673")
+        Standard\assert(math\fabs(cutoff - 124.67280440427209) < 1e-10)
+        Standard\assert(math\fabs(math\ndtr(z) - 0.95) < 1e-12)
+        Standard\puts("95th percentile = 124.673")
         return: 0
 ```
 
 Порог равен приблизительно 124,673. Обратная проверка через ndtr возвращает вероятность 0,95.
 
-[Прототип C99](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fcephes-normal-quantile.c&lang=ru&ref=main#line-1) · [Пример LMX](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fcephes-normal-quantile.lm2&lang=ru&ref=main#line-1)
+[Прототип C99](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fcephes-normal-quantile.c&lang=ru&ref=main#line-1) · [Пример LMX](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fcephes-normal-quantile.lm3&lang=ru&ref=main#line-1)
 
 
 <a id="method-capi_3887f01ee3306290"></a>
@@ -3801,25 +3795,24 @@ math\cephes\pdtrc(input_k input_m)
 
 За минуту поступает в среднем два независимых запроса, а обработчик успевает выполнить четыре. Для числа запросов используем распределение Пуассона. pdtrc(4, 2) сразу вычисляет вероятность получить больше четырёх запросов.
 
-```lm2
+```lm3
+include: "../bindings/standard.lm2"
 include: "../bindings/math.lm2"
-include: "<assert.h>" "<stdio.h>" "<math.h>"
-include: "lmx_cephes.h"
 
 CephesPoissonCapacity:
     return: int
     run:
         double: overload math\pdtrc(4 2.0)
         double: withinCapacity math\pdtr(4 2.0)
-        c.assert(c.fabs(overload - 0.05265301734371116) < 1e-12)
-        c.assert(c.fabs(overload + withinCapacity - 1.0) < 1e-12)
-        c.puts("overload probability = 0.0526530173")
+        Standard\assert(math\fabs(overload - 0.05265301734371116) < 1e-12)
+        Standard\assert(math\fabs(overload + withinCapacity - 1.0) < 1e-12)
+        Standard\puts("overload probability = 0.0526530173")
         return: 0
 ```
 
 Вероятность перегрузки составляет около 5,2653%. Дополняющая вероятность для четырёх или меньшего числа запросов доводит сумму до единицы.
 
-[Прототип C99](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fcephes-poisson-capacity.c&lang=ru&ref=main#line-1) · [Пример LMX](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fcephes-poisson-capacity.lm2&lang=ru&ref=main#line-1)
+[Прототип C99](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fcephes-poisson-capacity.c&lang=ru&ref=main#line-1) · [Пример LMX](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fcephes-poisson-capacity.lm3&lang=ru&ref=main#line-1)
 
 
 <a id="method-capi_a5ad1332305dd793"></a>
@@ -3889,23 +3882,23 @@ math\cephes\polevl(input_x input_coef input_N)
 
 Сырой отсчёт датчика равен 3. Калибровочная формула 2x² − 3x + 5 переводит его в измеренную величину. Передадим коэффициенты Cephes в порядке от старшей степени к свободному члену и отдельно укажем степень 2.
 
-```lm2
+```lm3
+include: "../bindings/standard.lm2"
 include: "../bindings/math.lm2"
-include: "<assert.h>" "<stdio.h>"
 
 CalibrationPolynomial:
     return: int
     run:
         [3]double: coefficients [2.0, -3.0, 5.0]
         double: measurement math\polevl(3.0 @coefficients[0] 2)
-        c.assert(measurement = 14.0)
-        c.puts("calibrated = 14")
+        Standard\assert(measurement = 14.0)
+        Standard\puts("calibrated = 14")
         return: 0
 ```
 
 Вычисленное значение равно 14. Тот же массив коэффициентов можно применять к следующим отсчётам.
 
-[Прототип C99](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fcephes-calibration-polynomial.c&lang=ru&ref=main#line-1) · [Пример LMX](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fcephes-calibration-polynomial.lm2&lang=ru&ref=main#line-1)
+[Прототип C99](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fcephes-calibration-polynomial.c&lang=ru&ref=main#line-1) · [Пример LMX](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fcephes-calibration-polynomial.lm3&lang=ru&ref=main#line-1)
 
 
 <a id="method-capi_e6847b79377ea5d9"></a>

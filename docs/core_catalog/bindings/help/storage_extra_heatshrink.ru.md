@@ -19,6 +19,10 @@ PendingOutput:
 
 [`heatshrink_decoder_finish`](#method-capi_0789c79a656d9661)
 
+## Практические примеры
+
+- [Сжать повторяющиеся данные потоком heatshrink](#scenario-more_data_heatshrink_roundtrip)
+
 ## Как читать справку
 
 В форме вызова `input_` обозначает значение из таблицы аргументов. До вызова подготовьте объекты и буферы. Сохраняйте их, пока библиотека ими пользуется.
@@ -423,3 +427,58 @@ archive\heatshrink\heatshrink_encoder_sink(input_hse input_in_buf input_size inp
 Источник: [heatshrink_encoder.h:93](https://github.com/atomicobject/heatshrink/blob/7d419e1fa4830d0b919b9b6a91fe2fb786cf3280/heatshrink_encoder.h#L93) · [heatshrink_encoder.h:96](https://github.com/atomicobject/heatshrink/blob/7d419e1fa4830d0b919b9b6a91fe2fb786cf3280/heatshrink_encoder.h#L96) · [heatshrink_encoder.h:93](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/heatshrink/heatshrink_encoder.h#L93)
 
 **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: LZSS](https://ru.wikipedia.org/wiki/LZSS) · [Репозиторий: heatshrink: heatshrink_encoder_sink](https://github.com/atomicobject/heatshrink/blob/7d419e1fa4830d0b919b9b6a91fe2fb786cf3280/heatshrink_encoder.h#L96)
+
+<a id="scenario-more_data_heatshrink_roundtrip"></a>
+**Сжать повторяющиеся данные потоком heatshrink**
+
+Передадим 32 байта повторяющегося текста кодировщику с окном 256 байтов. Завершение ввода и выборка выхода — отдельные операции: опрашиваем кодировщик, пока не забраны все данные.
+
+```lm3
+include: "../bindings/archive.lm2"
+include: "../bindings/standard.lm2"
+include: "../bindings/extensions/storage_extra_heatshrink.lm2"
+
+HeatshrinkRoundtrip:
+    return: int
+    run:
+        []char: input "abababababababababababababababab\0"
+        [64]uint8_t: compressed
+        [64]uint8_t: restored
+        @archive\heatshrink\heatshrink_encoder: encoder archive\heatshrink_encoder_alloc(8, 4)
+        @archive\heatshrink\heatshrink_decoder: decoder archive\heatshrink_decoder_alloc(64, 8, 4)
+        size_t: accepted
+        size_t: produced
+        size_t: encoded 0
+        size_t: decoded 0
+        int: finished 0
+        Standard\assert(encoder != 0 && decoder != 0)
+        Standard\assert(archive\heatshrink_encoder_sink(encoder, (cast: (@uint8_t) @input[0]), 32, @accepted) = HeatshrinkNative\HSER_SINK_OK() && accepted = 32)
+        while: !finished
+            archive\heatshrink\HSE_finish_res: finish archive\heatshrink_encoder_finish(encoder)
+            Standard\assert(finish >= 0)
+            archive\heatshrink\HSE_poll_res: poll HeatshrinkNative\HSER_POLL_MORE()
+            while: poll = HeatshrinkNative\HSER_POLL_MORE()
+                Standard\assert(encoded < 64)
+                poll := archive\heatshrink_encoder_poll(encoder, @compressed[encoded], 64 - encoded, @produced)
+                Standard\assert(poll >= 0)
+                encoded := encoded + produced
+            finished := finish = HeatshrinkNative\HSER_FINISH_DONE()
+        Standard\assert(encoded < 32)
+        Standard\assert(archive\heatshrink_decoder_sink(decoder, @compressed[0], encoded, @accepted) = HeatshrinkNative\HSDR_SINK_OK() && accepted = encoded)
+        archive\heatshrink\HSD_poll_res: decodePoll HeatshrinkNative\HSDR_POLL_MORE()
+        while: decodePoll = HeatshrinkNative\HSDR_POLL_MORE()
+            Standard\assert(decoded < 64)
+            decodePoll := archive\heatshrink_decoder_poll(decoder, @restored[decoded], 64 - decoded, @produced)
+            Standard\assert(decodePoll >= 0)
+            decoded := decoded + produced
+        Standard\assert(archive\heatshrink_decoder_finish(decoder) = HeatshrinkNative\HSDR_FINISH_DONE())
+        Standard\assert(decoded = 32 && Standard\memcmp(@input[0], @restored[0], 32) = 0)
+        archive\heatshrink_decoder_free(decoder)
+        archive\heatshrink_encoder_free(encoder)
+        Standard\puts("heatshrink: compressed and restored 32 bytes")
+        return: 0
+```
+
+Сжатое представление короче исходного; декодер с теми же параметрами восстанавливает все 32 байта. Каждый вызов проверяет фактическое число принятых или выданных байтов и свободное место буфера.
+
+[Прототип C99](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_data_heatshrink_roundtrip.c&lang=ru&ref=main#line-1) · [Пример LMX](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_data_heatshrink_roundtrip.lm3&lang=ru&ref=main#line-1)

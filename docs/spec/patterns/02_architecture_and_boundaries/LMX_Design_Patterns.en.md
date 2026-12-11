@@ -13,7 +13,7 @@ All eleven original entries remain. Layered, Hexagonal, Clean, and Onion overlap
 
 ## Catalog
 
-### 005. [Layered Architecture](005_layered_architecture_comparision.md)
+### 005. [Layered Architecture](005_layered_architecture_comparision.en.md)
 
 Presentation calls the application layer, which calls the data layer.
 
@@ -23,7 +23,7 @@ Presentation calls the application layer, which calls the data layer.
 
 The application intentionally depends on concrete data, unlike dependency inversion in the following three patterns.
 
-### 006. [Hexagonal Architecture (Ports and Adapters)](006_hexagonal_architecture_comparision.md)
+### 006. [Hexagonal Architecture (Ports and Adapters)](006_hexagonal_architecture_comparision.en.md)
 
 The application core receives external dependencies through ports.
 
@@ -33,7 +33,7 @@ The application core receives external dependencies through ports.
 
 The port is ()→int and is called once in every language. A function is sufficient; a separate adapter class is optional.
 
-### 007. [Clean Architecture](007_clean_architecture_comparision.md)
+### 007. [Clean Architecture](007_clean_architecture_comparision.en.md)
 
 Domain policy and the use case are separated from the outer presentation.
 
@@ -43,7 +43,7 @@ Domain policy and the use case are separated from the outer presentation.
 
 The key is dependency direction toward policy/use cases. The single-file example shows links; project modules enforce the boundary.
 
-### 008. [Onion Architecture](008_onion_architecture_comparision.md)
+### 008. [Onion Architecture](008_onion_architecture_comparision.en.md)
 
 A domain entity is central; application behavior uses an outer persistence port.
 
@@ -53,7 +53,7 @@ A domain entity is central; application behavior uses an outer persistence port.
 
 This highlights Onion’s entity-centered arrangement. It overlaps with Hexagonal/Clean but remains a separate original entry.
 
-### 009. [Microservices](009_microservices_comparision.md)
+### 009. [Microservices](009_microservices_comparision.en.md)
 
 Services have independent deployment boundaries and communicate through a transport contract.
 
@@ -63,7 +63,7 @@ Services have independent deployment boundaries and communicate through a transp
 
 LMX already has an HTTP transport profile. Java/Go Exchange is the same excluded adapter. A common external fixture supplies quantity=3, checks endpoint/route, and invokes catalog; this checks the business boundary, not network deployment.
 
-### 010. [Event-Driven Architecture](010_event_driven_architecture_comparision.md)
+### 010. [Event-Driven Architecture](010_event_driven_architecture_comparision.en.md)
 
 A publisher reports a fact and independent subscribers process the event.
 
@@ -73,23 +73,23 @@ A publisher reports a fact and independent subscribers process the event.
 
 Explicit recipients make the example deterministic; a subscription catalog can live in a router Message. Java/Go Delivery must provide equivalent separate delivery lanes.
 
-### 013. [Pipe and Filter](013_pipe_and_filter_comparision.md)
+### 013. [Pipe and Filter](013_pipe_and_filter_comparision.en.md)
 
 Independent transformations are connected in an ordered data flow.
 
-**Separate implementation comparison:** [093. Pipe — implementation](093_pipe_implementation_comparision.md)
+**Separate implementation comparison:** [093. Pipe — implementation](093_pipe_implementation_comparision.en.md)
 
 **Scenario:** For one item -3, normalize its sign, double it, then add 1.
 
 **Observation:** 7; intermediate values are 3 and 6.
 
-The finite 22-Nov contract and short LMX client are restored. Controls retain the natural standard facilities from 23-Nov. The narrow LMX implementation is shown separately; the wider 23-Nov algorithm has its own contract. The LMX implementation is shared and generic; the foreign client retains its stated application profile. The source comparison does not equate the complete general-purpose library coverage.
+The pipeline passes each stage’s result to the next stage. LMX uses the shared `pipe`, Java uses `IntUnaryOperator.andThen`, and Go uses nested calls for this fixed set of stages. All three preserve stage order and evaluate each stage once. Example 093 separately explains the stage traversal algorithm.
 
-### 093. [Pipe — implementation](093_pipe_implementation_comparision.md)
+### 093. [Pipe — implementation](093_pipe_implementation_comparision.en.md)
 
 Generic pipe applies stages to a value whose actual type may change between stages.
 
-**Usage examples:** [013. Pipe and Filter](013_pipe_and_filter_comparision.md)
+**Usage examples:** [013. Pipe and Filter](013_pipe_and_filter_comparision.en.md)
 
 **Scenario:** Receive an int and an ordered list of int→int callables. Apply each once; return the input for an empty list.
 
@@ -97,7 +97,7 @@ Generic pipe applies stages to a value whose actual type may change between stag
 
 The expression executor forms LMX right; the library explicitly iterates it. Java uses an int-specialized functional interface, Go ordinary functions and a variadic slice. None imports the ready Pipe or a ready pipeline/fold to implement Pipe. The wider 23-Nov contract remains in a separate comparison and does not replace this finite task.
 
-### 014. [Blackboard](014_blackboard_comparision.md)
+### 014. [Blackboard](014_blackboard_comparision.en.md)
 
 Independent knowledge sources read a common board and contribute applicable facts.
 
@@ -107,7 +107,7 @@ Independent knowledge sources read a common board and contribute applicable fact
 
 The B→A order distinguishes this from a fixed filter chain. Knowledge sources test applicability; the controller repeats until no change.
 
-### 015. [Microkernel / Plug-in](015_microkernel_comparision.md)
+### 015. [Microkernel / Plug-in](015_microkernel_comparision.en.md)
 
 A stable core provides an extension point with replaceable implementation.
 
@@ -117,7 +117,7 @@ A stable core provides an extension point with replaceable implementation.
 
 This compares one minimal extension point. A multi-name registry and discovery are unnecessary for this single point; every implementation has replaceable behavior.
 
-### 046. [Anti-Corruption Layer (ACL)](046_anti_corruption_layer_comparision.md)
+### 046. [Anti-Corruption Layer (ACL)](046_anti_corruption_layer_comparision.en.md)
 
 A translation boundary preserves domain meaning when accessing another system.
 
@@ -127,7 +127,7 @@ A translation boundary preserves domain meaning when accessing another system.
 
 The ACL translates semantics, not just method names. Moving Legacy behind HTTP does not remove that responsibility; the transport adapter remains separate.
 
-### 047. [Strangler Fig](047_strangler_fig_comparision.md)
+### 047. [Strangler Fig](047_strangler_fig_comparision.en.md)
 
 A router progressively moves selected capabilities to a new implementation.
 

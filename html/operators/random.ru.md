@@ -876,6 +876,10 @@ FirstDraw:
 
 [`lmx_rng_next`](../../docs/core_catalog/bindings/help/base_xoshiro.ru.md#method-capi_7976a554554eb93e) · [Исходные данные](../../docs/core_catalog/bindings/base_xoshiro.help.lm2#L47) · [Проверка вызова](../../docs/core_catalog/bindings/base_xoshiro.help.lm2#L60)
 
+**Практические примеры**
+
+- [Повторение случайных координат](../../docs/core_catalog/bindings/help/base_xoshiro.ru.md#scenario-more_science_repeatable_uniform)
+
 <a id="family-pcg-common"></a>
 ### PCG: общие преобразования
 
@@ -1823,10 +1827,9 @@ FirstDraw:
 
   Два генератора PCG получают одинаковое начальное состояние 42 и номер последовательности 54. Получим по шесть 32-битных чисел от каждого и проверим совпадение. Отдельно сверим первые два числа с фиксированными эталонами.
 
-  ```lm2
+  ```lm3
+  include: "../bindings/standard.lm2"
   include: "../bindings/random.lm2"
-  include: "<assert.h>" "<stdio.h>" "<math.h>"
-  include: "pcg_variants.h"
 
   PcgRepeatableSequence:
       return: int
@@ -1839,17 +1842,17 @@ FirstDraw:
           int: i 0
           while: i < 6
               sequence[i] := random\pcg_setseq_64_xsh_rr_32_random_r(@first)
-              c.assert(sequence[i] = random\pcg_setseq_64_xsh_rr_32_random_r(@second))
+              Standard\assert(sequence[i] = random\pcg_setseq_64_xsh_rr_32_random_r(@second))
               i := i + 1
-          c.assert(sequence[0] = 2707161783)
-          c.assert(sequence[1] = 2068313097)
-          c.puts("repeatable prefix = 2707161783, 2068313097")
+          Standard\assert(sequence[0] = 2707161783)
+          Standard\assert(sequence[1] = 2068313097)
+          Standard\puts("repeatable prefix = 2707161783, 2068313097")
           return: 0
   ```
 
   Оба генератора выдают одну последовательность, начинающуюся с 2 707 161 783 и 2 068 313 097. Сохранённая пара начальных параметров позволяет повторить случайный эксперимент.
 
-  [Прототип C99](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fpcg-repeatable-sequence.c&lang=ru&ref=main#line-1) · [Пример LMX](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fpcg-repeatable-sequence.lm2&lang=ru&ref=main#line-1)
+  [Прототип C99](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fpcg-repeatable-sequence.c&lang=ru&ref=main#line-1) · [Пример LMX](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fpcg-repeatable-sequence.lm3&lang=ru&ref=main#line-1)
 
 - [`random\pcg_setseq_64_xsh_rs_32_random_r`](../../docs/core_catalog/bindings/random.lm2#L2397)
 
@@ -2434,6 +2437,40 @@ FirstDraw:
   [Полная справка](../../docs/core_catalog/bindings/help/base_xoshiro.ru.md#method-capi_134ad63c085e06c4).
 
   **По теме:** [DevDocs: Псевдослучайные числа: справочник C](https://devdocs.io/c/numeric/random) · [Википедия: Непрерывное равномерное распределение](https://ru.wikipedia.org/wiki/%D0%9D%D0%B5%D0%BF%D1%80%D0%B5%D1%80%D1%8B%D0%B2%D0%BD%D0%BE%D0%B5_%D1%80%D0%B0%D0%B2%D0%BD%D0%BE%D0%BC%D0%B5%D1%80%D0%BD%D0%BE%D0%B5_%D1%80%D0%B0%D1%81%D0%BF%D1%80%D0%B5%D0%B4%D0%B5%D0%BB%D0%B5%D0%BD%D0%B8%D0%B5) · [Википедия: Xorshift](https://ru.wikipedia.org/wiki/Xorshift) · [Исходники автора: xoshiro](https://prng.di.unimi.it/)
+
+  <a id="scenario-more_science_repeatable_uniform"></a>
+  **Повторение случайных координат**
+
+  Два генератора xoshiro256** получат одно и то же зерно 2026. Сравним восемь равномерных координат в полуинтервале [0,1).
+
+  ```lm3
+  include: "../bindings/standard.lm2"
+  include: "../bindings/random.lm2"
+
+  RepeatableUniform:
+      return: int
+      run:
+          random\xoshiro\lmx_rng: a
+          random\xoshiro\lmx_rng: b
+          random\lmx_rng_seed(@a 2026)
+          random\lmx_rng_seed(@b 2026)
+          double: first 0
+          int: i 0
+          while: i < 8
+              double: x random\lmx_rng_uniform(@a)
+              double: y random\lmx_rng_uniform(@b)
+              Standard\assert(x = y && x >= 0 && x < 1)
+              if: i = 0
+                  first := x
+              i := i + 1
+          Standard\assert(first = 0.5737315027932676)
+          Standard\puts("8 uniform coordinates reproduced in [0,1)")
+          return: 0
+  ```
+
+  Все восемь пар совпадают и остаются в заданных границах. Первый отсчёт дополнительно сверяется с эталоном 0.5737315027932676; одинаковое зерно воспроизводит весь набор.
+
+  [Прототип C99](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_science_repeatable_uniform.c&lang=ru&ref=main#line-1) · [Пример LMX](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_science_repeatable_uniform.lm3&lang=ru&ref=main#line-1)
 
 <a id="family-pcg-common-2"></a>
 ### PCG: общие преобразования
@@ -3379,10 +3416,9 @@ FirstDraw:
 
   Сымитируем шесть бросков кости генератором PCG с начальным состоянием 42 и номером последовательности 54. boundedrand_r выбирает число от 0 до 5, отбрасывая лишнюю часть исходного диапазона; прибавление единицы даёт грани от 1 до 6.
 
-  ```lm2
+  ```lm3
+  include: "../bindings/standard.lm2"
   include: "../bindings/random.lm2"
-  include: "<assert.h>" "<stdio.h>" "<math.h>"
-  include: "pcg_variants.h"
 
   PcgSixSidedDie:
       return: int
@@ -3393,17 +3429,17 @@ FirstDraw:
           int: i 0
           while: i < 6
               uint32_t: face 1 + random\pcg_setseq_64_xsh_rr_32_boundedrand_r(@generator 6)
-              c.assert(face >= 1)
-              c.assert(face <= 6)
-              c.assert(face = expected[i])
+              Standard\assert(face >= 1)
+              Standard\assert(face <= 6)
+              Standard\assert(face = expected[i])
               i := i + 1
-          c.puts("die rolls = 4, 4, 3, 2, 2, 5")
+          Standard\puts("die rolls = 4, 4, 3, 2, 2, 5")
           return: 0
   ```
 
   В этом воспроизводимом опыте выпадают 4,4,3,2,2,5. Проверка фиксирует последовательность и одновременно подтверждает, что все значения лежат в пределах кости.
 
-  [Прототип C99](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fpcg-six-sided-die.c&lang=ru&ref=main#line-1) · [Пример LMX](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fpcg-six-sided-die.lm2&lang=ru&ref=main#line-1)
+  [Прототип C99](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fpcg-six-sided-die.c&lang=ru&ref=main#line-1) · [Пример LMX](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fpcg-six-sided-die.lm3&lang=ru&ref=main#line-1)
 
 - [`random\pcg_setseq_64_xsh_rs_32_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1611)
 
@@ -4438,6 +4474,35 @@ FirstDraw:
 
   **По теме:** [DevDocs: Псевдослучайные числа: справочник C](https://devdocs.io/c/numeric/random) · [Википедия: Sobol sequence (англ.)](https://en.wikipedia.org/wiki/Sobol_sequence) · [Википедия: Последовательность с низким расхождением](https://ru.wikipedia.org/wiki/%D0%9F%D0%BE%D1%81%D0%BB%D0%B5%D0%B4%D0%BE%D0%B2%D0%B0%D1%82%D0%B5%D0%BB%D1%8C%D0%BD%D0%BE%D1%81%D1%82%D1%8C_%D1%81_%D0%BD%D0%B8%D0%B7%D0%BA%D0%B8%D0%BC_%D1%80%D0%B0%D1%81%D1%85%D0%BE%D0%B6%D0%B4%D0%B5%D0%BD%D0%B8%D0%B5%D0%BC) · [Исходники автора: sobol](https://people.sc.fsu.edu/~jburkardt/cpp_src/sobol/sobol.html)
 
+  <a id="scenario-more_science_sobol_square_samples"></a>
+  **Первые точки последовательности Соболя**
+
+  Построим четыре двумерные точки Соболя для воспроизводимого обхода единичного квадрата. Начальный индекс 0 включает начало координат.
+
+  ```lm3
+  include: "../bindings/standard.lm2"
+  include: "../bindings/random.lm2"
+
+  SobolSquareSamples:
+      return: int
+      run:
+          int: seed 0
+          [2]float: point
+          [8]float: expected [0, 0, 0.5, 0.5, 0.75, 0.25, 0.25, 0.75]
+          int: i 0
+          while: i < 4
+              random\lmx_sobol_i4_sobol(2 @seed @point[0])
+              Standard\assert(point[0] = expected[2 * i] && point[1] = expected[2 * i + 1])
+              i := i + 1
+          Standard\assert(seed = 4)
+          Standard\puts("Sobol points = (0,0), (0.5,0.5), (0.75,0.25), (0.25,0.75)")
+          return: 0
+  ```
+
+  Последовательность начинается точками (0,0), (0.5,0.5), (0.75,0.25), (0.25,0.75); индекс следующей точки равен 4.
+
+  [Прототип C99](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_science_sobol_square_samples.c&lang=ru&ref=main#line-1) · [Пример LMX](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_science_sobol_square_samples.lm3&lang=ru&ref=main#line-1)
+
 - [`random\lmx_sobol_i4_sobol_generate`](../../docs/core_catalog/bindings/random.lm2#L3281)
 
   **Форма вызова [`lmx_sobol_i4_sobol_generate`](../../docs/core_catalog/bindings/random.lm2#L3281):**
@@ -4706,6 +4771,10 @@ BitWidth:
 1024 равно двум в десятой степени, поэтому старшая единица находится на позиции 11. Для нуля функция возвращает 0.
 
 [`lmx_sobol_i4_bit_hi1`](../../docs/core_catalog/bindings/help/base_sobol.ru.md#method-capi_e2f2b23ce8df5e52) · [Исходные данные](../../docs/core_catalog/bindings/base_sobol.help.lm2#L42) · [Проверка вызова](../../docs/core_catalog/bindings/base_sobol.help.lm2#L54)
+
+**Практические примеры**
+
+- [Первые точки последовательности Соболя](../../docs/core_catalog/bindings/help/base_sobol.ru.md#scenario-more_science_sobol_square_samples)
 
 <a id="purpose-entropy"></a>
 ## Энтропия и защищённые случайные байты

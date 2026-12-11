@@ -21,6 +21,10 @@ MissingFileHandlers:
 
 [`fast_obj_read_with_callbacks`](#method-capi_5849ffce6b154bdf)
 
+## Практические примеры
+
+- [Прочитать треугольник Wavefront OBJ](#scenario-more_data_fast_obj_triangle)
+
 ## Примеры вызовов
 
 [`fast_obj_read`](#worked-capi_41fe1c6e5be4d9fe)
@@ -101,6 +105,37 @@ int: hasAddress address != 0
 Источник: [fast_obj.h:175](https://github.com/thisistherk/fast_obj/blob/42629f744269e004907a6fb4f16c6c7f69acc586/fast_obj.h#L175)
 
 **По теме:** [DevDocs: Структуры: представление данных в C](https://devdocs.io/c/language/struct) · [Википедия: Obj](https://ru.wikipedia.org/wiki/Obj) · [Репозиторий: fast_obj: fast_obj_read](https://github.com/thisistherk/fast_obj/blob/42629f744269e004907a6fb4f16c6c7f69acc586/fast_obj.h#L175)
+
+<a id="scenario-more_data_fast_obj_triangle"></a>
+**Прочитать треугольник Wavefront OBJ**
+
+Запишем маленький OBJ с тремя вершинами и одной гранью и прочитаем его fast_obj. Индексы вершин в этой модели начинаются с единицы; нулевой элемент зарезервирован.
+
+```lm3
+include: "../bindings/image.lm2"
+include: "../bindings/standard.lm2"
+
+FastObjTriangle:
+    return: int
+    run:
+        []char: obj "v 0 0 0\nv 2 0 0\nv 0 3 0\nf 1 2 3\n\0"
+        @Standard\File: file Standard\fopen("triangle.obj", "wb")
+        Standard\assert(file != 0)
+        Standard\assert(Standard\fwrite(@obj[0], 1, Standard\strlen(@obj[0]), file) = Standard\strlen(@obj[0]))
+        Standard\assert(Standard\fclose(file) = 0)
+        @image\scene\fast_obj\fastObjMesh: mesh image\scene\fast_obj_read("triangle.obj")
+        Standard\assert(mesh != 0 && mesh\face_count = 1 && mesh\face_vertices[0] = 3)
+        Standard\assert(mesh\indices[0]\p = 1 && mesh\indices[1]\p = 2 && mesh\indices[2]\p = 3)
+        Standard\assert(mesh\positions[6] = 2 && mesh\positions[10] = 3)
+        image\scene\fast_obj_destroy(mesh)
+        Standard\assert(Standard\remove("triangle.obj") = 0)
+        Standard\puts("triangle: 3 vertices, 1 face")
+        return: 0
+```
+
+Проверим число углов грани, индексы 1, 2, 3 и координаты вершин. После проверки удалим модель и временный файл.
+
+[Прототип C99](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_data_fast_obj_triangle.c&lang=ru&ref=main#line-1) · [Пример LMX](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_data_fast_obj_triangle.lm3&lang=ru&ref=main#line-1)
 
 
 <a id="method-capi_5849ffce6b154bdf"></a>

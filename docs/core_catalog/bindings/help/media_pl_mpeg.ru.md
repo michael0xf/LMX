@@ -20,6 +20,10 @@ CanReadStartCode:
 
 [`plm_buffer_get_remaining`](#method-capi_c159a44fbad96ea6)
 
+## Практические примеры
+
+- [Преобразовать плоскости яркости и цвета в RGB](#scenario-more_systems_plmpeg_yuv_rgb)
+
 ## Примеры вызовов
 
 [`plm_get_width`](#worked-capi_8f743c3fad5bb492)
@@ -1564,6 +1568,54 @@ video\pl_mpeg\plm_frame_to_rgb(input_frame input_dest input_stride)
 Источник: [pl_mpeg.h:740](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece7ef4f64230b4fb8e1fb9eb6023/pl_mpeg.h#L740) · [pl_mpeg.h:747](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece7ef4f64230b4fb8e1fb9eb6023/pl_mpeg.h#L747)
 
 **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MPEG-1](https://ru.wikipedia.org/wiki/MPEG-1) · [Репозиторий: pl_mpeg: plm_frame_to_rgb](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece7ef4f64230b4fb8e1fb9eb6023/pl_mpeg.h#L747)
+
+<a id="scenario-more_systems_plmpeg_yuv_rgb"></a>
+**Преобразовать плоскости яркости и цвета в RGB**
+
+Кадр YCbCr хранит яркость отдельно от цветовых разностей. Создадим четыре серых пикселя: две крайние яркости 16 и 235, цветовые компоненты по 128.
+
+```lm3
+include: "../bindings/video.lm2"
+include: "../bindings/standard.lm2"
+
+MoreSystemsPlmpegYuvRgb:
+    return: int
+    run:
+        []uchar: luma [16 235 16 235]
+        []uchar: cb [128]
+        []uchar: cr [128]
+        [12]uchar: rgb
+        video\pl_mpeg\plm_frame_t: frame
+        Standard\memset(@frame 0 sizeof(frame))
+        frame\width := 2
+        frame\height := 2
+        frame\y\width := 2
+        frame\y\height := 2
+        frame\y\data := @luma[0]
+        frame\cb\width := 1
+        frame\cb\height := 1
+        frame\cb\data := @cb[0]
+        frame\cr\width := 1
+        frame\cr\height := 1
+        frame\cr\data := @cr[0]
+        video\pl_mpeg\plm_frame_to_rgb(@frame @rgb[0] 6)
+        int: i 0
+        while: i < 4
+            int: expected 0
+            if: i % 2 != 0
+                expected := 254
+            int: channel 0
+            while: channel < 3
+                Standard\assert(rgb[3 * i + channel] = expected)
+                channel += 1
+            i += 1
+        Standard\puts("YCbCr -> RGB: black 0, white 254")
+        return: 0
+```
+
+Преобразование даёт чёрные пиксели (0, 0, 0) и белые (254, 254, 254). Значение 254 возникает при целочисленном округлении преобразования.
+
+[Прототип C99](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_plmpeg_yuv_rgb.c&lang=ru&ref=main#line-1) · [Пример LMX](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_plmpeg_yuv_rgb.lm3&lang=ru&ref=main#line-1)
 
 
 <a id="method-capi_1da46370362eaf4c"></a>

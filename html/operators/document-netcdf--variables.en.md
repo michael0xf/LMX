@@ -615,6 +615,10 @@ Code `NC_ENOTVAR` (−49) indicates an absent name. Read the identifier only on 
 
 [`nc_inq_varid`](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_f5aee3a7923cf9c6) · [Reference inputs](../../docs/core_catalog/bindings/scientific_formats_netcdf.help.lm2#L60) · [Call check](../../docs/core_catalog/bindings/scientific_formats_netcdf.help.lm2#L75)
 
+**Practical examples**
+
+- [Store measurements in classic netCDF](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#scenario-more_data_netcdf_values)
+
 <a id="example-capi_8896a1fa5c62cfff"></a>
 #### LMX example · `ncmpi_inq_varid`
 
@@ -633,6 +637,10 @@ ParallelLookup:
 Code −49 means `NC_ENOTVAR`. Select an existing variable name before reading data.
 
 [`ncmpi_inq_varid`](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.md#method-capi_8896a1fa5c62cfff) · [Reference inputs](../../docs/core_catalog/bindings/scientific_formats_pnetcdf.help.lm2#L57) · [Call check](../../docs/core_catalog/bindings/scientific_formats_pnetcdf.help.lm2#L72)
+
+**Practical examples**
+
+- [Perform collective PnetCDF I/O](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.md#scenario-more_data_pnetcdf_collective)
 
 ### Layout, fill and filters
 

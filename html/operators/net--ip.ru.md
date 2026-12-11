@@ -747,6 +747,37 @@ IP передаёт отдельные пакеты; ICMP сообщает о с
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: UDP](https://ru.wikipedia.org/wiki/UDP) · [Википедия: RUDP](https://ru.wikipedia.org/wiki/RUDP) · [Репозиторий: enet: enet_packet_create](https://github.com/lsalzman/enet/blob/2662c0de09e36f2a2030ccc2c528a3e4c9e8138a/include/enet/enet.h#L562)
 
+  <a id="scenario-more_systems_enet_packet_resize"></a>
+  **Дополнить пакет ENet перед отправкой**
+
+  Создадим надёжный пакет из четырёх байтов и расширим его до шести. Пакет владеет копией полезных данных; сетевое соединение здесь не нужно.
+
+  ```lm3
+  include: "../bindings/net.lm2"
+  include: "../bindings/standard.lm2"
+  include: "../bindings/extensions/systems_enet.lm2"
+
+  MoreSystemsEnetPacketResize:
+      return: int
+      run:
+          []uchar: first [1 2 3 4]
+          @net\enet\ENetPacket: packet net\enet\enet_packet_create(@first[0] 4 EnetNative\ENET_PACKET_FLAG_RELIABLE())
+          Standard\assert(packet != 0 && packet\dataLength = 4)
+          Standard\assert(net\enet\enet_packet_resize(packet 6) = 0)
+          Standard\assert(packet\dataLength = 6 && Standard\memcmp(packet\data @first[0] 4) = 0)
+          packet\data[4] := 5
+          packet\data[5] := 6
+          Standard\assert(packet\data[0] = 1 && packet\data[5] = 6)
+          Standard\assert(packet\flags & EnetNative\ENET_PACKET_FLAG_RELIABLE())
+          net\enet\enet_packet_destroy(packet)
+          Standard\puts("ENet packet: 6 bytes, reliable flag preserved")
+          return: 0
+  ```
+
+  Первые четыре байта сохраняются, последние два заполняются приложением. После проверки длины и содержимого пакет уничтожается.
+
+  [Прототип C99](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_enet_packet_resize.c&lang=ru&ref=main#line-1) · [Пример LMX](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_enet_packet_resize.lm3&lang=ru&ref=main#line-1)
+
 - [`net\enet_packet_destroy`](../../docs/core_catalog/bindings/net.lm2#L9308)
 
   Уничтожает packet и освобождает его данные.

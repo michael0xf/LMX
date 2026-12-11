@@ -1,0 +1,21 @@
+  include: "../bindings/net.lm2"
+  include: "../bindings/os.lm2"
+  include: "../bindings/standard.lm2"
+  include: "../bindings/extensions/platform_extra_apr_util.lm2"
+
+  MoreSystemsApuUriComponents:
+      return: int
+      run:
+          Standard\assert(os\apr\initialize() = AprUtilNative\APR_SUCCESS())
+          @os\memory\apr\apr_pool_t: pool 0
+          Standard\assert(os\memory\apr\pool_create_ex(@pool 0 0 0) = AprUtilNative\APR_SUCCESS())
+          net\apr_util\apr_uri_t: parts
+          Standard\assert(net\apr_util\uri_parse(pool "https://user@example.test:8443/a?x=1" @parts) = AprUtilNative\APR_SUCCESS())
+          Standard\assert(Standard\strcmp(parts\hostname "example.test") = 0 && parts\port = 8443)
+          Standard\assert(Standard\strcmp(parts\path "/a") = 0 && Standard\strcmp(parts\query "x=1") = 0)
+          @char: publicUrl net\apr_util\uri_unparse(pool @parts AprUtilNative\APR_URI_UNP_OMITUSERINFO() | AprUtilNative\APR_URI_UNP_OMITQUERY())
+          Standard\assert(publicUrl != 0 && Standard\strcmp(publicUrl "https://example.test:8443/a") = 0)
+          os\memory\apr\pool_destroy(pool)
+          os\apr\terminate()
+          Standard\puts("public URL = https://example.test:8443/a")
+          return: 0

@@ -456,7 +456,7 @@
     "code": [
       "net\\curl\\curl_socket_t: socket",
       "net\\curl\\CURLcode: status net\\curl\\curl_easy_getinfo_activesocket(easy, @socket)",
-      "int: connected status = 0 && socket != c.CURL_SOCKET_BAD"
+      "int: connected status = 0 && socket != CurlNative\\CURL_SOCKET_BAD()"
     ]
   },
   "capi_0425f146f2569bbb": {
@@ -15536,7 +15536,7 @@
     ],
     "code": [
       "net\\curl\\CURLcode: status net\\curl\\curl_easy_setopt_conv_from_network_function(easy convert)",
-      "int: unsupported status = c.CURLE_UNKNOWN_OPTION"
+      "int: unsupported status = CurlNative\\CURLE_UNKNOWN_OPTION()"
     ]
   },
   "capi_92c9b5f64733519e": {

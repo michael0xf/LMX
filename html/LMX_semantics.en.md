@@ -1004,7 +1004,9 @@ These independent declarations describe two int inputs for f and fFlat, three fo
 | `int -> ()` | The present empty group supplies no final result TYPE; this is not the nullary form. |
 | `int -> ((int int))` | The nested group is not recursively flattened into types; ordinary TYPE admission applies. |
 
-Grouping selects written occurrences before execution. The selected constructor consumes its one group according to its TYPE-list contract, not by generally stripping argument boundaries. Complete nested models, pointers, fixed Array sizes, ordered axes, and nested signatures retain their full requirements. A formal input with requirement T contributes that requirement even without an initialized value; no absent value bytes need to be read. The result is a canonical signature TypeRef. Canonical void means no result. The universal pointer type `@`, absence of a pointer value, an initialized null pointer, and void have distinct meanings.
+The grouper first selects the written occurrences; the constructor then reads the resulting group as a list of type requirements. Argument boundaries remain intact. The requirements include nested models, pointer types, fixed Array extents, axis order and nested signatures.
+
+An input can contribute its requirement T even when it has no value yet. Construction returns the canonical signature TypeRef: a reference to the complete signature description. The void type means no result. It differs from the universal pointer type `@`, an absent pointer value and an explicitly stored null pointer.
 
 <a id="named-actuals"></a>
 ### 7.6. Resolve the target, then supply its arguments
@@ -1909,7 +1911,9 @@ An explicit path selects fields or indexed elements in the graph. A bare lexical
 
 `object\field\nested` follows fields of selected graph objects. `a\[i]` selects an unnamed indexed Array element. `a[i][j]` indexes dimensions of one rectangular Array; `struct[i]\[j]` follows objects in the graph. Each step is checked under the selected object's ordinary type, bounds, access, and execution-mode rules.
 
-In the pure graph, `struct\[index]field` selects the zero-based occurrence of any field named `field` at that level. The index can be any expression returning `size_t`, and is evaluated once. When several occurrences exist, the index is required; lookup does not choose the first or last silently. Repeated Structures, literals and named fields of different kinds are all valid graph data. The prohibition on two distinct same-level declarations of one variable applies when preparing a call's DATA or compiling or executing its CODE. A nested declaration can shadow an outer one; executing one original declaration repeatedly remains ordinary execution.
+In the pure graph, `struct\[index]field` selects one field named `field` at that level. Numbering starts at zero. The index can be any expression returning `size_t`; it is evaluated once. When several occurrences exist, the index is required so that the path identifies one field.
+
+This notation allows data to contain repeated fields, Structures and literals. When a Structure supplies a call's DATA, its declarations are also checked under the [executable-code rules](#graph-data-and-call-validation). Being able to store same-named fields in the graph therefore does not itself permit declaring one variable twice.
 
 A graph path preserves written nesting. If DATA `D` contains `if:` and that form contains a declaration of `y`, the path goes through the form; it does not manufacture a direct `D\y` field. Namespace processing of modifiers or field streams does not flatten the source graph.
 
@@ -2080,7 +2084,11 @@ int: c 3
 
 The final values are c = 1, b = 2 and a = 3. During Expression evaluation, the grouper removes single-element wrappers: `(((x y)))` yields `(x y)`, retaining the group as one operand. The source graph keeps every written parenthesis. A separate non-group RHS follows the assignment rules. An lmx value is grouped within the RHS; assignment reads its elements under its own contract.
 
-Array and slice assignment retain their shape and preflight rules. A scalar fill is distinct from a one-element Array. **Slice assignment with broadcasting**, `.:`, aligns RHS axes on the right; each extent must equal the corresponding destination extent or be 1. For a `(2, 3)` matrix, it can broadcast a length-3 row, while exact `:=` rejects that shape mismatch. Assignment changes neither destination extent nor descriptor. The [detailed slice contract](../docs/spec/TERNARY_AND_SLICES.en.md#slice-values) also covers missing leading axes and zero extents. A fuse profile obtains its complete result before storing; streaming or in-place execution needs its own stated contract and cannot silently weaken these preflight guarantees.
+Assignment to an Array or slice writes values into existing storage. The destination extent and descriptor remain unchanged, and shape and value admission are checked before the first store. Filling with a scalar and assigning a one-element Array are different operations.
+
+Exact assignment, `:=`, requires matching shapes. The `.:` form permits **broadcasting**: repeating values along compatible axes. Right-hand axes are matched to destination axes from the right; each extent must match or equal 1. For example, a length-3 row can be repeated across a `(2, 3)` matrix. The [slice rules](../docs/spec/TERNARY_AND_SLICES.en.md#slice-values) also explain missing leading axes and zero extents.
+
+Optimization preserves these guarantees. The [fuse](../docs/spec/FUSION.en.md) profile combines computations without intermediate Arrays and obtains the complete result before storing. Streaming and in-place computation require their own explicit contracts.
 
 <a id="explicit-copy"></a>
 <a id="composition"></a>
@@ -2218,9 +2226,13 @@ Maybe stores a presence flag, present, and a reference to the value record. Resu
 
 Missing input is rejected. Zero, null, empty string, and empty Array are present values. `err(x)` is a value rather than a thrown failure.
 
-The ordinary call `bind(m, f)` and operator form `m bind f` use the same contract for the selected Maybe, Result or sequence family. Maybe and Result processing stops at the first None or Err and preserves the reason. A failure from the called f is passed as FxCallFailure rather than becoming a None or Err value. Sequence bind combines one level of results into a new `[]@`. The written form is determined first, then the concrete method is selected under the complete receiving contract. Shared physical Structure and Array layouts are insufficient to choose a family; ambiguity is reported without trial calls.
+The ordinary call `bind(m, f)` and operator form `m bind f` use one contract. Its meaning depends on the container family. For Maybe and Result, processing stops at the first None or Err and preserves the reason. For a sequence, `bind` combines one level of results into a new `[]@`.
 
-List is the ordinary reference sequence. Bounce stores either done with a result record or more with a nullary callable. Trampoline repeatedly invokes that continuation until done. `partial` can capture any finite set of typed arguments in the continuation. The final result, including a callable, is passed to the consumer as a value. Containers belong to their Messages, and parallel work uses the ordinary Message mechanism.
+A failure thrown by the called f is passed as `FxCallFailure`; it is distinct from the stored values None and Err. The concrete method is selected under the complete receiving contract. Shared physical Structure and Array layouts are insufficient: ambiguity is reported without trial calls.
+
+List is the ordinary reference sequence. Bounce describes one step of a deferred computation: `done` stores the finished result, while `more` stores a nullary callable that continues the work. Trampoline invokes these continuations in turn until it receives `done`.
+
+If a continuation needs values, `partial` binds a finite set of typed arguments to it in advance. The final result, including a callable, is passed to the consumer as a value. Containers belong to their Messages; parallel work follows the ordinary message mechanism.
 
 #### 15.1.3. Method catalog by purpose
 

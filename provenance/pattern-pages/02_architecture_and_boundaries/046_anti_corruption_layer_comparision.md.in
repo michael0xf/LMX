@@ -1,0 +1,47 @@
+# 046. Anti-Corruption Layer (ACL)
+
+На границе двух систем отдельный преобразователь переводит обозначения и правила одной системы в понятия другой.
+
+## Пример
+
+Legacy возвращает цену 12 в целых долларах; новый домен ожидает центы. Для quantity=2 получить 2400.
+
+**Результат** — 2400; 12 превращается в 1200 ровно на ACL-границе.
+
+Одна валюта и целое число долларов без overflow. Обменный курс, дробные доллары, rounding, schema migration и ошибки legacy требуют дополнительных правил.
+
+## LMX
+
+{{listing:LMX}}
+
+Вызов `Checkout\demo()`. Преобразование единиц написано явно; исходный primitive int не несёт автоматического знания о валюте.
+
+[Отдельный листинг](examples/lmx/046_anti_corruption_layer.lm3)
+
+## Java
+
+{{listing:Java}}
+
+[Отдельный листинг](examples/java/046_anti_corruption_layer.java)
+
+## Go
+
+{{listing:Go}}
+
+[Отдельный листинг](examples/go/046_anti_corruption_layer.go)
+
+## Сопоставление
+
+ACL отвечает за смысловые различия, а не только переименование метода. Перенос Legacy за HTTP не меняет эту обязанность; transport adapter работает отдельно.
+
+## Размер исходного кода
+
+{{metrics}}
+
+В таблице указано число непробельных символов, включая комментарии. [Методика подсчёта](../COMPARISON_METHODOLOGY.ru.md).
+
+## Источники
+
+- [Microsoft — Anti-Corruption Layer](https://learn.microsoft.com/en-us/azure/architecture/patterns/anti-corruption-layer) — Изоляция различных семантических моделей.
+
+[Вызовы и связывание](../../LMX_semantics.ru.md#binding-places) · [Семантика на примерах](../../LMX_semantics_guide.ru.md)

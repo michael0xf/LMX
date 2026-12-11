@@ -433,10 +433,9 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   Translate local point (1,2,3) by (10,−2,5) into world space. Write the point in homogeneous coordinates (1,2,3,1), where the final one makes translation apply. Invert the matrix and transform the point back.
 
-  ```lm2
+  ```lm3
+  include: "../bindings/standard.lm2"
   include: "../bindings/math.lm2"
-  include: "<assert.h>" "<stdio.h>" "<math.h>"
-  include: "linmath.h"
 
   LinmathTransformRoundtrip:
       return: int
@@ -450,21 +449,21 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
           math\linear\mat4x4_mul_vec4(world transform local)
           math\linear\mat4x4_invert(inverse transform)
           math\linear\mat4x4_mul_vec4(restored inverse world)
-          c.assert(world[0] = 11.0)
-          c.assert(world[1] = 0.0)
-          c.assert(world[2] = 8.0)
-          c.assert(world[3] = 1.0)
+          Standard\assert(world[0] = 11.0)
+          Standard\assert(world[1] = 0.0)
+          Standard\assert(world[2] = 8.0)
+          Standard\assert(world[3] = 1.0)
           int: i 0
           while: i < 4
-              c.assert(c.fabs(restored[i] - local[i]) < 1e-6)
+              Standard\assert(math\fabs(restored[i] - local[i]) < 1e-6)
               i := i + 1
-          c.puts("world = (11, 0, 8); local point restored")
+          Standard\puts("world = (11, 0, 8); local point restored")
           return: 0
   ```
 
   The world position is (11,0,8). The inverse transformation restores all four original coordinates.
 
-  [C99 prototype](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Flinmath-transform-roundtrip.c&lang=en&ref=main#line-1) · [LMX source](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Flinmath-transform-roundtrip.lm2&lang=en&ref=main#line-1)
+  [C99 prototype](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Flinmath-transform-roundtrip.c&lang=en&ref=main#line-1) · [LMX source](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Flinmath-transform-roundtrip.lm3&lang=en&ref=main#line-1)
 
 - [`math\linear\mat4x4_look_at`](../../docs/core_catalog/bindings/math.lm2#L34492)
 
@@ -990,6 +989,44 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libfixmatrix.md#method-capi_6cf9b89544559a6a).
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [Repository: libfixmatrix: mf16_mul](https://github.com/PetteriAimonen/libfixmatrix/blob/a8d583e4fe1fa27ba2e0ec55970f73a1b1e6928b/fixmatrix.h#L72)
+
+  <a id="scenario-more_science_fixed_matrix_scale"></a>
+  **Scaling a point with a matrix**
+
+  The matrix diag(2,3) scales the two coordinates independently. Multiply it by the column [4,5] in Q16.16 fixed-point format.
+
+  ```lm3
+  include: "../bindings/standard.lm2"
+  include: "../bindings/math.lm2"
+  include: "../bindings/extensions/numeric_extra_libfixmath.lm2"
+
+  FixedMatrixScale:
+      return: int
+      run:
+          math\linear\libfixmatrix\mf16: a
+          math\linear\libfixmatrix\mf16: b
+          math\linear\libfixmatrix\mf16: out
+          Standard\memset(@a 0 sizeof(a))
+          Standard\memset(@b 0 sizeof(b))
+          Standard\memset(@out 0 sizeof(out))
+          a\rows := 2
+          a\columns := 2
+          b\rows := 2
+          b\columns := 1
+          a\data[0][0] := 2 * LibFixMathNative\one()
+          a\data[1][1] := 3 * LibFixMathNative\one()
+          b\data[0][0] := 4 * LibFixMathNative\one()
+          b\data[1][0] := 5 * LibFixMathNative\one()
+          math\linear\mf16_mul(@out @a @b)
+          Standard\assert(out\rows = 2 && out\columns = 1 && out\errors = 0)
+          Standard\assert(out\data[0][0] = 8 * LibFixMathNative\one() && out\data[1][0] = 15 * LibFixMathNative\one())
+          Standard\puts("Q16.16 matrix result = [8, 15]; shape = 2x1")
+          return: 0
+  ```
+
+  The result is a 2×1 column [8,15]. Also check that no overflow or incompatible-dimension flags were raised.
+
+  [C99 prototype](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_science_fixed_matrix_scale.c&lang=en&ref=main#line-1) · [LMX source](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_science_fixed_matrix_scale.lm3&lang=en&ref=main#line-1)
 
 - [`math\linear\mf16_mul_at`](../../docs/core_catalog/bindings/math.lm2#L33669)
 

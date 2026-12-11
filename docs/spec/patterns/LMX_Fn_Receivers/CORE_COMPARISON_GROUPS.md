@@ -105,18 +105,21 @@ and outstanding work must remain owned until it actually settles.
 branches, including empty/null/generic values, lazy conjunction, length mismatch,
 timeout, late reply, cancellation and lost notification.
 
-The actual Python verifier in
+The Python verifier in
 [validate_python.py](../03_domain_and_persistence/validate_python.py) executes all
 19 domain scenarios using their real standard facilities, and independently tests
-three comparison implementations. It no longer inserts fake lookup/specification/
-money modules into clients. Its [receipt](../03_domain_and_persistence/python_validation.json)
-records source hashes. Java/C#/Go compilation is not claimed: `/usr/bin/go` in the
-available environment is not the Go compiler (`go version` is rejected).
+three comparison implementations. Its
+[receipt](../03_domain_and_persistence/python_validation.json) records source
+hashes so a result can be matched to the source that produced it.
 
-The [group publication tool](../tools/refresh_group_publication.py) synchronizes
-current JSON,273 source mirrors,91 comparison pages and eight catalogs. It removes
-minor source variants authorized in this edition; it does not reapply an older
-archive or run LMX. [The revision report](../validation/group_library_revision_20261123.json)
-records all26 removed minor variants and all five retained implementation pairs.
+The [group publication tool](../tools/refresh_group_publication.py) reads code
+and catalogue descriptions from each group's JSON. Reviewed page prose comes
+from `provenance/pattern-pages` templates. It combines these sources into
+95 comparison pages, 285 standalone listings and 16 Russian/English catalogues.
+
+Run the tool with `--check` to detect stale pages without writing files.
+An ordinary run updates listings and their size tables while preserving the
+reviewed explanations. Group summary tables use their separate statistics
+generator.
 
 Both forms of each canonical operation use the same body and exact role. See [publication](PUBLICATION_CONTRACT.md) and [generic operations](../../GENERIC_OPERATIONS.md).

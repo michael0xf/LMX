@@ -22,6 +22,10 @@ ExponentialDecay:
 
 [`lsoda`](#method-capi_beaed5e4b0c57a46)
 
+## Практические примеры
+
+- [Интегрирование экспоненциального затухания](#scenario-more_science_exponential_decay)
+
 ## Примеры вызовов
 
 [`lsoda`](#worked-capi_beaed5e4b0c57a46) · [`lsoda_free`](#worked-capi_fce998da4c5b1e9d) · [`lsoda_prepare`](#worked-capi_a540549d3eed5b8a)
@@ -80,6 +84,45 @@ int: reached status = 2
 Источник: [lsoda.c:490](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/liblsoda/src/lsoda.c#L490) · [lsoda.h:39](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/liblsoda/src/lsoda.h#L39)
 
 **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Numerical methods for ordinary differential equations (англ.)](https://en.wikipedia.org/wiki/Numerical_methods_for_ordinary_differential_equations) · [Википедия: Обыкновенное дифференциальное уравнение](https://ru.wikipedia.org/wiki/%D0%9E%D0%B1%D1%8B%D0%BA%D0%BD%D0%BE%D0%B2%D0%B5%D0%BD%D0%BD%D0%BE%D0%B5_%D0%B4%D0%B8%D1%84%D1%84%D0%B5%D1%80%D0%B5%D0%BD%D1%86%D0%B8%D0%B0%D0%BB%D1%8C%D0%BD%D0%BE%D0%B5_%D1%83%D1%80%D0%B0%D0%B2%D0%BD%D0%B5%D0%BD%D0%B8%D0%B5) · [Репозиторий: liblsoda](https://github.com/sdwfrost/liblsoda)
+
+<a id="scenario-more_science_exponential_decay"></a>
+**Интегрирование экспоненциального затухания**
+
+Решим дифференциальное уравнение y′=−y с начальным условием y(0)=1 до времени 2. LSODA получает относительный допуск 10⁻⁹ и абсолютный 10⁻¹¹.
+
+```lm3
+include: "../bindings/standard.lm2"
+include: "../bindings/extensions/science_extra_liblsoda.lm2"
+
+ExponentialDecay:
+    return: int
+    run:
+        math\ode\liblsoda\struct_lsoda_context_t: context
+        math\ode\liblsoda\struct_lsoda_opt_t: options
+        Standard\memset(@context 0 sizeof(context))
+        Standard\memset(@options 0 sizeof(options))
+        [1]double: rtol [1e-9]
+        [1]double: atol [1e-11]
+        [1]double: state [1]
+        double: time 0
+        context\function := LsodaNative\decayDerivative()
+        context\neq := 1
+        context\state := 1
+        options\itask := 1
+        options\rtol := @rtol[0]
+        options\atol := @atol[0]
+        Standard\assert(math\ode\lsoda_prepare(@context @options))
+        Standard\assert(math\ode\lsoda(@context @state[0] @time 2) = 2)
+        Standard\assert(context\state = 2 && time = 2)
+        Standard\assert(math\fabs(state[0] - math\exp(-2.0)) < 2e-9)
+        math\ode\lsoda_free(@context)
+        Standard\puts("y(2) = exp(-2) within 2e-9")
+        return: 0
+```
+
+Ответ согласуется с точным exp(−2) в пределах 2·10⁻⁹. Проверим успешное завершение и конечное время, затем освободим рабочую память решателя.
+
+[Прототип C99](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_science_exponential_decay.c&lang=ru&ref=main#line-1) · [Пример LMX](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_science_exponential_decay.lm3&lang=ru&ref=main#line-1)
 
 
 <a id="method-capi_186995b9895bbc05"></a>

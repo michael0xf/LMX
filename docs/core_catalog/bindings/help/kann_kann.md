@@ -19,6 +19,10 @@ Multiplying the dimensions gives 6, the number of values needed in a flat buffer
 
 [`kad_len`](#method-capi_7ad113e4ebee4519)
 
+## Practical examples
+
+- [A derivative from a computation graph](#scenario-more_science_square_gradient)
+
 ## Function examples
 
 [`kad_concat_array`](#worked-capi_4f0228f3ef56b3f1) · [`kad_matmul`](#worked-capi_16dff0fed62da5a2) · [`kad_max`](#worked-capi_817b4b6b9a439cb7) · [`kad_size_var`](#worked-capi_227a6b14a1d4413d)
@@ -944,6 +948,41 @@ ml\kann\kad_grad(input_n input_a input_from)
 Source: [kautodiff.h:118](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kautodiff.h#L118) · [kautodiff.h:125](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kautodiff.h#L125)
 
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Backpropagation](https://en.wikipedia.org/wiki/Backpropagation) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: kann: kad_grad](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kautodiff.h#L125)
+
+<a id="scenario-more_science_square_gradient"></a>
+**A derivative from a computation graph**
+
+Create variable x=3 and the graph y=x·x. A forward pass evaluates the value; a backward pass accumulates the derivative with respect to the input variable.
+
+```lm3
+include: "../bindings/standard.lm2"
+include: "../bindings/extensions/kann_kann.lm2"
+
+SquareGradient:
+    return: int
+    run:
+        @ml\kann\kad_node_t: x ml\kann_new_scalar(KannNative\variableFlag() 3)
+        Standard\assert(x != 0)
+        float: gradient 0
+        x\g := @gradient
+        @ml\kann\kad_node_t: y ml\kad_mul(x x)
+        [1]@ml\kann\kad_node_t: roots [y]
+        int: count
+        @@ml\kann\kad_node_t: graph ml\kad_compile_array(@count 1 @roots[0])
+        Standard\assert(graph != 0)
+        const_float_ptr: value ml\kad_eval_at(count graph count - 1)
+        Standard\assert(value[0] = 9)
+        ml\kad_grad(count graph count - 1)
+        Standard\assert(x\g[0] = 6)
+        Standard\free(x\x)
+        ml\kad_delete(count graph)
+        Standard\puts("y = 9; dy/dx = 6")
+        return: 0
+```
+
+The results are y=9 and dy/dx=6. Free the external node’s value separately; its gradient remains in a local variable until the graph is deleted.
+
+[C99 prototype](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_science_square_gradient.c&lang=en&ref=main#line-1) · [LMX source](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_science_square_gradient.lm3&lang=en&ref=main#line-1)
 
 
 <a id="method-capi_7ad113e4ebee4519"></a>

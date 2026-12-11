@@ -19,6 +19,10 @@ PositiveAngle:
 
 [`eraAnp`](#method-capi_d75e5c4f7bf302fb)
 
+## Практические примеры
+
+- [Календарная дата и юлианский день](#scenario-more_science_calendar_julian_day)
+
 ## Примеры вызовов
 
 [`eraAnpm`](#worked-capi_f8c98d4361137977) · [`eraEpb`](#worked-capi_cff463e139ba6d73) · [`eraEpj`](#worked-capi_2d019c8fcddcccef) · [`eraEpv00`](#worked-capi_a181ee2fab5178d3)
@@ -1884,6 +1888,36 @@ astro\erfa\eraCal2jd(input_iy input_im input_id input_djm0 input_djm)
 Источник: [erfa.h:50](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfa.h#L50) · [erfa.h:51](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfa.h#L51) · [cal2jd.c:17](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/cal2jd.c#L17) · [cal2jd.c:16](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/cal2jd.c#L16) · [cal2jd.c:13](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/cal2jd.c#L13)
 
 **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Астрономия](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D1%82%D1%80%D0%BE%D0%BD%D0%BE%D0%BC%D0%B8%D1%8F) · [Репозиторий: erfa](https://github.com/liberfa/erfa)
+
+<a id="scenario-more_science_calendar_julian_day"></a>
+**Календарная дата и юлианский день**
+
+Преобразуем полночь 1 января 2000 года в двухчастную юлианскую дату. Раздельные части позволяют сохранять точность при работе с малыми временными интервалами.
+
+```lm3
+include: "../bindings/standard.lm2"
+include: "../bindings/astro.lm2"
+
+CalendarJulianDay:
+    return: int
+    run:
+        double: base
+        double: day
+        double: fraction
+        int: year
+        int: month
+        int: date
+        Standard\assert(astro\eraCal2jd(2000 1 1 @base @day) = 0)
+        Standard\assert(base + day = 2451544.5)
+        Standard\assert(astro\eraJd2cal(base day @year @month @date @fraction) = 0)
+        Standard\assert(year = 2000 && month = 1 && date = 1 && fraction = 0)
+        Standard\puts("2000-01-01 00:00 = JD 2451544.5; calendar round trip passed")
+        return: 0
+```
+
+Сумма частей равна 2451544.5; обратное преобразование даёт 2000-01-01 и нулевую долю суток.
+
+[Прототип C99](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_science_calendar_julian_day.c&lang=ru&ref=main#line-1) · [Пример LMX](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_science_calendar_julian_day.lm3&lang=ru&ref=main#line-1)
 
 
 <a id="method-capi_f257df4a71838d8e"></a>

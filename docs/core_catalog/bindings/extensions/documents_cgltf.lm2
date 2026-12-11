@@ -1,0 +1,21 @@
+include: "../image.lm2"
+include: "<assert.h>" "<stdio.h>" "<string.h>" "cgltf.h"
+
+CgltfNative:
+    Options:
+        []char: lmxType "Options"
+        []char: cType "cgltf_options"
+        []char: cRole "any"
+        []char: header "cgltf.h"
+        []char: binding "native_alias"
+        []char: component "documents:cgltf"
+        []char: target "LMX::cgltf"
+        []char: source "third_party/lmx_c99_compact/vendor/cgltf/cgltf.h"
+        []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+    Cgltf_result_successCall:
+        return: image\scene\cgltf\cgltf_result
+        run:
+            return: c.cgltf_result_success
+    ---
+    Cgltf_result_successCallSignature :: Cgltf_result_successCall
+    @Cgltf_result_successCallSignature: cgltf_result_success Cgltf_result_successCall\run

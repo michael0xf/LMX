@@ -1062,6 +1062,39 @@ PositiveRemainder:
 
   **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: JPEG](https://ru.wikipedia.org/wiki/JPEG) · [Репозиторий: nanojpeg](https://svn.emphy.de/nanojpeg/!svn/bc/21/trunk/nanojpeg/)
 
+  <a id="scenario-more_systems_jpeg_gray"></a>
+  **Декодировать серое изображение JPEG**
+
+  Откроем из памяти JPEG размером 8 × 8 с постоянной яркостью 128. Для серого изображения декодер выдаёт один байт на пиксель.
+
+  ```lm3
+  include: "../bindings/image.lm2"
+  include: "../bindings/standard.lm2"
+  include: "../bindings/extensions/graphics_nanojpeg.lm2"
+  include: "fixtures/more_systems_media.lm3"
+
+  MoreSystemsJpegGray:
+      return: int
+      run:
+          image\nanojpeg\njInit()
+          Standard\assert(image\nanojpeg\njDecode(@SystemsFixtures\jpeg[0] length(SystemsFixtures\jpeg)) = NanojpegNative\NJ_OK())
+          Standard\assert(image\nanojpeg\njGetWidth() = 8 && image\nanojpeg\njGetHeight() = 8 && image\nanojpeg\njIsColor() = 0)
+          Standard\assert(image\nanojpeg\njGetImageSize() = 64)
+          @uchar: pixels image\nanojpeg\njGetImage()
+          Standard\assert(pixels != 0)
+          int: i 0
+          while: i < 64
+              Standard\assert(pixels[i] = 128)
+              i += 1
+          image\nanojpeg\njDone()
+          Standard\puts("JPEG: 8x8 grey, all pixels = 128")
+          return: 0
+  ```
+
+  Размер результата — 64 байта, каждый равен 128. Завершение работы освобождает внутреннее изображение декодера.
+
+  [Прототип C99](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_jpeg_gray.c&lang=ru&ref=main#line-1) · [Пример LMX](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_jpeg_gray.lm3&lang=ru&ref=main#line-1)
+
 - [`image\spng_ctx_new`](../../docs/core_catalog/bindings/image.lm2#L67615)
 
   **Фрагмент исходного примера:**
@@ -1097,6 +1130,38 @@ PositiveRemainder:
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_libspng.ru.md#method-capi_392bf2aedb4d1f23).
 
   **По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: PNG](https://ru.wikipedia.org/wiki/PNG) · [Репозиторий: libspng: spng_ctx_new](https://github.com/randy408/libspng/blob/fb768002d4288590083a476af628e51c3f1d47cd/spng/spng.h#L442)
+
+  <a id="scenario-more_systems_spng_decode"></a>
+  **Рассчитать буфер и декодировать PNG через libspng**
+
+  Привяжем к контексту PNG из двух пикселей и запросим размер результата в RGBA8. Число 8 в RGBA8 означает восемь бит на канал.
+
+  ```lm3
+  include: "../bindings/image.lm2"
+  include: "../bindings/standard.lm2"
+  include: "../bindings/extensions/graphics_libspng.lm2"
+  include: "fixtures/more_systems_media.lm3"
+
+  MoreSystemsSpngDecode:
+      return: int
+      run:
+          @image\libspng\spng_ctx: context image\libspng\spng_ctx_new(0)
+          Standard\assert(context != 0)
+          Standard\assert(image\libspng\spng_set_png_buffer(context @SystemsFixtures\png[0] length(SystemsFixtures\png)) = 0)
+          size_t: size 0
+          Standard\assert(image\libspng\spng_decoded_image_size(context SpngNative\SPNG_FMT_RGBA8() @size) = 0 && size = 8)
+          [8]uchar: pixels
+          []uchar: expected [255 0 0 255 0 255 0 128]
+          Standard\assert(image\libspng\spng_decode_image(context @pixels[0] 8 SpngNative\SPNG_FMT_RGBA8() 0) = 0)
+          Standard\assert(Standard\memcmp(@pixels[0] @expected[0] 8) = 0)
+          image\libspng\spng_ctx_free(context)
+          Standard\puts("libspng: 8 RGBA bytes decoded")
+          return: 0
+  ```
+
+  Нужно восемь байтов. Декодирование сохраняет прозрачность зелёного пикселя и все остальные каналы; контекст освобождается отдельно от буфера приложения.
+
+  [Прототип C99](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_spng_decode.c&lang=ru&ref=main#line-1) · [Пример LMX](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_spng_decode.lm3&lang=ru&ref=main#line-1)
 
 - [`image\spng_ctx_new2`](../../docs/core_catalog/bindings/image.lm2#L68285)
 
@@ -1637,6 +1702,10 @@ ImageCentre:
 
 [`njGetWidth`](../../docs/core_catalog/bindings/help/graphics_nanojpeg.ru.md#method-capi_ce856e10ad48ded1) · [Исходные данные](../../docs/core_catalog/bindings/graphics_nanojpeg.help.lm2#L43) · [Проверка вызова](../../docs/core_catalog/bindings/graphics_nanojpeg.help.lm2#L55)
 
+**Практические примеры**
+
+- [Декодировать серое изображение JPEG](../../docs/core_catalog/bindings/help/graphics_nanojpeg.ru.md#scenario-more_systems_jpeg_gray)
+
 <a id="family-utilities-source"></a>
 ### Сборка текста из включаемых фрагментов
 
@@ -2042,6 +2111,10 @@ SelectIcon:
 Функция возвращает указатель на подходящее изображение внутри коллекции. Оставьте коллекцию и исходные байты доступными до конца работы со значком.
 
 [`ico_find`](../../docs/core_catalog/bindings/help/netsurf_extra_libnsbmp.ru.md#method-capi_f7586062245cbde5) · [Исходные данные](../../docs/core_catalog/bindings/netsurf_extra_libnsbmp.help.lm2#L63) · [Проверка вызова](../../docs/core_catalog/bindings/netsurf_extra_libnsbmp.help.lm2#L90)
+
+**Практические примеры**
+
+- [Декодировать пиксель BMP в RGBA](../../docs/core_catalog/bindings/help/netsurf_extra_libnsbmp.ru.md#scenario-more_data_nsbmp_pixel)
 
 <a id="family-utilities-keys"></a>
 ### Ключи строк

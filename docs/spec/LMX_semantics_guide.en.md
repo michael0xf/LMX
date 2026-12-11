@@ -156,14 +156,11 @@ A square initializer is valid for both named and anonymous arrays. The anonymous
 <a id="sized-array-declarations"></a>
 ### Explicit axis sizes and an optional declaration name
 
-The element type may be omitted: `[](3)` is a complete void Array TYPE
-with three unspecified axes, while `[]([2 3])` fixes extents 2 and 3 without
-an element requirement. `[](3)int` adds int. The group is a rank or an extent
-vector even with no following base; it is never a base model. `[](3): volume`
-creates a dynamic instance descriptor; missing axis sizes are not guessed.
-For an untyped Array `[]`, the implied element size is `sizeof(unsigned char)`: one C byte. Arbitrary flat data can be copied into it bytewise. Length and allocation follow the ordinary Array rules.
-Void does not mean the reference-Array requirement `[]@`.
-[Complete forms](TYPE_DECLARATION_FORMS.md#omitted-array-element-type).
+The element type may be omitted. `[](3)` describes a void Array with three unspecified axes, while `[]([2 3])` describes extents 2 and 3. Adding a base, as in `[](3)int`, supplies the element type. The group after `[]` always gives a rank or extents; it does not become an element model when no base follows.
+
+One element of an untyped Array occupies one C byte, `sizeof(unsigned char)`. Such an Array can therefore store arbitrary flat data byte by byte. It differs from the pointer Array `[]@`.
+
+The declaration `[](3): volume` creates a dynamic instance with three axes. Missing extents are not guessed; length and allocation follow the ordinary Array rules. [Complete forms](TYPE_DECLARATION_FORMS.md#omitted-array-element-type).
 
 These independent declarations produce the same ordered payload, with distinct written type requirements:
 
@@ -189,16 +186,11 @@ instance descriptor: incomplete sizes select dynamic storage; fully specified
 axis lengths allocate fixed storage immediately. Primitive elements need not
 thereby receive initialized values.
 
-A flat initializer is valid even when several axes remain unspecified:
-`[][]int: [1 2 3 4 5 6]` stores six elements without guessing `[2,3]` or `[3,2]`.
-Only an operation requiring undetermined axes diagnoses missing shape; flat
-operations remain available. One unknown axis is derivable from length divided
-exactly by the positive product of specified axes. `[][3]int: [1 2 3 4 5]`
-is invalid, as are contradictory explicit rows, violated written extents and
-negative or noninteger extent results. No zero padding or truncation repairs
-such a mismatch. `[0][]int: []` and `[][0]int: []` are valid incomplete zero
-shapes: the other extent is not guessed. `[2][0]int: []` is fully specified.
-See [shape consumption](ARRAY_STORAGE.en.md#shape-inference).
+A flat initializer supplies elements but does not always determine every extent. For example, `[][]int: [1 2 3 4 5 6]` stores six numbers without choosing between shapes `[2,3]` and `[3,2]`. Flat operations are immediately available. A missing extent becomes an error only for an operation that needs it.
+
+When exactly one axis is unknown, its extent follows by exact division of the length by the positive product of the other extents. Thus `[][3]int: [1 2 3 4 5]` is invalid. Contradictory rows, violations of specified extents, and negative or noninteger extents are also rejected; padding and truncation do not repair the shape.
+
+A zero extent cannot determine another unknown axis. `[0][]int: []` and `[][0]int: []` are valid but incomplete, whereas `[2][0]int: []` is fully specified. The [shape inference rules](ARRAY_STORAGE.en.md#shape-inference) connect these cases to the requirements of individual operations.
 
 ```lmx
 [][N]int: [1 2 3 4 5 6]
@@ -214,15 +206,9 @@ values. `[2]Struct` means “Array of Struct of length 2”; its anonymous initi
 creates that value, while the NAME form initializes var. `[]Struct` retains an
 unspecified length. `[2]Struct: var` without an initializer immediately creates a fixed descriptor and storage for two elements, with no capacity; the element values need not yet be initialized.
 
-N may be a full ordinary expression, for example `[][width + 1]int` or
-`[rows()][cols()]int`; the complete content of `[...]` uses the common parser.
-The extent itself has VALUE role inside the outer TYPE requirement:
-`[][sizes[axis]]int` uses an ordinary index, and `[][length(row)]int` uses an
-ordinary call. Neither inner form adds an Array axis. The TYPE consumer obtains
-each written result once in order. An extent is
-nonnegative; negative, noninteger or absent results are errors. Actual rows
-must match the required sizes. No zero padding or truncation repairs a mismatch,
-and no factorization guesses several missing dimensions from a flat length.
+The extent N can be an ordinary expression: `[][width + 1]int` or `[rows()][cols()]int`. The common parser reads the entire bracket content. For example, `[][sizes[axis]]int` obtains its extent by indexing, and `[][length(row)]int` by a call. These inner operations do not themselves add Array axes.
+
+When the type requirement is consumed, each extent expression is evaluated once in written order. Its result must be a nonnegative integer. An absent, negative or noninteger extent is an error. The initializer must match the specified extents; missing axes and shape mismatches follow the rules above.
 
 The similar-looking assignment has a different consuming role:
 
@@ -256,13 +242,11 @@ receiving size requirement. See [canonical types](ARRAY_STORAGE.en.md#array-prof
 
 A declaration establishes a new place. When CODE executes two distinct variable declarations with the same name at one level, the second is rejected whether or not it supplies a candidate. Use `:=` to update an existing place. Reexecution of one source declaration in a loop/call remains ordinary execution. Same-named ordinary Structure definitions remain distinct indexed occurrences. A form with the place in an outer head, such as `x: int: 5`, does not declare int x: in DATA it declares an ordinary Structure x, and in CODE it calls x. [Declarations](LMX_semantics.en.md#receiver-args-only).
 
-For `int: x` without a value, the graph leaf is only the TypeRef of `uninit:int`:
-`sizeof(value) = 0`. There is no hidden int cell, inner int record, or reserved
-payload waiting for its first assignment. The executing call can initialize its
-own local x without changing that source leaf. A write into the clean graph
-`S\x := 5` into such a leaf is impossible: there is no value place, and the translator and the interpreter reject it.
-With `int: x -1` the write `S\x := 0` is possible. The same
-distinction applies to other types admitting absence, including pointers. Array declarations always create a descriptor in value; `uninit:Array` does not exist. Absence is not a zero value. [Semantics: zero-payload `uninit`](LMX_semantics.en.md#uninit-zero-payload).
+A declaration `int: x` without a value stores only the absence description `uninit:int` in the graph; it has no value bytes. An executing call can create and fill its own local x cell while leaving the original record without a value.
+
+This explains the difference between two stores. Local `x := 5` fills the call's place, whereas `S\x := 5` addresses the source graph, which has no room for that value, and is rejected. If the field already held a value, as in `int: x -1`, `S\x := 0` is allowed under the ordinary assignment rules.
+
+The distinction also applies to pointers that admit absence. An Array always has an instance descriptor, so there is no uninit:Array state. An absent value differs from zero. [Complete storage contract](LMX_semantics.en.md#uninit-zero-payload).
 
 <a id="header-receivers"></a>
 ## Header and service tables
@@ -283,9 +267,11 @@ of the call's data. The parameters of `call` are named `args` and `code`; node k
 
 An lmx-link refers to a Structure and can supply its wider raw `[]@` storage view, without equating link and pointer TYPEs. The reverse is not an implicit narrowing. Ordinary `[]T` stores T directly, and `[]@` permits raw pointer addresses without promising arena records. Shared length/capacity machinery does not make their types interchangeable. An ordinary Array's canonical TypeRef follows its complete declared requirement, including rank and explicit extents. `[]int` with length two and three has the same type; `[][]int` equals `[](2)int`, while `[2][3]int` differs from `[3][2]int`. An lmx variable never receives a fresh copy of the target's header on assignment.
 
-`sys\resize(S,n)` is a separate dynamic-size operation respecting the original TYPE and its explicit axis constraints; `sys\reserve(S,n)` changes dynamic reserve only. Fully specified axis lengths, including zero, select fixed storage immediately: its size is immutable and it has no capacity. Any missing length selects dynamic storage, with reserve proportional to the written axes and no prescribed numerical multiplier.
+Resizing is explicit: `sys\resize(S,n)` changes dynamic length within the original type and axis constraints, while `sys\reserve(S,n)` changes only spare storage. Fully specified axis extents, including zero, create a fixed Array without capacity. Any unspecified extent selects dynamic storage.
 
-Only a dynamic Array may omit its reserve entry at capacity=length; its query then returns length. Dynamic resize may move storage while preserving descriptor identity and TypeRef. Ordinary Array assignment instead copies elements into the existing storage after exact-shape validation and snapshotting; it changes none of descriptor, parent, TypeRef, length or storage pointer.
+A dynamic Array's reserve is proportional to the written axes; the language prescribes no numerical multiplier. When capacity equals length, a separate reserve entry may be omitted and its query returns length. A dynamic resize may move the storage while retaining the descriptor and TypeRef.
+
+Ordinary assignment does not resize. It obtains the right-hand side first, validates the exact shape and copies elements into existing storage. The destination's descriptor, parent, type, length and storage pointer remain unchanged.
 
 `sys\typeof(arr)` returns a reference to the canonical system TYPE Structure,
 not an int. A saved TypeRef remains immutable; reserve and admitted resize leave
@@ -430,12 +416,11 @@ already holding a target address is passed by its stored value, without another
 `call(code := @C)` or `call(args := @A, code := @C)` supplies the corresponding
 resolved form. No whole/expanded candidate search selects a declaration.
 
-Prepare C's ordered DATA places, then fill them with the one actual sequence.
-Common grouping preserves each Expression and each data link within its own
-region, including a computed result. When evaluating an Expression, the runtime removes single-element wrappers: `(((1)))` → `1`, `(((1 2 3)))` → `(1 2 3)`. The graph retains all Structures as written; nothing is unwrapped in it. Empty and multi-field groups remain single occurrences. A demanded
-argument executes once under the consumer's value/place/raw contract.
-The call does not execute unused defaults. Active DATA is reused under its
-established rule; CODE state remains local to each call.
+A call first prepares C's ordered DATA places. Common grouping then determines the arguments that will fill them. Each expression and each link to data retains its own region, including when the value is computed.
+
+Expression evaluation removes singleton wrappers: `(((1)))` yields `1`, and `(((1 2 3)))` yields `(1 2 3)`. Empty and multi-field groups remain single arguments. These simplifications belong to argument processing; the source graph retains every written Structure.
+
+The selected method determines whether it needs a value, a writable place or an unevaluated expression. If its contract requires an argument to be evaluated, that evaluation happens once. An unevaluated expression retains its declared role, and an unneeded initializer is not run. Ordinary frame rules still apply: eligible active DATA is reused, while CODE state belongs to the individual call.
 
 `NewContainer: ExistingCode` stores a link and leaves ExistingCode's parent
 unchanged. Copy also retains that original target and parent. Merge instead
@@ -639,9 +624,9 @@ an explicit ordinary call returns to its call site. [named signature](LMX_semant
 
 A call supplies no actuals or one ordered Array of actual occurrences. The common grouper first establishes Expression boundaries, then processes each expression within its own boundary. A link to data S retains S as a group; a computed result likewise retains its occurrence. The resulting actuals are mapped to the known DATA places. TYPE, DATA, WHOLE and source contracts preserve the whole value they require. Use `@Struct` to pass the Structure address.
 
-`f(a b)` has two written occurrences; `f((a b))` has one group. `f()` has no actuals; `f(())` has one empty group. The grouper simplifies singleton atomic groups: `f((1), (2))` supplies two arguments, 1 and 2. Empty and multi-field groups remain single occurrences; alternative readings are not tried to select the target. An explicit outer assignment selects a formal and obtains its RHS once under the typed assignment contract.
+`f(a b)` has two written arguments; `f((a b))` has one group. `f()` has no arguments, whereas `f(())` supplies an empty group. Singleton wrappers simplify: `f((1), (2))` supplies the numbers 1 and 2. Empty and multi-field groups remain intact; alternative readings are not tried to select the target.
 
-Ordinary pointer RHS values retain their TYPE; bare/computed lmx-links retain their own group, while @link supplies the ordinary pointer; numeric RHS values are admitted as addresses, while an Array RHS through a pointer-to-Array copies into its target storage. `f(arg := @S)` explicitly passes S as one pointer. [Pointer assignment](LMX_semantics.en.md#pointer-assignment).
+Named passing, such as `f(arg := @S)`, selects a receiving place and obtains the right-hand side once under the [assignment contract](LMX_semantics.en.md#pointer-assignment). Here `@S` passes one pointer. An ordinary pointer retains its type; an lmx link retains its group boundary. Numeric addresses and Array copying through a pointer follow the same contract.
 
 <a id="two-kinds-of-receivers"></a>
 ### Argument roles belong to methods
@@ -757,7 +742,11 @@ Initial construction of a new Array field is separate. A pointer formal receives
 
 Only a `required` input demands a new explicit actual on every call, regardless of its ready DATA place. Calls do not restore old DATA values at return or copy them back into source graph. Recursive calls follow this same reuse rule, without a fresh-DATA exception; a caller can explicitly keep a needed old value in its own CODE local.
 
-Active outer lexical DATA owners are retained at arbitrary depth and across descendant branches. Own declarations still shadow farther owners; inactive intermediate DATA is not initialized. A saved CODE reference does not keep an ended frame alive, and an independent later call does not reuse an ended activation. Executable CODE declares no nested functions and implicitly captures no non-dynamic CODE locals. Explicit values/references/addresses and passed RAW/body source contexts keep their established contracts. See the [full DATA-frame rule](LMX_semantics.en.md#retained-data-frame) and [paired witness](examples/data_frames/README.md#own-and-retained-outer).
+Active outer DATA owners remain available through calls at any depth, including across branches of their descendants. An own nested declaration shadows a more distant owner. Inactive intermediate DATA is not initialized merely to search for a name.
+
+This relationship lasts while the original frame lives. A CODE reference does not retain a completed frame, so a separate later call does not reuse it. CODE contains neither lexical nested-function declarations nor implicit capture of nondynamic local variables.
+
+Explicitly supplied values, references, addresses and bodies with their source context follow their own contracts. The [DATA frame rules](LMX_semantics.en.md#retained-data-frame) and [paired example](examples/data_frames/README.md#own-and-retained-outer) show which places are retained and which are created anew.
 
 <a id="call-frame-20261115"></a>
 ### The call frame
@@ -1126,7 +1115,9 @@ Square brackets are read by the common LMX parser. They may contain an ordinary 
 
 Every Expression consumer uses the same semantic grouping. Its result determines both argument preparation and code generation, so the same text does not acquire different boundaries at different use sites. Implementation details appear in the [architectural contract](EXPRESSION_ALGORITHM.md#single-parser-and-grouper).
 
-LMX precedence is a superset of C precedence: every operation corresponding to a C operation has identical relative precedence and associativity. LMX `:=` corresponds to C assignment `=`, and LMX `=` to C equality `==`. Additional operations extend the scale; assignment remains right-associative. Standard power has `sys\priority("**") = 131`, the least integer strictly above multiplication level `110` and the prefix-sign argument threshold `130`: `max(110, 130) + 1`. Its derived RHS minimum is `131`, which includes an equal-level power; increasing a level alone would not establish right associativity. The [full derivation](EXPRESSION_ALGORITHM.md#power-priority) uses the existing common binding policy, without adding a public field to the operand template.
+Operations shared with C retain their relative precedence and associativity. C assignment `=` is written `:=` in LMX; C comparison `==` is written `=`. Additional operations occupy their own positions in the common precedence scale.
+
+Assignment and exponentiation associate from right to left. Exponentiation has precedence 131, above multiplication and the unary-sign argument threshold. The precedence number places the operation in the scale; the binding rule orders a chain of equal-precedence operations. The [power precedence derivation](EXPRESSION_ALGORITHM.md#power-priority) explains both parts of the algorithm.
 
 | Expression | Grouping | Result for admitted integers |
 | --- | --- | ---: |
@@ -1236,16 +1227,9 @@ The method projection is `` `->`(tokens := (A B R)) ``, with one token
 sequence. Nullary construction is `` `->`(tokens := (R)) ``. The former
 variadic call `` `->`(A B R) `` is not this operator/method contract.
 
-`::` consumes one DATA description, with declaration NAME on the left. It
-extracts frame-variable requirements: `int: x f()` contributes int without
-executing f, while a nested ordinary Structure contributes no input. Names
-and defaults do not enter type identity. The weaker assignment priority of
-`::` and addition priority of `->` make the outer parentheses optional;
-multiple TYPEs on the right of `->` still require one explicit group.
-`int -> int int` is not the same two-input constructor. An empty right group
-supplies no final result TYPE and does not mean nullary construction. Anonymous
-groups are not automatically stripped or recursively opened as TYPE lists.
-[Signature grouping](LMX_semantics.en.md#signature-grouping).
+The `::` operator creates a named call description from one DATA template. It extracts input and result requirements under the [named-signature rules](LMX_semantics.en.md#fn-signature). For example, `int: x f()` contributes an int input without executing f; a nested ordinary Structure adds no inputs.
+
+Names and defaults are not part of signature type identity. When using `->`, several right-hand types are enclosed in one explicit group; an empty group does not mean a call with no arguments. The [signature grouping explanation](LMX_semantics.en.md#signature-grouping) collects examples of these distinctions.
 
 The source-form role chooses a declared representation of one family, after
 which the concrete receiving contract applies ordinary admission. Maybe, Result and Array do not become

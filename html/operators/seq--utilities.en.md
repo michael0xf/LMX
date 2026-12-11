@@ -1791,3 +1791,7 @@ UpperHalf:
 The value of `erfc(0)` is 1. Dividing by two gives a probability of 0.5.
 
 [`kf_erfc`](../../docs/core_catalog/bindings/help/base_klib.md#method-capi_1d8797c65cb29796) · [Reference inputs](../../docs/core_catalog/bindings/base_klib.help.lm2#L42) · [Call check](../../docs/core_catalog/bindings/base_klib.help.lm2#L54)
+
+**Practical examples**
+
+- [Build a string with a number and transfer its buffer](../../docs/core_catalog/bindings/help/base_klib.md#scenario-more_data_klib_string)

@@ -1,0 +1,47 @@
+# 010. Event-Driven Architecture
+
+Событие сообщает об уже свершившемся факте. Каждый подписчик сам определяет, как на него отреагировать.
+
+## Пример
+
+Событие quantity=3 направить в Audit и Stock через две Message-доставки.
+
+**Результат** — каждый адрес получает одно событие 3; completion одного обработчика не означает completion другого.
+
+Доставка, публикация и обработка — разные события. Долговечный брокер, replay, deduplication и exactly-once effects не следуют из двух send-вызовов.
+
+## LMX
+
+{{listing:LMX}}
+
+sendEvent(destination:Message-ref,quantity:int)→без результата — supplied адаптер существующего Message send/post; он создаёт отдельное письмо с сформированными аргументами и доставляет receiveEvent в последовательный turn адресата. Audit и Stock — два отдельно созданных исполняемых Message из Consumer.
+
+[Отдельный листинг](examples/lmx/010_event_driven_architecture.lm3)
+
+## Java
+
+{{listing:Java}}
+
+[Отдельный листинг](examples/java/010_event_driven_architecture.java)
+
+## Go
+
+{{listing:Go}}
+
+[Отдельный листинг](examples/go/010_event_driven_architecture.go)
+
+## Сопоставление
+
+Явные адресаты делают пример детерминированным; каталог подписок можно вынести в отдельный router Message. Java/Go Delivery обязаны обеспечивать такие же раздельные delivery lanes.
+
+## Размер исходного кода
+
+{{metrics}}
+
+В таблице указано число непробельных символов, включая комментарии. [Методика подсчёта](../COMPARISON_METHODOLOGY.ru.md).
+
+## Источники
+
+- [Microsoft — Event-driven architecture style](https://learn.microsoft.com/en-us/azure/architecture/guide/architecture-styles/event-driven) — Производители, каналы и независимые потребители.
+
+[Вызовы и связывание](../../LMX_semantics.ru.md#binding-places) · [Семантика на примерах](../../LMX_semantics_guide.ru.md)

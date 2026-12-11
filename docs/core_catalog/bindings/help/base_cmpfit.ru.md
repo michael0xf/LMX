@@ -26,6 +26,10 @@ MissingResidualFunction:
 
 [`mpfit`](#method-capi_093ab4309a828439)
 
+## Практические примеры
+
+- [Подбор линейной калибровки](#scenario-more_science_fit_calibration_line)
+
 ## Как читать справку
 
 В форме вызова `input_` обозначает значение из таблицы аргументов. До вызова подготовьте объекты и буферы. Сохраняйте их, пока библиотека ими пользуется.
@@ -189,3 +193,30 @@ wa4 — рабочий array длиной m.
 Источник: [mpfit.c:62](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cmpfit/mpfit.c#L62) · [mpfit.h:171](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cmpfit/mpfit.h#L171) · [mpfit.h:172](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cmpfit/mpfit.h#L172)
 
 **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Алгоритм Левенберга — Марквардта](https://ru.wikipedia.org/wiki/%D0%90%D0%BB%D0%B3%D0%BE%D1%80%D0%B8%D1%82%D0%BC_%D0%9B%D0%B5%D0%B2%D0%B5%D0%BD%D0%B1%D0%B5%D1%80%D0%B3%D0%B0_%E2%80%94_%D0%9C%D0%B0%D1%80%D0%BA%D0%B2%D0%B0%D1%80%D0%B4%D1%82%D0%B0) · [Исходники автора: cmpfit](https://pages.physics.wisc.edu/~craigm/idl/cmpfit.html)
+
+<a id="scenario-more_science_fit_calibration_line"></a>
+**Подбор линейной калибровки**
+
+Подберём свободный член и наклон по четырём точкам (0,1), (1,3), (2,5), (3,7), начиная с нулевых параметров. Функция невязок возвращает разность модели и каждого измерения.
+
+```lm3
+include: "../bindings/standard.lm2"
+include: "../bindings/extensions/base_cmpfit.lm2"
+
+FitCalibrationLine:
+    return: int
+    run:
+        [2]double: parameters [0, 0]
+        math\fit\cmpfit\mp_result: result
+        Standard\memset(@result 0 sizeof(result))
+        int: status math\fit\mpfit(CmpfitNative\calibrationResidual() 4 2 @parameters[0] 0 0 0 @result)
+        Standard\assert(status >= CmpfitNative\chiConverged() && status <= CmpfitNative\directionConverged())
+        Standard\assert(math\fabs(parameters[0] - 1) < 1e-9 && math\fabs(parameters[1] - 2) < 1e-9)
+        Standard\assert(result\bestnorm < 1e-18)
+        Standard\puts("fitted calibration: y = 1 + 2*x")
+        return: 0
+```
+
+Метод наименьших квадратов находит y=1+2x. Проверим оба параметра с допуском 10⁻⁹, положительный статус сходимости и сумму квадратов невязок меньше 10⁻¹⁸.
+
+[Прототип C99](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_science_fit_calibration_line.c&lang=ru&ref=main#line-1) · [Пример LMX](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_science_fit_calibration_line.lm3&lang=ru&ref=main#line-1)

@@ -1,0 +1,10 @@
+include: "lodepng.h"
+
+LodepngNative:
+    LCT_GREYValue:
+        return: int
+        get:
+            return: c.LCT_GREY
+    ---
+    LCT_GREYValueSignature :: LCT_GREYValue
+    @LCT_GREYValueSignature: LCT_GREY LCT_GREYValue\get

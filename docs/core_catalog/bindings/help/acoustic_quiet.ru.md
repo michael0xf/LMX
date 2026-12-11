@@ -20,6 +20,10 @@ FitsOneFrame:
 
 [`quiet_encoder_get_frame_len`](#method-capi_c3ffab0581b752ae)
 
+## Практические примеры
+
+- [Передача сообщения через звуковые отсчёты](#scenario-more_science_pcm_message_roundtrip)
+
 ## Примеры вызовов
 
 [`quiet_decoder_frame_in_progress`](#worked-capi_e38f27c7853fe360) · [`quiet_encoder_profile_filename`](#worked-capi_7b5d017764978fc6) · [`quiet_profile_keys_filename`](#worked-capi_8a4f9dcad6189c63) · [`quiet_set_last_error`](#worked-capi_d204261396b003a6)
@@ -1713,6 +1717,64 @@ audio\modem\quiet\quiet_encoder_send(input_e input_buf input_len)
 Источник: [quiet.h:722](https://github.com/quiet/quiet/blob/b64a058ed40a49a8ff777bfb526f2989480eb1ec/include/quiet.h#L722) · [quiet.h:754](https://github.com/quiet/quiet/blob/b64a058ed40a49a8ff777bfb526f2989480eb1ec/include/quiet.h#L754)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Модем](https://ru.wikipedia.org/wiki/%D0%9C%D0%BE%D0%B4%D0%B5%D0%BC) · [Репозиторий: quiet: quiet_encoder_send](https://github.com/quiet/quiet/blob/b64a058ed40a49a8ff777bfb526f2989480eb1ec/include/quiet.h#L754)
+
+<a id="scenario-more_science_pcm_message_roundtrip"></a>
+**Передача сообщения через звуковые отсчёты**
+
+Профиль audible модулирует три байта LMX в звуковые отсчёты с частотой 44100 Гц. Передадим эти блоки напрямую декодеру; звуковое устройство для такого опыта не требуется.
+
+```lm3
+include: "../bindings/standard.lm2"
+include: "../bindings/audio.lm2"
+include: "fixtures/more_science_quiet_profile.lm3"
+
+PcmMessageRoundtrip:
+    return: int
+    run:
+        const_char_ptr: profile QuietProfiles\audible
+        @audio\modem\quiet\quiet_encoder_options: eo audio\modem\quiet_encoder_profile_str(profile "audible")
+        @audio\modem\quiet\quiet_decoder_options: decoder_options audio\modem\quiet_decoder_profile_str(profile "audible")
+        Standard\assert(eo != 0 && decoder_options != 0)
+        @audio\modem\quiet\quiet_encoder: encoder audio\modem\quiet_encoder_create(eo 44100)
+        @audio\modem\quiet\quiet_decoder: decoder audio\modem\quiet_decoder_create(decoder_options 44100)
+        Standard\assert(encoder != 0 && decoder != 0)
+        audio\modem\quiet_decoder_set_nonblocking(decoder)
+        Standard\assert(audio\modem\quiet_encoder_send(encoder "LMX" 3) = 3)
+        audio\modem\quiet_encoder_close(encoder)
+        [1024]float: samples
+        int: blocks 0
+        int: emitting 1
+        while: emitting
+            ssize_t: count audio\modem\quiet_encoder_emit(encoder @samples[0] 1024)
+            blocks := blocks + 1
+            Standard\assert(count >= 0 && blocks < 1000)
+            if: count = 0
+                emitting := 0
+            else:
+                Standard\assert(audio\modem\quiet_decoder_consume(decoder @samples[0] count) = count)
+        size_t: sample 0
+        while: sample < length(@samples)
+            samples[sample] := 0
+            sample := sample + 1
+        int: i 0
+        while: i < 4
+            Standard\assert(audio\modem\quiet_decoder_consume(decoder @samples[0] 1024) = 1024)
+            i := i + 1
+        audio\modem\quiet_decoder_flush(decoder)
+        [16]uint8_t: message
+        Standard\assert(audio\modem\quiet_decoder_recv(decoder @message[0] 16) = 3)
+        Standard\assert(Standard\memcmp(@message[0] "LMX" 3) = 0)
+        audio\modem\quiet_decoder_destroy(decoder)
+        audio\modem\quiet_encoder_destroy(encoder)
+        Standard\free(decoder_options)
+        Standard\free(eo)
+        Standard\puts("PCM modem round trip = LMX (3 bytes)")
+        return: 0
+```
+
+После завершения кадра декодер возвращает те же три байта. Профиль включает CRC32 и исправление ошибок; после проверки освобождаются оба кодека и настройки.
+
+[Прототип C99](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_science_pcm_message_roundtrip.c&lang=ru&ref=main#line-1) · [Пример LMX](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_science_pcm_message_roundtrip.lm3&lang=ru&ref=main#line-1)
 
 
 <a id="method-capi_d0957d499448584d"></a>

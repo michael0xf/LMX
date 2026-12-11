@@ -203,6 +203,10 @@ The count is 2. The matches start at offsets 1 and 3 in the original word and ov
 
 [`sa_search`](../../docs/core_catalog/bindings/help/text_hash_extra_libdivsufsort.md#method-capi_c8c7c525f1a33517) · [Reference inputs](../../docs/core_catalog/bindings/text_hash_extra_libdivsufsort.help.lm2#L80) · [Call check](../../docs/core_catalog/bindings/text_hash_extra_libdivsufsort.help.lm2#L105)
 
+**Practical examples**
+
+- [Find repeated text through a suffix array](../../docs/core_catalog/bindings/help/text_hash_extra_libdivsufsort.md#scenario-more_data_divsufsort_search)
+
 <a id="purpose-resources"></a>
 ## Results and resources
 
@@ -325,6 +329,35 @@ A suffix array orders suffix starting positions. The Burrows–Wheeler transform
   [Full method reference](../../docs/core_catalog/bindings/help/text_hash_extra_libdivsufsort.md#method-capi_f6d85bd795f8a2c5).
 
   **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Suffix array](https://en.wikipedia.org/wiki/Suffix_array) · [Repository: libdivsufsort](https://github.com/y-256/libdivsufsort)
+
+  <a id="scenario-more_data_divsufsort_search"></a>
+  **Find repeated text through a suffix array**
+
+  A suffix array sorts every ending of a string and stores each starting position. Build one for banana and find the interval whose suffixes begin with ana.
+
+  ```lm3
+  include: "../bindings/text.lm2"
+  include: "../bindings/standard.lm2"
+
+  DivsufsortSearch:
+      return: int
+      run:
+          []char: sourceText "banana\0"
+          [6]int32_t: expected [5, 3, 1, 0, 4, 2]
+          [6]int32_t: suffixes
+          int32_t: first -1
+          Standard\assert(text\search\divsufsort((cast: (@text\search\libdivsufsort\const_sauchar_t) @sourceText[0]), @suffixes[0], 6) = 0)
+          Standard\assert(text\search\sufcheck((cast: (@text\search\libdivsufsort\const_sauchar_t) @sourceText[0]), @suffixes[0], 6, 0) = 0)
+          Standard\assert(Standard\memcmp(@suffixes[0], @expected[0], 6 * sizeof(expected[0])) = 0)
+          Standard\assert(text\search\sa_search((cast: (@text\search\libdivsufsort\const_sauchar_t) @sourceText[0]), 6, (cast: (@text\search\libdivsufsort\const_sauchar_t) "ana"), 3, @suffixes[0], 6, @first) = 2)
+          Standard\assert(first = 1 && suffixes[first] = 3 && suffixes[first + 1] = 1)
+          Standard\puts("banana: ana occurs at positions 1 and 3")
+          return: 0
+  ```
+
+  Check the complete order 5, 3, 1, 0, 4, 2 and two ana matches at source positions 1 and 3. Search returns an interval within the suffix array.
+
+  [C99 prototype](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_data_divsufsort_search.c&lang=en&ref=main#line-1) · [LMX source](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_data_divsufsort_search.lm3&lang=en&ref=main#line-1)
 
 - [`text\search\divsufsort64`](../../docs/core_catalog/bindings/text.lm2#L9153)
 

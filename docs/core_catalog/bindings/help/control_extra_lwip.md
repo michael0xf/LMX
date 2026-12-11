@@ -19,6 +19,10 @@ The result 1 indicates a valid mask. No address bits are left free, so it select
 
 [`ip4_addr_netmask_valid`](#method-capi_d07e10ad3700a329)
 
+## Practical examples
+
+- [Parse an IPv4 address and validate its netmask](#scenario-more_systems_lwip_ipv4_text)
+
 ## Function examples
 
 [`altcp_sndqueuelen`](#worked-capi_bad06242905a6e43) · [`dhcp_start`](#worked-capi_6894b861e4d9b024) · [`dns_getserver`](#worked-capi_4e688b14f5cd2869) · [`igmp_lookfor_group`](#worked-capi_54f1c6edf2a1cf79)
@@ -5111,6 +5115,35 @@ net\lwip\ip4addr_aton(input_cp input_addr)
 Source: [ip4_addr.c:133](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/core/ipv4/ip4_addr.c#L133) · [ip4_addr.h:214](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/ip4_addr.h#L214)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
+
+<a id="scenario-more_systems_lwip_ipv4_text"></a>
+**Parse an IPv4 address and validate its netmask**
+
+Convert 192.0.2.25 from text and back. An IPv4 netmask is valid when its one bits form a contiguous prefix.
+
+```lm3
+include: "../bindings/net.lm2"
+include: "../bindings/standard.lm2"
+
+MoreSystemsLwipIpv4Text:
+    return: int
+    run:
+        net\lwip\ip4_addr_t: address
+        net\lwip\ip4_addr_t: mask
+        [16]char: text
+        Standard\assert(net\lwip\ip4addr_aton("192.0.2.25" @address))
+        Standard\assert(net\lwip\ip4addr_ntoa_r(@address @text[0] 16) = @text[0])
+        Standard\assert(Standard\strcmp(@text[0] "192.0.2.25") = 0)
+        Standard\assert(net\lwip\ip4addr_aton("255.255.255.0" @mask) && net\lwip\ip4_addr_netmask_valid(mask\addr))
+        Standard\assert(net\lwip\ip4addr_aton("255.0.255.0" @mask) && net\lwip\ip4_addr_netmask_valid(mask\addr) = 0)
+        Standard\assert(net\lwip\ip4addr_aton("300.0.0.1" @address) = 0)
+        Standard\puts("IPv4 preserved; /24 mask valid; broken mask rejected")
+        return: 0
+```
+
+The address is preserved, 255.255.255.0 is a valid mask and 255.0.255.0 is not. These operations require no network interface.
+
+[C99 prototype](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_lwip_ipv4_text.c&lang=en&ref=main#line-1) · [LMX source](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_lwip_ipv4_text.lm3&lang=en&ref=main#line-1)
 
 
 <a id="method-capi_02c15d2561ad512e"></a>

@@ -21,6 +21,10 @@ Status 0 indicates that `result` holds a string reference. Release it with `lwc_
 
 [`lwc_intern_string`](#method-capi_6ed903f5d6d05d4f)
 
+## Practical examples
+
+- [Compare interned names](#scenario-more_data_wapcaplet_intern)
+
 ## Reading the reference
 
 In a call shape, a name starting with `input_` stands for a value in the argument table. Prepare objects and buffers before calling and keep them alive while the library uses them.
@@ -78,6 +82,39 @@ on it.
 Source: [libwapcaplet.h:67](https://github.com/netsurf-browser/libwapcaplet/blob/74e49210e9c56381c1e60aea309dc80074a54ede/include/libwapcaplet/libwapcaplet.h#L67) · [libwapcaplet.h:90](https://github.com/netsurf-browser/libwapcaplet/blob/74e49210e9c56381c1e60aea309dc80074a54ede/include/libwapcaplet/libwapcaplet.h#L90)
 
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: String interning](https://en.wikipedia.org/wiki/String_interning) · [Repository: libwapcaplet: lwc_intern_string](https://github.com/netsurf-browser/libwapcaplet/blob/74e49210e9c56381c1e60aea309dc80074a54ede/include/libwapcaplet/libwapcaplet.h#L90)
+
+<a id="scenario-more_data_wapcaplet_intern"></a>
+**Compare interned names**
+
+Interning stores equal strings in a shared entry. Obtain two color names and one COLOR name, then compare the names without case sensitivity.
+
+```lm3
+include: "../bindings/text.lm2"
+include: "../bindings/standard.lm2"
+include: "../bindings/extensions/netsurf_extra_libwapcaplet.lm2"
+
+WapcapletIntern:
+    return: int
+    run:
+        @text\libwapcaplet\lwc_string: first
+        @text\libwapcaplet\lwc_string: again
+        @text\libwapcaplet\lwc_string: upper
+        native_bool: equal false
+        Standard\assert(text\lwc_intern_string("color", 5, @first) = WapcapletNative\lwc_error_ok())
+        Standard\assert(text\lwc_intern_string("color", 5, @again) = WapcapletNative\lwc_error_ok())
+        Standard\assert(text\lwc_intern_string("COLOR", 5, @upper) = WapcapletNative\lwc_error_ok())
+        Standard\assert(first = again)
+        Standard\assert(text\lwc_string_caseless_isequal(first, upper, @equal) = WapcapletNative\lwc_error_ok() && equal)
+        WapcapletNative\unref(first)
+        WapcapletNative\unref(again)
+        WapcapletNative\unref(upper)
+        Standard\puts("shared name: color; case-insensitive match")
+        return: 0
+```
+
+Equal names share an address and the comparison with COLOR succeeds. Release every acquired reference; the shared entry is removed with its last reference.
+
+[C99 prototype](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_data_wapcaplet_intern.c&lang=en&ref=main#line-1) · [LMX source](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_data_wapcaplet_intern.lm3&lang=en&ref=main#line-1)
 
 
 <a id="method-capi_6572edc5705ca087"></a>

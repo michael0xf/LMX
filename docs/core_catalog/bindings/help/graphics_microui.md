@@ -21,6 +21,10 @@ Code 2 means the rectangle is fully clipped, so drawing can be skipped.
 
 [`mu_check_clip`](#method-capi_05763b940ffc14fe)
 
+## Practical examples
+
+- [Collect text and key state for an interface](#scenario-more_systems_microui_input)
+
 ## Function examples
 
 [`mu_get_clip_rect`](#worked-capi_461d2d4ceb40b242) · [`mu_number_ex`](#worked-capi_583ebf2abbe13ba1) · [`mu_text`](#worked-capi_e5782e156d4eac67)
@@ -869,6 +873,37 @@ ui\microui\mu_init(input_ctx)
 Source: [microui.h:220](https://github.com/rxi/microui/blob/0850aba860959c3e75fb3e97120ca92957f9d057/src/microui.h#L220)
 
 **Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: Immediate mode (computer graphics)](https://en.wikipedia.org/wiki/Immediate_mode_%28computer_graphics%29) · [Wikipedia: Graphical user interface](https://en.wikipedia.org/wiki/Graphical_user_interface) · [Repository: microui: mu_init](https://github.com/rxi/microui/blob/0850aba860959c3e75fb3e97120ca92957f9d057/src/microui.h#L220)
+
+<a id="scenario-more_systems_microui_input"></a>
+**Collect text and key state for an interface**
+
+Feed MicroUI two text chunks and presses of Shift and Ctrl. Text input and held keys are stored separately.
+
+```lm3
+include: "../bindings/ui.lm2"
+include: "../bindings/standard.lm2"
+include: "../bindings/extensions/graphics_microui.lm2"
+
+MoreSystemsMicrouiInput:
+    return: int
+    run:
+        ui\microui\mu_Context: context
+        ui\microui\mu_init(@context)
+        ui\microui\mu_input_text(@context "hel")
+        ui\microui\mu_input_text(@context "lo")
+        ui\microui\mu_input_keydown(@context MicrouiNative\MU_KEY_SHIFT())
+        ui\microui\mu_input_keydown(@context MicrouiNative\MU_KEY_CTRL())
+        ui\microui\mu_input_keyup(@context MicrouiNative\MU_KEY_SHIFT())
+        Standard\assert(Standard\strcmp(context\input_text "hello") = 0)
+        Standard\assert(context\key_down = MicrouiNative\MU_KEY_CTRL())
+        Standard\assert(context\key_pressed = (MicrouiNative\MU_KEY_SHIFT() | MicrouiNative\MU_KEY_CTRL()))
+        Standard\puts("MicroUI: hello; Ctrl held; Shift released")
+        return: 0
+```
+
+The text becomes “hello”. Releasing Shift leaves Ctrl held, while the pressed-key mask retains both press events.
+
+[C99 prototype](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_microui_input.c&lang=en&ref=main#line-1) · [LMX source](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_microui_input.lm3&lang=en&ref=main#line-1)
 
 
 <a id="method-capi_eedd50edf66365f2"></a>

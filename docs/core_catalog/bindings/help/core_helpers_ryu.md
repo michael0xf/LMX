@@ -20,6 +20,10 @@ The first three bytes contain `1E0`. The function returns length 3 and omits the
 
 [`d2s_buffered_n`](#method-capi_03546f11cfae0158)
 
+## Practical examples
+
+- [Format a decimal price and a small number](#scenario-more_data_ryu_decimal)
+
 ## Function examples
 
 [`d2s`](#worked-capi_fd0a3185c5797f11)
@@ -216,6 +220,36 @@ text\ryu\d2fixed_buffered_n(input_d input_precision input_result)
 Source: [ryu.h:34](https://github.com/ulfjack/ryu/blob/4c0618b0e44f7ef027ebae05d2cc7812048f7c8f/ryu/ryu.h#L34)
 
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Floating-point arithmetic](https://en.wikipedia.org/wiki/Floating-point_arithmetic) · [Repository: ryu: d2fixed_buffered_n](https://github.com/ulfjack/ryu/blob/4c0618b0e44f7ef027ebae05d2cc7812048f7c8f/ryu/ryu.h#L34)
+
+<a id="scenario-more_data_ryu_decimal"></a>
+**Format a decimal price and a small number**
+
+Format a price with two decimal places and a small number in a short representation. The buffered_n variants return the byte count without a terminating zero.
+
+```lm3
+include: "../bindings/text.lm2"
+include: "../bindings/standard.lm2"
+
+RyuDecimal:
+    return: int
+    run:
+        [32]char: price
+        [32]char: small
+        int: priceLength text\d2fixed_buffered_n(12.5, 2, @price[0])
+        int: smallLength text\d2s_buffered_n(0.000000125, @small[0])
+        Standard\assert(priceLength > 0 && priceLength < 32)
+        Standard\assert(smallLength > 0 && smallLength < 32)
+        price[priceLength] := 0
+        small[smallLength] := 0
+        Standard\assert(Standard\strcmp(@price[0], "12.50") = 0)
+        Standard\assert(Standard\strcmp(@small[0], "1.25E-7") = 0)
+        Standard\puts("price 12.50; small 1.25E-7")
+        return: 0
+```
+
+Add a zero in each buffer’s remaining space and verify 12.50 and 1.25E-7. Fixed precision suits a price display, while the short representation preserves the numeric value.
+
+[C99 prototype](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_data_ryu_decimal.c&lang=en&ref=main#line-1) · [LMX source](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_data_ryu_decimal.lm3&lang=en&ref=main#line-1)
 
 
 <a id="method-capi_fd0a3185c5797f11"></a>

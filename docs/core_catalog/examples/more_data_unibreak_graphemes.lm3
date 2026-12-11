@@ -1,0 +1,15 @@
+include: "../bindings/text.lm2"
+include: "../bindings/standard.lm2"
+include: "../bindings/extensions/text_hash_extra_libunibreak.lm2"
+
+UnibreakGraphemes:
+    return: int
+    run:
+        [4]uint8_t: characters ['a', 0xcc, 0x81, 'b']
+        [4]char: marks
+        text\unicode\init_graphemebreak()
+        text\unicode\set_graphemebreaks_utf8(@characters[0], 4, 0, @marks[0])
+        Standard\assert(marks[0] = UnibreakNative\GRAPHEMEBREAK_NOBREAK() && marks[1] = UnibreakNative\GRAPHEMEBREAK_INSIDEACHAR())
+        Standard\assert(marks[2] = UnibreakNative\GRAPHEMEBREAK_BREAK() && marks[3] = UnibreakNative\GRAPHEMEBREAK_BREAK())
+        Standard\puts("4 UTF-8 bytes: 2 grapheme clusters")
+        return: 0

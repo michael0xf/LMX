@@ -26,7 +26,7 @@
       "Three items at 8 and two at 9 total 42. Finalize the query and close the database after reading the result; the program prints invoice total: 42."
     ],
     "c99": "docs/core_catalog/examples/data_sqlite_bound_total.c",
-    "lmx": "docs/core_catalog/examples/data_sqlite_bound_total.lm2",
+    "lmx": "docs/core_catalog/examples/data_sqlite_bound_total.lm3",
     "build": {
       "sources": [
         "third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c"
@@ -72,7 +72,7 @@
       "The values 12, 18 and 7 sum to 37. Deleting the root also releases its array and elements; the program prints prices: 3, total: 37."
     ],
     "c99": "docs/core_catalog/examples/data_json_array_total.c",
-    "lmx": "docs/core_catalog/examples/data_json_array_total.lm2",
+    "lmx": "docs/core_catalog/examples/data_json_array_total.lm3",
     "build": {
       "sources": [
         "third_party/lmx_c99_compact/vendor/cjson/cJSON.c",
@@ -116,7 +116,7 @@
       "ROLLBACK restores the balance to 50 and returns the connection to autocommit mode. SqliteRollback\\run() prints balance after rollback: 50."
     ],
     "c99": "docs/core_catalog/examples/data_sqlite_rollback.c",
-    "lmx": "docs/core_catalog/examples/data_sqlite_rollback.lm2",
+    "lmx": "docs/core_catalog/examples/data_sqlite_rollback.lm3",
     "build": {
       "sources": [
         "third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c"
@@ -165,7 +165,7 @@
       "The original is updated to 99, while a query against the copy returns 7. Finish the backup object, finalize the query and close both connections."
     ],
     "c99": "docs/core_catalog/examples/data_sqlite_snapshot.c",
-    "lmx": "docs/core_catalog/examples/data_sqlite_snapshot.lm2",
+    "lmx": "docs/core_catalog/examples/data_sqlite_snapshot.lm3",
     "build": {
       "sources": [
         "third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c"
@@ -212,7 +212,7 @@
       "The two trees are equal. The serialized string and the trees are independently owned, so release all three after printing the result."
     ],
     "c99": "docs/core_catalog/examples/data_json_build_roundtrip.c",
-    "lmx": "docs/core_catalog/examples/data_json_build_roundtrip.lm2",
+    "lmx": "docs/core_catalog/examples/data_json_build_roundtrip.lm3",
     "build": {
       "sources": [
         "third_party/lmx_c99_compact/vendor/cjson/cJSON.c",
@@ -256,7 +256,7 @@
       "The priority becomes 3 and the tag array contains two elements. Print the updated document and release both it and the patch array."
     ],
     "c99": "docs/core_catalog/examples/data_json_patch.c",
-    "lmx": "docs/core_catalog/examples/data_json_patch.lm2",
+    "lmx": "docs/core_catalog/examples/data_json_patch.lm3",
     "build": {
       "sources": [
         "third_party/lmx_c99_compact/vendor/cjson/cJSON.c",
@@ -294,7 +294,7 @@
       "/home/ana/./notes/../report.txt becomes /home/ana/report.txt. Check the result length and release the buffer."
     ],
     "c99": "docs/core_catalog/examples/data_path_normalize.c",
-    "lmx": "docs/core_catalog/examples/data_path_normalize.lm2",
+    "lmx": "docs/core_catalog/examples/data_path_normalize.lm3",
     "build": {
       "sources": [
         "third_party/lmx_c99_compact/vendor/cwalk/src/cwalk.c"
@@ -330,7 +330,7 @@
       "The link from /srv/site/pages is ../assets/logo.svg. Resolving it against the page directory restores /srv/site/assets/logo.svg."
     ],
     "c99": "docs/core_catalog/examples/data_path_relative.c",
-    "lmx": "docs/core_catalog/examples/data_path_relative.lm2",
+    "lmx": "docs/core_catalog/examples/data_path_relative.lm3",
     "build": {
       "sources": [
         "third_party/lmx_c99_compact/vendor/cwalk/src/cwalk.c"
@@ -366,7 +366,7 @@
       "archive/report.csv becomes archive/report.json; the extension is .json, five bytes long. It refers into the output buffer and is not freed separately."
     ],
     "c99": "docs/core_catalog/examples/data_path_extension.c",
-    "lmx": "docs/core_catalog/examples/data_path_extension.lm2",
+    "lmx": "docs/core_catalog/examples/data_path_extension.lm3",
     "build": {
       "sources": [
         "third_party/lmx_c99_compact/vendor/cwalk/src/cwalk.c"
@@ -399,7 +399,7 @@
       "In price: 12.50 EUR, the match starts at byte 7 and spans five bytes. Print only the matched slice: price: 12.50."
     ],
     "c99": "docs/core_catalog/examples/data_regex_extract_price.c",
-    "lmx": "docs/core_catalog/examples/data_regex_extract_price.lm2",
+    "lmx": "docs/core_catalog/examples/data_regex_extract_price.lm3",
     "build": {
       "sources": [
         "third_party/lmx_c99_compact/vendor/tiny_regex_c/re.c"
@@ -434,7 +434,7 @@
       "AB-123 and ZX-009 pass; ab-123 and AB-123x fail. All calls reuse the tiny-regex-c compiled pattern, which requires no separate deallocation."
     ],
     "c99": "docs/core_catalog/examples/data_regex_reuse_pattern.c",
-    "lmx": "docs/core_catalog/examples/data_regex_reuse_pattern.lm2",
+    "lmx": "docs/core_catalog/examples/data_regex_reuse_pattern.lm3",
     "build": {
       "sources": [
         "third_party/lmx_c99_compact/vendor/tiny_regex_c/re.c"
@@ -470,7 +470,7 @@
       "Привет, LMX! contains 12 code points and occupies 18 bytes without the terminating zero. Each code point is a separate visible character in this example."
     ],
     "c99": "docs/core_catalog/examples/data_utf8_lengths.c",
-    "lmx": "docs/core_catalog/examples/data_utf8_lengths.lm2",
+    "lmx": "docs/core_catalog/examples/data_utf8_lengths.lm3",
     "build": {
       "sources": [],
       "include_dirs": [
@@ -503,7 +503,7 @@
       "The decoded values are U+0041, U+03A9 and U+1F642, followed by the terminating zero. Walking the input does not modify it."
     ],
     "c99": "docs/core_catalog/examples/data_utf8_walk.c",
-    "lmx": "docs/core_catalog/examples/data_utf8_walk.lm2",
+    "lmx": "docs/core_catalog/examples/data_utf8_walk.lm3",
     "build": {
       "sources": [],
       "include_dirs": [
@@ -538,7 +538,7 @@
       "ПРИВЕТ and привет compare equal in this mode. The lowercased copy contains привет and is released after printing."
     ],
     "c99": "docs/core_catalog/examples/data_utf8_case.c",
-    "lmx": "docs/core_catalog/examples/data_utf8_case.lm2",
+    "lmx": "docs/core_catalog/examples/data_utf8_case.lm3",
     "build": {
       "sources": [],
       "include_dirs": [
@@ -575,7 +575,7 @@
       "The port is 8080 and enabled is true. Release the configuration tree and its working buffers after reading the settings."
     ],
     "c99": "docs/core_catalog/examples/data_toml_server.c",
-    "lmx": "docs/core_catalog/examples/data_toml_server.lm2",
+    "lmx": "docs/core_catalog/examples/data_toml_server.lm3",
     "build": {
       "sources": [
         "third_party/lmx_c99_compact/vendor/tomlc99/toml.c"
@@ -614,7 +614,7 @@
       "The three weights 3, 5 and 8 sum to 16. The array belongs to the TOML tree and is released with its root."
     ],
     "c99": "docs/core_catalog/examples/data_toml_array.c",
-    "lmx": "docs/core_catalog/examples/data_toml_array.lm2",
+    "lmx": "docs/core_catalog/examples/data_toml_array.lm3",
     "build": {
       "sources": [
         "third_party/lmx_c99_compact/vendor/tomlc99/toml.c"
@@ -651,7 +651,7 @@
       "After freeing the tree, the value still contains Line, a newline and Two: eight bytes in total. Free its own buffer last."
     ],
     "c99": "docs/core_catalog/examples/data_toml_owned_string.c",
-    "lmx": "docs/core_catalog/examples/data_toml_owned_string.lm2",
+    "lmx": "docs/core_catalog/examples/data_toml_owned_string.lm3",
     "build": {
       "sources": [
         "third_party/lmx_c99_compact/vendor/tomlc99/toml.c"
@@ -699,7 +699,7 @@
       "The decoded record contains Ada and a retry count of 4. Destroy the tree before freeing the binary buffer it reads from."
     ],
     "c99": "docs/core_catalog/examples/data_mpack_record.c",
-    "lmx": "docs/core_catalog/examples/data_mpack_record.lm2",
+    "lmx": "docs/core_catalog/examples/data_mpack_record.lm3",
     "build": {
       "sources": [
         "third_party/lmx_c99_compact/vendor/mpack/src/mpack/mpack-platform.c",
@@ -747,7 +747,7 @@
       "The decoded size is four and a bytewise comparison confirms the entire sequence. Destroy the reader tree before releasing the encoded data."
     ],
     "c99": "docs/core_catalog/examples/data_mpack_binary.c",
-    "lmx": "docs/core_catalog/examples/data_mpack_binary.lm2",
+    "lmx": "docs/core_catalog/examples/data_mpack_binary.lm3",
     "build": {
       "sources": [
         "third_party/lmx_c99_compact/vendor/mpack/src/mpack/mpack-platform.c",
@@ -792,7 +792,7 @@
       "The original retry count remains 3 and the copy contains 7. Release both documents separately; set_new transfers ownership of the new integer to its object."
     ],
     "c99": "docs/core_catalog/examples/data_jansson_deep_copy.c",
-    "lmx": "docs/core_catalog/examples/data_jansson_deep_copy.lm2",
+    "lmx": "docs/core_catalog/examples/data_jansson_deep_copy.lm3",
     "build": {
       "sources": [
         "third_party/lmx_c99_compact/vendor/jansson/src/dump.c",
@@ -846,7 +846,7 @@
       "The duplicate-key document is rejected. The valid document yields the string α and count 42; the string belongs to the tree and is read before that tree is released."
     ],
     "c99": "docs/core_catalog/examples/data_jansson_strict_decode.c",
-    "lmx": "docs/core_catalog/examples/data_jansson_strict_decode.lm2",
+    "lmx": "docs/core_catalog/examples/data_jansson_strict_decode.lm3",
     "build": {
       "sources": [
         "third_party/lmx_c99_compact/vendor/jansson/src/dump.c",
@@ -897,7 +897,7 @@
       "The first call returns JSMN_ERROR_PART and the second returns five tokens for the complete object. Tokens refer to slices of the original string, so retain both the input and token buffer while parsing."
     ],
     "c99": "docs/core_catalog/examples/data_jsmn_incremental.c",
-    "lmx": "docs/core_catalog/examples/data_jsmn_incremental.lm2",
+    "lmx": "docs/core_catalog/examples/data_jsmn_incremental.lm3",
     "build": {
       "sources": [],
       "include_dirs": [
@@ -931,7 +931,7 @@
       "A shelf with two empty book elements produces three starts and three ends. The input `<a></b>` is rejected; release the parser stack after both parses."
     ],
     "c99": "docs/core_catalog/examples/data_yxml_stream.c",
-    "lmx": "docs/core_catalog/examples/data_yxml_stream.lm2",
+    "lmx": "docs/core_catalog/examples/data_yxml_stream.lm3",
     "build": {
       "sources": [
         "third_party/lmx_c99_compact/vendor/yxml/yxml.c"
@@ -973,7 +973,7 @@
       "The restored id is 7 and the reserialized document exactly matches the expected XML. Free the buffer parsed in place only after destroying its tree."
     ],
     "c99": "docs/core_catalog/examples/data_ezxml_roundtrip.c",
-    "lmx": "docs/core_catalog/examples/data_ezxml_roundtrip.lm2",
+    "lmx": "docs/core_catalog/examples/data_ezxml_roundtrip.lm3",
     "build": {
       "sources": [
         "third_party/lmx_c99_compact/vendor/ezxml/ezxml.c"

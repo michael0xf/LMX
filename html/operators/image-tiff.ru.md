@@ -449,6 +449,37 @@ TIFF можно читать построчно, полосами или пли�
 
   **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: TIFF](https://ru.wikipedia.org/wiki/TIFF) · [Репозиторий: libtiff](https://gitlab.com/libtiff/libtiff)
 
+  <a id="scenario-more_data_tiff_scanline"></a>
+  **Прочитать строку пикселей TIFF**
+
+  Запишем минимальный встроенный TIFF с двумя оттенками серого и прочитаем его строку пикселей. Размер строки запросим у декодера до чтения в фиксированный буфер.
+
+  ```lm3
+  include: "../bindings/image.lm2"
+  include: "../bindings/standard.lm2"
+  include: "fixtures/more_data_tiff_scanline.lm3"
+
+  TiffScanline:
+      return: int
+      run:
+          @Standard\File: file Standard\fopen("pixels.tif", "wb")
+          Standard\assert(file != 0 && Standard\fwrite(@TiffScanlineFixture\bytes[0], 1, 124, file) = 124)
+          Standard\assert(Standard\fclose(file) = 0)
+          @image\tiff\libtiff\TIFF: tiffImage image\tiff\TIFFOpen("pixels.tif", "r")
+          [2]uint8_t: pixels
+          Standard\assert(tiffImage != 0 && image\tiff\TIFFScanlineSize(tiffImage) = 2)
+          Standard\assert(image\tiff\TIFFReadScanline(tiffImage, @pixels[0], 0, 0) = 1)
+          Standard\assert(pixels[0] = 0 && pixels[1] = 255)
+          image\tiff\TIFFClose(tiffImage)
+          Standard\assert(Standard\remove("pixels.tif") = 0)
+          Standard\puts("TIFF grayscale row: 0, 255")
+          return: 0
+  ```
+
+  Проверим, что строка занимает два байта и содержит чёрный 0 и белый 255. Закроем изображение и удалим временный файл.
+
+  [Прототип C99](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_data_tiff_scanline.c&lang=ru&ref=main#line-1) · [Пример LMX](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_data_tiff_scanline.lm3&lang=ru&ref=main#line-1)
+
 <a id="family-read-directory"></a>
 ### Выбор каталога для чтения
 
@@ -2996,6 +3027,10 @@ BlackLuminance:
 Получим 0,0. Этот код учитывается отдельно от положительных уровней логарифмической шкалы.
 
 [`LogL10toY`](../../docs/core_catalog/bindings/help/knowledge_extra_libtiff.ru.md#method-capi_a5bc24f63861b7ce) · [Исходные данные](../../docs/core_catalog/bindings/knowledge_extra_libtiff.help.lm2#L47) · [Проверка вызова](../../docs/core_catalog/bindings/knowledge_extra_libtiff.help.lm2#L59)
+
+**Практические примеры**
+
+- [Прочитать строку пикселей TIFF](../../docs/core_catalog/bindings/help/knowledge_extra_libtiff.ru.md#scenario-more_data_tiff_scanline)
 
 <a id="purpose-resources"></a>
 ## Файлы, память и диагностика

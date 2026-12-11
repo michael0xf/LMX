@@ -955,6 +955,32 @@ The following methods operate on the selected family’s state and data.
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: MQTT](https://en.wikipedia.org/wiki/MQTT) · [Repository: coremqtt: MQTT_MatchTopic](https://github.com/FreeRTOS/coreMQTT/blob/1d2a3eac563466663454ccabd15facb2ec29ebb8/source/include/core_mqtt.h#L1431)
 
+  <a id="scenario-more_systems_mqtt_topic_filter"></a>
+  **Match MQTT subscription filters**
+
+  Compare home/kitchen/temp with subscription filters. A + matches one topic level and # matches the remaining path.
+
+  ```lm3
+  include: "../bindings/net.lm2"
+  include: "../bindings/standard.lm2"
+  include: "../bindings/extensions/control_extra_coremqtt.lm2"
+
+  MoreSystemsMqttTopicFilter:
+      return: int
+      run:
+          native_bool: matches 0
+          Standard\assert(net\mqtt\coremqtt\MQTT_MatchTopic("home/kitchen/temp" 17 "home/+/temp" 11 @matches) = MqttNative\MQTTSuccess() && matches)
+          Standard\assert(net\mqtt\coremqtt\MQTT_MatchTopic("home/kitchen/temp" 17 "home/#" 6 @matches) = MqttNative\MQTTSuccess() && matches)
+          Standard\assert(net\mqtt\coremqtt\MQTT_MatchTopic("home/kitchen/temp" 17 "home/+/humidity" 15 @matches) = MqttNative\MQTTSuccess() && matches = 0)
+          Standard\assert(net\mqtt\coremqtt\MQTT_MatchTopic("office/kitchen/temp" 19 "home/#" 6 @matches) = MqttNative\MQTTSuccess() && matches = 0)
+          Standard\puts("MQTT filters: 2 matches, 2 nonmatches")
+          return: 0
+  ```
+
+  The filters home/+/temp and home/# match. home/+/humidity and a different root level do not.
+
+  [C99 prototype](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_mqtt_topic_filter.c&lang=en&ref=main#line-1) · [LMX source](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_mqtt_topic_filter.lm3&lang=en&ref=main#line-1)
+
 - [`net\mqtt\MQTT_Publish`](../../docs/core_catalog/bindings/net.lm2#L27962)
 
   @[declare_mqtt_publish]
@@ -2306,6 +2332,10 @@ PacketNumber:
 The method returns 1 and advances the session counter. The next call on the same session gives 2.
 
 [`MQTT_GetPacketId`](../../docs/core_catalog/bindings/help/control_extra_coremqtt.md#method-capi_587391547ed397fb) · [Reference inputs](../../docs/core_catalog/bindings/control_extra_coremqtt.help.lm2#L52) · [Call check](../../docs/core_catalog/bindings/control_extra_coremqtt.help.lm2#L71)
+
+**Practical examples**
+
+- [Match MQTT subscription filters](../../docs/core_catalog/bindings/help/control_extra_coremqtt.md#scenario-more_systems_mqtt_topic_filter)
 
 ### State preparation and reset
 

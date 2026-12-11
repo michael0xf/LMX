@@ -21,6 +21,10 @@ Coordinates start at zero. The method confirms this is the last valid position a
 
 [`olivec_in_bounds`](#method-capi_72a92ba9e6bc5650)
 
+## Practical examples
+
+- [Clip a rectangle to the image boundary](#scenario-more_systems_olive_clipped_rect)
+
 ## Function examples
 
 [`olivec_barycentric`](#worked-capi_c8ba4b084c05d9cb) · [`olivec_blend_color`](#worked-capi_b8fc14b5872f4673) · [`olivec_frame`](#worked-capi_e48062f17698344a) · [`olivec_pixel_bilinear`](#worked-capi_4722bec7f1f36495)
@@ -205,6 +209,40 @@ image\olive\olivec_canvas(input_pixels input_width input_height input_stride)
 Source: [olive.c:415](https://github.com/tsoding/olive.c/blob/e2a3edb585ea643717f4f0d7f927ee83c9ec472c/olive.c#L415) · [dots3d.c:27](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/olive/demos/dots3d.c#L27) · [olive.c:415](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/olive/olive.c#L415)
 
 **Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: Rasterisation](https://en.wikipedia.org/wiki/Rasterisation) · [Repository: olive: olivec_canvas](https://github.com/tsoding/olive.c/blob/e2a3edb585ea643717f4f0d7f927ee83c9ec472c/olive.c#L415)
+
+<a id="scenario-more_systems_olive_clipped_rect"></a>
+**Clip a rectangle to the image boundary**
+
+Create a 4 × 3 image of 32-bit pixels and draw an opaque rectangle that starts beyond its left edge.
+
+```lm3
+include: "../bindings/image.lm2"
+include: "../bindings/standard.lm2"
+
+MoreSystemsOliveClippedRect:
+    return: int
+    run:
+        [12]uint: pixels
+        image\olive\Olivec_Canvas: canvas image\olive\olivec_canvas(@pixels[0] 4 3 4)
+        image\olive\olivec_fill(canvas 0xff000000)
+        image\olive\olivec_rect(canvas, -1, 1, 3, 2, 0xff0000ff)
+        int: y 0
+        while: y < 3
+            int: x 0
+            while: x < 4
+                uint: expected 0xff000000
+                if: y >= 1 && x < 2
+                    expected := 0xff0000ff
+                Standard\assert(pixels[y * 4 + x] = expected)
+                x += 1
+            y += 1
+        Standard\puts("clipped rectangle: 4 pixels")
+        return: 0
+```
+
+Exactly four visible pixels in the bottom two rows are painted. The remaining pixels retain the background colour.
+
+[C99 prototype](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_olive_clipped_rect.c&lang=en&ref=main#line-1) · [LMX source](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_olive_clipped_rect.lm3&lang=en&ref=main#line-1)
 
 
 <a id="method-capi_34da2eadac15f32b"></a>

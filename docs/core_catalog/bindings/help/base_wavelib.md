@@ -20,6 +20,10 @@ The library suggests 4 scales. Eight positions at each scale make 32 grid positi
 
 [`getCWTScaleLength`](#method-capi_083f8084ae837c48)
 
+## Practical examples
+
+- [Haar decomposition and reconstruction](#scenario-more_science_haar_reconstruction)
+
 ## Function examples
 
 [`cwt_free`](#worked-capi_bc0457d07f3f13ac) · [`getDWPTNodelength`](#worked-capi_4a1f3d25be4691a1)
@@ -353,6 +357,40 @@ math\transform\wavelib\dwt(input_wt input_inp)
 Source: [wavelib.h:215](https://github.com/rafat/wavelib/blob/7f61bf592f3c470b2a7d8199431fde821d7253ac/header/wavelib.h#L215)
 
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Wavelet transform](https://en.wikipedia.org/wiki/Wavelet_transform) · [Repository: wavelib: dwt](https://github.com/rafat/wavelib/blob/7f61bf592f3c470b2a7d8199431fde821d7253ac/header/wavelib.h#L215)
+
+<a id="scenario-more_science_haar_reconstruction"></a>
+**Haar decomposition and reconstruction**
+
+Decompose eight samples [1,…,8] for one level with the Haar wavelet. Its coefficients separate local averages from changes between neighboring samples.
+
+```lm3
+include: "../bindings/standard.lm2"
+include: "../bindings/math.lm2"
+
+HaarReconstruction:
+    return: int
+    run:
+        [8]double: input [1, 2, 3, 4, 5, 6, 7, 8]
+        [8]double: output
+        math\transform\wavelib\wave_object: wave math\transform\wave_init("haar")
+        Standard\assert(wave != 0)
+        math\transform\wavelib\wt_object: transform math\transform\wt_init(wave "dwt" 8 1)
+        Standard\assert(transform != 0)
+        math\transform\dwt(transform @input[0])
+        math\transform\idwt(transform @output[0])
+        int: i 0
+        while: i < 8
+            Standard\assert(math\fabs(output[i] - input[i]) < 1e-12)
+            i := i + 1
+        math\transform\wt_free(transform)
+        math\transform\wave_free(wave)
+        Standard\puts("Haar reconstruction = [1, 2, 3, 4, 5, 6, 7, 8]")
+        return: 0
+```
+
+The inverse transform restores all eight values with absolute error below 10⁻¹². Free the transform object, then the wavelet, after checking.
+
+[C99 prototype](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_science_haar_reconstruction.c&lang=en&ref=main#line-1) · [LMX source](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_science_haar_reconstruction.lm3&lang=en&ref=main#line-1)
 
 
 <a id="method-capi_91055192f2ec3460"></a>

@@ -1091,6 +1091,36 @@
 
   **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: JPEG](https://ru.wikipedia.org/wiki/JPEG) · [Исходники автора: tjpgdec](https://elm-chan.org/fsw/tjpgd/00index.html)
 
+  <a id="scenario-more_systems_jpeg_blocks"></a>
+  **Принять блоки декодированного JPEG**
+
+  Дадим TJpgDec рабочую память и два обратных вызова: первый читает исходные байты, второй принимает прямоугольники RGB-пикселей.
+
+  ```lm3
+  include: "../bindings/image.lm2"
+  include: "../bindings/standard.lm2"
+  include: "../bindings/extensions/graphics_tjpgdec.lm2"
+
+  MoreSystemsJpegBlocks:
+      return: int
+      run:
+          image\tjpgdec\JDEC: decoder
+          [4096]uchar: workspace
+          TjpgNative\Transfer: io
+          io\offset := 0
+          io\pixels := 0
+          Standard\assert(image\tjpgdec\jd_prepare(@decoder TjpgNative\inputCallback() @workspace[0] 4096 @io) = TjpgNative\JDR_OK())
+          Standard\assert(decoder\width = 8 && decoder\height = 8)
+          Standard\assert(image\tjpgdec\jd_decomp(@decoder TjpgNative\outputCallback() 0) = TjpgNative\JDR_OK())
+          Standard\assert(io\pixels = 64)
+          Standard\puts("TJpgDec: 64 RGB pixels received")
+          return: 0
+  ```
+
+  Декодирование изображения 8 × 8 передаёт 64 пикселя. Обратный вызов проверяет, что все три канала каждого пикселя равны 128.
+
+  [Прототип C99](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_jpeg_blocks.c&lang=ru&ref=main#line-1) · [Пример LMX](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_jpeg_blocks.lm3&lang=ru&ref=main#line-1)
+
 - [`image\lodepng_decode24_file`](../../docs/core_catalog/bindings/image.lm2#L72483)
 
   То же, что lodepng_decode_file, но всегда декодирует в 24-битное необработанное изображение RGB.
@@ -1344,6 +1374,10 @@ ReadJpegHeader:
 До конца потока не найдено начало JPEG. Код `JDR_INP` (2) показывает, что продолжать декодирование нельзя.
 
 [`jd_prepare`](../../docs/core_catalog/bindings/help/graphics_tjpgdec.ru.md#method-capi_2d369764c2d816c7) · [Исходные данные](../../docs/core_catalog/bindings/graphics_tjpgdec.help.lm2#L64) · [Проверка вызова](../../docs/core_catalog/bindings/graphics_tjpgdec.help.lm2#L81)
+
+**Практические примеры**
+
+- [Принять блоки декодированного JPEG](../../docs/core_catalog/bindings/help/graphics_tjpgdec.ru.md#scenario-more_systems_jpeg_blocks)
 
 <a id="family-decoding-memory"></a>
 ### Декодирование памяти и чтение пикселей
@@ -1813,6 +1847,37 @@ ReadJpegHeader:
 
   **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: BMP](https://ru.wikipedia.org/wiki/BMP) · [Репозиторий: libnsbmp: bmp_decode](https://github.com/netsurf-browser/libnsbmp/blob/3406e7e0bfb5a8edc73af1cd4ae39553907514fb/include/libnsbmp.h#L202)
 
+  <a id="scenario-more_data_nsbmp_pixel"></a>
+  **Декодировать пиксель BMP в RGBA**
+
+  Прочитаем встроенный BMP размером один на один пиксель. Обработчики выделяют буфер изображения; библиотека преобразует файловый порядок цветовых каналов в RGBA.
+
+  ```lm3
+  include: "../bindings/image.lm2"
+  include: "../bindings/standard.lm2"
+  include: "../bindings/extensions/netsurf_extra_libnsbmp.lm2"
+  include: "fixtures/more_data_nsbmp_pixel.lm3"
+
+  NsbmpPixel:
+      return: int
+      run:
+          image\libnsbmp\bmp_bitmap_callback_vt: callbacks NsBmpNative\bitmapCallbacks()
+          image\libnsbmp\bmp_image: bitmapImage
+          Standard\assert(image\bmp_create(@bitmapImage, @callbacks) = NsBmpNative\BMP_OK())
+          Standard\assert(image\bmp_analyse(@bitmapImage, 58, @BmpPixelFixture\bytes[0]) = NsBmpNative\BMP_OK())
+          Standard\assert(bitmapImage\width = 1 && bitmapImage\height = 1)
+          Standard\assert(image\bmp_decode(@bitmapImage) = NsBmpNative\BMP_OK())
+          @uint8_t: pixel NsBmpNative\pixelBuffer(bitmapImage\bitmap)
+          Standard\assert(pixel[0] = 255 && pixel[1] = 0 && pixel[2] = 0 && pixel[3] = 255)
+          image\bmp_finalise(@bitmapImage)
+          Standard\puts("BMP 1 x 1: RGBA 255, 0, 0, 255")
+          return: 0
+  ```
+
+  После анализа размеры равны 1×1, а декодированный пиксель — непрозрачный красный: 255, 0, 0, 255. Завершение декодера освобождает созданный буфер через обработчик destroy.
+
+  [Прототип C99](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_data_nsbmp_pixel.c&lang=ru&ref=main#line-1) · [Пример LMX](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_data_nsbmp_pixel.lm3&lang=ru&ref=main#line-1)
+
 - [`image\bmp_decode_trans`](../../docs/core_catalog/bindings/image.lm2#L67163)
 
   Декодируйте BMP с помощью "limited transparency".
@@ -1945,6 +2010,40 @@ ReadJpegHeader:
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_cute_png.ru.md#method-capi_45d4b590b141bf91).
 
   **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: PNG](https://ru.wikipedia.org/wiki/PNG) · [Репозиторий: cute_png](https://github.com/RandyGaul/cute_headers)
+
+  <a id="scenario-more_systems_cute_png_alpha"></a>
+  **Умножить цвет PNG на прозрачность**
+
+  Прочитаем PNG из двух пикселей и умножим цветовые каналы на альфа-канал. Такое представление удобно для последующего смешивания изображений.
+
+  ```lm3
+  include: "../bindings/image.lm2"
+  include: "../bindings/standard.lm2"
+  include: "fixtures/more_systems_media.lm3"
+
+  MoreSystemsCutePngAlpha:
+      return: int
+      run:
+          image\cute_png\cp_image_t: pixels image\cute_png\cp_load_png_mem(@SystemsFixtures\png[0] length(SystemsFixtures\png))
+          Standard\assert(pixels\pix != 0 && pixels\w = 2 && pixels\h = 1)
+          image\cute_png\cp_premultiply(@pixels)
+          Standard\assert(pixels\pix[0]\r = 255 && pixels\pix[0]\a = 255)
+          Standard\assert(pixels\pix[1]\g = 128 && pixels\pix[1]\a = 128)
+          image\cute_png\cp_saved_png_t: encoded image\cute_png\cp_save_png_to_memory(@pixels)
+          Standard\assert(encoded\data != 0 && encoded\size > 0)
+          image\cute_png\cp_image_t: restored image\cute_png\cp_load_png_mem(encoded\data encoded\size)
+          Standard\assert(restored\pix != 0 && restored\w = 2 && restored\h = 1)
+          Standard\assert(Standard\memcmp(restored\pix pixels\pix 8) = 0)
+          image\cute_png\cp_free_png(@restored)
+          Standard\free(encoded\data)
+          image\cute_png\cp_free_png(@pixels)
+          Standard\puts("premultiplied green = 128; alpha = 128")
+          return: 0
+  ```
+
+  Зелёный канал полупрозрачного пикселя меняется с 255 на 128, его альфа остаётся 128. Запись и повторное чтение PNG сохраняют эти байты.
+
+  [Прототип C99](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_cute_png_alpha.c&lang=ru&ref=main#line-1) · [Пример LMX](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_cute_png_alpha.lm3&lang=ru&ref=main#line-1)
 
 - [`image\cp_load_png_wh`](../../docs/core_catalog/bindings/image.lm2#L2504)
 
@@ -2174,6 +2273,40 @@ ReadJpegHeader:
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libnsgif.ru.md#method-capi_bf297ee77f7bb39e).
 
   **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: GIF](https://ru.wikipedia.org/wiki/GIF) · [Репозиторий: libnsgif: nsgif_frame_decode](https://github.com/netsurf-browser/libnsgif/blob/b9e3b0aadce374cce45c34feb55ad73a3381ff98/include/nsgif.h#L358)
+
+  <a id="scenario-more_data_nsgif_frame"></a>
+  **Декодировать кадр GIF**
+
+  Передадим декодеру встроенный GIF и явно отметим окончание данных. После сканирования можно проверить размеры и число кадров, прежде чем выделять изображение кадра.
+
+  ```lm3
+  include: "../bindings/image.lm2"
+  include: "../bindings/standard.lm2"
+  include: "../bindings/extensions/netsurf_extra_libnsgif.lm2"
+  include: "fixtures/more_data_nsgif_frame.lm3"
+
+  NsgifFrame:
+      return: int
+      run:
+          NsGifNative\BitmapCallbacks: callbacks NsGifNative\bitmapCallbacks()
+          @image\libnsgif\nsgif_t: decoder
+          @image\libnsgif\nsgif_bitmap_t: bitmap
+          Standard\assert(image\nsgif_create(@callbacks, NsGifNative\NSGIF_BITMAP_FMT_R8G8B8A8(), @decoder) = NsGifNative\NSGIF_OK())
+          Standard\assert(image\nsgif_data_scan(decoder, 35, @GifFrameFixture\bytes[0]) = NsGifNative\NSGIF_OK())
+          image\nsgif_data_complete(decoder)
+          @image\libnsgif\const_nsgif_info_t: info image\nsgif_get_info(decoder)
+          Standard\assert(info != 0 && info\width = 1 && info\height = 1 && info\frame_count = 1)
+          Standard\assert(image\nsgif_frame_decode(decoder, 0, @bitmap) = NsGifNative\NSGIF_OK())
+          @uint8_t: pixel NsGifNative\pixelBuffer(bitmap)
+          Standard\assert(pixel[0] = 255 && pixel[1] = 0 && pixel[2] = 0 && pixel[3] = 255)
+          image\nsgif_destroy(decoder)
+          Standard\puts("GIF frame 0: RGBA 255, 0, 0, 255")
+          return: 0
+  ```
+
+  GIF содержит один кадр размером 1×1 с непрозрачным красным пикселем. Декодер владеет буфером кадра и освобождает его через переданные обработчики.
+
+  [Прототип C99](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_data_nsgif_frame.c&lang=ru&ref=main#line-1) · [Пример LMX](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_data_nsgif_frame.lm3&lang=ru&ref=main#line-1)
 
 - [`image\qoi_decode`](../../docs/core_catalog/bindings/image.lm2#L73883)
 
@@ -2560,6 +2693,10 @@ WebpMajorVersion:
 
 [`WebPGetDecoderVersion`](../../docs/core_catalog/bindings/help/media_libwebp.ru.md#method-capi_b4fa37c89c11a23d) · [Исходные данные](../../docs/core_catalog/bindings/media_libwebp.help.lm2#L42) · [Проверка вызова](../../docs/core_catalog/bindings/media_libwebp.help.lm2#L54)
 
+**Практические примеры**
+
+- [Сохранить RGBA без потерь в WebP](../../docs/core_catalog/bindings/help/media_libwebp.ru.md#scenario-more_systems_webp_lossless)
+
 <a id="example-capi_aaeba1d4aaa853bc"></a>
 #### Пример на LMX · `cp_inflate`
 
@@ -2579,6 +2716,10 @@ UnpackLetters:
 При результате 1 буфер `letters` содержит `abc`. Первые пять байтов исходного блока описывали способ хранения и длину.
 
 [`cp_inflate`](../../docs/core_catalog/bindings/help/bundles_extra_cute_png.ru.md#method-capi_aaeba1d4aaa853bc) · [Исходные данные](../../docs/core_catalog/bindings/bundles_extra_cute_png.help.lm2#L66) · [Проверка вызова](../../docs/core_catalog/bindings/bundles_extra_cute_png.help.lm2#L88)
+
+**Практические примеры**
+
+- [Умножить цвет PNG на прозрачность](../../docs/core_catalog/bindings/help/bundles_extra_cute_png.ru.md#scenario-more_systems_cute_png_alpha)
 
 <a id="example-capi_3d56ff4bdb00c6eb"></a>
 #### Пример на LMX · `qoi_decode`
@@ -2600,6 +2741,10 @@ DecodeInvalidHeader:
 
 [`qoi_decode`](../../docs/core_catalog/bindings/help/graphics_qoi.ru.md#method-capi_3d56ff4bdb00c6eb) · [Исходные данные](../../docs/core_catalog/bindings/graphics_qoi.help.lm2#L60) · [Проверка вызова](../../docs/core_catalog/bindings/graphics_qoi.help.lm2#L76)
 
+**Практические примеры**
+
+- [Сохранить прозрачные пиксели в QOI](../../docs/core_catalog/bindings/help/graphics_qoi.ru.md#scenario-more_systems_qoi_pixels)
+
 <a id="example-capi_990f3d70ee3bd816"></a>
 #### Пример на LMX · `spng_decoded_image_size`
 
@@ -2618,6 +2763,10 @@ PixelStorage:
 При успехе функция вернёт 0, а в `byteCount` запишет 4. Размер выходного буфера читают только после проверки кода.
 
 [`spng_decoded_image_size`](../../docs/core_catalog/bindings/help/graphics_libspng.ru.md#method-capi_990f3d70ee3bd816) · [Исходные данные](../../docs/core_catalog/bindings/graphics_libspng.help.lm2#L61) · [Проверка вызова](../../docs/core_catalog/bindings/graphics_libspng.help.lm2#L82)
+
+**Практические примеры**
+
+- [Рассчитать буфер и декодировать PNG через libspng](../../docs/core_catalog/bindings/help/graphics_libspng.ru.md#scenario-more_systems_spng_decode)
 
 <a id="family-decoding-container"></a>
 ### Подготовка изображения и освобождение буфера
@@ -2722,6 +2871,41 @@ PixelStorage:
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_gifdec.ru.md#method-capi_3f53eb9c0fa1f275).
 
   **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: GIF](https://ru.wikipedia.org/wiki/GIF) · [Репозиторий: gifdec: gd_open_gif](https://github.com/lecram/gifdec/blob/1dcbae19363597314f6623010cc80abad4e47f7c/gifdec.h#L45)
+
+  <a id="scenario-more_systems_gif_single_frame"></a>
+  **Прочитать кадр GIF и вернуться к началу**
+
+  Запишем минимальный GIF с красным пикселем во временный файл. gifdec читает кадры последовательно; палитра преобразуется в RGB.
+
+  ```lm3
+  include: "../bindings/image.lm2"
+  include: "../bindings/standard.lm2"
+  include: "fixtures/more_systems_media.lm3"
+
+  MoreSystemsGifSingleFrame:
+      return: int
+      run:
+          @Standard\File: file Standard\fopen("pixel.gif" "wb")
+          Standard\assert(file != 0 && Standard\fwrite(@SystemsFixtures\gif[0] 1 length(SystemsFixtures\gif) file) = length(SystemsFixtures\gif))
+          Standard\assert(Standard\fclose(file) = 0)
+          @image\gifdec\gd_GIF: gif image\gifdec\gd_open_gif("pixel.gif")
+          Standard\assert(gif != 0 && gif\width = 1 && gif\height = 1)
+          [3]uchar: rgb
+          Standard\assert(image\gifdec\gd_get_frame(gif) = 1)
+          image\gifdec\gd_render_frame(gif @rgb[0])
+          Standard\assert(rgb[0] = 255 && rgb[1] = 0 && rgb[2] = 0)
+          Standard\assert(image\gifdec\gd_get_frame(gif) = 0)
+          image\gifdec\gd_rewind(gif)
+          Standard\assert(image\gifdec\gd_get_frame(gif) = 1)
+          image\gifdec\gd_close_gif(gif)
+          Standard\assert(Standard\remove("pixel.gif") = 0)
+          Standard\puts("GIF: red frame, end, rewind")
+          return: 0
+  ```
+
+  Первый кадр даёт (255, 0, 0), затем наступает конец. После перемотки тот же кадр снова доступен.
+
+  [Прототип C99](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_gif_single_frame.c&lang=ru&ref=main#line-1) · [Пример LMX](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_gif_single_frame.lm3&lang=ru&ref=main#line-1)
 
 - [`image\ico_analyse`](../../docs/core_catalog/bindings/image.lm2#L67193)
 

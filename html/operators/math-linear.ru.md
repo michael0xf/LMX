@@ -434,10 +434,9 @@ MatrixProduct:
 
   Рабочий интервал датчика — от 20 до 80. Показания 10, 35 и 90 переведём в долю заполнения шкалы. percentc ограничивает её диапазоном от нуля до единицы, а lerpc переводит долю в длину полосы от 0 до 200 пикселей.
 
-  ```lm2
+  ```lm3
+  include: "../bindings/standard.lm2"
   include: "../bindings/math.lm2"
-  include: "<assert.h>" "<stdio.h>" "<math.h>"
-  include: "cglm/cglm.h"
 
   CglmBoundedProgress:
       return: int
@@ -448,15 +447,15 @@ MatrixProduct:
           while: i < 3
               float: fraction math\linear\percentc(20.0 80.0 readings[i])
               float: pixels math\linear\lerpc(0.0 200.0 fraction)
-              c.assert(pixels = expected[i])
+              Standard\assert(pixels = expected[i])
               i := i + 1
-          c.puts("progress bars = 0, 50, 200 pixels")
+          Standard\puts("progress bars = 0, 50, 200 pixels")
           return: 0
   ```
 
   Получаются доли 0, 0,25 и 1; соответствующие длины — 0, 50 и 200 пикселей. Выход за рабочий интервал не выводит индикатор за его границы.
 
-  [Прототип C99](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fcglm-bounded-progress.c&lang=ru&ref=main#line-1) · [Пример LMX](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fcglm-bounded-progress.lm2&lang=ru&ref=main#line-1)
+  [Прототип C99](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fcglm-bounded-progress.c&lang=ru&ref=main#line-1) · [Пример LMX](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fcglm-bounded-progress.lm3&lang=ru&ref=main#line-1)
 
 - [`math\linear\pow2`](../../docs/core_catalog/bindings/math.lm2#L10219)
 

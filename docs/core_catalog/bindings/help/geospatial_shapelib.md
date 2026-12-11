@@ -19,6 +19,10 @@ The result is 2. Adding rows does not change the number of fields.
 
 [`DBFGetFieldCount`](#method-capi_cf7b23ed3f7790a9)
 
+## Practical examples
+
+- [Writing a Shapefile attribute table](#scenario-more_science_attribute_table_roundtrip)
+
 ## Function examples
 
 [`DBFGetRecordCount`](#worked-capi_f8c7fffdff3fb2f1) · [`SHPCheckBoundsOverlap`](#worked-capi_37a064636768b6f6) · [`SHPOpen`](#worked-capi_b18d30bf83dba872)
@@ -1377,6 +1381,37 @@ geo\shapelib\DBFWriteDoubleAttribute(input_hDBF input_iShape input_iField input_
 Source: [shapefil.h:542](https://github.com/OSGeo/shapelib/blob/d9052c867616295d1bdf1b8a413fedd03a8a9ee0/shapefil.h#L542) · [dbfadd.c:74](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/shapelib/dbfadd.c#L74)
 
 **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Shapefile](https://en.wikipedia.org/wiki/Shapefile) · [Repository: shapelib: DBFWriteDoubleAttribute](https://github.com/OSGeo/shapelib/blob/d9052c867616295d1bdf1b8a413fedd03a8a9ee0/shapefil.h#L542)
+
+<a id="scenario-more_science_attribute_table_roundtrip"></a>
+**Writing a Shapefile attribute table**
+
+Create a DBF attribute table with a numeric HEIGHT field and write 31.25. Close the table and reopen it for reading.
+
+```lm3
+include: "../bindings/standard.lm2"
+include: "../bindings/extensions/geospatial_shapelib.lm2"
+
+AttributeTableRoundtrip:
+    return: int
+    run:
+        geo\shapelib\DBFHandle: table geo\DBFCreate("attributes.dbf")
+        Standard\assert(table != 0)
+        Standard\assert(geo\DBFAddField(table "HEIGHT" ShapelibNative\doubleField() 10 2) = 0)
+        Standard\assert(geo\DBFWriteDoubleAttribute(table 0 0 31.25))
+        geo\DBFClose(table)
+        table := geo\DBFOpen("attributes.dbf" "rb")
+        Standard\assert(table != 0)
+        Standard\assert(geo\DBFGetRecordCount(table) = 1 && geo\DBFGetFieldCount(table) = 1)
+        Standard\assert(geo\DBFReadDoubleAttribute(table 0 0) = 31.25)
+        geo\DBFClose(table)
+        Standard\assert(Standard\remove("attributes.dbf") = 0)
+        Standard\puts("DBF: one record; HEIGHT = 31.25")
+        return: 0
+```
+
+The table has one record and one field, and the value reads back as 31.25. Close it and remove the temporary .dbf file.
+
+[C99 prototype](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_science_attribute_table_roundtrip.c&lang=en&ref=main#line-1) · [LMX source](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_science_attribute_table_roundtrip.lm3&lang=en&ref=main#line-1)
 
 
 <a id="method-capi_9293fdbbd018212a"></a>

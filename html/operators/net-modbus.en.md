@@ -503,6 +503,31 @@ The context connects transport callbacks, the node address and timeout settings.
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Modbus](https://en.wikipedia.org/wiki/Modbus) · [Repository: nanomodbus: nmbs_crc_calc](https://github.com/debevv/nanoMODBUS/blob/91d6782930ee263bc760f27b0cbc5b82773c5f0d/nanomodbus.h#L546)
 
+  <a id="scenario-more_systems_modbus_crc"></a>
+  **Check a Modbus request checksum**
+
+  Use the RTU request 01 03 00 00 00 0A to read ten registers from device 1. Its CRC detects changes to the transmitted bytes.
+
+  ```lm3
+  include: "../bindings/net.lm2"
+  include: "../bindings/standard.lm2"
+
+  MoreSystemsModbusCrc:
+      return: int
+      run:
+          []uchar: request [1 3 0 0 0 10]
+          ushort: crc net\modbus\nanomodbus\nmbs_crc_calc(@request[0] 6 0)
+          Standard\assert(crc = 0xc5cd)
+          request[5] := 11
+          Standard\assert(net\modbus\nanomodbus\nmbs_crc_calc(@request[0] 6 0) != crc)
+          Standard\puts("Modbus request CRC = C5 CD")
+          return: 0
+  ```
+
+  nanomodbus returns 0xC5CD for this request, with the high result byte sent first. Changing the register count changes the checksum.
+
+  [C99 prototype](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_modbus_crc.c&lang=en&ref=main#line-1) · [LMX source](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_modbus_crc.lm3&lang=en&ref=main#line-1)
+
 - [`net\modbus\nmbs_platform_conf_create`](../../docs/core_catalog/bindings/net.lm2#L27307)
 
   Create a new nmbs_platform_conf struct.
@@ -683,3 +708,7 @@ ModbusChecksum:
 The result is 14155 in this library’s byte order. Use the same byte order when comparing implementations.
 
 [`nmbs_crc_calc`](../../docs/core_catalog/bindings/help/control_extra_nanomodbus.md#method-capi_bce7824b23c58671) · [Reference inputs](../../docs/core_catalog/bindings/control_extra_nanomodbus.help.lm2#L57) · [Call check](../../docs/core_catalog/bindings/control_extra_nanomodbus.help.lm2#L72)
+
+**Practical examples**
+
+- [Check a Modbus request checksum](../../docs/core_catalog/bindings/help/control_extra_nanomodbus.md#scenario-more_systems_modbus_crc)

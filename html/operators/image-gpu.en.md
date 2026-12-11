@@ -3839,6 +3839,42 @@ Application arguments are exposed as key–value pairs. After parser setup, enum
 
   **Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: Graphics pipeline](https://en.wikipedia.org/wiki/Graphics_pipeline) · [Wikipedia: Computer graphics](https://en.wikipedia.org/wiki/Computer_graphics) · [Repository: sokol](https://github.com/floooh/sokol)
 
+  <a id="scenario-more_systems_sokol_arguments"></a>
+  **Parse launch settings without a graphics window**
+
+  Pass width=640 and vsync=true to sokol_args. This Sokol module parses key=value pairs independently of the renderer.
+
+  ```lm3
+  include: "../bindings/image.lm2"
+  include: "../bindings/standard.lm2"
+  include: "../bindings/extensions/graphics_sokol.lm2"
+
+  MoreSystemsSokolArguments:
+      return: int
+      run:
+          []char: program "viewer"
+          []char: width "width=640"
+          []char: sync "vsync=true"
+          []@char: args [@program[0] @width[0] @sync[0]]
+          SokolNative\Arguments: config
+          Standard\memset(@config 0 sizeof(config))
+          config\argc := 3
+          config\argv := @args[0]
+          image\gpu\sokol\sargs_setup(@config)
+          Standard\assert(image\gpu\sokol\sargs_isvalid())
+          Standard\assert(Standard\strcmp(image\gpu\sokol\sargs_value("width") "640") = 0)
+          Standard\assert(image\gpu\sokol\sargs_boolean("vsync"))
+          Standard\assert(Standard\strcmp(image\gpu\sokol\sargs_value_def("title" "Preview") "Preview") = 0)
+          Standard\assert(image\gpu\sokol\sargs_exists("title") = 0)
+          image\gpu\sokol\sargs_shutdown()
+          Standard\puts("Sokol args: width=640; vsync=true; title=Preview")
+          return: 0
+  ```
+
+  The width is read as “640”, vertical synchronization is enabled, and the missing title uses the supplied default.
+
+  [C99 prototype](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_sokol_arguments.c&lang=en&ref=main#line-1) · [LMX source](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_sokol_arguments.lm3&lang=en&ref=main#line-1)
+
 - [`image\gpu\sargs_shutdown`](../../docs/core_catalog/bindings/image.lm2#L59386)
 
   shutdown sokol-args
@@ -3926,3 +3962,7 @@ OptionCount:
 The count is 2. The program name is excluded.
 
 [`sargs_num_args`](../../docs/core_catalog/bindings/help/graphics_sokol.md#method-capi_e48bd3f1f2923583) · [Reference inputs](../../docs/core_catalog/bindings/graphics_sokol.help.lm2#L43) · [Call check](../../docs/core_catalog/bindings/graphics_sokol.help.lm2#L55)
+
+**Practical examples**
+
+- [Parse launch settings without a graphics window](../../docs/core_catalog/bindings/help/graphics_sokol.md#scenario-more_systems_sokol_arguments)

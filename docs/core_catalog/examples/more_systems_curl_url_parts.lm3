@@ -1,0 +1,23 @@
+include: "../bindings/net.lm2"
+include: "../bindings/standard.lm2"
+include: "../bindings/extensions/base_curl.lm2"
+
+MoreSystemsCurlUrlParts:
+    return: int
+    run:
+        @net\curl\CURLU: url net\curl\curl_url()
+        Standard\assert(url != 0)
+        Standard\assert(net\curl\curl_url_set(url CurlNative\CURLUPART_URL() "https://example.test/a/../b" 0) = CurlNative\CURLUE_OK())
+        @char: text 0
+        Standard\assert(net\curl\curl_url_get(url CurlNative\CURLUPART_PATH() @text 0) = CurlNative\CURLUE_OK() && Standard\strcmp(text "/b") = 0)
+        net\curl\curl_free(text)
+        Standard\assert(net\curl\curl_url_set(url CurlNative\CURLUPART_PATH() "/red blue" CurlNative\CURLU_URLENCODE()) = CurlNative\CURLUE_OK())
+        Standard\assert(net\curl\curl_url_get(url CurlNative\CURLUPART_URL() @text 0) = CurlNative\CURLUE_OK())
+        Standard\assert(Standard\strcmp(text "https://example.test/red%20blue") = 0)
+        net\curl\curl_free(text)
+        Standard\assert(net\curl\curl_url_get(url CurlNative\CURLUPART_PATH() @text CurlNative\CURLU_URLDECODE()) = CurlNative\CURLUE_OK())
+        Standard\assert(Standard\strcmp(text "/red blue") = 0)
+        net\curl\curl_free(text)
+        net\curl\curl_url_cleanup(url)
+        Standard\puts("URL = https://example.test/red%20blue")
+        return: 0

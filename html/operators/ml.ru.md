@@ -112,40 +112,40 @@ GenannLinearExample:
 
   Сеть без скрытых слоёв вычисляет y=2x+1: зададим линейную активацию, входной вес 2 и вес смещения −1, поскольку genann умножает его на −1. Скопируем сеть, а у копии заменим входной вес на 3. Проверим обе на x=3.
 
-  ```lm2
+  ```lm3
   include: "../bindings/ml.lm2"
-  include: "<assert.h>" "<stdio.h>" "<math.h>"
-  include: "genann.h"
+  include: "../bindings/standard.lm2"
+  include: "../bindings/extensions/genann.lm2"
 
   GenannIndependentCopy:
       return: int
       run:
           @ml\genann\genann: original ml\genann_init(1 0 0 1)
-          c.assert(original != 0)
-          original\activation_output := c.genann_act_linear
+          Standard\assert(original != 0)
+          GenannNative\useLinearOutput(original)
           original\weight[0] := -1.0
           original\weight[1] := 2.0
           @ml\genann\genann: copied ml\genann_copy(original)
-          c.assert(copied != 0)
-          c.assert(copied\weight != original\weight)
+          Standard\assert(copied != 0)
+          Standard\assert(copied\weight != original\weight)
           copied\weight[1] := 3.0
           [1]double: input [3.0]
           const_double_ptr: originalResult ml\genann_run(original @input[0])
           double: first originalResult[0]
           const_double_ptr: copiedResult ml\genann_run(copied @input[0])
           double: second copiedResult[0]
-          c.assert(first = 7.0)
-          c.assert(second = 10.0)
-          c.assert(original\weight[1] = 2.0)
+          Standard\assert(first = 7.0)
+          Standard\assert(second = 10.0)
+          Standard\assert(original\weight[1] = 2.0)
           ml\genann_free(copied)
           ml\genann_free(original)
-          c.puts("original = 7; independent copy = 10")
+          Standard\puts("original = 7; independent copy = 10")
           return: 0
   ```
 
   Исходная сеть возвращает 7, копия — 10. Изменение копии не затрагивает веса оригинала; обе сети освобождаются по отдельности.
 
-  [Прототип C99](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fgenann-independent-copy.c&lang=ru&ref=main#line-1) · [Пример LMX](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fgenann-independent-copy.lm2&lang=ru&ref=main#line-1)
+  [Прототип C99](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fgenann-independent-copy.c&lang=ru&ref=main#line-1) · [Пример LMX](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fgenann-independent-copy.lm3&lang=ru&ref=main#line-1)
 
 - [`ml\genann_init`](../../docs/core_catalog/bindings/ml.lm2#L312)
 
@@ -4645,6 +4645,35 @@ LinearOutput:
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Нейронная сеть](https://ru.wikipedia.org/wiki/%D0%9D%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Репозиторий: afan_neural_network](https://github.com/afan0918/Neural-Network)
 
+  <a id="scenario-more_science_linear_neuron"></a>
+  **Нейрон с заданными весом и смещением**
+
+  Создадим входной и выходной слои по одному нейрону. Для линейной активации зададим вес 2 и смещение 1, чтобы сеть вычисляла y=2x+1.
+
+  ```lm3
+  include: "../bindings/standard.lm2"
+  include: "../bindings/extensions/micro_mlp_afan_neural_network.lm2"
+
+  LinearNeuron:
+      return: int
+      run:
+          [2]int: sizes [1, 1]
+          [1]double: input [3]
+          @ml\afan_neural_network\NeuralNetwork: net ml\create_network(2 @sizes[0] AfanNeuralNetworkNative\linearActivation() AfanNeuralNetworkNative\meanSquaredError())
+          Standard\assert(net != 0)
+          net\layers[1]\neurons[0]\weights[0] := 2
+          net\layers[1]\neurons[0]\bias := 1
+          ml\forward_propagation(net @input[0])
+          Standard\assert(net\layers[1]\neurons[0]\output = 7)
+          ml\free_network(net)
+          Standard\puts("linear neuron: 2 * 3 + 1 = 7")
+          return: 0
+  ```
+
+  На входе 3 сеть возвращает 7. Явные параметры делают результат независимым от случайной инициализации; память сети освобождается.
+
+  [Прототип C99](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_science_linear_neuron.c&lang=ru&ref=main#line-1) · [Пример LMX](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_science_linear_neuron.lm3&lang=ru&ref=main#line-1)
+
 - [`ml\input_build`](../../docs/core_catalog/bindings/ml.lm2#L6940)
 
   method
@@ -5100,6 +5129,40 @@ LinearOutput:
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Нейронная сеть](https://ru.wikipedia.org/wiki/%D0%9D%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Репозиторий: tinn: xtpredict](https://github.com/glouw/tinn/blob/815225a8f11c7aff2f3d008cb19980f40dc60de6/Tinn.h#L28)
 
+  <a id="scenario-more_science_two_stage_sigmoid"></a>
+  **Два последовательных сигмоидных нейрона**
+
+  У сети Tinn один вход, один скрытый нейрон и один выход. Зададим веса 0.5 и 2, смещения 0 и −1; каждый нейрон применяет сигмоиду 1/(1+exp(−x)).
+
+  ```lm3
+  include: "../bindings/standard.lm2"
+  include: "../bindings/ml.lm2"
+  include: "../bindings/math.lm2"
+
+  TwoStageSigmoid:
+      return: int
+      run:
+          ml\tinn\Tinn: net ml\xtbuild(1 1 1)
+          Standard\assert(net\w != 0 && net\b != 0 && net\h != 0 && net\o != 0)
+          net\w[0] := 0.5
+          net\x[0] := 2
+          net\b[0] := 0
+          net\b[1] := -1
+          [1]float: input [2]
+          const_float_ptr: out ml\xtpredict(net @input[0])
+          double: hidden 1 / (1 + math\exp(-1.0))
+          double: expected 1 / (1 + math\exp(-(2 * hidden - 1)))
+          Standard\assert(math\fabs(net\h[0] - hidden) < 1e-6)
+          Standard\assert(math\fabs(out[0] - expected) < 1e-6)
+          ml\xtfree(net)
+          Standard\puts("hidden = 0.731059; output = 0.613516")
+          return: 0
+  ```
+
+  Для входа 2 скрытый ответ равен приблизительно 0.731059, выход — 0.613516. Независимая формула проверяет оба значения с допуском 10⁻⁶.
+
+  [Прототип C99](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_science_two_stage_sigmoid.c&lang=ru&ref=main#line-1) · [Пример LMX](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_science_two_stage_sigmoid.lm3&lang=ru&ref=main#line-1)
+
 <a id="family-nn-pointwise-5"></a>
 ### Поэлементные операции
 
@@ -5379,6 +5442,34 @@ LinearOutput:
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Нейронная сеть](https://ru.wikipedia.org/wiki/%D0%9D%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Репозиторий: nnom: local_fully_connected_q7](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L363)
 
+  <a id="scenario-more_science_quantized_dense_relu"></a>
+  **Квантованный слой и ReLU**
+
+  Для входа [2,4] используем две строки целочисленных весов [3,1] и [−3,−1]. Выходной сдвиг на один бит делит накопленные суммы на 2; затем ReLU заменяет отрицательные значения нулём.
+
+  ```lm3
+  include: "../bindings/standard.lm2"
+  include: "../bindings/ml.lm2"
+
+  QuantizedDenseRelu:
+      return: int
+      run:
+          [2]int8_t: input [2, 4]
+          [4]int8_t: weights [3, 1, -3, -1]
+          [2]int8_t: bias [0, 0]
+          [2]int8_t: output
+          ml\local_fully_connected_q7(@input[0] @weights[0] 2 2 0 1 @bias[0] @output[0] 0)
+          Standard\assert(output[0] = 5 && output[1] = -5)
+          ml\local_relu_q7(@output[0] 2)
+          Standard\assert(output[0] = 5 && output[1] = 0)
+          Standard\puts("quantized dense = [5, -5]; ReLU = [5, 0]")
+          return: 0
+  ```
+
+  Полносвязный слой даёт [5,−5], после ReLU остаётся [5,0]. Пример показывает обработку целочисленных кодов без загрузки модели.
+
+  [Прототип C99](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_science_quantized_dense_relu.c&lang=ru&ref=main#line-1) · [Пример LMX](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_science_quantized_dense_relu.lm3&lang=ru&ref=main#line-1)
+
 - [`ml\local_fully_connected_q7_opt`](../../docs/core_catalog/bindings/ml.lm2#L5591)
 
   **Форма вызова [`local_fully_connected_q7_opt`](../../docs/core_catalog/bindings/ml.lm2#L5591):**
@@ -5516,6 +5607,10 @@ PredictionLoss:
 Разность равна 2, а половина её квадрата тоже равна 2. При совпадении прогноза с целью результат был бы нулевым.
 
 [`compute_error`](../../docs/core_catalog/bindings/help/micro_mlp_afan_neural_network.ru.md#method-capi_c55981e6d1e00d43) · [Исходные данные](../../docs/core_catalog/bindings/micro_mlp_afan_neural_network.help.lm2#L51) · [Проверка вызова](../../docs/core_catalog/bindings/micro_mlp_afan_neural_network.help.lm2#L63)
+
+**Практические примеры**
+
+- [Нейрон с заданными весом и смещением](../../docs/core_catalog/bindings/help/micro_mlp_afan_neural_network.ru.md#scenario-more_science_linear_neuron)
 
 <a id="family-allocate-4"></a>
 ### Подготовка и освобождение памяти
@@ -5749,6 +5844,10 @@ ImageElements:
 
 [`shape_size`](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_dc6db9b05e593795) · [Исходные данные](../../docs/core_catalog/bindings/nnom_nnom.help.lm2#L48) · [Проверка вызова](../../docs/core_catalog/bindings/nnom_nnom.help.lm2#L61)
 
+**Практические примеры**
+
+- [Квантованный слой и ReLU](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#scenario-more_science_quantized_dense_relu)
+
 <a id="purpose-training"></a>
 ## Обучение и градиенты
 
@@ -5849,17 +5948,18 @@ ImageElements:
 
   Создадим нейрон с одним входом и одним выходом, без скрытых слоёв. Линейная активация возвращает взвешенную сумму без дополнительного преобразования. Начнём с нулевых весов и обучим его на паре x=2, y=4 с шагом 0,1.
 
-  ```lm2
+  ```lm3
+  include: "../bindings/standard.lm2"
   include: "../bindings/ml.lm2"
-  include: "<assert.h>" "<stdio.h>" "<math.h>"
-  include: "genann.h"
+  include: "../bindings/math.lm2"
+  include: "../bindings/extensions/genann.lm2"
 
   GenannOneLearningStep:
       return: int
       run:
           @ml\genann\genann: network ml\genann_init(1 0 0 1)
-          c.assert(network != 0)
-          network\activation_output := c.genann_act_linear
+          Standard\assert(network != 0)
+          GenannNative\useLinearOutput(network)
           network\weight[0] := 0.0
           network\weight[1] := 0.0
           [1]double: input [2.0]
@@ -5869,17 +5969,17 @@ ImageElements:
           ml\genann_train(network @input[0] @desired[0] 0.1)
           prediction := ml\genann_run(network @input[0])
           double: after prediction[0]
-          c.assert(before = 0.0)
-          c.assert(c.fabs(after - 2.0) < 1e-12)
-          c.assert(c.fabs(desired[0] - after) < c.fabs(desired[0] - before))
+          Standard\assert(before = 0.0)
+          Standard\assert(math\fabs(after - 2.0) < 1e-12)
+          Standard\assert(math\fabs(desired[0] - after) < math\fabs(desired[0] - before))
           ml\genann_free(network)
-          c.puts("prediction: 0 -> 2; absolute error: 4 -> 2")
+          Standard\puts("prediction: 0 -> 2; absolute error: 4 -> 2")
           return: 0
   ```
 
   До обучения ответ равен 0, после одного шага — 2: абсолютная ошибка уменьшается с 4 до 2. Веса заданы явно, поэтому результат не зависит от случайной инициализации; после проверки сеть освобождается.
 
-  [Прототип C99](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fgenann-one-learning-step.c&lang=ru&ref=main#line-1) · [Пример LMX](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fgenann-one-learning-step.lm2&lang=ru&ref=main#line-1)
+  [Прототип C99](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fgenann-one-learning-step.c&lang=ru&ref=main#line-1) · [Пример LMX](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fgenann-one-learning-step.lm3&lang=ru&ref=main#line-1)
 
 - [`ml\kann_train_fnn1`](../../docs/core_catalog/bindings/ml.lm2#L1348)
 
@@ -5959,6 +6059,10 @@ FixedPrediction:
 Предсказание равно 0,5, поэтому ошибка равна нулю.
 
 [`xttrain`](../../docs/core_catalog/bindings/help/micro_mlp_tinn.ru.md#method-capi_4fb2d4d5251fa733) · [Исходные данные](../../docs/core_catalog/bindings/micro_mlp_tinn.help.lm2#L66) · [Проверка вызова](../../docs/core_catalog/bindings/micro_mlp_tinn.help.lm2#L88)
+
+**Практические примеры**
+
+- [Два последовательных сигмоидных нейрона](../../docs/core_catalog/bindings/help/micro_mlp_tinn.ru.md#scenario-more_science_two_stage_sigmoid)
 
 <a id="family-graph"></a>
 ### Построение графа вычислений
@@ -6422,6 +6526,41 @@ FixedPrediction:
   [Полная справка](../../docs/core_catalog/bindings/help/kann_kann.ru.md#method-capi_bf54fd4d9e028445).
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Метод обратного распространения ошибки](https://ru.wikipedia.org/wiki/%D0%9C%D0%B5%D1%82%D0%BE%D0%B4_%D0%BE%D0%B1%D1%80%D0%B0%D1%82%D0%BD%D0%BE%D0%B3%D0%BE_%D1%80%D0%B0%D1%81%D0%BF%D1%80%D0%BE%D1%81%D1%82%D1%80%D0%B0%D0%BD%D0%B5%D0%BD%D0%B8%D1%8F_%D0%BE%D1%88%D0%B8%D0%B1%D0%BA%D0%B8) · [Википедия: Нейронная сеть](https://ru.wikipedia.org/wiki/%D0%9D%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Репозиторий: kann: kad_grad](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kautodiff.h#L125)
+
+  <a id="scenario-more_science_square_gradient"></a>
+  **Производная вычислительного графа**
+
+  Создадим переменную x=3 и граф y=x·x. Прямой проход вычисляет значение, обратный проход накапливает производную по входной переменной.
+
+  ```lm3
+  include: "../bindings/standard.lm2"
+  include: "../bindings/extensions/kann_kann.lm2"
+
+  SquareGradient:
+      return: int
+      run:
+          @ml\kann\kad_node_t: x ml\kann_new_scalar(KannNative\variableFlag() 3)
+          Standard\assert(x != 0)
+          float: gradient 0
+          x\g := @gradient
+          @ml\kann\kad_node_t: y ml\kad_mul(x x)
+          [1]@ml\kann\kad_node_t: roots [y]
+          int: count
+          @@ml\kann\kad_node_t: graph ml\kad_compile_array(@count 1 @roots[0])
+          Standard\assert(graph != 0)
+          const_float_ptr: value ml\kad_eval_at(count graph count - 1)
+          Standard\assert(value[0] = 9)
+          ml\kad_grad(count graph count - 1)
+          Standard\assert(x\g[0] = 6)
+          Standard\free(x\x)
+          ml\kad_delete(count graph)
+          Standard\puts("y = 9; dy/dx = 6")
+          return: 0
+  ```
+
+  Получаем y=9 и dy/dx=6. Значение внешнего узла освобождается отдельно; его градиент хранится в локальной переменной до удаления графа.
+
+  [Прототип C99](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_science_square_gradient.c&lang=ru&ref=main#line-1) · [Пример LMX](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_science_square_gradient.lm3&lang=ru&ref=main#line-1)
 
 - [`ml\kad_len`](../../docs/core_catalog/bindings/ml.lm2#L1604)
 
@@ -7016,6 +7155,10 @@ NodeElements:
 Произведение размеров равно 6. Именно столько чисел нужно разместить в буфере.
 
 [`kad_len`](../../docs/core_catalog/bindings/help/kann_kann.ru.md#method-capi_7ad113e4ebee4519) · [Исходные данные](../../docs/core_catalog/bindings/kann_kann.help.lm2#L50) · [Проверка вызова](../../docs/core_catalog/bindings/kann_kann.help.lm2#L63)
+
+**Практические примеры**
+
+- [Производная вычислительного графа](../../docs/core_catalog/bindings/help/kann_kann.ru.md#scenario-more_science_square_gradient)
 
 <a id="family-nn-shape-3"></a>
 ### Преобразования формы

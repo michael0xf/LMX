@@ -949,6 +949,32 @@ MQTT передаёт сообщения через broker по именован
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: MQTT](https://ru.wikipedia.org/wiki/MQTT) · [Репозиторий: coremqtt: MQTT_MatchTopic](https://github.com/FreeRTOS/coreMQTT/blob/1d2a3eac563466663454ccabd15facb2ec29ebb8/source/include/core_mqtt.h#L1431)
 
+  <a id="scenario-more_systems_mqtt_topic_filter"></a>
+  **Проверить фильтры подписки MQTT**
+
+  Сравним тему home/kitchen/temp с фильтрами подписки. Знак + заменяет один уровень темы, а # — оставшуюся часть пути.
+
+  ```lm3
+  include: "../bindings/net.lm2"
+  include: "../bindings/standard.lm2"
+  include: "../bindings/extensions/control_extra_coremqtt.lm2"
+
+  MoreSystemsMqttTopicFilter:
+      return: int
+      run:
+          native_bool: matches 0
+          Standard\assert(net\mqtt\coremqtt\MQTT_MatchTopic("home/kitchen/temp" 17 "home/+/temp" 11 @matches) = MqttNative\MQTTSuccess() && matches)
+          Standard\assert(net\mqtt\coremqtt\MQTT_MatchTopic("home/kitchen/temp" 17 "home/#" 6 @matches) = MqttNative\MQTTSuccess() && matches)
+          Standard\assert(net\mqtt\coremqtt\MQTT_MatchTopic("home/kitchen/temp" 17 "home/+/humidity" 15 @matches) = MqttNative\MQTTSuccess() && matches = 0)
+          Standard\assert(net\mqtt\coremqtt\MQTT_MatchTopic("office/kitchen/temp" 19 "home/#" 6 @matches) = MqttNative\MQTTSuccess() && matches = 0)
+          Standard\puts("MQTT filters: 2 matches, 2 nonmatches")
+          return: 0
+  ```
+
+  Фильтры home/+/temp и home/# подходят. home/+/humidity и другой корневой уровень не подходят.
+
+  [Прототип C99](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_mqtt_topic_filter.c&lang=ru&ref=main#line-1) · [Пример LMX](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_mqtt_topic_filter.lm3&lang=ru&ref=main#line-1)
+
 - [`net\mqtt\MQTT_Publish`](../../docs/core_catalog/bindings/net.lm2#L27962)
 
   @[declare_mqtt_publish]
@@ -2285,6 +2311,10 @@ PacketNumber:
 Метод возвращает 1 и продвигает счётчик сессии. Второй вызов на том же объекте даст 2.
 
 [`MQTT_GetPacketId`](../../docs/core_catalog/bindings/help/control_extra_coremqtt.ru.md#method-capi_587391547ed397fb) · [Исходные данные](../../docs/core_catalog/bindings/control_extra_coremqtt.help.lm2#L52) · [Проверка вызова](../../docs/core_catalog/bindings/control_extra_coremqtt.help.lm2#L71)
+
+**Практические примеры**
+
+- [Проверить фильтры подписки MQTT](../../docs/core_catalog/bindings/help/control_extra_coremqtt.ru.md#scenario-more_systems_mqtt_topic_filter)
 
 ### Подготовка и сброс состояния
 

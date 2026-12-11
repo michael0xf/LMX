@@ -1,0 +1,17 @@
+include: "../bindings/standard.lm2"
+include: "../bindings/extensions/micro_mlp_afan_neural_network.lm2"
+
+LinearNeuron:
+    return: int
+    run:
+        [2]int: sizes [1, 1]
+        [1]double: input [3]
+        @ml\afan_neural_network\NeuralNetwork: net ml\create_network(2 @sizes[0] AfanNeuralNetworkNative\linearActivation() AfanNeuralNetworkNative\meanSquaredError())
+        Standard\assert(net != 0)
+        net\layers[1]\neurons[0]\weights[0] := 2
+        net\layers[1]\neurons[0]\bias := 1
+        ml\forward_propagation(net @input[0])
+        Standard\assert(net\layers[1]\neurons[0]\output = 7)
+        ml\free_network(net)
+        Standard\puts("linear neuron: 2 * 3 + 1 = 7")
+        return: 0

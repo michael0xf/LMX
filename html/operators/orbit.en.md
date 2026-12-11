@@ -878,6 +878,10 @@ The result is about 4.895 radians. Convert it before using a formula in degrees.
 
 [`gstime`](../../docs/core_catalog/bindings/help/orbits_sgp4.md#method-capi_321d925afa0ec545) · [Reference inputs](../../docs/core_catalog/bindings/orbits_sgp4.help.lm2#L43) · [Call check](../../docs/core_catalog/bindings/orbits_sgp4.help.lm2#L55)
 
+**Practical examples**
+
+- [A satellite state at its TLE epoch](../../docs/core_catalog/bindings/help/orbits_sgp4.md#scenario-more_science_satellite_epoch_state)
+
 <a id="purpose-elements"></a>
 ## Orbital elements and time
 
@@ -903,6 +907,45 @@ The result is about 4.895 radians. Convert it before using a formula in degrees.
   [Full method reference](../../docs/core_catalog/bindings/help/orbits_sgp4.md#method-capi_140d403250088d3c).
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Simplified perturbations models](https://en.wikipedia.org/wiki/Simplified_perturbations_models) · [Wikipedia: Orbital mechanics](https://en.wikipedia.org/wiki/Orbital_mechanics) · [Repository: sgp4: getRV](https://github.com/aholinch/sgp4/blob/552cb1489a52c3023ae70cb6c7e239e84c5950fe/src/c/TLE.h#L34)
+
+  <a id="scenario-more_science_satellite_epoch_state"></a>
+  **A satellite state at its TLE epoch**
+
+  Parse two orbital-element lines for satellite 00005 from the SGP4 verification example. Calling with zero minutes returns the state at the elements’ epoch in the TEME coordinate frame.
+
+  ```lm3
+  include: "../bindings/standard.lm2"
+  include: "../bindings/orbit.lm2"
+  include: "../bindings/math.lm2"
+
+  SatelliteEpochState:
+      return: int
+      run:
+          [70]char: line1
+          [70]char: line2
+          Standard\strcpy(@line1[0] "1 00005U 58002B   00179.78495062  .00000023  00000-0  28098-4 0  4753")
+          Standard\strcpy(@line2[0] "2 00005  34.2682 348.7242 1859667 331.7664  19.3264 10.82419157413667")
+          orbit\sgp4\TLE: tle
+          Standard\memset(@tle 0 sizeof(tle))
+          [3]double: position
+          [3]double: velocity
+          [3]double: expected_position [7022.46529266, -1400.08296755, 0.03995155]
+          [3]double: expected_velocity [1.893841015, 6.405893759, 4.534807250]
+          orbit\parseLines(@tle @line1[0] @line2[0])
+          orbit\getRV(@tle 0 @position[0] @velocity[0])
+          Standard\assert(tle\sgp4Error = 0)
+          int: i 0
+          while: i < 3
+              Standard\assert(math\fabs(position[i] - expected_position[i]) < 1e-5)
+              Standard\assert(math\fabs(velocity[i] - expected_velocity[i]) < 1e-8)
+              i := i + 1
+          Standard\puts("SGP4 epoch state matches position (km) and velocity (km/s) reference")
+          return: 0
+  ```
+
+  Position agrees with [7022.46529266,−1400.08296755,0.03995155] km within 10⁻⁵ km; velocity is checked separately in km/s within 10⁻⁸.
+
+  [C99 prototype](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_science_satellite_epoch_state.c&lang=en&ref=main#line-1) · [LMX source](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_science_satellite_epoch_state.lm3&lang=en&ref=main#line-1)
 
 - [`orbit\getRVForDate`](../../docs/core_catalog/bindings/orbit.lm2#L280)
 

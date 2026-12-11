@@ -1048,6 +1048,10 @@ Shifting right by 24 bits leaves 3, the major version of the library.
 
 [`mbedtls_version_get_number`](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_b30b8cb798a1ae9c) · [Reference inputs](../../docs/core_catalog/bindings/base_mbedtls.help.lm2#L45) · [Call check](../../docs/core_catalog/bindings/base_mbedtls.help.lm2#L57)
 
+**Practical examples**
+
+- [Represent binary bytes as Base64 text](../../docs/core_catalog/bindings/help/base_mbedtls.md#scenario-more_systems_mbedtls_base64)
+
 ### State preparation and reset
 
 Creation and initialization prepare working state; reset returns it to the starting point of the selected protocol.
@@ -1169,6 +1173,44 @@ Creation and initialization prepare working state; reset returns it to the start
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_868b576cb986a044).
 
   **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+
+  <a id="scenario-more_systems_sodium_authentication"></a>
+  **Verify a message with a keyed authentication tag**
+
+  Create an HMAC-SHA-256 tag for amount=10 using a fixed example key. HMAC binds a tag to both the message and a secret key.
+
+  ```lm3
+  include: "../bindings/crypto.lm2"
+  include: "../bindings/standard.lm2"
+  include: "../bindings/extensions/base_libsodium.lm2"
+
+  MoreSystemsSodiumAuthentication:
+      return: int
+      run:
+          [SodiumNative\crypto_auth_hmacsha256_KEYBYTES()]uchar: key
+          [SodiumNative\crypto_auth_hmacsha256_BYTES()]uchar: tag
+          []uchar: message [97 109 111 117 110 116 61 49 48 0]
+          Standard\assert(crypto\libsodium\init() >= 0)
+          uint: i 0
+          while: i < SodiumNative\crypto_auth_hmacsha256_KEYBYTES()
+              key[i] := i
+              i += 1
+          Standard\assert(crypto\libsodium\crypto_auth_hmacsha256(@tag[0] @message[0] 9 @key[0]) = 0)
+          Standard\assert(crypto\libsodium\crypto_auth_hmacsha256_verify(@tag[0] @message[0] 9 @key[0]) = 0)
+          message[8] := 57
+          Standard\assert(crypto\libsodium\crypto_auth_hmacsha256_verify(@tag[0] @message[0] 9 @key[0]) != 0)
+          crypto\libsodium\memzero(@key[0] SodiumNative\crypto_auth_hmacsha256_KEYBYTES())
+          i := 0
+          while: i < SodiumNative\crypto_auth_hmacsha256_KEYBYTES()
+              Standard\assert(key[i] = 0)
+              i += 1
+          Standard\puts("HMAC: original accepted, changed amount rejected")
+          return: 0
+  ```
+
+  The original message verifies, but changing the final digit is rejected. Clear the key bytes with sodium_memzero after checking.
+
+  [C99 prototype](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_sodium_authentication.c&lang=en&ref=main#line-1) · [LMX source](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_sodium_authentication.lm3&lang=en&ref=main#line-1)
 
 ### Settings and callbacks
 

@@ -22,6 +22,10 @@ With no QOI signature, decoding returns a null pointer. Discard the descriptor f
 
 [`qoi_decode`](#method-capi_3d56ff4bdb00c6eb)
 
+## Practical examples
+
+- [Preserve transparent pixels in QOI](#scenario-more_systems_qoi_pixels)
+
 ## Reading the reference
 
 In a call shape, a name starting with `input_` stands for a value in the argument table. Prepare objects and buffers before calling and keep them alive while the library uses them.
@@ -119,6 +123,42 @@ The returned qoi data should be free()d after use.
 Source: [qoi.h:270](https://github.com/phoboslab/qoi/blob/ffb2d2cb74a1de60819b21b939f7209aa53e91c1/qoi.h#L270) · [qoi.h:278](https://github.com/phoboslab/qoi/blob/ffb2d2cb74a1de60819b21b939f7209aa53e91c1/qoi.h#L278) · [qoi.h:278](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/qoi/qoi.h#L278)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: QOI (image format)](https://en.wikipedia.org/wiki/QOI_%28image_format%29) · [Wikipedia: Image compression](https://en.wikipedia.org/wiki/Image_compression) · [Repository: qoi: qoi_encode](https://github.com/phoboslab/qoi/blob/ffb2d2cb74a1de60819b21b939f7209aa53e91c1/qoi.h#L278)
+
+<a id="scenario-more_systems_qoi_pixels"></a>
+**Preserve transparent pixels in QOI**
+
+Encode three RGBA pixels in memory. RGBA stores red, green, blue and opacity as separate bytes.
+
+```lm3
+include: "../bindings/image.lm2"
+include: "../bindings/standard.lm2"
+include: "../bindings/extensions/graphics_qoi.lm2"
+
+MoreSystemsQoiPixels:
+    return: int
+    run:
+        []uchar: pixels [255 0 0 255 0 255 0 128 0 0 255 0]
+        image\qoi\qoi_desc: format
+        image\qoi\qoi_desc: restored
+        format\width := 3
+        format\height := 1
+        format\channels := 4
+        format\colorspace := QoiNative\QOI_SRGB()
+        int: size 0
+        @: encoded image\qoi\qoi_encode(@pixels[0] @format @size)
+        Standard\assert(encoded != 0 && size > 0)
+        @: decoded image\qoi\qoi_decode(encoded size @restored 4)
+        Standard\assert(decoded != 0 && restored\width = 3 && restored\height = 1 && restored\channels = 4)
+        Standard\assert(Standard\memcmp(decoded @pixels[0] 12) = 0)
+        Standard\free(decoded)
+        Standard\free(encoded)
+        Standard\puts("QOI: 3 RGBA pixels preserved")
+        return: 0
+```
+
+Decoding preserves the dimensions, channel count and all 12 bytes. Release both buffers allocated by the library.
+
+[C99 prototype](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_qoi_pixels.c&lang=en&ref=main#line-1) · [LMX source](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_qoi_pixels.lm3&lang=en&ref=main#line-1)
 
 
 <a id="method-capi_0f9e4e5c78e5c435"></a>

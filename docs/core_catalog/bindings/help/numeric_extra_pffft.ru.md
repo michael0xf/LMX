@@ -20,6 +20,10 @@ PaddingToPowerOfTwo:
 
 [`pffft_next_power_of_two`](#method-capi_59749e9a3e6b7a49)
 
+## Практические примеры
+
+- [Постоянный сигнал и обратное БПФ](#scenario-more_science_real_fft_roundtrip)
+
 ## Примеры вызовов
 
 [`pffft_is_power_of_two`](#worked-capi_188a6ab40bb54de2) · [`pffft_min_fft_size`](#worked-capi_9e60a93b1dd3493c) · [`pffftd_next_power_of_two`](#worked-capi_7485ae620a95019d)
@@ -709,6 +713,50 @@ math\transform\pffft\pffft_transform_ordered(input_setup input_input input_outpu
 Источник: [pffft.h:171](https://github.com/marton78/pffft/blob/bffd965c3b07acff8c222ce17f573a2343fd4aad/include/pffft/pffft.h#L171) · [pffft.h:178](https://github.com/marton78/pffft/blob/bffd965c3b07acff8c222ce17f573a2343fd4aad/include/pffft/pffft.h#L178)
 
 **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Быстрое преобразование Фурье](https://ru.wikipedia.org/wiki/%D0%91%D1%8B%D1%81%D1%82%D1%80%D0%BE%D0%B5_%D0%BF%D1%80%D0%B5%D0%BE%D0%B1%D1%80%D0%B0%D0%B7%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5_%D0%A4%D1%83%D1%80%D1%8C%D0%B5) · [Репозиторий: pffft: pffft_transform_ordered](https://github.com/marton78/pffft/blob/bffd965c3b07acff8c222ce17f573a2343fd4aad/include/pffft/pffft.h#L178)
+
+<a id="scenario-more_science_real_fft_roundtrip"></a>
+**Постоянный сигнал и обратное БПФ**
+
+Преобразуем 32 вещественных отсчёта, каждый равен 1. В упорядоченном спектре PFFFT первый элемент хранит постоянную составляющую, второй — частоту Найквиста.
+
+```lm3
+include: "../bindings/standard.lm2"
+include: "../bindings/extensions/numeric_extra_pffft.lm2"
+
+RealFftRoundtrip:
+    return: int
+    run:
+        @math\transform\pffft\PFFFT_Setup: plan math\transform\pffft_new_setup(32 PffftNative\realTransform())
+        @float: input math\transform\pffft_aligned_malloc(32 * sizeof(float))
+        @float: spectrum math\transform\pffft_aligned_malloc(32 * sizeof(float))
+        @float: output math\transform\pffft_aligned_malloc(32 * sizeof(float))
+        Standard\assert(plan != 0 && input != 0 && spectrum != 0 && output != 0)
+        int: i 0
+        while: i < 32
+            input[i] := 1
+            i := i + 1
+        math\transform\pffft_transform_ordered(plan input spectrum 0 PffftNative\forward())
+        Standard\assert(math\fabsf(spectrum[0] - 32) < 1e-5)
+        i := 1
+        while: i < 32
+            Standard\assert(math\fabsf(spectrum[i]) < 1e-5)
+            i := i + 1
+        math\transform\pffft_transform_ordered(plan spectrum output 0 PffftNative\backward())
+        i := 0
+        while: i < 32
+            Standard\assert(math\fabsf(output[i] / 32 - 1) < 1e-5)
+            i := i + 1
+        math\transform\pffft_aligned_free(output)
+        math\transform\pffft_aligned_free(spectrum)
+        math\transform\pffft_aligned_free(input)
+        math\transform\pffft_destroy_setup(plan)
+        Standard\puts("DC = 32; inverse / 32 restores 32 unit samples")
+        return: 0
+```
+
+Постоянная составляющая равна 32, остальные коэффициенты — нулю. Обратное преобразование делим на 32 и получаем исходные единицы с допуском 10⁻⁵.
+
+[Прототип C99](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_science_real_fft_roundtrip.c&lang=ru&ref=main#line-1) · [Пример LMX](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_science_real_fft_roundtrip.lm3&lang=ru&ref=main#line-1)
 
 
 <a id="method-capi_7a606ef8e29c59c0"></a>

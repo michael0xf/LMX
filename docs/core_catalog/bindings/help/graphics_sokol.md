@@ -18,6 +18,10 @@ The count is 2. The program name is excluded.
 
 [`sargs_num_args`](#method-capi_e48bd3f1f2923583)
 
+## Practical examples
+
+- [Parse launch settings without a graphics window](#scenario-more_systems_sokol_arguments)
+
 ## Function examples
 
 [`sapp_frame_duration`](#worked-capi_a6411ebad487be8d) · [`sapp_gl_is_gles`](#worked-capi_e07b2847eda459da) · [`sapp_heightf`](#worked-capi_92c9b5f64733519e) · [`sapp_html5_get_dropped_file_size`](#worked-capi_083771a9cc950cc0)
@@ -2119,6 +2123,42 @@ image\gpu\sokol\sargs_setup(input_desc)
 Source: [sokol_args.h:336](https://github.com/floooh/sokol/blob/09558a10085705e664eed01bdaf0a6cdadd960dd/sokol_args.h#L336) · [sokol_args.h:337](https://github.com/floooh/sokol/blob/09558a10085705e664eed01bdaf0a6cdadd960dd/sokol_args.h#L337) · [sokol_args.h:337](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sokol/sokol_args.h#L337)
 
 **Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: Graphics pipeline](https://en.wikipedia.org/wiki/Graphics_pipeline) · [Wikipedia: Computer graphics](https://en.wikipedia.org/wiki/Computer_graphics) · [Repository: sokol](https://github.com/floooh/sokol)
+
+<a id="scenario-more_systems_sokol_arguments"></a>
+**Parse launch settings without a graphics window**
+
+Pass width=640 and vsync=true to sokol_args. This Sokol module parses key=value pairs independently of the renderer.
+
+```lm3
+include: "../bindings/image.lm2"
+include: "../bindings/standard.lm2"
+include: "../bindings/extensions/graphics_sokol.lm2"
+
+MoreSystemsSokolArguments:
+    return: int
+    run:
+        []char: program "viewer"
+        []char: width "width=640"
+        []char: sync "vsync=true"
+        []@char: args [@program[0] @width[0] @sync[0]]
+        SokolNative\Arguments: config
+        Standard\memset(@config 0 sizeof(config))
+        config\argc := 3
+        config\argv := @args[0]
+        image\gpu\sokol\sargs_setup(@config)
+        Standard\assert(image\gpu\sokol\sargs_isvalid())
+        Standard\assert(Standard\strcmp(image\gpu\sokol\sargs_value("width") "640") = 0)
+        Standard\assert(image\gpu\sokol\sargs_boolean("vsync"))
+        Standard\assert(Standard\strcmp(image\gpu\sokol\sargs_value_def("title" "Preview") "Preview") = 0)
+        Standard\assert(image\gpu\sokol\sargs_exists("title") = 0)
+        image\gpu\sokol\sargs_shutdown()
+        Standard\puts("Sokol args: width=640; vsync=true; title=Preview")
+        return: 0
+```
+
+The width is read as “640”, vertical synchronization is enabled, and the missing title uses the supplied default.
+
+[C99 prototype](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_sokol_arguments.c&lang=en&ref=main#line-1) · [LMX source](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_sokol_arguments.lm3&lang=en&ref=main#line-1)
 
 
 <a id="method-capi_bbb9f8b48e5a2bb7"></a>

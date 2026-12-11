@@ -19,6 +19,10 @@ Dividing by the scale gives 2.5. The source field determines the unit.
 
 [`minmea_tofloat`](#method-capi_5c12e8e371fabc52)
 
+## Practical examples
+
+- [Coordinates from a GPS message](#scenario-more_science_gps_position)
+
 ## Function examples
 
 [`minmea_check`](#worked-capi_ffe28c23608dfadc)
@@ -507,6 +511,34 @@ geo\minmea\minmea_parse_rmc(input_frame input_sentence)
 Source: [minmea.h:244](https://github.com/kosma/minmea/blob/a8745af0462870c1297fa4b8ee1ce13192485c3c/minmea.h#L244) · [example.c:24](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/minmea/example.c#L24)
 
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: NMEA 0183](https://en.wikipedia.org/wiki/NMEA_0183) · [Repository: minmea: minmea_parse_rmc](https://github.com/kosma/minmea/blob/a8745af0462870c1297fa4b8ee1ce13192485c3c/minmea.h#L244)
+
+<a id="scenario-more_science_gps_position"></a>
+**Coordinates from a GPS message**
+
+Parse an RMC sentence whose coordinates use degrees and minutes. Check its checksum and valid-fix flag, then convert the coordinates to decimal degrees.
+
+```lm3
+include: "../bindings/standard.lm2"
+include: "../bindings/geo.lm2"
+include: "../bindings/math.lm2"
+
+GpsPosition:
+    return: int
+    run:
+        const_char_ptr: sentence "$GPRMC,123519,A,4807.038,N,01131.000,E,022.4,084.4,230394,003.1,W*6A"
+        geo\minmea\struct_minmea_sentence_rmc: fix
+        Standard\assert(geo\minmea_check(sentence 1))
+        Standard\assert(geo\minmea_parse_rmc(@fix sentence) && fix\valid)
+        Standard\assert(math\fabs(geo\minmea_tocoord(@fix\latitude) - 48.1173) < 1e-5)
+        Standard\assert(math\fabs(geo\minmea_tocoord(@fix\longitude) - 11.5166666667) < 1e-5)
+        Standard\assert(fix\time\hours = 12 && fix\time\minutes = 35 && fix\time\seconds = 19)
+        Standard\puts("GPS = 48.117300, 11.516667; time = 12:35:19")
+        return: 0
+```
+
+The result is latitude 48.1173° and longitude 11.5166667° within 0.00001°. Its time fields contain 12:35:19.
+
+[C99 prototype](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_science_gps_position.c&lang=en&ref=main#line-1) · [LMX source](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_science_gps_position.lm3&lang=en&ref=main#line-1)
 
 
 <a id="method-capi_802f6638a71ed755"></a>

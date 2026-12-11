@@ -1,0 +1,25 @@
+include: "../document.lm2"
+include: "<assert.h>" "<stdio.h>" "<stdint.h>" "<string.h>" "../../examples/more_data_cmp_io.h"
+
+CmpNative:
+    ReaderCallbackCall:
+        return: document\binary\cmp\cmp_reader
+        run:
+            return: c.more_data_cmp_read
+    ---
+    ReaderCallbackCallSignature :: ReaderCallbackCall
+    @ReaderCallbackCallSignature: readerCallback ReaderCallbackCall\run
+    SkipCallbackCall:
+        return: document\binary\cmp\cmp_skipper
+        run:
+            return: c.more_data_cmp_skip
+    ---
+    SkipCallbackCallSignature :: SkipCallbackCall
+    @SkipCallbackCallSignature: skipCallback SkipCallbackCall\run
+    WriterCallbackCall:
+        return: document\binary\cmp\cmp_writer
+        run:
+            return: c.more_data_cmp_write
+    ---
+    WriterCallbackCallSignature :: WriterCallbackCall
+    @WriterCallbackCallSignature: writerCallback WriterCallbackCall\run

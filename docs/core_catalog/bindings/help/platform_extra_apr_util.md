@@ -19,6 +19,10 @@ Three bytes encode to four characters. With the terminator the result needs 5 by
 
 [`apr_base64_encode_len`](#method-capi_4995926417c4fdcd)
 
+## Practical examples
+
+- [Build a public URL from parsed components](#scenario-more_systems_apu_uri_components)
+
 ## Function examples
 
 [`apr_brigade_length`](#worked-capi_94d289b68256a79d) · [`apr_bucket_eos_make`](#worked-capi_e6f00a40ef700cb3) · [`apr_crypto_cleanup`](#worked-capi_d6bb21ee3e862880) · [`apr_crypto_init`](#worked-capi_9fc638f157ca79a3)
@@ -10219,6 +10223,39 @@ net\apr_util\uri_parse(input_p input_uri input_uptr)
 Source: [apr_uri.h:150](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr-util/include/apr_uri.h#L150) · [apr_uri.h:159](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr-util/include/apr_uri.h#L159)
 
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
+
+<a id="scenario-more_systems_apu_uri_components"></a>
+**Build a public URL from parsed components**
+
+Parse a URL containing a user name, port and query. apr_uri_unparse selects which components to include in a new string.
+
+```lm3
+include: "../bindings/net.lm2"
+include: "../bindings/os.lm2"
+include: "../bindings/standard.lm2"
+include: "../bindings/extensions/platform_extra_apr_util.lm2"
+
+MoreSystemsApuUriComponents:
+    return: int
+    run:
+        Standard\assert(os\apr\initialize() = AprUtilNative\APR_SUCCESS())
+        @os\memory\apr\apr_pool_t: pool 0
+        Standard\assert(os\memory\apr\pool_create_ex(@pool 0 0 0) = AprUtilNative\APR_SUCCESS())
+        net\apr_util\apr_uri_t: parts
+        Standard\assert(net\apr_util\uri_parse(pool "https://user@example.test:8443/a?x=1" @parts) = AprUtilNative\APR_SUCCESS())
+        Standard\assert(Standard\strcmp(parts\hostname "example.test") = 0 && parts\port = 8443)
+        Standard\assert(Standard\strcmp(parts\path "/a") = 0 && Standard\strcmp(parts\query "x=1") = 0)
+        @char: publicUrl net\apr_util\uri_unparse(pool @parts AprUtilNative\APR_URI_UNP_OMITUSERINFO() | AprUtilNative\APR_URI_UNP_OMITQUERY())
+        Standard\assert(publicUrl != 0 && Standard\strcmp(publicUrl "https://example.test:8443/a") = 0)
+        os\memory\apr\pool_destroy(pool)
+        os\apr\terminate()
+        Standard\puts("public URL = https://example.test:8443/a")
+        return: 0
+```
+
+The new URL https://example.test:8443/a preserves the host, port and path while omitting user information and the query. All strings live until the pool is destroyed.
+
+[C99 prototype](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_apu_uri_components.c&lang=en&ref=main#line-1) · [LMX source](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_apu_uri_components.lm3&lang=en&ref=main#line-1)
 
 
 <a id="method-capi_91c7f4fd77a10eaf"></a>

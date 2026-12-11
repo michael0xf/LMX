@@ -822,7 +822,7 @@ def site_examples(root: Path, check_only: bool):
         calls = []
         for entry in entries:
             body, lang = entry['data'], entry['language']
-            if source.parent in (HELP, OPERATORS) and lang == 'lm2':
+            if source.parent in (HELP, OPERATORS) and lang in ('lm2', 'lm3'):
                 if marker := entry['anchor']:
                     anchors[(source, entry['line'])] = marker
                     if marker.startswith('worked-'):
@@ -899,7 +899,7 @@ def site_examples(root: Path, check_only: bool):
             if name == 'README.md' or source.parent in (Path('html'), Path('docs/spec')):
                 name = source.parent.name + '/' + name
             relative = Path(os.path.relpath(root / source, home)).as_posix()
-            if data in paired and source.suffix == '.lm2':
+            if data in paired and source.suffix in ('.lm2', '.lm3'):
                 relative = source_viewer_url(source.as_posix(), int(line or 1), document, 'ru', revision='main')
                 refs.append(f'[{name}]({relative})')
             else:

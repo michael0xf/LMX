@@ -1491,6 +1491,34 @@ PixelBits:
 
   **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: PNG](https://ru.wikipedia.org/wiki/PNG) · [Репозиторий: tpng: tpng_get_rgba](https://github.com/jcorks/tPNG/blob/6fed937e35b17fb888f9b14461a55641dac972be/tpng.h#L45)
 
+  <a id="scenario-more_systems_tpng_rgba"></a>
+  **Прочитать прозрачность из PNG**
+
+  Передадим tPNG два пикселя PNG: непрозрачный красный и наполовину прозрачный зелёный. Буфер результата содержит RGBA независимо от способа хранения PNG.
+
+  ```lm3
+  include: "../bindings/image.lm2"
+  include: "../bindings/standard.lm2"
+  include: "fixtures/more_systems_media.lm3"
+
+  MoreSystemsTpngRgba:
+      return: int
+      run:
+          uint: width 0
+          uint: height 0
+          []uchar: expected [255 0 0 255 0 255 0 128]
+          @uchar: rgba image\tpng\tpng_get_rgba(@SystemsFixtures\png[0] length(SystemsFixtures\png) @width @height)
+          Standard\assert(rgba != 0 && width = 2 && height = 1)
+          Standard\assert(Standard\memcmp(rgba @expected[0] 8) = 0)
+          Standard\free(rgba)
+          Standard\puts("PNG: opaque red and translucent green")
+          return: 0
+  ```
+
+  Размер равен 2 × 1, каналы красного пикселя — (255, 0, 0, 255), зелёного — (0, 255, 0, 128). Буфер освобождается приложением.
+
+  [Прототип C99](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_tpng_rgba.c&lang=ru&ref=main#line-1) · [Пример LMX](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_tpng_rgba.lm3&lang=ru&ref=main#line-1)
+
 - [`image\stbi_convert_iphone_png_to_rgb_thread`](../../docs/core_catalog/bindings/image.lm2#L77249)
 
   **Форма вызова [`stbi_convert_iphone_png_to_rgb_thread`](../../docs/core_catalog/bindings/image.lm2#L77249):**
@@ -1526,6 +1554,10 @@ TryPng:
 Декодер вернёт пустой указатель и обнулит оба поля. Так размеры предыдущего изображения не попадут в результат.
 
 [`tpng_get_rgba`](../../docs/core_catalog/bindings/help/graphics_tpng.ru.md#method-capi_fccffc9fb2add23b) · [Исходные данные](../../docs/core_catalog/bindings/graphics_tpng.help.lm2#L65) · [Проверка вызова](../../docs/core_catalog/bindings/graphics_tpng.help.lm2#L93)
+
+**Практические примеры**
+
+- [Прочитать прозрачность из PNG](../../docs/core_catalog/bindings/help/graphics_tpng.ru.md#scenario-more_systems_tpng_rgba)
 
 <a id="family-colors-surface-color"></a>
 ### Цветовой ключ и настройка поверхности

@@ -1,0 +1,49 @@
+# 053. Queue-Based Load Leveling
+
+Очередь сглаживает всплески нагрузки. Производитель складывает в неё задания, а потребитель забирает их по мере готовности.
+
+## Пример
+
+В очередь сразу поступают 1,2,3. Каждый tick обрабатывает не более одного элемента.
+
+**Результат** — после первого tick обработан только 1; после трёх — 1,2,3, очередь пуста.
+
+Очередь в памяти не переживает crash. Capacity, persistence, retry и dead-letter policy являются расширениями, одинаково необходимыми во всех языках.
+
+## LMX
+
+{{listing:LMX}}
+
+У каждого [обработчика сообщений](../MESSAGE_HTTP_PROFILE.md) свои данные. Он обрабатывает запросы по очереди. Метод `post` передаёт запрос адресату и связывает его с ответом.
+
+queue.push(int), size():int, pop():int — поставленная owner-local FIFO, pop требует непустую очередь; process(int):void — завершённая обработка. Хост посылает accept и tick владельцу; tick не запускается автоматически почтой. В Go/C# вызовы экземпляра также serial.
+
+[Отдельный листинг](examples/lmx/053_queue_based_load_leveling.lm3)
+
+## Go
+
+{{listing:Go}}
+
+[Отдельный листинг](examples/go/053_queue_based_load_leveling.go)
+
+## C#
+
+{{listing:C#}}
+
+[Отдельный листинг](examples/csharp/053_queue_based_load_leveling.cs)
+
+## Сопоставление
+
+LMX inbox служит доставке, а прикладной буфер и темп обслуживания здесь заданы явно. Ни один листинг не маскирует unbounded очередь как backpressure.
+
+## Размер исходного кода
+
+{{metrics}}
+
+В таблице указано число непробельных символов, включая комментарии. [Методика подсчёта](../COMPARISON_METHODOLOGY.ru.md).
+
+## Источники
+
+- [Microsoft Azure — Queue-Based Load Leveling](https://learn.microsoft.com/en-us/azure/architecture/patterns/queue-based-load-leveling) — Буферная очередь отделяет быстрый приём запросов от ограниченной скорости обработки.
+
+[Вызовы и связывание](../../LMX_semantics.ru.md#binding-places) · [Семантика на примерах](../../LMX_semantics_guide.ru.md)

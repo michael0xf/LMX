@@ -20,6 +20,10 @@ MatchSlots:
 
 [`cregex_captures`](#method-capi_db858b3d4647e394)
 
+## Практические примеры
+
+- [Выделить значение из представления строки](#scenario-more_data_stc_string_view)
+
 ## Примеры вызовов
 
 [`c_popcount`](#worked-capi_661e888bfe3d7e20) · [`cbits_size`](#worked-capi_19dd638b323e7de6) · [`cco_time`](#worked-capi_5dce750745df44fd) · [`crand32_real`](#worked-capi_69c44d1a57682945)
@@ -3225,6 +3229,33 @@ seq\stc\csview_trim(input_sv)
 Источник: [csview.h:102](https://github.com/stclib/STC/blob/0ccf9c3d6e114d99fc698a0200b7ecec995d5ad2/include/stc/csview.h#L102)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Обобщённое программирование](https://ru.wikipedia.org/wiki/%D0%9E%D0%B1%D0%BE%D0%B1%D1%89%D1%91%D0%BD%D0%BD%D0%BE%D0%B5_%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5) · [Репозиторий: stc: csview_trim](https://github.com/stclib/STC/blob/0ccf9c3d6e114d99fc698a0200b7ecec995d5ad2/include/stc/csview.h#L102)
+
+<a id="scenario-more_data_stc_string_view"></a>
+**Выделить значение из представления строки**
+
+Представление csview хранит адрес и длину текста без копирования. Уберём пробелы по краям и выделим значение после знака равенства.
+
+```lm3
+include: "../bindings/seq.lm2"
+include: "../bindings/standard.lm2"
+
+StcStringView:
+    return: int
+    run:
+        []char: input "  color=blue  \0"
+        seq\stc\csview: text seq\csview_trim(seq\csview_from(@input[0]))
+        seq\stc\isize: split seq\csview_find(text, "=")
+        Standard\assert(split = 5)
+        seq\stc\csview: value seq\csview_subview(text, split + 1, text\size - split - 1)
+        Standard\assert(value\size = 4 && seq\csview_equals(value, "blue"))
+        Standard\assert(Standard\strcmp(@input[0], "  color=blue  ") = 0)
+        Standard\puts("color: blue")
+        return: 0
+```
+
+Исходная строка остаётся прежней, а представление значения равно blue и занимает четыре байта. Все представления действительны, пока жив исходный текст.
+
+[Прототип C99](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_data_stc_string_view.c&lang=ru&ref=main#line-1) · [Пример LMX](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_data_stc_string_view.lm3&lang=ru&ref=main#line-1)
 
 
 <a id="method-capi_213874c493ba56e7"></a>

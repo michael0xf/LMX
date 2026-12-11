@@ -724,6 +724,10 @@ IsNonblocking:
 
 [`libssh2_session_get_blocking`](../../docs/core_catalog/bindings/help/systems_libssh2.ru.md#method-capi_a6a231b558cfc21e) · [Исходные данные](../../docs/core_catalog/bindings/systems_libssh2.help.lm2#L48) · [Проверка вызова](../../docs/core_catalog/bindings/systems_libssh2.help.lm2#L61)
 
+**Практические примеры**
+
+- [Проверить ключ узла по списку known_hosts](../../docs/core_catalog/bindings/help/systems_libssh2.ru.md#scenario-more_systems_ssh_known_host)
+
 ### Завершение и освобождение
 
 Завершающие операции закрывают обмен или освобождают принадлежащие объекту ресурсы.
@@ -4123,6 +4127,41 @@ SFTP и SCP задают файловый обмен с собственными
   [Полная справка](../../docs/core_catalog/bindings/help/systems_libssh2.ru.md#method-capi_d2e2a72555aba9ee).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: SSH](https://ru.wikipedia.org/wiki/SSH) · [Документация: libssh2_init](https://libssh2.org/libssh2_init.html) · [Репозиторий: libssh2](https://github.com/libssh2/libssh2)
+
+  <a id="scenario-more_systems_ssh_known_host"></a>
+  **Проверить ключ узла по списку known_hosts**
+
+  Загрузим одну строку known_hosts с ключом Ed25519 для example.test. Проверка списка выполняется локально, без SSH-соединения.
+
+  ```lm3
+  include: "../bindings/net.lm2"
+  include: "../bindings/standard.lm2"
+  include: "../bindings/extensions/systems_libssh2.lm2"
+
+  MoreSystemsSshKnownHost:
+      return: int
+      run:
+          []char: key "AAAAC3NzaC1lZDI1NTE5AAAAIAECAwQFBgcICQoLDA0ODxAREhMUFRYXGBkaGxwdHh8g"
+          []char: line "example.test ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIAECAwQFBgcICQoLDA0ODxAREhMUFRYXGBkaGxwdHh8g"
+          Standard\assert(net\ssh\libssh2\init(0) = 0)
+          @net\ssh\libssh2\LIBSSH2_SESSION: session SshNative\createSession()
+          Standard\assert(session != 0)
+          @net\ssh\libssh2\LIBSSH2_KNOWNHOSTS: hosts net\ssh\libssh2\knownhost_init(session)
+          Standard\assert(hosts != 0)
+          Standard\assert(net\ssh\libssh2\knownhost_readline(hosts @line[0] Standard\strlen(@line[0]) SshNative\LIBSSH2_KNOWNHOST_FILE_OPENSSH()) = 0)
+          int: flags SshNative\LIBSSH2_KNOWNHOST_TYPE_PLAIN() | SshNative\LIBSSH2_KNOWNHOST_KEYENC_BASE64() | SshNative\LIBSSH2_KNOWNHOST_KEY_ED25519()
+          Standard\assert(net\ssh\libssh2\knownhost_check(hosts "example.test" @key[0] Standard\strlen(@key[0]) flags 0) = SshNative\LIBSSH2_KNOWNHOST_CHECK_MATCH())
+          Standard\assert(net\ssh\libssh2\knownhost_check(hosts "other.test" @key[0] Standard\strlen(@key[0]) flags 0) = SshNative\LIBSSH2_KNOWNHOST_CHECK_NOTFOUND())
+          net\ssh\libssh2\knownhost_free(hosts)
+          Standard\assert(net\ssh\libssh2\session_free(session) = 0)
+          net\ssh\libssh2\exit()
+          Standard\puts("known_hosts: example.test matches; other.test absent")
+          return: 0
+  ```
+
+  Тот же узел и ключ дают совпадение, другое имя — отсутствие записи. Контейнер известных узлов освобождается перед сессией.
+
+  [Прототип C99](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_ssh_known_host.c&lang=ru&ref=main#line-1) · [Пример LMX](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_ssh_known_host.lm3&lang=ru&ref=main#line-1)
 
 - [`net\ssh\poll`](../../docs/core_catalog/bindings/net.lm2#L30628)
 

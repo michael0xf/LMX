@@ -1,0 +1,24 @@
+include: "../bindings/audio.lm2"
+include: "../bindings/standard.lm2"
+
+MoreSystemsMp3SilentFrame:
+    return: int
+    run:
+        [417]uchar: frame
+        Standard\memset(@frame[0] 0 417)
+        frame[0] := 0xff
+        frame[1] := 0xfb
+        frame[2] := 0x90
+        audio\minimp3\mp3dec_t: decoder
+        audio\minimp3\mp3dec_frame_info_t: info
+        [2304]short: pcm
+        audio\minimp3\mp3dec_init(@decoder)
+        int: samples audio\minimp3\mp3dec_decode_frame(@decoder @frame[0] 417 @pcm[0] @info)
+        Standard\assert(samples = 1152 && info\channels = 2 && info\hz = 44100)
+        Standard\assert(info\frame_bytes = 417)
+        int: i 0
+        while: i < samples * info\channels
+            Standard\assert(pcm[i] = 0)
+            i += 1
+        Standard\puts("MP3: 1152 silent stereo samples at 44100 Hz")
+        return: 0

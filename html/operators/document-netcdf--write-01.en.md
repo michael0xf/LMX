@@ -3998,6 +3998,43 @@ PnetCDF _all variants are collective; iget/iput return requests for later comple
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Array (data type)](https://en.wikipedia.org/wiki/Array_%28data_type%29) · [Wikipedia: NetCDF](https://en.wikipedia.org/wiki/NetCDF) · [Wikipedia: Array (data structure)](https://en.wikipedia.org/wiki/Array_%28data_structure%29) · [Repository: netcdf](https://github.com/Unidata/netcdf-c)
 
+  <a id="scenario-more_data_netcdf_values"></a>
+  **Store measurements in classic netCDF**
+
+  Define a sample dimension of length three and an integer readings variable. nc_enddef switches from defining the file structure to writing values.
+
+  ```lm3
+  include: "../bindings/document.lm2"
+  include: "../bindings/standard.lm2"
+  include: "../bindings/extensions/scientific_formats_netcdf.lm2"
+
+  NetcdfValues:
+      return: int
+      run:
+          int: file
+          int: dimension
+          int: variable
+          [3]int: input [5, 10, 15]
+          [3]int: output
+          Standard\assert(document\netcdf\nc_create("readings.nc", NetcdfNative\NC_CLOBBER(), @file) = NetcdfNative\NC_NOERR())
+          Standard\assert(document\netcdf\nc_def_dim(file, "sample", 3, @dimension) = NetcdfNative\NC_NOERR())
+          Standard\assert(document\netcdf\nc_def_var(file, "readings", NetcdfNative\NC_INT(), 1, @dimension, @variable) = NetcdfNative\NC_NOERR())
+          Standard\assert(document\netcdf\nc_enddef(file) = NetcdfNative\NC_NOERR())
+          Standard\assert(document\netcdf\nc_put_var_int(file, variable, @input[0]) = NetcdfNative\NC_NOERR())
+          Standard\assert(document\netcdf\nc_close(file) = NetcdfNative\NC_NOERR())
+          Standard\assert(document\netcdf\nc_open("readings.nc", NetcdfNative\NC_NOWRITE(), @file) = NetcdfNative\NC_NOERR())
+          Standard\assert(document\netcdf\nc_inq_varid(file, "readings", @variable) = NetcdfNative\NC_NOERR())
+          Standard\assert(document\netcdf\nc_get_var_int(file, variable, @output[0]) = NetcdfNative\NC_NOERR())
+          Standard\assert(Standard\memcmp(@input[0], @output[0], 3 * sizeof(input[0])) = 0)
+          Standard\assert(document\netcdf\nc_close(file) = NetcdfNative\NC_NOERR() && Standard\remove("readings.nc") = 0)
+          Standard\puts("netCDF readings: 5, 10, 15")
+          return: 0
+  ```
+
+  Reopening finds the variable by name and restores 5, 10, 15. Compare the arrays, then close and delete the file.
+
+  [C99 prototype](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_data_netcdf_values.c&lang=en&ref=main#line-1) · [LMX source](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_data_netcdf_values.lm3&lang=en&ref=main#line-1)
+
 - [`document\netcdf\nc_put_var_long`](../../docs/core_catalog/bindings/document.lm2#L72710)
 
   **Call shape [`nc_put_var_long`](../../docs/core_catalog/bindings/document.lm2#L72710):**

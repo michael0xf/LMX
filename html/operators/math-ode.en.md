@@ -137,6 +137,45 @@ Advance the solution of an ordinary differential equation system to a specified 
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Numerical methods for ordinary differential equations](https://en.wikipedia.org/wiki/Numerical_methods_for_ordinary_differential_equations) · [Wikipedia: Ordinary differential equation](https://en.wikipedia.org/wiki/Ordinary_differential_equation) · [Repository: liblsoda](https://github.com/sdwfrost/liblsoda)
 
+  <a id="scenario-more_science_exponential_decay"></a>
+  **Integrating exponential decay**
+
+  Solve y′=−y with initial condition y(0)=1 up to time 2. Give LSODA relative tolerance 10⁻⁹ and absolute tolerance 10⁻¹¹.
+
+  ```lm3
+  include: "../bindings/standard.lm2"
+  include: "../bindings/extensions/science_extra_liblsoda.lm2"
+
+  ExponentialDecay:
+      return: int
+      run:
+          math\ode\liblsoda\struct_lsoda_context_t: context
+          math\ode\liblsoda\struct_lsoda_opt_t: options
+          Standard\memset(@context 0 sizeof(context))
+          Standard\memset(@options 0 sizeof(options))
+          [1]double: rtol [1e-9]
+          [1]double: atol [1e-11]
+          [1]double: state [1]
+          double: time 0
+          context\function := LsodaNative\decayDerivative()
+          context\neq := 1
+          context\state := 1
+          options\itask := 1
+          options\rtol := @rtol[0]
+          options\atol := @atol[0]
+          Standard\assert(math\ode\lsoda_prepare(@context @options))
+          Standard\assert(math\ode\lsoda(@context @state[0] @time 2) = 2)
+          Standard\assert(context\state = 2 && time = 2)
+          Standard\assert(math\fabs(state[0] - math\exp(-2.0)) < 2e-9)
+          math\ode\lsoda_free(@context)
+          Standard\puts("y(2) = exp(-2) within 2e-9")
+          return: 0
+  ```
+
+  The answer agrees with the exact exp(−2) within 2·10⁻⁹. Check successful completion and final time, then release the solver’s workspace.
+
+  [C99 prototype](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_science_exponential_decay.c&lang=en&ref=main#line-1) · [LMX source](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_science_exponential_decay.lm3&lang=en&ref=main#line-1)
+
 <a id="example-capi_beaed5e4b0c57a46"></a>
 ### LMX example · `lsoda`
 
@@ -156,6 +195,10 @@ ExponentialDecay:
 Status 2 means the solver reached time 1. The updated value is about 0.367879, as expected for exponential decay.
 
 [`lsoda`](../../docs/core_catalog/bindings/help/science_extra_liblsoda.md#method-capi_beaed5e4b0c57a46) · [Reference inputs](../../docs/core_catalog/bindings/science_extra_liblsoda.help.lm2#L68) · [Call check](../../docs/core_catalog/bindings/science_extra_liblsoda.help.lm2#L96)
+
+**Practical examples**
+
+- [Integrating exponential decay](../../docs/core_catalog/bindings/help/science_extra_liblsoda.md#scenario-more_science_exponential_decay)
 
 <a id="purpose-cleanup"></a>
 ## Resetting and resource release

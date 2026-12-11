@@ -20,6 +20,10 @@ CharsetNumber:
 
 [`parserutils_charset_mibenum_from_name`](#method-capi_3cad491b1a01facf)
 
+## Практические примеры
+
+- [Преобразовать кодовую точку UTF-8](#scenario-more_data_parserutils_utf8)
+
 ## Примеры вызовов
 
 [`parserutils_charset_mibenum_to_name`](#worked-capi_6840abf2d887854c) · [`parserutils_vector_get_length`](#worked-capi_8c0aae38811a975b) · [`parserutils_vector_iterate`](#worked-capi_0682add936719ca5)
@@ -1129,6 +1133,39 @@ text\unicode\libparserutils\parserutils_charset_utf8_to_ucs4(input_s input_len i
 Источник: [utf8.c:39](https://github.com/netsurf-browser/libparserutils/blob/c9971265064b194505c6cd398dbdef8788725de7/src/charset/encodings/utf8.c#L39) · [utf8.h:24](https://github.com/netsurf-browser/libparserutils/blob/c9971265064b194505c6cd398dbdef8788725de7/include/parserutils/charset/utf8.h#L24)
 
 **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: UTF-8](https://ru.wikipedia.org/wiki/UTF-8) · [Википедия: Юникод](https://ru.wikipedia.org/wiki/%D0%AE%D0%BD%D0%B8%D0%BA%D0%BE%D0%B4) · [Репозиторий: libparserutils](https://github.com/netsurf-browser/libparserutils)
+
+<a id="scenario-more_data_parserutils_utf8"></a>
+**Преобразовать кодовую точку UTF-8**
+
+Декодируем двухбайтовую букву λ в номер кодовой точки Unicode U+03BB и запишем её обратно в UTF-8. Длина в байтах здесь отличается от числа букв.
+
+```lm3
+include: "../bindings/text.lm2"
+include: "../bindings/standard.lm2"
+include: "../bindings/extensions/netsurf_extra_libparserutils.lm2"
+
+ParserutilsUtf8:
+    return: int
+    run:
+        [2]uint8_t: input [0xce, 0xbb]
+        [4]uint8_t: output
+        uint32_t: codepoint 0
+        size_t: length 0
+        Standard\assert(text\unicode\parserutils_charset_utf8_to_ucs4(@input[0], 2, @codepoint, @length) = ParserutilsNative\PARSERUTILS_OK())
+        Standard\assert(codepoint = 0x03bb && length = 2)
+        @uint8_t: cursor @output[0]
+        length := 4
+        Standard\assert(text\unicode\parserutils_charset_utf8_from_ucs4(codepoint, @cursor, @length) = ParserutilsNative\PARSERUTILS_OK())
+        Standard\assert(cursor = @output[2])
+        Standard\assert(length = 2 && Standard\memcmp(@input[0], @output[0], 2) = 0)
+        Standard\assert(text\unicode\parserutils_charset_utf8_to_ucs4(@input[0], 1, @codepoint, @length) = ParserutilsNative\PARSERUTILS_NEEDDATA())
+        Standard\puts("UTF-8 lambda: U+03BB, 2 bytes; truncation detected")
+        return: 0
+```
+
+Оба направления используют два байта. Усечённая однобайтовая последовательность возвращает NEEDDATA: парсеру нужен оставшийся байт.
+
+[Прототип C99](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_data_parserutils_utf8.c&lang=ru&ref=main#line-1) · [Пример LMX](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_data_parserutils_utf8.lm3&lang=ru&ref=main#line-1)
 
 
 <a id="method-capi_99e3cf4a3252993f"></a>

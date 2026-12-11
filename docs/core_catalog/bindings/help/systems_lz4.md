@@ -2176,10 +2176,9 @@ Source: [lz4hc.h:55](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdb
 
 Create 4096 bytes with period 37 and compress them with ordinary LZ4 and the HC mode, which spends more time looking for matches.
 
-```lm2
+```lm3
+include: "../bindings/standard.lm2"
 include: "../bindings/archive.lm2"
-include: "<stdio.h>"
-include: "<string.h>"
 
 Lz4HighCompression:
     return: int
@@ -2198,19 +2197,19 @@ Lz4HighCompression:
             return: 1
         if: archive\decompress_safe(@dense[0] @restored[0] denseSize 4096) != 4096
             return: 1
-        if: c.memcmp(@input[0] @restored[0] 4096) != 0
+        if: Standard\memcmp(@input[0] @restored[0] 4096) != 0
             return: 1
         if: archive\decompress_safe(@fast[0] @restored[0] fastSize 4096) != 4096
             return: 1
-        if: c.memcmp(@input[0] @restored[0] 4096) != 0
+        if: Standard\memcmp(@input[0] @restored[0] 4096) != 0
             return: 1
-        c.puts("lz4-high-compression: ok")
+        Standard\puts("lz4-high-compression: ok")
         return: 0
 ```
 
 Both representations use the ordinary LZ4 decoder and recover the same bytes. For this input, HC is no larger than the ordinary result.
 
-[C99 prototype](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Flz4-high-compression.c&lang=en&ref=main#line-1) · [LMX source](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Flz4-high-compression.lm2&lang=en&ref=main#line-1)
+[C99 prototype](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Flz4-high-compression.c&lang=en&ref=main#line-1) · [LMX source](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Flz4-high-compression.lm3&lang=en&ref=main#line-1)
 
 
 <a id="method-capi_a4504e2aa87b25fe"></a>
@@ -2461,10 +2460,9 @@ Source: [lz4.h:181](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe
 
 Compress 48 repetitive bytes. Give the receiver both the compressed block length and the capacity of a separate output buffer.
 
-```lm2
+```lm3
+include: "../bindings/standard.lm2"
 include: "../bindings/archive.lm2"
-include: "<stdio.h>"
-include: "<string.h>"
 
 Lz4BlockRoundtrip:
     return: int
@@ -2479,17 +2477,17 @@ Lz4BlockRoundtrip:
         if: count <= 0
             return: 1
         int: decoded archive\decompress_safe(@compressed[0] @restored[0] count 48)
-        if: decoded != 48 || c.memcmp(@input[0] @restored[0] 48) != 0
+        if: decoded != 48 || Standard\memcmp(@input[0] @restored[0] 48) != 0
             return: 1
         if: archive\decompress_safe(@compressed[0] @tooSmall[0] count 8) >= 0
             return: 1
-        c.puts("lz4-block-roundtrip: ok")
+        Standard\puts("lz4-block-roundtrip: ok")
         return: 0
 ```
 
 Decompression returns 48 and restores every input byte. A second attempt with insufficient output capacity is rejected.
 
-[C99 prototype](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Flz4-block-roundtrip.c&lang=en&ref=main#line-1) · [LMX source](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Flz4-block-roundtrip.lm2&lang=en&ref=main#line-1)
+[C99 prototype](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Flz4-block-roundtrip.c&lang=en&ref=main#line-1) · [LMX source](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Flz4-block-roundtrip.lm3&lang=en&ref=main#line-1)
 
 
 <a id="method-capi_d81facf8a6b1433c"></a>

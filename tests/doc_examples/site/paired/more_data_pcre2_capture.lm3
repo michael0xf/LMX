@@ -1,0 +1,21 @@
+include: "../bindings/text.lm2"
+include: "../bindings/standard.lm2"
+include: "../bindings/extensions/knowledge_extra_pcre2.lm2"
+
+Pcre2Capture:
+    return: int
+    run:
+        int: error
+        size_t: offset
+        @text\regex\pcre2\pcre2_code_8: pattern text\regex\pcre2_compile_8((cast: (text\regex\pcre2\PCRE2_SPTR8) "^([a-z]+)=([0-9]+)$"), Pcre2Native\PCRE2_ZERO_TERMINATED(), 0, @error, @offset, 0)
+        Standard\assert(pattern != 0)
+        @text\regex\pcre2\pcre2_match_data_8: match text\regex\pcre2_match_data_create_from_pattern_8(pattern, 0)
+        Standard\assert(match != 0)
+        Standard\assert(text\regex\pcre2_match_8(pattern, (cast: (text\regex\pcre2\PCRE2_SPTR8) "item=42"), 7, 0, 0, match, 0) = 3)
+        @size_t: bounds text\regex\pcre2_get_ovector_pointer_8(match)
+        Standard\assert(bounds[2] = 0 && bounds[3] = 4 && bounds[4] = 5 && bounds[5] = 7)
+        Standard\assert(text\regex\pcre2_match_8(pattern, (cast: (text\regex\pcre2\PCRE2_SPTR8) "item=x"), 6, 0, 0, match, 0) = Pcre2Native\PCRE2_ERROR_NOMATCH())
+        text\regex\pcre2_match_data_free_8(match)
+        text\regex\pcre2_code_free_8(pattern)
+        Standard\puts("capture groups: item, 42; invalid record rejected")
+        return: 0

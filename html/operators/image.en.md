@@ -1233,6 +1233,40 @@ Pixels:
 
   **Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: Rasterisation](https://en.wikipedia.org/wiki/Rasterisation) · [Repository: olive: olivec_canvas](https://github.com/tsoding/olive.c/blob/e2a3edb585ea643717f4f0d7f927ee83c9ec472c/olive.c#L415)
 
+  <a id="scenario-more_systems_olive_clipped_rect"></a>
+  **Clip a rectangle to the image boundary**
+
+  Create a 4 × 3 image of 32-bit pixels and draw an opaque rectangle that starts beyond its left edge.
+
+  ```lm3
+  include: "../bindings/image.lm2"
+  include: "../bindings/standard.lm2"
+
+  MoreSystemsOliveClippedRect:
+      return: int
+      run:
+          [12]uint: pixels
+          image\olive\Olivec_Canvas: canvas image\olive\olivec_canvas(@pixels[0] 4 3 4)
+          image\olive\olivec_fill(canvas 0xff000000)
+          image\olive\olivec_rect(canvas, -1, 1, 3, 2, 0xff0000ff)
+          int: y 0
+          while: y < 3
+              int: x 0
+              while: x < 4
+                  uint: expected 0xff000000
+                  if: y >= 1 && x < 2
+                      expected := 0xff0000ff
+                  Standard\assert(pixels[y * 4 + x] = expected)
+                  x += 1
+              y += 1
+          Standard\puts("clipped rectangle: 4 pixels")
+          return: 0
+  ```
+
+  Exactly four visible pixels in the bottom two rows are painted. The remaining pixels retain the background colour.
+
+  [C99 prototype](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_olive_clipped_rect.c&lang=en&ref=main#line-1) · [LMX source](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_olive_clipped_rect.lm3&lang=en&ref=main#line-1)
+
 - [`image\olivec_sprite_blend`](../../docs/core_catalog/bindings/image.lm2#L73400)
 
   **Call shape [`olivec_sprite_blend`](../../docs/core_catalog/bindings/image.lm2#L73400):**
@@ -1628,6 +1662,42 @@ Rectangles describe image regions; drawing operations change canvas pixels. A W-
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_82ef3dccbbe72076).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_GetRectIntersection](https://wiki.libsdl.org/SDL3/SDL_GetRectIntersection) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+
+  <a id="scenario-more_systems_sdl_rect_intersection"></a>
+  **Find the intersection of two rectangles**
+
+  Two rectangles describe image regions. Find their overlap with SDL without creating a window or initializing video.
+
+  ```lm3
+  include: "../bindings/image.lm2"
+  include: "../bindings/standard.lm2"
+
+  MoreSystemsSdlRectIntersection:
+      return: int
+      run:
+          image\sdl\SDL_Rect: first
+          image\sdl\SDL_Rect: second
+          image\sdl\SDL_Rect: overlap
+          first\x := 0
+          first\y := 0
+          first\w := 10
+          first\h := 8
+          second\x := 6
+          second\y := 3
+          second\w := 10
+          second\h := 10
+          Standard\assert(image\sdl\GetRectIntersection(@first @second @overlap))
+          Standard\assert(overlap\x = 6 && overlap\y = 3 && overlap\w = 4 && overlap\h = 5)
+          second\x := 20
+          Standard\assert(image\sdl\HasRectIntersection(@first @second) = 0)
+          Standard\assert(image\sdl\GetRectIntersection(@first @second @overlap) = 0)
+          Standard\puts("SDL rectangle intersection = (6,3), 4x5")
+          return: 0
+  ```
+
+  Their intersection starts at (6, 3) and measures 4 × 5. Moving the second rectangle to the right removes the overlap.
+
+  [C99 prototype](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_sdl_rect_intersection.c&lang=en&ref=main#line-1) · [LMX source](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_sdl_rect_intersection.lm3&lang=en&ref=main#line-1)
 
 - [`image\GetRectIntersectionFloat`](../../docs/core_catalog/bindings/image.lm2#L76161)
 
@@ -2243,9 +2313,9 @@ Rectangles describe image regions; drawing operations change canvas pixels. A W-
 
   Pack two 4-by-4 squares and two 8-by-2 rectangles into an 8-by-8 atlas, providing eight scratch nodes to the packer.
 
-  ```lm2
+  ```lm3
+  include: "../bindings/standard.lm2"
   include: "../bindings/image.lm2"
-  include: "<stdio.h>"
 
   StbPackAtlas:
       return: int
@@ -2276,13 +2346,13 @@ Rectangles describe image regions; drawing operations change canvas pixels. A W-
                       return: 1
                   j += 1
               i += 1
-          c.puts("stb-pack-atlas: ok")
+          Standard\puts("stb-pack-atlas: ok")
           return: 0
   ```
 
   All four items receive coordinates within the atlas. Pairwise checks confirm that their occupied areas do not overlap.
 
-  [C99 prototype](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fstb-pack-atlas.c&lang=en&ref=main#line-1) · [LMX source](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fstb-pack-atlas.lm2&lang=en&ref=main#line-1)
+  [C99 prototype](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fstb-pack-atlas.c&lang=en&ref=main#line-1) · [LMX source](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fstb-pack-atlas.lm3&lang=en&ref=main#line-1)
 
 <a id="family-geometry-drawing"></a>
 ### Drawing shapes
@@ -2636,6 +2706,10 @@ LastPixel:
 Coordinates start at zero. The method confirms this is the last valid position along both axes.
 
 [`olivec_in_bounds`](../../docs/core_catalog/bindings/help/graphics_olive.md#method-capi_72a92ba9e6bc5650) · [Reference inputs](../../docs/core_catalog/bindings/graphics_olive.help.lm2#L56) · [Call check](../../docs/core_catalog/bindings/graphics_olive.help.lm2#L71)
+
+**Practical examples**
+
+- [Clip a rectangle to the image boundary](../../docs/core_catalog/bindings/help/graphics_olive.md#scenario-more_systems_olive_clipped_rect)
 
 <a id="family-geometry-packing"></a>
 ### Rectangle-packing setup

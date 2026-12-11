@@ -19,6 +19,10 @@ There are 24 elements, with linear indices 0 through 23.
 
 [`mt_tensor_count_element`](#method-capi_8ec8ab463f0558b0)
 
+## Practical examples
+
+- [A Mint matrix product](#scenario-more_science_mint_matrix_product)
+
 ## Function examples
 
 [`mt_exp`](#worked-capi_4587ad6c4485d03e) · [`mt_image_resize`](#worked-capi_790bfbde82b171bc) · [`mt_layer_kind_to_string`](#worked-capi_6d1b16293d2ef2f6) · [`mt_matmul`](#worked-capi_0a4443a4477ca02f)
@@ -718,6 +722,43 @@ Zero means there is no address. For a nonzero result the library determines how 
 Source: [mint.h:255](https://github.com/ariaghora/mint/blob/8002e1adf8cfbe3b1886b8b69b924a768e3a9705/mint.h#L255) · [mint.h:256](https://github.com/ariaghora/mint/blob/8002e1adf8cfbe3b1886b8b69b924a768e3a9705/mint.h#L256) · [mint.h:2171](https://github.com/ariaghora/mint/blob/8002e1adf8cfbe3b1886b8b69b924a768e3a9705/mint.h#L2171)
 
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Tensor (machine learning)](https://en.wikipedia.org/wiki/Tensor_%28machine_learning%29) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: mint: mt_matmul](https://github.com/ariaghora/mint/blob/8002e1adf8cfbe3b1886b8b69b924a768e3a9705/mint.h#L256)
+
+<a id="scenario-more_science_mint_matrix_product"></a>
+**A Mint matrix product**
+
+Multiply the 2×2 matrices [[1,2],[3,4]] and [[2,0],[1,2]], with elements stored by rows.
+
+```lm3
+include: "../bindings/standard.lm2"
+include: "../bindings/tensor.lm2"
+
+MintMatrixProduct:
+    return: int
+    run:
+        [2]int: shape [2, 2]
+        [4]float: av [1, 2, 3, 4]
+        [4]float: bv [2, 0, 1, 2]
+        [4]float: expected [4, 4, 10, 8]
+        @tensor\mint\mt_tensor: a tensor\mt_tensor_alloc_values(@shape[0] 2 @av[0])
+        @tensor\mint\mt_tensor: b tensor\mt_tensor_alloc_values(@shape[0] 2 @bv[0])
+        Standard\assert(a != 0 && b != 0)
+        @tensor\mint\mt_tensor: out tensor\mt_matmul(a b)
+        Standard\assert(out != 0)
+        Standard\assert(out\ndim = 2 && out\shape[0] = 2 && out\shape[1] = 2)
+        int: i 0
+        while: i < 4
+            Standard\assert(out\data[i] = expected[i])
+            i := i + 1
+        tensor\mt_tensor_free(out)
+        tensor\mt_tensor_free(b)
+        tensor\mt_tensor_free(a)
+        Standard\puts("matrix product = [[4, 4], [10, 8]]")
+        return: 0
+```
+
+The product is [[4,4],[10,8]]. Check every coordinate and release both input tensors and the separate result.
+
+[C99 prototype](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_science_mint_matrix_product.c&lang=en&ref=main#line-1) · [LMX source](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_science_mint_matrix_product.lm3&lang=en&ref=main#line-1)
 
 
 <a id="method-capi_e14346718031e20b"></a>

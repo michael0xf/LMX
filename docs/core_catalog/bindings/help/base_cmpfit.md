@@ -26,6 +26,10 @@ The code `MP_ERR_FUNC` (−17) identifies the missing callback before fitting st
 
 [`mpfit`](#method-capi_093ab4309a828439)
 
+## Practical examples
+
+- [Fitting a calibration line](#scenario-more_science_fit_calibration_line)
+
 ## Reading the reference
 
 In a call shape, a name starting with `input_` stands for a value in the argument table. Prepare objects and buffers before calling and keep them alive while the library uses them.
@@ -284,3 +288,30 @@ burton s. garbow, kenneth e. hillstrom, jorge j. more
 Source: [mpfit.c:62](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cmpfit/mpfit.c#L62) · [mpfit.h:171](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cmpfit/mpfit.h#L171) · [mpfit.h:172](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cmpfit/mpfit.h#L172)
 
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Levenberg–Marquardt algorithm](https://en.wikipedia.org/wiki/Levenberg%E2%80%93Marquardt_algorithm) · [Author's source: cmpfit](https://pages.physics.wisc.edu/~craigm/idl/cmpfit.html)
+
+<a id="scenario-more_science_fit_calibration_line"></a>
+**Fitting a calibration line**
+
+Fit intercept and slope to (0,1), (1,3), (2,5), and (3,7), starting from zero parameters. The residual callback returns model minus measurement at each point.
+
+```lm3
+include: "../bindings/standard.lm2"
+include: "../bindings/extensions/base_cmpfit.lm2"
+
+FitCalibrationLine:
+    return: int
+    run:
+        [2]double: parameters [0, 0]
+        math\fit\cmpfit\mp_result: result
+        Standard\memset(@result 0 sizeof(result))
+        int: status math\fit\mpfit(CmpfitNative\calibrationResidual() 4 2 @parameters[0] 0 0 0 @result)
+        Standard\assert(status >= CmpfitNative\chiConverged() && status <= CmpfitNative\directionConverged())
+        Standard\assert(math\fabs(parameters[0] - 1) < 1e-9 && math\fabs(parameters[1] - 2) < 1e-9)
+        Standard\assert(result\bestnorm < 1e-18)
+        Standard\puts("fitted calibration: y = 1 + 2*x")
+        return: 0
+```
+
+Least squares finds y=1+2x. Check both parameters within 10⁻⁹, a converged status, and a sum of squared residuals below 10⁻¹⁸.
+
+[C99 prototype](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_science_fit_calibration_line.c&lang=en&ref=main#line-1) · [LMX source](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_science_fit_calibration_line.lm3&lang=en&ref=main#line-1)

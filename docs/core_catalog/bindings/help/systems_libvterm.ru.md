@@ -21,6 +21,10 @@ WriteCaption:
 
 [`vterm_input_write`](#method-capi_1c04d5e5b12cc7e6)
 
+## Практические примеры
+
+- [Применить возврат каретки к экрану терминала](#scenario-more_systems_terminal_cursor)
+
 ## Примеры вызовов
 
 [`vterm_color_is_equal`](#worked-capi_227a9c57f3389ea0) · [`vterm_keyboard_end_paste`](#worked-capi_90536870260477b1) · [`vterm_output_get_buffer_size`](#worked-capi_4189fea112c1b213) · [`vterm_output_set_callback`](#worked-capi_fcb66b4b84a3f48b)
@@ -696,6 +700,44 @@ ui\terminal\libvterm\vterm_new(input_rows input_cols)
 Источник: [vterm.h:340](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libvterm/include/vterm.h#L340) · [vterm.h:341](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libvterm/include/vterm.h#L341) · [vterm-dump.c:228](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/libvterm/bin/vterm-dump.c#L228)
 
 **По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: Эмулятор терминала](https://ru.wikipedia.org/wiki/%D0%AD%D0%BC%D1%83%D0%BB%D1%8F%D1%82%D0%BE%D1%80_%D1%82%D0%B5%D1%80%D0%BC%D0%B8%D0%BD%D0%B0%D0%BB%D0%B0) · [Исходники автора: libvterm](https://www.leonerd.org.uk/code/libvterm/)
+
+<a id="scenario-more_systems_terminal_cursor"></a>
+**Применить возврат каретки к экрану терминала**
+
+Передадим виртуальному терминалу «abc», возврат каретки и «X». Возврат каретки переводит курсор в начало текущей строки.
+
+```lm3
+include: "../bindings/ui.lm2"
+include: "../bindings/standard.lm2"
+
+MoreSystemsTerminalCursor:
+    return: int
+    run:
+        @ui\terminal\libvterm\VTerm: terminal ui\terminal\libvterm\vterm_new(2 8)
+        Standard\assert(terminal != 0)
+        @ui\terminal\libvterm\VTermScreen: screen ui\terminal\libvterm\vterm_obtain_screen(terminal)
+        ui\terminal\libvterm\vterm_screen_reset(screen 1)
+        Standard\assert(ui\terminal\libvterm\vterm_input_write(terminal "abc\rX" 5) = 5)
+        ui\terminal\libvterm\VTermRect: area
+        area\start_row := 0
+        area\end_row := 1
+        area\start_col := 0
+        area\end_col := 3
+        [8]char: text
+        Standard\memset(@text[0] 0 8)
+        Standard\assert(ui\terminal\libvterm\vterm_screen_get_text(screen @text[0] 8 area) = 3)
+        Standard\assert(Standard\memcmp(@text[0] "Xbc" 3) = 0)
+        ui\terminal\libvterm\VTermPos: cursor
+        ui\terminal\libvterm\vterm_state_get_cursorpos(ui\terminal\libvterm\vterm_obtain_state(terminal) @cursor)
+        Standard\assert(cursor\row = 0 && cursor\col = 1)
+        ui\terminal\libvterm\vterm_free(terminal)
+        Standard\puts("terminal text = Xbc; cursor = (0, 1)")
+        return: 0
+```
+
+На экране остаётся «Xbc», а курсор стоит в столбце 1. Экран хранится в памяти и не требует настоящего терминального окна.
+
+[Прототип C99](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_terminal_cursor.c&lang=ru&ref=main#line-1) · [Пример LMX](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_terminal_cursor.lm3&lang=ru&ref=main#line-1)
 
 
 <a id="method-capi_492ac9a7dec72247"></a>

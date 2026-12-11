@@ -274,9 +274,9 @@ Source: [utf8.h:257](https://github.com/sheredom/utf8.h/blob/a6cd7d4329e9336518d
 
 A, Greek omega and a smiley use different byte lengths in UTF-8. The decoder returns the next code-point address, so the caller need not compute character widths.
 
-```lm2
+```lm3
+include: "../bindings/standard.lm2"
 include: "../bindings/text.lm2"
-include: "<assert.h>" "<stdio.h>"
 
 Utf8Walk:
     return: int
@@ -284,20 +284,20 @@ Utf8Walk:
         []char: cursorBytes "AΩ🙂\0"
         @text\utf8\const_utf8_int8_t: cursor @cursorBytes[0]
         text\utf8\utf8_int32_t: codepoint 0
-        c.assert(text\utf8valid(cursor) = 0)
+        Standard\assert(text\utf8valid(cursor) = 0)
         cursor := text\utf8codepoint(cursor, @codepoint)
-        c.assert(codepoint = 0x41)
+        Standard\assert(codepoint = 0x41)
         cursor := text\utf8codepoint(cursor, @codepoint)
-        c.assert(codepoint = 0x3A9)
+        Standard\assert(codepoint = 0x3A9)
         cursor := text\utf8codepoint(cursor, @codepoint)
-        c.assert(codepoint = 0x1F642 && cursor[0] = 0)
-        c.puts("U+0041 U+03A9 U+1F642")
+        Standard\assert(codepoint = 0x1F642 && cursor[0] = 0)
+        Standard\puts("U+0041 U+03A9 U+1F642")
         return: 0
 ```
 
 The decoded values are U+0041, U+03A9 and U+1F642, followed by the terminating zero. Walking the input does not modify it.
 
-[C99 prototype](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fdata_utf8_walk.c&lang=en&ref=main#line-1) · [LMX source](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fdata_utf8_walk.lm2&lang=en&ref=main#line-1)
+[C99 prototype](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fdata_utf8_walk.c&lang=en&ref=main#line-1) · [LMX source](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fdata_utf8_walk.lm3&lang=en&ref=main#line-1)
 
 
 <a id="method-capi_ccb68f0c180bb2ef"></a>
@@ -645,26 +645,27 @@ Source: [utf8.h:164](https://github.com/sheredom/utf8.h/blob/a6cd7d4329e9336518d
 
 Validate UTF-8 and then measure the string in two ways. Code-point count describes its Unicode contents, while byte count determines the buffer size.
 
-```lm2
+```lm3
+include: "../bindings/standard.lm2"
 include: "../bindings/text.lm2"
-include: "<assert.h>" "<stdio.h>"
 
 Utf8Lengths:
     return: int
     run:
         []char: inputBytes "Привет, LMX!\0"
         @text\utf8\const_utf8_int8_t: input @inputBytes[0]
-        c.assert(text\utf8valid(input) = 0)
+        Standard\assert(text\utf8valid(input) = 0)
         size_t: characters text\utf8len(input)
         size_t: bytes text\utf8size_lazy(input)
-        c.assert(characters = 12 && bytes = 18)
-        c.printf("code points: %zu, bytes: %zu\n", characters, bytes)
+        Standard\assert(characters = 12 && bytes = 18)
+        Standard\assert(characters = 12 && bytes = 18)
+        Standard\puts("code points: 12, bytes: 18")
         return: 0
 ```
 
 Привет, LMX! contains 12 code points and occupies 18 bytes without the terminating zero. Each code point is a separate visible character in this example.
 
-[C99 prototype](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fdata_utf8_lengths.c&lang=en&ref=main#line-1) · [LMX source](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fdata_utf8_lengths.lm2&lang=en&ref=main#line-1)
+[C99 prototype](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fdata_utf8_lengths.c&lang=en&ref=main#line-1) · [LMX source](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fdata_utf8_lengths.lm3&lang=en&ref=main#line-1)
 
 
 <a id="method-capi_0e0831e3724ca341"></a>
@@ -703,9 +704,9 @@ Source: [utf8.h:283](https://github.com/sheredom/utf8.h/blob/a6cd7d4329e9336518d
 
 First compare two Cyrillic strings without regard to case. Make a separate copy before lowercasing, because the original string literal is read-only.
 
-```lm2
+```lm3
+include: "../bindings/standard.lm2"
 include: "../bindings/text.lm2"
-include: "<assert.h>" "<stdio.h>" "<stdlib.h>"
 
 Utf8Case:
     return: int
@@ -713,18 +714,18 @@ Utf8Case:
         []char: upperWord "ПРИВЕТ\0"
         []char: lowerWord "привет\0"
         @text\utf8\utf8_int8_t: lower text\utf8dup(@upperWord[0])
-        c.assert(lower != 0)
-        c.assert(text\utf8casecmp(@upperWord[0], @lowerWord[0]) = 0)
+        Standard\assert(lower != 0)
+        Standard\assert(text\utf8casecmp(@upperWord[0], @lowerWord[0]) = 0)
         text\utf8lwr(lower)
-        c.assert(text\utf8cmp(lower, @lowerWord[0]) = 0)
-        c.puts(lower)
-        c.free(lower)
+        Standard\assert(text\utf8cmp(lower, @lowerWord[0]) = 0)
+        Standard\puts(lower)
+        Standard\free(lower)
         return: 0
 ```
 
 ПРИВЕТ and привет compare equal in this mode. The lowercased copy contains привет and is released after printing.
 
-[C99 prototype](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fdata_utf8_case.c&lang=en&ref=main#line-1) · [LMX source](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fdata_utf8_case.lm2&lang=en&ref=main#line-1)
+[C99 prototype](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fdata_utf8_case.c&lang=en&ref=main#line-1) · [LMX source](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fdata_utf8_case.lm3&lang=en&ref=main#line-1)
 
 
 <a id="method-capi_e81d3fcc84c908a8"></a>

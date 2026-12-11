@@ -20,6 +20,10 @@ SignedZeros:
 
 [`f32_eq`](#method-capi_fd52152f1afd7d6e)
 
+## Практические примеры
+
+- [Точное сложение и флаг округления IEEE 754](#scenario-more_science_ieee_addition_flags)
+
 ## Примеры вызовов
 
 [`extF80_add`](#worked-capi_2c57de8a60a96b38) · [`extF80_isSignalingNaN`](#worked-capi_e7f3d13c0dab62a7) · [`extF80_to_f16`](#worked-capi_ee6225fb6690d562) · [`f128_add`](#worked-capi_e70e656bfc1fd2cc)
@@ -5322,6 +5326,42 @@ ReadF64Add:
 Источник: [softfloat.h:227](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/softfloat/source/include/softfloat.h#L227) · [f64_add.c:43](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/softfloat/source/f64_add.c#L43)
 
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: IEEE 754](https://ru.wikipedia.org/wiki/IEEE_754) · [Исходники автора: softfloat](https://www.jhauser.us/arithmetic/SoftFloat.html)
+
+<a id="scenario-more_science_ieee_addition_flags"></a>
+**Точное сложение и флаг округления IEEE 754**
+
+Сложим 1.5 и 2.25 в программном формате binary64. Затем сложим 1 и 2⁻⁵³ при округлении к ближайшему чётному: это ровно середина между соседними числами.
+
+```lm3
+include: "../bindings/standard.lm2"
+include: "../bindings/extensions/numeric_extra_softfloat.lm2"
+
+IeeeAdditionFlags:
+    return: int
+    run:
+        uint_fast8_t: old_mode SoftFloatNative\roundingMode()
+        uint_fast8_t: old_flags SoftFloatNative\exceptionFlags()
+        SoftFloatNative\setRoundingMode(SoftFloatNative\roundToNearestEven())
+        SoftFloatNative\setExceptionFlags(0)
+        number\float\softfloat\float64_t: a
+        number\float\softfloat\float64_t: b
+        a\v := 0x3ff8000000000000
+        b\v := 0x4002000000000000
+        number\float\softfloat\float64_t: sum number\float\f64_add(a b)
+        Standard\assert(sum\v = 0x400e000000000000 && SoftFloatNative\exceptionFlags() = 0)
+        a\v := 0x3ff0000000000000
+        b\v := 0x3ca0000000000000
+        sum := number\float\f64_add(a b)
+        Standard\assert(sum\v = a\v && SoftFloatNative\exceptionFlags() = SoftFloatNative\inexactFlag())
+        SoftFloatNative\setRoundingMode(old_mode)
+        SoftFloatNative\setExceptionFlags(old_flags)
+        Standard\puts("binary64: 1.5 + 2.25 = 3.75; 1 + 2^-53 rounds to 1 with Inexact")
+        return: 0
+```
+
+Первое сложение даёт 3.75 без исключений. Второе округляется к 1 и устанавливает флаг Inexact; прежние режим и флаги восстанавливаются.
+
+[Прототип C99](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_science_ieee_addition_flags.c&lang=ru&ref=main#line-1) · [Пример LMX](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_science_ieee_addition_flags.lm3&lang=ru&ref=main#line-1)
 
 
 <a id="method-capi_d4957181f28596f8"></a>

@@ -19,6 +19,10 @@ ImageCentre:
 
 [`njGetWidth`](#method-capi_ce856e10ad48ded1)
 
+## Практические примеры
+
+- [Декодировать серое изображение JPEG](#scenario-more_systems_jpeg_gray)
+
 ## Примеры вызовов
 
 [`njGetHeight`](#worked-capi_37f50cffca86a3bb)
@@ -250,6 +254,39 @@ image\nanojpeg\njInit()
 Источник: [nanojpeg.c:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nanojpeg/nanojpeg.c#L127) · [nanojpeg.c:130](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nanojpeg/nanojpeg.c#L130)
 
 **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: JPEG](https://ru.wikipedia.org/wiki/JPEG) · [Репозиторий: nanojpeg](https://svn.emphy.de/nanojpeg/!svn/bc/21/trunk/nanojpeg/)
+
+<a id="scenario-more_systems_jpeg_gray"></a>
+**Декодировать серое изображение JPEG**
+
+Откроем из памяти JPEG размером 8 × 8 с постоянной яркостью 128. Для серого изображения декодер выдаёт один байт на пиксель.
+
+```lm3
+include: "../bindings/image.lm2"
+include: "../bindings/standard.lm2"
+include: "../bindings/extensions/graphics_nanojpeg.lm2"
+include: "fixtures/more_systems_media.lm3"
+
+MoreSystemsJpegGray:
+    return: int
+    run:
+        image\nanojpeg\njInit()
+        Standard\assert(image\nanojpeg\njDecode(@SystemsFixtures\jpeg[0] length(SystemsFixtures\jpeg)) = NanojpegNative\NJ_OK())
+        Standard\assert(image\nanojpeg\njGetWidth() = 8 && image\nanojpeg\njGetHeight() = 8 && image\nanojpeg\njIsColor() = 0)
+        Standard\assert(image\nanojpeg\njGetImageSize() = 64)
+        @uchar: pixels image\nanojpeg\njGetImage()
+        Standard\assert(pixels != 0)
+        int: i 0
+        while: i < 64
+            Standard\assert(pixels[i] = 128)
+            i += 1
+        image\nanojpeg\njDone()
+        Standard\puts("JPEG: 8x8 grey, all pixels = 128")
+        return: 0
+```
+
+Размер результата — 64 байта, каждый равен 128. Завершение работы освобождает внутреннее изображение декодера.
+
+[Прототип C99](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_jpeg_gray.c&lang=ru&ref=main#line-1) · [Пример LMX](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_jpeg_gray.lm3&lang=ru&ref=main#line-1)
 
 
 <a id="method-capi_782971db28315e2c"></a>

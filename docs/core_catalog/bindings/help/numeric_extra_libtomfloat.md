@@ -20,6 +20,10 @@ The negative result −1 places the first number before the second in ascending 
 
 [`mpf_cmp`](#method-capi_48095c3c0ba9665c)
 
+## Practical examples
+
+- [An increment at extended precision](#scenario-more_science_extended_precision_increment)
+
 ## Function examples
 
 [`mpf_abs`](#worked-capi_87cafad4034d4a0a) · [`mpf_const_0`](#worked-capi_f730f5dac6fc7c4d) · [`mpf_cos`](#worked-capi_d5aa6643b3cc0f87) · [`mpf_ln`](#worked-capi_69c7250e3bd01b34)
@@ -195,6 +199,42 @@ Tom St Denis, tomstdenis@iahu.ca, http://float.libtomcrypt.org
 Source: [mpf_add.c:1](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/mpf_add.c#L1) · [tomfloat.h:69](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/tomfloat.h#L69)
 
 **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: libtomfloat: mpf_add](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/tomfloat.h#L69)
+
+<a id="scenario-more_science_extended_precision_increment"></a>
+**An increment at extended precision**
+
+Give LibTomFloat a 256-bit mantissa and form 2⁻¹⁰⁰ by reducing the binary exponent of one. Add it to 1, then subtract 1.
+
+```lm3
+include: "../bindings/standard.lm2"
+include: "../bindings/extensions/numeric_extra_libtomfloat.lm2"
+
+ExtendedPrecisionIncrement:
+    return: int
+    run:
+        number\real\libtomfloat\mp_float: one
+        number\real\libtomfloat\mp_float: epsilon
+        number\real\libtomfloat\mp_float: sum
+        number\real\libtomfloat\mp_float: difference
+        Standard\assert(number\real\mpf_init(@one 256) = LibTomFloatNative\okay() && number\real\mpf_init(@epsilon 256) = LibTomFloatNative\okay())
+        Standard\assert(number\real\mpf_init(@sum 256) = LibTomFloatNative\okay() && number\real\mpf_init(@difference 256) = LibTomFloatNative\okay())
+        Standard\assert(number\real\mpf_const_d(@one 1) = LibTomFloatNative\okay() && number\real\mpf_const_d(@epsilon 1) = LibTomFloatNative\okay())
+        epsilon\exp := epsilon\exp - 100
+        Standard\assert(number\real\mpf_add(@one @epsilon @sum) = LibTomFloatNative\okay())
+        Standard\assert(number\real\mpf_sub(@sum @one @difference) = LibTomFloatNative\okay())
+        Standard\assert(number\real\mpf_cmp(@difference @epsilon) = LibTomFloatNative\equal())
+        Standard\assert(LibTomFloatNative\isZero(@difference) = LibTomFloatNative\no())
+        number\real\mpf_clear(@difference)
+        number\real\mpf_clear(@sum)
+        number\real\mpf_clear(@epsilon)
+        number\real\mpf_clear(@one)
+        Standard\puts("LibTomFloat: 2^-100 survives addition to and subtraction from 1")
+        return: 0
+```
+
+The recovered increment exactly matches the original nonzero value. This checks preservation of bits that binary64 would lose; clear all four numbers afterward.
+
+[C99 prototype](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_science_extended_precision_increment.c&lang=en&ref=main#line-1) · [LMX source](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_science_extended_precision_increment.lm3&lang=en&ref=main#line-1)
 
 
 <a id="method-capi_f44fa6912feb2c9e"></a>

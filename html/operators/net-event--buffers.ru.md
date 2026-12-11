@@ -2417,6 +2417,41 @@ evbuffer хранит последовательность байтов, а buff
 
   **По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: Событийно-ориентированное программирование](https://ru.wikipedia.org/wiki/%D0%A1%D0%BE%D0%B1%D1%8B%D1%82%D0%B8%D0%B9%D0%BD%D0%BE-%D0%BE%D1%80%D0%B8%D0%B5%D0%BD%D1%82%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%BD%D0%BE%D0%B5_%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5) · [Репозиторий: libevent](https://github.com/libevent/libevent)
 
+  <a id="scenario-more_systems_event_split_lines"></a>
+  **Читать строки, разделитель которых пришёл частями**
+
+  В evbuffer сначала поступает «alpha» и возврат каретки, затем перевод строки и «beta». Строгий режим CRLF ждёт оба байта разделителя.
+
+  ```lm3
+  include: "../bindings/net.lm2"
+  include: "../bindings/standard.lm2"
+  include: "../bindings/extensions/network_extra_libevent.lm2"
+
+  MoreSystemsEventSplitLines:
+      return: int
+      run:
+          @net\event\libevent\struct_evbuffer: buffer net\event\libevent\evbuffer_new()
+          Standard\assert(buffer != 0)
+          Standard\assert(net\event\libevent\evbuffer_add(buffer "alpha\r" 6) = 0)
+          size_t: length 0
+          Standard\assert(net\event\libevent\evbuffer_readln(buffer @length EventNative\EVBUFFER_EOL_CRLF_STRICT()) = 0)
+          Standard\assert(net\event\libevent\evbuffer_add(buffer "\nbeta\r\n" 7) = 0)
+          @char: line net\event\libevent\evbuffer_readln(buffer @length EventNative\EVBUFFER_EOL_CRLF_STRICT())
+          Standard\assert(line != 0 && length = 5 && Standard\strcmp(line "alpha") = 0)
+          Standard\free(line)
+          line := net\event\libevent\evbuffer_readln(buffer @length EventNative\EVBUFFER_EOL_CRLF_STRICT())
+          Standard\assert(line != 0 && length = 4 && Standard\strcmp(line "beta") = 0)
+          Standard\free(line)
+          Standard\assert(net\event\libevent\evbuffer_get_length(buffer) = 0)
+          net\event\libevent\evbuffer_free(buffer)
+          Standard\puts("buffered lines = alpha, beta; remaining = 0")
+          return: 0
+  ```
+
+  До получения LF готовой строки нет. Затем извлекаются «alpha» и «beta», а буфер становится пустым.
+
+  [Прототип C99](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_event_split_lines.c&lang=ru&ref=main#line-1) · [Пример LMX](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_event_split_lines.lm3&lang=ru&ref=main#line-1)
+
 - [`net\event\evbuffer_peek`](../../docs/core_catalog/bindings/net.lm2#L12429)
 
   function для просмотра данных внутри evbuffer без их удаления или копирования.
@@ -3003,3 +3038,7 @@ BytesQueued:
 В очереди 3 байта. Запрос длины оставляет их доступными для последующего чтения.
 
 [`evbuffer_get_length`](../../docs/core_catalog/bindings/help/network_extra_libevent.ru.md#method-capi_72cf4e02aeee7df6) · [Исходные данные](../../docs/core_catalog/bindings/network_extra_libevent.help.lm2#L48) · [Проверка вызова](../../docs/core_catalog/bindings/network_extra_libevent.help.lm2#L61)
+
+**Практические примеры**
+
+- [Читать строки, разделитель которых пришёл частями](../../docs/core_catalog/bindings/help/network_extra_libevent.ru.md#scenario-more_systems_event_split_lines)

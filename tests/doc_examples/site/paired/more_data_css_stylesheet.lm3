@@ -1,0 +1,35 @@
+include: "../bindings/document.lm2"
+include: "../bindings/standard.lm2"
+include: "../bindings/extensions/netsurf_extra_libcss.lm2"
+
+CssStylesheet:
+    return: int
+    run:
+        []char: text "h1 { color: red; font-size: 20px; }\0"
+        CssNative\Parameters: options
+        Standard\memset(@options, 0, sizeof(options))
+        @document\css\libcss\css_stylesheet: sheet
+        @document\css\libcss\css_select_ctx: context
+        size_t: before
+        size_t: after
+        uint32_t: count
+        options\params_version := CssNative\CSS_STYLESHEET_PARAMS_VERSION_1()
+        options\level := CssNative\CSS_LEVEL_21()
+        options\charset := "UTF-8"
+        options\url := "fixture.css"
+        options\resolve := CssNative\resolveUrlCallback()
+        Standard\assert(document\css\css_stylesheet_create(@options, @sheet) = CssNative\CSS_OK())
+        Standard\assert(document\css\css_stylesheet_size(sheet, @before) = CssNative\CSS_OK())
+        document\css\libcss\css_error: status document\css\css_stylesheet_append_data(sheet, (cast: (const_uint8_t_ptr) @text[0]), Standard\strlen(@text[0]))
+        Standard\assert(status = CssNative\CSS_OK() || status = CssNative\CSS_NEEDDATA())
+        Standard\assert(document\css\css_stylesheet_data_done(sheet) = CssNative\CSS_OK())
+        Standard\assert(document\css\css_stylesheet_size(sheet, @after) = CssNative\CSS_OK() && after > before)
+        Standard\assert(document\css\css_select_ctx_create(@context) = CssNative\CSS_OK())
+        Standard\assert(document\css\css_select_ctx_append_sheet(context, sheet, CssNative\CSS_ORIGIN_AUTHOR(), 0) = CssNative\CSS_OK())
+        Standard\assert(document\css\css_select_ctx_count_sheets(context, @count) = CssNative\CSS_OK() && count = 1)
+        Standard\assert(document\css\css_select_ctx_remove_sheet(context, sheet) = CssNative\CSS_OK())
+        Standard\assert(document\css\css_select_ctx_count_sheets(context, @count) = CssNative\CSS_OK() && count = 0)
+        Standard\assert(document\css\css_select_ctx_destroy(context) = CssNative\CSS_OK())
+        Standard\assert(document\css\css_stylesheet_destroy(sheet) = CssNative\CSS_OK())
+        Standard\puts("CSS rule parsed; cascade sheet count: 1 -> 0")
+        return: 0

@@ -1,0 +1,23 @@
+include: "../bindings/net.lm2"
+include: "../bindings/standard.lm2"
+include: "../bindings/extensions/network_extra_libevent.lm2"
+
+MoreSystemsEventSplitLines:
+    return: int
+    run:
+        @net\event\libevent\struct_evbuffer: buffer net\event\libevent\evbuffer_new()
+        Standard\assert(buffer != 0)
+        Standard\assert(net\event\libevent\evbuffer_add(buffer "alpha\r" 6) = 0)
+        size_t: length 0
+        Standard\assert(net\event\libevent\evbuffer_readln(buffer @length EventNative\EVBUFFER_EOL_CRLF_STRICT()) = 0)
+        Standard\assert(net\event\libevent\evbuffer_add(buffer "\nbeta\r\n" 7) = 0)
+        @char: line net\event\libevent\evbuffer_readln(buffer @length EventNative\EVBUFFER_EOL_CRLF_STRICT())
+        Standard\assert(line != 0 && length = 5 && Standard\strcmp(line "alpha") = 0)
+        Standard\free(line)
+        line := net\event\libevent\evbuffer_readln(buffer @length EventNative\EVBUFFER_EOL_CRLF_STRICT())
+        Standard\assert(line != 0 && length = 4 && Standard\strcmp(line "beta") = 0)
+        Standard\free(line)
+        Standard\assert(net\event\libevent\evbuffer_get_length(buffer) = 0)
+        net\event\libevent\evbuffer_free(buffer)
+        Standard\puts("buffered lines = alpha, beta; remaining = 0")
+        return: 0

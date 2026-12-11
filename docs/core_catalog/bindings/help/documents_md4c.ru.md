@@ -22,6 +22,10 @@ ReadHeading:
 
 [`md_parse`](#method-capi_30bf1b1fd3228f1f)
 
+## Практические примеры
+
+- [Преобразовать Markdown в HTML](#scenario-more_data_md4c_html)
+
 ## Как читать справку
 
 В форме вызова `input_` обозначает значение из таблицы аргументов. До вызова подготовьте объекты и буферы. Сохраняйте их, пока библиотека ими пользуется.
@@ -101,6 +105,32 @@ callback process_output() вызывается с фрагментами выв�
 Источник: [md4c-html.h:43](https://github.com/mity/md4c/blob/7fc1815a5eeba2af7d6120a76202bf59f3b6e6e4/src/md4c-html.h#L43) · [md4c-html.h:59](https://github.com/mity/md4c/blob/7fc1815a5eeba2af7d6120a76202bf59f3b6e6e4/src/md4c-html.h#L59) · [md2html.c:178](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/md4c/md2html/md2html.c#L178)
 
 **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Markdown](https://ru.wikipedia.org/wiki/Markdown) · [Репозиторий: md4c: md_html](https://github.com/mity/md4c/blob/7fc1815a5eeba2af7d6120a76202bf59f3b6e6e4/src/md4c-html.h#L59)
+
+<a id="scenario-more_data_md4c_html"></a>
+**Преобразовать Markdown в HTML**
+
+Преобразуем абзац с выделением и амперсандом. Обработчик вывода собирает поступающие части HTML в ограниченный буфер и проверяет запас перед каждым копированием.
+
+```lm3
+include: "../bindings/document.lm2"
+include: "../bindings/standard.lm2"
+include: "../bindings/extensions/documents_md4c.lm2"
+
+Md4CHtml:
+    return: int
+    run:
+        []char: markdown "Hello **world** & friends.\n\0"
+        Md4cNative\OutputBuffer: output
+        Standard\memset(@output, 0, sizeof(output))
+        Standard\assert(document\markup\md_html(@markdown[0], (cast: (document\markup\md4c\MD_SIZE) Standard\strlen(@markdown[0])), Md4cNative\outputCallback(), @output, 0, 0) = 0)
+        Standard\assert(Standard\strcmp(@output\text[0], "<p>Hello <strong>world</strong> &amp; friends.</p>\n") = 0)
+        Standard\puts("<p>Hello <strong>world</strong> &amp; friends.</p>")
+        return: 0
+```
+
+Результат содержит strong для выделения и &amp; для амперсанда. Сравнение полной строки проверяет также перенос строки в конце абзаца.
+
+[Прототип C99](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_data_md4c_html.c&lang=ru&ref=main#line-1) · [Пример LMX](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_data_md4c_html.lm3&lang=ru&ref=main#line-1)
 
 
 <a id="method-capi_30bf1b1fd3228f1f"></a>

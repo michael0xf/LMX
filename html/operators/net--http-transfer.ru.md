@@ -132,7 +132,7 @@
   ```lm2
   net\curl\curl_socket_t: socket
   net\curl\CURLcode: status net\curl\curl_easy_getinfo_activesocket(easy, @socket)
-  int: connected status = 0 && socket != c.CURL_SOCKET_BAD
+  int: connected status = 0 && socket != CurlNative\CURL_SOCKET_BAD()
   ```
 
   Даже при успешном запросе libcurl может вернуть `CURL_SOCKET_BAD`. Тогда у цикла событий нет сокета для наблюдения.
@@ -450,7 +450,7 @@
 
   ```lm2
   net\curl\CURLcode: status net\curl\curl_easy_setopt_conv_from_network_function(easy convert)
-  int: unsupported status = c.CURLE_UNKNOWN_OPTION
+  int: unsupported status = CurlNative\CURLE_UNKNOWN_OPTION()
   ```
 
   Здесь библиотека возвращает `CURLE_UNKNOWN_OPTION`. Поэтому приложение должно само преобразовать полученные байты.
@@ -1533,6 +1533,39 @@
 
   **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
+  <a id="scenario-more_systems_apu_uri_components"></a>
+  **Собрать публичный URL из разобранных частей**
+
+  Разберём URL с именем пользователя, портом и строкой запроса. apr_uri_unparse позволяет выбрать, какие части включать в новую строку.
+
+  ```lm3
+  include: "../bindings/net.lm2"
+  include: "../bindings/os.lm2"
+  include: "../bindings/standard.lm2"
+  include: "../bindings/extensions/platform_extra_apr_util.lm2"
+
+  MoreSystemsApuUriComponents:
+      return: int
+      run:
+          Standard\assert(os\apr\initialize() = AprUtilNative\APR_SUCCESS())
+          @os\memory\apr\apr_pool_t: pool 0
+          Standard\assert(os\memory\apr\pool_create_ex(@pool 0 0 0) = AprUtilNative\APR_SUCCESS())
+          net\apr_util\apr_uri_t: parts
+          Standard\assert(net\apr_util\uri_parse(pool "https://user@example.test:8443/a?x=1" @parts) = AprUtilNative\APR_SUCCESS())
+          Standard\assert(Standard\strcmp(parts\hostname "example.test") = 0 && parts\port = 8443)
+          Standard\assert(Standard\strcmp(parts\path "/a") = 0 && Standard\strcmp(parts\query "x=1") = 0)
+          @char: publicUrl net\apr_util\uri_unparse(pool @parts AprUtilNative\APR_URI_UNP_OMITUSERINFO() | AprUtilNative\APR_URI_UNP_OMITQUERY())
+          Standard\assert(publicUrl != 0 && Standard\strcmp(publicUrl "https://example.test:8443/a") = 0)
+          os\memory\apr\pool_destroy(pool)
+          os\apr\terminate()
+          Standard\puts("public URL = https://example.test:8443/a")
+          return: 0
+  ```
+
+  Новая строка https://example.test:8443/a сохраняет узел, порт и путь, а данные пользователя и запрос опускаются. Все строки живут до уничтожения пула.
+
+  [Прототип C99](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_apu_uri_components.c&lang=ru&ref=main#line-1) · [Пример LMX](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_apu_uri_components.lm3&lang=ru&ref=main#line-1)
+
 - [`net\uri_parse_hostinfo`](../../docs/core_catalog/bindings/net.lm2#L1069)
 
   Особый случай для анализа CONNECT: он поставляется только с частью информации о хосте.
@@ -1938,6 +1971,10 @@ SameProtocol:
 Результат 1 означает, что названия совпали при сравнении без учёта регистра ASCII.
 
 [`curl_strequal`](../../docs/core_catalog/bindings/help/base_curl.ru.md#method-capi_24a6fc47304e058f) · [Исходные данные](../../docs/core_catalog/bindings/base_curl.help.lm2#L57) · [Проверка вызова](../../docs/core_catalog/bindings/base_curl.help.lm2#L71)
+
+**Практические примеры**
+
+- [Изменить путь URL с правильным экранированием](../../docs/core_catalog/bindings/help/base_curl.ru.md#scenario-more_systems_curl_url_parts)
 
 ### Одна передача: easy
 
@@ -2822,6 +2859,41 @@ SameProtocol:
   [Полная справка](../../docs/core_catalog/bindings/help/base_curl.ru.md#method-capi_c6d8a63c6aafabe5).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTTP](https://ru.wikipedia.org/wiki/HTTP) · [Википедия: CURL](https://ru.wikipedia.org/wiki/CURL) · [Документация: curl_url](https://curl.se/libcurl/c/curl_url.html) · [Репозиторий: curl](https://github.com/curl/curl)
+
+  <a id="scenario-more_systems_curl_url_parts"></a>
+  **Изменить путь URL с правильным экранированием**
+
+  Разберём URL с переходом a/../b, затем заменим путь на «/red blue». curl хранит части URL отдельно и кодирует пробел при записи пути.
+
+  ```lm3
+  include: "../bindings/net.lm2"
+  include: "../bindings/standard.lm2"
+  include: "../bindings/extensions/base_curl.lm2"
+
+  MoreSystemsCurlUrlParts:
+      return: int
+      run:
+          @net\curl\CURLU: url net\curl\curl_url()
+          Standard\assert(url != 0)
+          Standard\assert(net\curl\curl_url_set(url CurlNative\CURLUPART_URL() "https://example.test/a/../b" 0) = CurlNative\CURLUE_OK())
+          @char: text 0
+          Standard\assert(net\curl\curl_url_get(url CurlNative\CURLUPART_PATH() @text 0) = CurlNative\CURLUE_OK() && Standard\strcmp(text "/b") = 0)
+          net\curl\curl_free(text)
+          Standard\assert(net\curl\curl_url_set(url CurlNative\CURLUPART_PATH() "/red blue" CurlNative\CURLU_URLENCODE()) = CurlNative\CURLUE_OK())
+          Standard\assert(net\curl\curl_url_get(url CurlNative\CURLUPART_URL() @text 0) = CurlNative\CURLUE_OK())
+          Standard\assert(Standard\strcmp(text "https://example.test/red%20blue") = 0)
+          net\curl\curl_free(text)
+          Standard\assert(net\curl\curl_url_get(url CurlNative\CURLUPART_PATH() @text CurlNative\CURLU_URLDECODE()) = CurlNative\CURLUE_OK())
+          Standard\assert(Standard\strcmp(text "/red blue") = 0)
+          net\curl\curl_free(text)
+          net\curl\curl_url_cleanup(url)
+          Standard\puts("URL = https://example.test/red%20blue")
+          return: 0
+  ```
+
+  Начальный путь нормализуется до /b. Полный URL становится https://example.test/red%20blue, а запрос декодированного пути возвращает «/red blue».
+
+  [Прототип C99](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_curl_url_parts.c&lang=ru&ref=main#line-1) · [Пример LMX](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_curl_url_parts.lm3&lang=ru&ref=main#line-1)
 
 - [`net\curl_url_cleanup`](../../docs/core_catalog/bindings/net.lm2#L3316)
 

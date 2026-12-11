@@ -908,9 +908,9 @@ document\config\tomlc99\toml_raw_at(input_arr input_idx)
 
 Получим массив weights из конфигурации и прочитаем каждое значение как 64-битное целое. Размер массива задаёт границу цикла, а успешное преобразование проверяется для каждого элемента.
 
-```lm2
+```lm3
+include: "../bindings/standard.lm2"
 include: "../bindings/document.lm2"
-include: "<assert.h>" "<stdint.h>" "<stdio.h>" "<stdlib.h>" "<string.h>"
 
 TomlArray:
     return: int
@@ -918,33 +918,34 @@ TomlArray:
         []char: weightsKey "weights\0"
         []char: sourceBytes "weights = [3, 5, 8]\n\0"
         const_char_ptr: source @sourceBytes[0]
-        @char: configuration c.malloc(c.strlen(source) + 1)
-        @char: error c.malloc(200)
-        c.assert(configuration != 0 && error != 0)
-        c.strcpy(configuration, source)
+        @char: configuration Standard\malloc(Standard\strlen(source) + 1)
+        @char: error Standard\malloc(200)
+        Standard\assert(configuration != 0 && error != 0)
+        Standard\strcpy(configuration, source)
         @document\config\tomlc99\toml_table_t: root document\config\toml_parse(configuration, error, 200)
-        c.assert(root != 0)
+        Standard\assert(root != 0)
         @document\config\tomlc99\toml_array_t: weights document\config\toml_array_in(root, @weightsKey[0])
-        c.assert(weights != 0)
+        Standard\assert(weights != 0)
         int: count document\config\toml_array_nelem(weights)
         int64_t: total 0
         int64_t: value 0
         int: i 0
         while: i < count
-            c.assert(document\config\toml_rtoi(document\config\toml_raw_at(weights, i), @value) = 0)
+            Standard\assert(document\config\toml_rtoi(document\config\toml_raw_at(weights, i), @value) = 0)
             total := total + value
             i := i + 1
-        c.assert(count = 3 && total = 16)
-        c.printf("weights: %d, total: %d\n", count, (cast: (int) total))
+        Standard\assert(count = 3 && total = 16)
+        Standard\assert(count = 3 && total = 16)
+        Standard\puts("weights: 3, total: 16")
         document\config\toml_free(root)
-        c.free(error)
-        c.free(configuration)
+        Standard\free(error)
+        Standard\free(configuration)
         return: 0
 ```
 
 Три веса 3, 5 и 8 дают сумму 16. Сам массив принадлежит дереву TOML и освобождается вместе с корнем.
 
-[Прототип C99](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fdata_toml_array.c&lang=ru&ref=main#line-1) · [Пример LMX](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fdata_toml_array.lm2&lang=ru&ref=main#line-1)
+[Прототип C99](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fdata_toml_array.c&lang=ru&ref=main#line-1) · [Пример LMX](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fdata_toml_array.lm3&lang=ru&ref=main#line-1)
 
 
 <a id="method-capi_84c69666f59c6af0"></a>
@@ -1243,9 +1244,9 @@ document\config\tomlc99\toml_rtos(input_s input_ret)
 
 Преобразуем записанную в TOML строку с последовательностью \n в строку с настоящим переводом строки. toml_rtos создаёт отдельный буфер, поэтому полученное значение можно сохранить после удаления дерева конфигурации.
 
-```lm2
+```lm3
+include: "../bindings/standard.lm2"
 include: "../bindings/document.lm2"
-include: "<assert.h>" "<stdio.h>" "<stdlib.h>" "<string.h>"
 
 TomlOwnedString:
     return: int
@@ -1253,27 +1254,28 @@ TomlOwnedString:
         []char: titleKey "title\0"
         []char: sourceBytes "title = \"Line\\nTwo\"\n\0"
         const_char_ptr: source @sourceBytes[0]
-        @char: configuration c.malloc(c.strlen(source) + 1)
-        @char: error c.malloc(200)
+        @char: configuration Standard\malloc(Standard\strlen(source) + 1)
+        @char: error Standard\malloc(200)
         @char: title 0
-        c.assert(configuration != 0 && error != 0)
-        c.strcpy(configuration, source)
+        Standard\assert(configuration != 0 && error != 0)
+        Standard\strcpy(configuration, source)
         @document\config\tomlc99\toml_table_t: root document\config\toml_parse(configuration, error, 200)
-        c.assert(root != 0)
-        c.assert(document\config\toml_rtos(document\config\toml_raw_in(root, @titleKey[0]), @title) = 0)
-        c.assert(title != 0)
+        Standard\assert(root != 0)
+        Standard\assert(document\config\toml_rtos(document\config\toml_raw_in(root, @titleKey[0]), @title) = 0)
+        Standard\assert(title != 0)
         document\config\toml_free(root)
-        c.free(error)
-        c.free(configuration)
-        c.assert(c.strcmp(title, "Line\nTwo") = 0)
-        c.printf("title bytes: %zu\n", c.strlen(title))
-        c.free(title)
+        Standard\free(error)
+        Standard\free(configuration)
+        Standard\assert(Standard\strcmp(title, "Line\nTwo") = 0)
+        Standard\assert(Standard\strlen(title) = 8)
+        Standard\puts("title bytes: 8")
+        Standard\free(title)
         return: 0
 ```
 
 После освобождения дерева строка по-прежнему содержит Line, перевод строки и Two — всего 8 байт. Её собственный буфер освобождаем последним.
 
-[Прототип C99](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fdata_toml_owned_string.c&lang=ru&ref=main#line-1) · [Пример LMX](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fdata_toml_owned_string.lm2&lang=ru&ref=main#line-1)
+[Прототип C99](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fdata_toml_owned_string.c&lang=ru&ref=main#line-1) · [Пример LMX](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fdata_toml_owned_string.lm3&lang=ru&ref=main#line-1)
 
 
 <a id="method-capi_27222b4a885694a1"></a>
@@ -1568,9 +1570,9 @@ document\config\tomlc99\toml_table_in(input_tab input_key)
 
 Разберём секцию server и отдельно преобразуем её значения в целое число и логический признак. Проверка преобразования отличает корректное значение от отсутствующего поля или неверного типа.
 
-```lm2
+```lm3
+include: "../bindings/standard.lm2"
 include: "../bindings/document.lm2"
-include: "<assert.h>" "<stdint.h>" "<stdio.h>" "<stdlib.h>" "<string.h>"
 
 TomlServer:
     return: int
@@ -1580,29 +1582,30 @@ TomlServer:
         []char: enabledKey "enabled\0"
         []char: sourceBytes "[server]\nport = 8080\nenabled = true\n\0"
         const_char_ptr: source @sourceBytes[0]
-        @char: configuration c.malloc(c.strlen(source) + 1)
-        @char: error c.malloc(200)
-        c.assert(configuration != 0 && error != 0)
-        c.strcpy(configuration, source)
+        @char: configuration Standard\malloc(Standard\strlen(source) + 1)
+        @char: error Standard\malloc(200)
+        Standard\assert(configuration != 0 && error != 0)
+        Standard\strcpy(configuration, source)
         @document\config\tomlc99\toml_table_t: root document\config\toml_parse(configuration, error, 200)
-        c.assert(root != 0)
+        Standard\assert(root != 0)
         @document\config\tomlc99\toml_table_t: server document\config\toml_table_in(root, @sectionName[0])
-        c.assert(server != 0)
+        Standard\assert(server != 0)
         int64_t: port 0
         int: enabled 0
-        c.assert(document\config\toml_rtoi(document\config\toml_raw_in(server, @portKey[0]), @port) = 0)
-        c.assert(document\config\toml_rtob(document\config\toml_raw_in(server, @enabledKey[0]), @enabled) = 0)
-        c.assert(port = 8080 && enabled = 1)
-        c.printf("server port: %d, enabled: %d\n", (cast: (int) port), enabled)
+        Standard\assert(document\config\toml_rtoi(document\config\toml_raw_in(server, @portKey[0]), @port) = 0)
+        Standard\assert(document\config\toml_rtob(document\config\toml_raw_in(server, @enabledKey[0]), @enabled) = 0)
+        Standard\assert(port = 8080 && enabled = 1)
+        Standard\assert(port = 8080 && enabled = 1)
+        Standard\puts("server port: 8080, enabled: 1")
         document\config\toml_free(root)
-        c.free(error)
-        c.free(configuration)
+        Standard\free(error)
+        Standard\free(configuration)
         return: 0
 ```
 
 Порт равен 8080, enabled включён. После чтения настроек освобождаем дерево конфигурации и рабочие буферы.
 
-[Прототип C99](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fdata_toml_server.c&lang=ru&ref=main#line-1) · [Пример LMX](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fdata_toml_server.lm2&lang=ru&ref=main#line-1)
+[Прототип C99](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fdata_toml_server.c&lang=ru&ref=main#line-1) · [Пример LMX](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fdata_toml_server.lm3&lang=ru&ref=main#line-1)
 
 
 <a id="method-capi_1161bfb9f7724054"></a>

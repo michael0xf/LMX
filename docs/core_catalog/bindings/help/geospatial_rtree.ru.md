@@ -19,6 +19,10 @@ IndexedObjects:
 
 [`rtree_count`](#method-capi_d9aef1298360f406)
 
+## Практические примеры
+
+- [Поиск объектов в прямоугольнике](#scenario-more_science_rectangle_search)
+
 ## Примеры вызовов
 
 [`rtree_delete`](#worked-capi_7a3095ca44af00de)
@@ -497,6 +501,43 @@ geo\rtree\rtree_search(input_tr input_min input_max input_iter input_udata)
 Источник: [rtree.h:62](https://github.com/tidwall/rtree.c/blob/eebc774929f89fd5f4095f7c8835a87f2d2fb73f/rtree.h#L62) · [rtree.h:66](https://github.com/tidwall/rtree.c/blob/eebc774929f89fd5f4095f7c8835a87f2d2fb73f/rtree.h#L66)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: R-дерево (структура данных)](https://ru.wikipedia.org/wiki/R-%D0%B4%D0%B5%D1%80%D0%B5%D0%B2%D0%BE_%28%D1%81%D1%82%D1%80%D1%83%D0%BA%D1%82%D1%83%D1%80%D0%B0_%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D1%85%29) · [Репозиторий: rtree: rtree_search](https://github.com/tidwall/rtree.c/blob/eebc774929f89fd5f4095f7c8835a87f2d2fb73f/rtree.h#L66)
+
+<a id="scenario-more_science_rectangle_search"></a>
+**Поиск объектов в прямоугольнике**
+
+Вставим в R-дерево два прямоугольника с идентификаторами 7 и 9. Запрос [0.5,0.5]–[1.5,1.5] пересекает только первый; обратный вызов считает совпадения и их идентификаторы.
+
+```lm3
+include: "../bindings/standard.lm2"
+include: "../bindings/extensions/geospatial_rtree.lm2"
+
+RectangleSearch:
+    return: int
+    run:
+        @geo\rtree\struct_rtree: tree geo\rtree_new()
+        Standard\assert(tree != 0)
+        [2]double: amin [0, 0]
+        [2]double: amax [1, 1]
+        [2]double: bmin [3, 3]
+        [2]double: bmax [4, 4]
+        [2]double: qmin [0.5, 0.5]
+        [2]double: qmax [1.5, 1.5]
+        int: first 7
+        int: second 9
+        [2]int: result [0, 0]
+        Standard\assert(geo\rtree_insert(tree @amin[0] @amax[0] @first))
+        Standard\assert(geo\rtree_insert(tree @bmin[0] @bmax[0] @second))
+        Standard\assert(geo\rtree_count(tree) = 2)
+        geo\rtree_search(tree @qmin[0] @qmax[0] RtreeNative\collectMatchedIds() @result[0])
+        Standard\assert(result[0] = 1 && result[1] = 7)
+        geo\rtree_free(tree)
+        Standard\puts("R-tree: 2 objects; query matched ID 7")
+        return: 0
+```
+
+В дереве два объекта, запрос возвращает один объект с идентификатором 7. Дерево хранит указатели на данные, поэтому локальные идентификаторы живут до его освобождения.
+
+[Прототип C99](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_science_rectangle_search.c&lang=ru&ref=main#line-1) · [Пример LMX](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_science_rectangle_search.lm3&lang=ru&ref=main#line-1)
 
 
 <a id="method-capi_28d05c0f42570c11"></a>

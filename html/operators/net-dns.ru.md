@@ -1972,6 +1972,10 @@ ParseLoopback:
 
 [`ares_inet_pton`](../../docs/core_catalog/bindings/help/network_extra_cares.ru.md#method-capi_fff5ee4c01044ed1) · [Исходные данные](../../docs/core_catalog/bindings/network_extra_cares.help.lm2#L63) · [Проверка вызова](../../docs/core_catalog/bindings/network_extra_cares.help.lm2#L102)
 
+**Практические примеры**
+
+- [Собрать и разобрать DNS-вопрос без сети](../../docs/core_catalog/bindings/help/network_extra_cares.ru.md#scenario-more_systems_cares_dns_packet)
+
 <a id="purpose-resolver"></a>
 ## Resolver, события и параметры
 
@@ -2503,6 +2507,46 @@ Resolver хранит серверы, параметры и активные з�
   [Полная справка](../../docs/core_catalog/bindings/help/network_extra_cares.ru.md#method-capi_3a55036aae11e3df).
 
   **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: DNS](https://ru.wikipedia.org/wiki/DNS) · [Репозиторий: cares](https://github.com/c-ares/c-ares)
+
+  <a id="scenario-more_systems_cares_dns_packet"></a>
+  **Собрать и разобрать DNS-вопрос без сети**
+
+  Создадим DNS-вопрос типа A для sensor.local с идентификатором 0x1234. Тип A запрашивает IPv4-адрес; запись в буфер не отправляет пакет.
+
+  ```lm3
+  include: "../bindings/net.lm2"
+  include: "../bindings/standard.lm2"
+  include: "../bindings/extensions/network_extra_cares.lm2"
+
+  MoreSystemsCaresDnsPacket:
+      return: int
+      run:
+          Standard\assert(net\dns\cares\ares_library_init(CaresNative\ARES_LIB_INIT_ALL()) = CaresNative\ARES_SUCCESS())
+          @net\dns\cares\ares_dns_record_t: query 0
+          @net\dns\cares\ares_dns_record_t: parsed 0
+          Standard\assert(net\dns\cares\ares_dns_record_create(@query 0x1234 CaresNative\ARES_FLAG_RD() CaresNative\ARES_OPCODE_QUERY() CaresNative\ARES_RCODE_NOERROR()) = CaresNative\ARES_SUCCESS())
+          Standard\assert(net\dns\cares\ares_dns_record_query_add(query "sensor.local" CaresNative\ARES_REC_TYPE_A() CaresNative\ARES_CLASS_IN()) = CaresNative\ARES_SUCCESS())
+          @uchar: wire 0
+          size_t: size 0
+          Standard\assert(net\dns\cares\ares_dns_write(query @wire @size) = CaresNative\ARES_SUCCESS() && size > 12)
+          Standard\assert(net\dns\cares\ares_dns_parse(wire size 0 @parsed) = CaresNative\ARES_SUCCESS())
+          Standard\assert(net\dns\cares\ares_dns_record_get_id(parsed) = 0x1234 && net\dns\cares\ares_dns_record_query_cnt(parsed) = 1)
+          const_char_ptr: name 0
+          net\dns\cares\ares_dns_rec_type_t: type
+          net\dns\cares\ares_dns_class_t: category
+          Standard\assert(net\dns\cares\ares_dns_record_query_get(parsed 0 @name @type @category) = CaresNative\ARES_SUCCESS())
+          Standard\assert(Standard\strcmp(name "sensor.local") = 0 && type = CaresNative\ARES_REC_TYPE_A() && category = CaresNative\ARES_CLASS_IN())
+          net\dns\cares\ares_dns_record_destroy(parsed)
+          net\dns\cares\ares_free_string(wire)
+          net\dns\cares\ares_dns_record_destroy(query)
+          net\dns\cares\ares_library_cleanup()
+          Standard\puts("DNS: sensor.local A IN, ID = 0x1234")
+          return: 0
+  ```
+
+  После разбора сохраняются идентификатор, имя, тип и класс IN. Оба объекта сообщения и выделенный буфер освобождаются отдельно.
+
+  [Прототип C99](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_cares_dns_packet.c&lang=ru&ref=main#line-1) · [Пример LMX](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_cares_dns_packet.lm3&lang=ru&ref=main#line-1)
 
 - [`net\dns\ares_library_init_android`](../../docs/core_catalog/bindings/net.lm2#L5936)
 

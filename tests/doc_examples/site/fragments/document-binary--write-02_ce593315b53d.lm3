@@ -1,0 +1,24 @@
+  include: "../bindings/document.lm2"
+  include: "../bindings/standard.lm2"
+  include: "../bindings/extensions/archives_nanopb.lm2"
+
+  NanopbVarint:
+      return: int
+      run:
+          [16]uint8_t: bytes
+          document\binary\nanopb\pb_ostream_t: output document\binary\pb_ostream_from_buffer(@bytes[0], 16)
+          document\binary\nanopb\pb_istream_t: input
+          document\binary\nanopb\pb_wire_type_t: wire
+          uint32_t: field
+          uint64_t: value
+          native_bool: eof
+          Standard\assert(document\binary\pb_encode_tag(@output, NanopbNative\PB_WT_VARINT(), 1))
+          Standard\assert(document\binary\pb_encode_varint(@output, 150))
+          Standard\assert(output\bytes_written = 3 && bytes[0] = 8 && bytes[1] = 150 && bytes[2] = 1)
+          input := document\binary\pb_istream_from_buffer(@bytes[0], output\bytes_written)
+          Standard\assert(document\binary\pb_decode_tag(@input, @wire, @field, @eof))
+          Standard\assert(!eof && wire = NanopbNative\PB_WT_VARINT() && field = 1)
+          Standard\assert(document\binary\pb_decode_varint(@input, @value))
+          Standard\assert(value = 150 && input\bytes_left = 0)
+          Standard\puts("field 1: 150; encoded bytes: 3")
+          return: 0

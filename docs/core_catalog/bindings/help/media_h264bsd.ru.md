@@ -20,6 +20,10 @@ LeadingZeros:
 
 [`h264bsdCountLeadingZeros`](#method-capi_d95083c99fbd0633)
 
+## Практические примеры
+
+- [Прочитать три числа из битового потока H.264](#scenario-more_systems_h264_golomb)
+
 ## Примеры вызовов
 
 [`h264bsdNumMbPart`](#worked-capi_8c122af9a1d95035) · [`h264bsdPicWidth`](#worked-capi_6d5be7998ad2af01)
@@ -1540,6 +1544,43 @@ pStrmData pointer на structure данных stream
 Источник: [h264bsd_vlc.c:71](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_vlc.c#L71) · [h264bsd_vlc.h:53](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_vlc.h#L53)
 
 **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: H.264](https://ru.wikipedia.org/wiki/H.264) · [Репозиторий: h264bsd](https://github.com/oneam/h264bsd)
+
+<a id="scenario-more_systems_h264_golomb"></a>
+**Прочитать три числа из битового потока H.264**
+
+Код Экспоненциального Голомба записывает малые целые короткими цепочками битов. Поместим коды 1, 010 и 011 в один байт 0xA6.
+
+```lm3
+include: "../bindings/video.lm2"
+include: "../bindings/standard.lm2"
+include: "../bindings/extensions/media_h264bsd.lm2"
+
+MoreSystemsH264Golomb:
+    return: int
+    run:
+        []uchar: bytes [0xa6]
+        video\h264bsd\strmData_t: stream
+        stream\pStrmBuffStart := @bytes[0]
+        stream\pStrmCurrPos := @bytes[0]
+        stream\bitPosInWord := 0
+        stream\strmBuffSize := 1
+        stream\strmBuffReadBits := 0
+        uint: value 99
+        uint: expected 0
+        while: expected < 3
+            Standard\assert(video\h264bsd\h264bsdDecodeExpGolombUnsigned(@stream @value) = H264bsdNative\HANTRO_OK())
+            Standard\assert(value = expected)
+            expected += 1
+        Standard\assert(stream\strmBuffReadBits = 7)
+        Standard\assert(video\h264bsd\h264bsdGetBits(@stream 1) = 0)
+        Standard\assert(stream\strmBuffReadBits = 8)
+        Standard\puts("Exp-Golomb values = 0, 1, 2; bits = 7")
+        return: 0
+```
+
+Декодер последовательно получает 0, 1 и 2 и расходует семь битов. Последний нулевой бит остаётся непрочитанным.
+
+[Прототип C99](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_h264_golomb.c&lang=ru&ref=main#line-1) · [Пример LMX](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_h264_golomb.lm3&lang=ru&ref=main#line-1)
 
 
 <a id="method-capi_f127c7289ff61b3f"></a>

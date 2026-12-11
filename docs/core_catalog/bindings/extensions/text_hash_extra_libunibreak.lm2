@@ -1,0 +1,25 @@
+include: "../text.lm2"
+include: "<assert.h>" "<stdio.h>" "<graphemebreak.h>"
+
+UnibreakNative:
+    GRAPHEMEBREAK_BREAKCall:
+        return: int
+        run:
+            return: c.GRAPHEMEBREAK_BREAK
+    ---
+    GRAPHEMEBREAK_BREAKCallSignature :: GRAPHEMEBREAK_BREAKCall
+    @GRAPHEMEBREAK_BREAKCallSignature: GRAPHEMEBREAK_BREAK GRAPHEMEBREAK_BREAKCall\run
+    GRAPHEMEBREAK_INSIDEACHARCall:
+        return: int
+        run:
+            return: c.GRAPHEMEBREAK_INSIDEACHAR
+    ---
+    GRAPHEMEBREAK_INSIDEACHARCallSignature :: GRAPHEMEBREAK_INSIDEACHARCall
+    @GRAPHEMEBREAK_INSIDEACHARCallSignature: GRAPHEMEBREAK_INSIDEACHAR GRAPHEMEBREAK_INSIDEACHARCall\run
+    GRAPHEMEBREAK_NOBREAKCall:
+        return: int
+        run:
+            return: c.GRAPHEMEBREAK_NOBREAK
+    ---
+    GRAPHEMEBREAK_NOBREAKCallSignature :: GRAPHEMEBREAK_NOBREAKCall
+    @GRAPHEMEBREAK_NOBREAKCallSignature: GRAPHEMEBREAK_NOBREAK GRAPHEMEBREAK_NOBREAKCall\run

@@ -2315,6 +2315,10 @@ Code `MORE` (1) means data remains. Collect it with `heatshrink_decoder_poll` be
 
 [`heatshrink_decoder_finish`](../../docs/core_catalog/bindings/help/storage_extra_heatshrink.md#method-capi_0789c79a656d9661) · [Reference inputs](../../docs/core_catalog/bindings/storage_extra_heatshrink.help.lm2#L55) · [Call check](../../docs/core_catalog/bindings/storage_extra_heatshrink.help.lm2#L80)
 
+**Practical examples**
+
+- [Compress repeated data with heatshrink streams](../../docs/core_catalog/bindings/help/storage_extra_heatshrink.md#scenario-more_data_heatshrink_roundtrip)
+
 ### Processing a complete block
 
 | Arguments | Meaning and use |

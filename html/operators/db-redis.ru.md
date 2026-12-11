@@ -1489,6 +1489,10 @@ PingLength:
 
 [`redisFormatSdsCommandArgv`](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_4a84191e1a0e863d) · [Исходные данные](../../docs/core_catalog/bindings/databases_hiredis.help.lm2#L65) · [Проверка вызова](../../docs/core_catalog/bindings/databases_hiredis.help.lm2#L87)
 
+**Практические примеры**
+
+- [Разобрать ответ Redis по частям](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#scenario-more_data_hiredis_resp)
+
 <a id="purpose-replies"></a>
 ## Ответы и разбор протокола
 
@@ -1817,6 +1821,40 @@ RESP-парсер принимает порции байтов и собирае
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_c5165d3c00919540).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Репозиторий: hiredis](https://github.com/redis/hiredis)
+
+  <a id="scenario-more_data_hiredis_resp"></a>
+  **Разобрать ответ Redis по частям**
+
+  Передадим парсеру RESP, протокола Redis, массив со строкой name и числом 42. Разделим вход посреди последнего числа: до получения остатка законченного ответа ещё нет.
+
+  ```lm3
+  include: "../bindings/db.lm2"
+  include: "../bindings/standard.lm2"
+  include: "../bindings/extensions/databases_hiredis.lm2"
+
+  HiredisResp:
+      return: int
+      run:
+          @db\redis\hiredis\redisReader: reader db\redis\redisReaderCreate()
+          @: decoded 0
+          Standard\assert(reader != 0)
+          Standard\assert(db\redis\redisReaderFeed(reader, "*2\r\n$4\r\nname\r\n:4", 16) = HiredisNative\REDIS_OK())
+          Standard\assert(db\redis\redisReaderGetReply(reader, @decoded) = HiredisNative\REDIS_OK() && decoded = 0)
+          Standard\assert(db\redis\redisReaderFeed(reader, "2\r\n", 3) = HiredisNative\REDIS_OK())
+          Standard\assert(db\redis\redisReaderGetReply(reader, @decoded) = HiredisNative\REDIS_OK() && decoded != 0)
+          @HiredisNative\Reply: reply (cast: (@HiredisNative\Reply) decoded)
+          Standard\assert(reply\type = HiredisNative\REDIS_REPLY_ARRAY() && reply\elements = 2)
+          Standard\assert(reply\element[0]\type = HiredisNative\REDIS_REPLY_STRING() && Standard\strcmp(reply\element[0]\str, "name") = 0)
+          Standard\assert(reply\element[1]\type = HiredisNative\REDIS_REPLY_INTEGER() && reply\element[1]\integer = 42)
+          db\redis\freeReplyObject(reply)
+          db\redis\redisReaderFree(reader)
+          Standard\puts("RESP reply: name, 42")
+          return: 0
+  ```
+
+  После второй части получаем массив из двух элементов и проверяем их типы и значения. Освобождение ответа рекурсивно удаляет его элементы; затем освобождаем парсер.
+
+  [Прототип C99](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_data_hiredis_resp.c&lang=ru&ref=main#line-1) · [Пример LMX](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_data_hiredis_resp.lm3&lang=ru&ref=main#line-1)
 
 - [`db\redis\redisReaderFree`](../../docs/core_catalog/bindings/db.lm2#L20274)
 

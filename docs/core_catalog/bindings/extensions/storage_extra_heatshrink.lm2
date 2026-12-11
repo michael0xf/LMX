@@ -1,0 +1,46 @@
+include: "../archive.lm2"
+include: "<assert.h>" "<stdio.h>" "<string.h>" "heatshrink_encoder.h" "heatshrink_decoder.h"
+
+HeatshrinkNative:
+    HSDR_FINISH_DONECall:
+        return: archive\heatshrink\HSD_finish_res
+        run:
+            return: c.HSDR_FINISH_DONE
+    ---
+    HSDR_FINISH_DONECallSignature :: HSDR_FINISH_DONECall
+    @HSDR_FINISH_DONECallSignature: HSDR_FINISH_DONE HSDR_FINISH_DONECall\run
+    HSDR_POLL_MORECall:
+        return: archive\heatshrink\HSD_poll_res
+        run:
+            return: c.HSDR_POLL_MORE
+    ---
+    HSDR_POLL_MORECallSignature :: HSDR_POLL_MORECall
+    @HSDR_POLL_MORECallSignature: HSDR_POLL_MORE HSDR_POLL_MORECall\run
+    HSDR_SINK_OKCall:
+        return: archive\heatshrink\HSD_sink_res
+        run:
+            return: c.HSDR_SINK_OK
+    ---
+    HSDR_SINK_OKCallSignature :: HSDR_SINK_OKCall
+    @HSDR_SINK_OKCallSignature: HSDR_SINK_OK HSDR_SINK_OKCall\run
+    HSER_FINISH_DONECall:
+        return: archive\heatshrink\HSE_finish_res
+        run:
+            return: c.HSER_FINISH_DONE
+    ---
+    HSER_FINISH_DONECallSignature :: HSER_FINISH_DONECall
+    @HSER_FINISH_DONECallSignature: HSER_FINISH_DONE HSER_FINISH_DONECall\run
+    HSER_POLL_MORECall:
+        return: archive\heatshrink\HSE_poll_res
+        run:
+            return: c.HSER_POLL_MORE
+    ---
+    HSER_POLL_MORECallSignature :: HSER_POLL_MORECall
+    @HSER_POLL_MORECallSignature: HSER_POLL_MORE HSER_POLL_MORECall\run
+    HSER_SINK_OKCall:
+        return: archive\heatshrink\HSE_sink_res
+        run:
+            return: c.HSER_SINK_OK
+    ---
+    HSER_SINK_OKCallSignature :: HSER_SINK_OKCall
+    @HSER_SINK_OKCallSignature: HSER_SINK_OK HSER_SINK_OKCall\run

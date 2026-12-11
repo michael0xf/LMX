@@ -207,6 +207,10 @@ OddBitCount:
 
 [`parity`](../../docs/core_catalog/bindings/help/channel_codes_libcorrect.ru.md#method-capi_3a3fdd65c233230c) · [Исходные данные](../../docs/core_catalog/bindings/channel_codes_libcorrect.help.lm2#L42) · [Проверка вызова](../../docs/core_catalog/bindings/channel_codes_libcorrect.help.lm2#L54)
 
+**Практические примеры**
+
+- [Восстановить сообщение с двумя повреждёнными байтами](../../docs/core_catalog/bindings/help/channel_codes_libcorrect.ru.md#scenario-more_systems_reed_solomon_repair)
+
 <a id="purpose-decoding"></a>
 ## Декодирование и исправление ошибок
 
@@ -880,6 +884,42 @@ OddBitCount:
   [Полная справка](../../docs/core_catalog/bindings/help/channel_codes_libcorrect.ru.md#method-capi_97379cf98839f8c8).
 
   **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Корректирующий код](https://ru.wikipedia.org/wiki/%D0%9A%D0%BE%D1%80%D1%80%D0%B5%D0%BA%D1%82%D0%B8%D1%80%D1%83%D1%8E%D1%89%D0%B8%D0%B9_%D0%BA%D0%BE%D0%B4) · [Репозиторий: libcorrect: correct_reed_solomon_create](https://github.com/quiet/libcorrect/blob/ee82e6673a806dfdf0a969b975ab36596ecc5401/include/correct.h#L198)
+
+  <a id="scenario-more_systems_reed_solomon_repair"></a>
+  **Восстановить сообщение с двумя повреждёнными байтами**
+
+  Добавим к 247 байтам сообщения восемь проверочных байтов Рида—Соломона. Такой код способен исправить до четырёх неизвестных повреждений байтов в блоке.
+
+  ```lm3
+  include: "../bindings/code.lm2"
+  include: "../bindings/standard.lm2"
+  include: "../bindings/extensions/channel_codes_libcorrect.lm2"
+
+  MoreSystemsReedSolomonRepair:
+      return: int
+      run:
+          [247]uchar: message
+          int: i 0
+          while: i < 247
+              message[i] := i
+              i += 1
+          [255]uchar: encoded
+          [247]uchar: restored
+          @code\channel\libcorrect\correct_reed_solomon: codec code\channel\libcorrect\correct_reed_solomon_create(CorrectNative\correct_rs_primitive_polynomial_8_4_3_2_0() 1 1 8)
+          Standard\assert(codec != 0)
+          Standard\assert(code\channel\libcorrect\correct_reed_solomon_encode(codec @message[0] 247 @encoded[0]) = 255)
+          encoded[1] := encoded[1] ^ 0x55
+          encoded[249] := encoded[249] ^ 0xa3
+          Standard\assert(code\channel\libcorrect\correct_reed_solomon_decode(codec @encoded[0] 255 @restored[0]) = 247)
+          Standard\assert(Standard\memcmp(@message[0] @restored[0] 247) = 0)
+          code\channel\libcorrect\correct_reed_solomon_destroy(codec)
+          Standard\puts("Reed-Solomon: 2 corrupted bytes repaired")
+          return: 0
+  ```
+
+  Испортим два байта закодированного блока. Декодирование вернёт исходные 247 байтов сообщения.
+
+  [Прототип C99](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_reed_solomon_repair.c&lang=ru&ref=main#line-1) · [Пример LMX](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_reed_solomon_repair.lm3&lang=ru&ref=main#line-1)
 
 ### Завершение и освобождение
 

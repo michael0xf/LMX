@@ -1,0 +1,17 @@
+  include: "../bindings/net.lm2"
+  include: "../bindings/standard.lm2"
+
+  MoreSystemsLwipIpv4Text:
+      return: int
+      run:
+          net\lwip\ip4_addr_t: address
+          net\lwip\ip4_addr_t: mask
+          [16]char: text
+          Standard\assert(net\lwip\ip4addr_aton("192.0.2.25" @address))
+          Standard\assert(net\lwip\ip4addr_ntoa_r(@address @text[0] 16) = @text[0])
+          Standard\assert(Standard\strcmp(@text[0] "192.0.2.25") = 0)
+          Standard\assert(net\lwip\ip4addr_aton("255.255.255.0" @mask) && net\lwip\ip4_addr_netmask_valid(mask\addr))
+          Standard\assert(net\lwip\ip4addr_aton("255.0.255.0" @mask) && net\lwip\ip4_addr_netmask_valid(mask\addr) = 0)
+          Standard\assert(net\lwip\ip4addr_aton("300.0.0.1" @address) = 0)
+          Standard\puts("IPv4 preserved; /24 mask valid; broken mask rejected")
+          return: 0

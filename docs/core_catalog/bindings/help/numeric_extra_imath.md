@@ -20,6 +20,10 @@ Result 1 indicates a positive number. No conversion to a machine integer is need
 
 [`mp_int_compare_zero`](#method-capi_c005a5e48cc4df6e)
 
+## Practical examples
+
+- [Adding exact fractions](#scenario-more_science_exact_fraction_sum)
+
 ## Function examples
 
 [`mp_int_binary_len`](#worked-capi_4d775b35e5bd191f) · [`mp_int_count_bits`](#worked-capi_4035b2b0b90684c3) · [`mp_int_default_precision`](#worked-capi_c4a5d88c5d657b33) · [`mp_int_divisible_value`](#worked-capi_931e35ff38e82c55)
@@ -2722,6 +2726,39 @@ number\bigint\imath\mp_rat_add(input_a input_b input_c)
 Source: [imrat.h:138](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imrat.h#L138) · [imrat.h:139](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imrat.h#L139) · [imrat.h:39](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/imath/imrat.h#L39)
 
 **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: imath: mp_rat_add](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imrat.h#L139)
+
+<a id="scenario-more_science_exact_fraction_sum"></a>
+**Adding exact fractions**
+
+Add the rational numbers 1/6 and 1/3. Imath stores their numerators and denominators as arbitrary-precision integers and reduces the fraction.
+
+```lm3
+include: "../bindings/standard.lm2"
+include: "../bindings/extensions/numeric_extra_imath.lm2"
+
+ExactFractionSum:
+    return: int
+    run:
+        number\bigint\imath\mp_rat: a number\bigint\mp_rat_alloc()
+        number\bigint\imath\mp_rat: b number\bigint\mp_rat_alloc()
+        number\bigint\imath\mp_rat: sum number\bigint\mp_rat_alloc()
+        Standard\assert(a != 0 && b != 0 && sum != 0)
+        [32]char: text
+        Standard\assert(number\bigint\mp_rat_set_value(a 1 6) = ImathNative\okay())
+        Standard\assert(number\bigint\mp_rat_set_value(b 1 3) = ImathNative\okay())
+        Standard\assert(number\bigint\mp_rat_add(a b sum) = ImathNative\okay())
+        Standard\assert(number\bigint\mp_rat_to_string(sum 10 @text[0] 32) = ImathNative\okay())
+        Standard\assert(Standard\strcmp(@text[0] "1/2") = 0)
+        number\bigint\mp_rat_free(sum)
+        number\bigint\mp_rat_free(b)
+        number\bigint\mp_rat_free(a)
+        Standard\puts("1/6 + 1/3 = 1/2")
+        return: 0
+```
+
+The result’s string representation is 1/2. Release all three rational values after checking it.
+
+[C99 prototype](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_science_exact_fraction_sum.c&lang=en&ref=main#line-1) · [LMX source](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_science_exact_fraction_sum.lm3&lang=en&ref=main#line-1)
 
 
 <a id="method-capi_b23fb5c0f7f1da01"></a>

@@ -1,0 +1,18 @@
+include: "../text.lm2"
+include: "<assert.h>" "<stdio.h>" "<string.h>" "pcre2.h"
+
+Pcre2Native:
+    PCRE2_ERROR_NOMATCHCall:
+        return: int
+        run:
+            return: c.PCRE2_ERROR_NOMATCH
+    ---
+    PCRE2_ERROR_NOMATCHCallSignature :: PCRE2_ERROR_NOMATCHCall
+    @PCRE2_ERROR_NOMATCHCallSignature: PCRE2_ERROR_NOMATCH PCRE2_ERROR_NOMATCHCall\run
+    PCRE2_ZERO_TERMINATEDCall:
+        return: size_t
+        run:
+            return: c.PCRE2_ZERO_TERMINATED
+    ---
+    PCRE2_ZERO_TERMINATEDCallSignature :: PCRE2_ZERO_TERMINATEDCall
+    @PCRE2_ZERO_TERMINATEDCallSignature: PCRE2_ZERO_TERMINATED PCRE2_ZERO_TERMINATEDCall\run

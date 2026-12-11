@@ -1,0 +1,25 @@
+include: "../bindings/standard.lm2"
+include: "../bindings/math.lm2"
+
+LinmathTransformRoundtrip:
+    return: int
+    run:
+        math\linear\linmath\mat4x4: transform
+        math\linear\linmath\mat4x4: inverse
+        math\linear\linmath\vec4: local [1.0, 2.0, 3.0, 1.0]
+        math\linear\linmath\vec4: world [0.0, 0.0, 0.0, 0.0]
+        math\linear\linmath\vec4: restored [0.0, 0.0, 0.0, 0.0]
+        math\linear\mat4x4_translate(transform, 10.0, -2.0, 5.0)
+        math\linear\mat4x4_mul_vec4(world transform local)
+        math\linear\mat4x4_invert(inverse transform)
+        math\linear\mat4x4_mul_vec4(restored inverse world)
+        Standard\assert(world[0] = 11.0)
+        Standard\assert(world[1] = 0.0)
+        Standard\assert(world[2] = 8.0)
+        Standard\assert(world[3] = 1.0)
+        int: i 0
+        while: i < 4
+            Standard\assert(math\fabs(restored[i] - local[i]) < 1e-6)
+            i := i + 1
+        Standard\puts("world = (11, 0, 8); local point restored")
+        return: 0

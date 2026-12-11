@@ -1480,6 +1480,37 @@ An array builder appends elements in call order and supplies the numeric keys of
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: BSON](https://en.wikipedia.org/wiki/BSON) · [Wikipedia: MongoDB](https://en.wikipedia.org/wiki/MongoDB) · [Repository: mongo_c_driver: bson_append_int32](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson.h#L880)
 
+  <a id="scenario-more_data_bson_document"></a>
+  **Build a BSON document locally**
+
+  BSON stores document fields together with their binary types. Create a local document containing sensor name north and integer rate 42; these operations do not require a MongoDB server.
+
+  ```lm3
+  include: "../bindings/document.lm2"
+  include: "../bindings/standard.lm2"
+
+  BsonDocument:
+      return: int
+      run:
+          @document\bson\mongo_c_driver\bson_t: sensorDocument document\bson\bson_new()
+          document\bson\mongo_c_driver\bson_iter_t: field
+          uint32_t: length
+          Standard\assert(sensorDocument != 0)
+          Standard\assert(document\bson\bson_append_utf8(sensorDocument, "name", -1, "north", -1))
+          Standard\assert(document\bson\bson_append_int32(sensorDocument, "rate", -1, 42))
+          Standard\assert(document\bson\bson_iter_init_find(@field, sensorDocument, "rate") && document\bson\bson_iter_int32(@field) = 42)
+          Standard\assert(document\bson\bson_iter_init_find(@field, sensorDocument, "name"))
+          const_char_ptr: name document\bson\bson_iter_utf8(@field, @length)
+          Standard\assert(length = 5 && Standard\strcmp(name, "north") = 0)
+          document\bson\bson_destroy(sensorDocument)
+          Standard\puts("BSON sensor north: rate 42")
+          return: 0
+  ```
+
+  The iterator finds fields by name and returns the expected values. Its string belongs to the document and is read before bson_destroy.
+
+  [C99 prototype](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_data_bson_document.c&lang=en&ref=main#line-1) · [LMX source](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_data_bson_document.lm3&lang=en&ref=main#line-1)
+
 - [`document\bson\bson_append_int64`](../../docs/core_catalog/bindings/document.lm2#L19772)
 
   **Call shape [`bson_append_int64`](../../docs/core_catalog/bindings/document.lm2#L19772):**
@@ -3495,6 +3526,10 @@ BsonSeriesTwo:
 Version 2.5.9 has major number 2. Patch releases in this series pass the same check.
 
 [`bson_get_major_version`](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_198a741c0cd2d423) · [Reference inputs](../../docs/core_catalog/bindings/databases_mongo_c_driver.help.lm2#L41) · [Call check](../../docs/core_catalog/bindings/databases_mongo_c_driver.help.lm2#L53)
+
+**Practical examples**
+
+- [Build a BSON document locally](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#scenario-more_data_bson_document)
 
 <a id="purpose-iteration"></a>
 ## Field iteration and lookup

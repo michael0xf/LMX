@@ -19,6 +19,10 @@ Zero batches are emitted and the drawing callback is never invoked.
 
 [`spritebatch_flush`](#method-capi_edf027e54d5ea7ce)
 
+## Practical examples
+
+- [Batch three sprites sharing one texture](#scenario-more_systems_spritebatch_reuse)
+
 ## Function examples
 
 [`spritebatch_register_premade_atlas`](#worked-capi_d9a2f8c667816cf8) · [`spritebatch_tick`](#worked-capi_14dc1957bc8d46f2)
@@ -416,6 +420,47 @@ image\sprite\cute_spritebatch\spritebatch_set_default_config(input_config)
 Source: [cute_spritebatch.h:349](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_spritebatch.h#L349) · [cute_spritebatch.h:351](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_spritebatch.h#L351)
 
 **Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: Sprite (computer graphics)](https://en.wikipedia.org/wiki/Sprite_%28computer_graphics%29) · [Repository: cute_spritebatch](https://github.com/RandyGaul/cute_headers)
+
+<a id="scenario-more_systems_spritebatch_reuse"></a>
+**Batch three sprites sharing one texture**
+
+Queue three instances of a 2 × 2 image. Callbacks supply pixels and count texture creation, submission and deletion without a graphics device.
+
+```lm3
+include: "../bindings/image.lm2"
+include: "../bindings/standard.lm2"
+include: "../bindings/extensions/bundles_extra_cute_spritebatch.lm2"
+
+MoreSystemsSpritebatchReuse:
+    return: int
+    run:
+        image\sprite\cute_spritebatch\spritebatch_config_t: config
+        image\sprite\cute_spritebatch\spritebatch_t: batch
+        image\sprite\cute_spritebatch\spritebatch_sprite_t: sprite
+        SpritebatchNative\Counters: state
+        Standard\memset(@sprite 0 sizeof(sprite))
+        Standard\memset(@state 0 sizeof(state))
+        image\sprite\cute_spritebatch\spritebatch_set_default_config(@config)
+        SpritebatchNative\configureCallbacks(@config)
+        Standard\assert(image\sprite\cute_spritebatch\spritebatch_init(@batch @config @state) = 0)
+        sprite\image_id := 7
+        sprite\w := 2
+        sprite\h := 2
+        int: i 0
+        while: i < 3
+            image\sprite\cute_spritebatch\spritebatch_push(@batch sprite)
+            i += 1
+        image\sprite\cute_spritebatch\spritebatch_flush(@batch)
+        Standard\assert(state\submitted = 3 && state\created = 1)
+        image\sprite\cute_spritebatch\spritebatch_term(@batch)
+        Standard\assert(state\freed = 1)
+        Standard\puts("sprites submitted = 3; textures created/freed = 1/1")
+        return: 0
+```
+
+All three sprites are submitted but only one texture is created. Terminating the batch releases that single resource.
+
+[C99 prototype](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_spritebatch_reuse.c&lang=en&ref=main#line-1) · [LMX source](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_spritebatch_reuse.lm3&lang=en&ref=main#line-1)
 
 
 <a id="method-capi_5465e17ef7c86d30"></a>

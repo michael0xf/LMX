@@ -1,0 +1,43 @@
+  include: "../bindings/standard.lm2"
+  include: "../bindings/math.lm2"
+
+  KissfftLinearConvolution:
+      return: int
+      run:
+          [4]float: values [1.0, 2.0, 3.0, 0.0]
+          [4]float: taps [1.0, -1.0, 0.0, 0.0]
+          [4]float: expected [1.0, 1.0, 1.0, -3.0]
+          [4]math\transform\kissfft\kiss_fft_cpx: input
+          [4]math\transform\kissfft\kiss_fft_cpx: filter
+          [4]math\transform\kissfft\kiss_fft_cpx: a
+          [4]math\transform\kissfft\kiss_fft_cpx: b
+          [4]math\transform\kissfft\kiss_fft_cpx: product
+          [4]math\transform\kissfft\kiss_fft_cpx: output
+          int: i 0
+          while: i < 4
+              input[i]\r := values[i]
+              input[i]\i := 0.0
+              filter[i]\r := taps[i]
+              filter[i]\i := 0.0
+              i := i + 1
+          math\transform\kissfft\kiss_fft_cfg: forward math\transform\kiss_fft_alloc(4 0 0 0)
+          math\transform\kissfft\kiss_fft_cfg: inverse math\transform\kiss_fft_alloc(4 1 0 0)
+          Standard\assert(forward != 0)
+          Standard\assert(inverse != 0)
+          math\transform\kiss_fft(forward @input[0] @a[0])
+          math\transform\kiss_fft(forward @filter[0] @b[0])
+          i := 0
+          while: i < 4
+              product[i]\r := a[i]\r * b[i]\r - a[i]\i * b[i]\i
+              product[i]\i := a[i]\r * b[i]\i + a[i]\i * b[i]\r
+              i := i + 1
+          math\transform\kiss_fft(inverse @product[0] @output[0])
+          i := 0
+          while: i < 4
+              Standard\assert(math\fabs(output[i]\r / 4.0 - expected[i]) < 1e-5)
+              Standard\assert(math\fabs(output[i]\i) < 1e-5)
+              i := i + 1
+          Standard\free(inverse)
+          Standard\free(forward)
+          Standard\puts("filtered samples = [1, 1, 1, -3]")
+          return: 0

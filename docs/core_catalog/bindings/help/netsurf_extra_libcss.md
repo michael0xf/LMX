@@ -19,6 +19,10 @@ One unit contains 1024 steps, so 2 is encoded as integer 2048.
 
 [`css_int_to_fixed`](#method-capi_d727ee68b3b0352c)
 
+## Practical examples
+
+- [Load a stylesheet and add it to the cascade](#scenario-more_data_css_stylesheet)
+
 ## Function examples
 
 [`css_computed_visibility`](#worked-capi_98aec801991de0e3) · [`css_computed_width_px`](#worked-capi_e0caeb8b00940f70) · [`css_font_face_count_srcs`](#worked-capi_fd7a9b136d1567cb) · [`css_round_fixed`](#worked-capi_a6202453d30e45bb)
@@ -4692,6 +4696,53 @@ document\css\libcss\css_stylesheet_append_data(input_sheet input_data input_len)
 Source: [stylesheet.c:306](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/src/stylesheet.c#L306) · [stylesheet.h:142](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/stylesheet.h#L142)
 
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [Repository: libcss: css_stylesheet_append_data](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/stylesheet.h#L142)
+
+<a id="scenario-more_data_css_stylesheet"></a>
+**Load a stylesheet and add it to the cascade**
+
+Parse a CSS rule for a heading’s color and font size. A selection context stores stylesheets participating in the cascade, the order used to apply rules to elements.
+
+```lm3
+include: "../bindings/document.lm2"
+include: "../bindings/standard.lm2"
+include: "../bindings/extensions/netsurf_extra_libcss.lm2"
+
+CssStylesheet:
+    return: int
+    run:
+        []char: text "h1 { color: red; font-size: 20px; }\0"
+        CssNative\Parameters: options
+        Standard\memset(@options, 0, sizeof(options))
+        @document\css\libcss\css_stylesheet: sheet
+        @document\css\libcss\css_select_ctx: context
+        size_t: before
+        size_t: after
+        uint32_t: count
+        options\params_version := CssNative\CSS_STYLESHEET_PARAMS_VERSION_1()
+        options\level := CssNative\CSS_LEVEL_21()
+        options\charset := "UTF-8"
+        options\url := "fixture.css"
+        options\resolve := CssNative\resolveUrlCallback()
+        Standard\assert(document\css\css_stylesheet_create(@options, @sheet) = CssNative\CSS_OK())
+        Standard\assert(document\css\css_stylesheet_size(sheet, @before) = CssNative\CSS_OK())
+        document\css\libcss\css_error: status document\css\css_stylesheet_append_data(sheet, (cast: (const_uint8_t_ptr) @text[0]), Standard\strlen(@text[0]))
+        Standard\assert(status = CssNative\CSS_OK() || status = CssNative\CSS_NEEDDATA())
+        Standard\assert(document\css\css_stylesheet_data_done(sheet) = CssNative\CSS_OK())
+        Standard\assert(document\css\css_stylesheet_size(sheet, @after) = CssNative\CSS_OK() && after > before)
+        Standard\assert(document\css\css_select_ctx_create(@context) = CssNative\CSS_OK())
+        Standard\assert(document\css\css_select_ctx_append_sheet(context, sheet, CssNative\CSS_ORIGIN_AUTHOR(), 0) = CssNative\CSS_OK())
+        Standard\assert(document\css\css_select_ctx_count_sheets(context, @count) = CssNative\CSS_OK() && count = 1)
+        Standard\assert(document\css\css_select_ctx_remove_sheet(context, sheet) = CssNative\CSS_OK())
+        Standard\assert(document\css\css_select_ctx_count_sheets(context, @count) = CssNative\CSS_OK() && count = 0)
+        Standard\assert(document\css\css_select_ctx_destroy(context) = CssNative\CSS_OK())
+        Standard\assert(document\css\css_stylesheet_destroy(sheet) = CssNative\CSS_OK())
+        Standard\puts("CSS rule parsed; cascade sheet count: 1 -> 0")
+        return: 0
+```
+
+Parsing increases the stylesheet’s stored size; adding and removing it changes the context’s sheet count from zero to one and back. Release the context before the stylesheet.
+
+[C99 prototype](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_data_css_stylesheet.c&lang=en&ref=main#line-1) · [LMX source](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_data_css_stylesheet.lm3&lang=en&ref=main#line-1)
 
 
 <a id="method-capi_8d68065ab8641ff8"></a>

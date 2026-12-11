@@ -1736,11 +1736,9 @@ Source: [lodepng.h:212](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c
 
 Create a 2-by-2 image with four RGBA pixels: three color channels and an alpha channel per pixel. Encode a PNG in memory and decode it again.
 
-```lm2
+```lm3
+include: "../bindings/standard.lm2"
 include: "../bindings/image.lm2"
-include: "<stdio.h>"
-include: "<stdlib.h>"
-include: "<string.h>"
 
 PngRgbaRoundtrip:
     return: int
@@ -1753,24 +1751,24 @@ PngRgbaRoundtrip:
         uint: height 0
         uint: error image\lodepng_encode32(@png @size @pixels[0] 2 2)
         if: error != 0
-            c.free(png)
+            Standard\free(png)
             return: 1
         error := image\lodepng_decode32(@restored @width @height png size)
-        c.free(png)
+        Standard\free(png)
         if: error != 0
-            c.free(restored)
+            Standard\free(restored)
             return: 1
-        int: ok width = 2 && height = 2 && c.memcmp(restored @pixels[0] 16) = 0
-        c.free(restored)
+        int: ok width = 2 && height = 2 && Standard\memcmp(restored @pixels[0] 16) = 0
+        Standard\free(restored)
         if: ok = 0
             return: 1
-        c.puts("png-rgba-roundtrip: ok")
+        Standard\puts("png-rgba-roundtrip: ok")
         return: 0
 ```
 
 The dimensions and all 16 bytes are restored, including a partially transparent pixel. Both buffers allocated by LodePNG are freed.
 
-[C99 prototype](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fpng-rgba-roundtrip.c&lang=en&ref=main#line-1) · [LMX source](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fpng-rgba-roundtrip.lm2&lang=en&ref=main#line-1)
+[C99 prototype](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fpng-rgba-roundtrip.c&lang=en&ref=main#line-1) · [LMX source](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fpng-rgba-roundtrip.lm3&lang=en&ref=main#line-1)
 
 
 <a id="method-capi_83cc33ae18519da7"></a>
@@ -1934,11 +1932,10 @@ Source: [lodepng.h:192](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c
 
 Encode four grayscale levels: 0, 85, 170 and 255. Inspect only the PNG header dimensions first, then request a full RGBA decode.
 
-```lm2
+```lm3
+include: "../bindings/standard.lm2"
 include: "../bindings/image.lm2"
-include: "<stdio.h>"
-include: "<stdlib.h>"
-include: "<lodepng.h>"
+include: "../bindings/extensions/lodepng.lm2"
 
 PngGrayToRgba:
     return: int
@@ -1949,21 +1946,21 @@ PngGrayToRgba:
         size_t: size 0
         uint: width 0
         uint: height 0
-        uint: error image\lodepng_encode_memory(@png @size @gray[0] 4 1 c.LCT_GREY 8)
+        uint: error image\lodepng_encode_memory(@png @size @gray[0] 4 1 LodepngNative\LCT_GREY() 8)
         if: error != 0
-            c.free(png)
+            Standard\free(png)
             return: 1
         image\lodepng\LodePNGState: state
         image\lodepng_state_init(@state)
         error := image\lodepng_inspect(@width @height @state png size)
         image\lodepng_state_cleanup(@state)
         if: error != 0 || width != 4 || height != 1
-            c.free(png)
+            Standard\free(png)
             return: 1
         error := image\lodepng_decode32(@rgba @width @height png size)
-        c.free(png)
+        Standard\free(png)
         if: error != 0
-            c.free(rgba)
+            Standard\free(rgba)
             return: 1
         int: ok width = 4 && height = 1
         uint: i 0
@@ -1971,16 +1968,16 @@ PngGrayToRgba:
             if: rgba[4 * i] != gray[i] || rgba[4 * i + 1] != gray[i] || rgba[4 * i + 2] != gray[i] || rgba[4 * i + 3] != 255
                 ok := 0
             i += 1
-        c.free(rgba)
+        Standard\free(rgba)
         if: ok = 0
             return: 1
-        c.puts("png-gray-to-rgba: ok")
+        Standard\puts("png-gray-to-rgba: ok")
         return: 0
 ```
 
 The size is 4 by 1. Each gray level is copied to red, green and blue, and the added alpha channel is 255.
 
-[C99 prototype](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fpng-gray-to-rgba.c&lang=en&ref=main#line-1) · [LMX source](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fpng-gray-to-rgba.lm2&lang=en&ref=main#line-1)
+[C99 prototype](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fpng-gray-to-rgba.c&lang=en&ref=main#line-1) · [LMX source](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fpng-gray-to-rgba.lm3&lang=en&ref=main#line-1)
 
 
 <a id="method-capi_088c0b6c09bb3563"></a>

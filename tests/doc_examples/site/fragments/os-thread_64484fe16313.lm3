@@ -1,0 +1,19 @@
+  include: "../bindings/os.lm2"
+  include: "../bindings/standard.lm2"
+  include: "../bindings/extensions/systems_tinycthread.lm2"
+
+  MoreSystemsThreadLocalSlot:
+      return: int
+      run:
+          os\thread\tinycthread\tss_t: key
+          int: counter 42
+          Standard\assert(os\thread\tinycthread\tss_create(@key 0) = TinycthreadNative\thrd_success())
+          Standard\assert(os\thread\tinycthread\tss_get(key) = 0)
+          Standard\assert(os\thread\tinycthread\tss_set(key @counter) = TinycthreadNative\thrd_success())
+          @int: saved os\thread\tinycthread\tss_get(key)
+          Standard\assert(saved = @counter && saved[0] = 42)
+          Standard\assert(os\thread\tinycthread\tss_set(key 0) = TinycthreadNative\thrd_success())
+          Standard\assert(os\thread\tinycthread\tss_get(key) = 0)
+          os\thread\tinycthread\tss_delete(key)
+          Standard\puts("thread-local slot: 42, then empty")
+          return: 0

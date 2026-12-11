@@ -17,7 +17,7 @@
       "The calibrated value is 14. The same coefficient array can be reused for subsequent readings."
     ],
     "c99": "docs/core_catalog/examples/cephes-calibration-polynomial.c",
-    "lmx": "docs/core_catalog/examples/cephes-calibration-polynomial.lm2",
+    "lmx": "docs/core_catalog/examples/cephes-calibration-polynomial.lm3",
     "build": {
       "sources": [
         "third_party/lmx_c99_compact/vendor/cephes/cprob/polevl.c"
@@ -55,7 +55,7 @@
       "After one second, the path fraction is 0.15625 and the position is 13.125. The interval endpoints give exactly 10 and 30."
     ],
     "c99": "docs/core_catalog/examples/cglm-smooth-motion.c",
-    "lmx": "docs/core_catalog/examples/cglm-smooth-motion.lm2",
+    "lmx": "docs/core_catalog/examples/cglm-smooth-motion.lm3",
     "build": {
       "sources": [],
       "include_dirs": [
@@ -88,7 +88,7 @@
       "About 95.45% of measurements meet the tolerance. ndtr returns the probability to the left of a limit, so an interval requires two calls."
     ],
     "c99": "docs/core_catalog/examples/cephes-normal-tolerance.c",
-    "lmx": "docs/core_catalog/examples/cephes-normal-tolerance.lm2",
+    "lmx": "docs/core_catalog/examples/cephes-normal-tolerance.lm3",
     "build": {
       "sources": [
         "third_party/lmx_c99_compact/vendor/cephes/cprob/polevl.c",
@@ -138,7 +138,7 @@
       "The cutoff is approximately 124.673. Applying ndtr to the standardized cutoff recovers probability 0.95."
     ],
     "c99": "docs/core_catalog/examples/cephes-normal-quantile.c",
-    "lmx": "docs/core_catalog/examples/cephes-normal-quantile.lm2",
+    "lmx": "docs/core_catalog/examples/cephes-normal-quantile.lm3",
     "build": {
       "sources": [
         "third_party/lmx_c99_compact/vendor/cephes/cprob/polevl.c",
@@ -190,7 +190,7 @@
       "Acceptance probability is 0.7360989291 and rejection probability is 0.2639010709. Together they sum to one."
     ],
     "c99": "docs/core_catalog/examples/cephes-binomial-inspection.c",
-    "lmx": "docs/core_catalog/examples/cephes-binomial-inspection.lm2",
+    "lmx": "docs/core_catalog/examples/cephes-binomial-inspection.lm3",
     "build": {
       "sources": [
         "third_party/lmx_c99_compact/vendor/cephes/cprob/polevl.c",
@@ -251,7 +251,7 @@
       "The overload probability is about 5.2653%. The cumulative probability of at most four requests completes the total to one."
     ],
     "c99": "docs/core_catalog/examples/cephes-poisson-capacity.c",
-    "lmx": "docs/core_catalog/examples/cephes-poisson-capacity.lm2",
+    "lmx": "docs/core_catalog/examples/cephes-poisson-capacity.lm3",
     "build": {
       "sources": [
         "third_party/lmx_c99_compact/vendor/cephes/cprob/polevl.c",
@@ -313,7 +313,7 @@
       "The round trip preserves the relative change to an absolute error below 10⁻²⁷. This is useful when accumulating very small changes."
     ],
     "c99": "docs/core_catalog/examples/cephes-small-relative-change.c",
-    "lmx": "docs/core_catalog/examples/cephes-small-relative-change.lm2",
+    "lmx": "docs/core_catalog/examples/cephes-small-relative-change.lm3",
     "build": {
       "sources": [
         "third_party/lmx_c99_compact/vendor/cephes/cprob/polevl.c",
@@ -363,7 +363,7 @@
       "There are 120 possible orders. The half-integer check illustrates how the gamma function extends factorials beyond integer arguments."
     ],
     "c99": "docs/core_catalog/examples/cephes-gamma-factorial.c",
-    "lmx": "docs/core_catalog/examples/cephes-gamma-factorial.lm2",
+    "lmx": "docs/core_catalog/examples/cephes-gamma-factorial.lm3",
     "build": {
       "sources": [
         "third_party/lmx_c99_compact/vendor/cephes/cprob/polevl.c",
@@ -412,7 +412,7 @@
       "J₀(0)=1, the node value is nearly zero, and the sign changes from positive to negative between radii 2 and 3. This separates the central region from the next ring."
     ],
     "c99": "docs/core_catalog/examples/cephes-bessel-radial-node.c",
-    "lmx": "docs/core_catalog/examples/cephes-bessel-radial-node.lm2",
+    "lmx": "docs/core_catalog/examples/cephes-bessel-radial-node.lm3",
     "build": {
       "sources": [
         "third_party/lmx_c99_compact/vendor/cephes/cprob/polevl.c",
@@ -461,7 +461,7 @@
       "The target is 5 units away. The unit direction is (0.6,0.8,0), and the two-meter displacement is (1.2,1.6,0)."
     ],
     "c99": "docs/core_catalog/examples/linmath-unit-direction.c",
-    "lmx": "docs/core_catalog/examples/linmath-unit-direction.lm2",
+    "lmx": "docs/core_catalog/examples/linmath-unit-direction.lm3",
     "build": {
       "sources": [],
       "include_dirs": [],
@@ -499,7 +499,7 @@
       "The area is 6 and the unit normal points along positive Z: (0,0,1). Vertex order determines the normal orientation."
     ],
     "c99": "docs/core_catalog/examples/linmath-triangle-normal.c",
-    "lmx": "docs/core_catalog/examples/linmath-triangle-normal.lm2",
+    "lmx": "docs/core_catalog/examples/linmath-triangle-normal.lm3",
     "build": {
       "sources": [],
       "include_dirs": [],
@@ -535,7 +535,7 @@
       "The reflected velocity is (3,4,0): the component along the plane is preserved, while the perpendicular component changes sign. Speed remains 5."
     ],
     "c99": "docs/core_catalog/examples/linmath-reflection.c",
-    "lmx": "docs/core_catalog/examples/linmath-reflection.lm2",
+    "lmx": "docs/core_catalog/examples/linmath-reflection.lm3",
     "build": {
       "sources": [],
       "include_dirs": [],
@@ -572,7 +572,7 @@
       "The world position is (11,0,8). The inverse transformation restores all four original coordinates."
     ],
     "c99": "docs/core_catalog/examples/linmath-transform-roundtrip.c",
-    "lmx": "docs/core_catalog/examples/linmath-transform-roundtrip.lm2",
+    "lmx": "docs/core_catalog/examples/linmath-transform-roundtrip.lm3",
     "build": {
       "sources": [],
       "include_dirs": [],
@@ -608,7 +608,7 @@
       "The direction becomes (0,1,0), within float rounding error. The input vector remains separate from the result."
     ],
     "c99": "docs/core_catalog/examples/linmath-quaternion-turn.c",
-    "lmx": "docs/core_catalog/examples/linmath-quaternion-turn.lm2",
+    "lmx": "docs/core_catalog/examples/linmath-quaternion-turn.lm3",
     "build": {
       "sources": [],
       "include_dirs": [],
@@ -644,7 +644,7 @@
       "The fractions are 0, 0.25, and 1, producing bar lengths 0, 50, and 200 pixels. Out-of-range readings keep the indicator within its bounds."
     ],
     "c99": "docs/core_catalog/examples/cglm-bounded-progress.c",
-    "lmx": "docs/core_catalog/examples/cglm-bounded-progress.lm2",
+    "lmx": "docs/core_catalog/examples/cglm-bounded-progress.lm3",
     "build": {
       "sources": [],
       "include_dirs": [
@@ -680,7 +680,7 @@
       "The distance is approximately 111,319.491 m and the initial direction is 90°, due east. The direct calculation returns latitude 0° and longitude 1°."
     ],
     "c99": "docs/core_catalog/examples/geodesic-equator-roundtrip.c",
-    "lmx": "docs/core_catalog/examples/geodesic-equator-roundtrip.lm2",
+    "lmx": "docs/core_catalog/examples/geodesic-equator-roundtrip.lm3",
     "build": {
       "sources": [
         "third_party/lmx_c99_compact/vendor/geodesic/src/geodesic.c"
@@ -719,7 +719,7 @@
       "The contour has three vertices and covers one eighth of the sphere, with area πR²/2. Each side is a quarter of a great circle, so the perimeter is 3πR/2."
     ],
     "c99": "docs/core_catalog/examples/geodesic-spherical-triangle.c",
-    "lmx": "docs/core_catalog/examples/geodesic-spherical-triangle.lm2",
+    "lmx": "docs/core_catalog/examples/geodesic-spherical-triangle.lm3",
     "build": {
       "sources": [
         "third_party/lmx_c99_compact/vendor/geodesic/src/geodesic.c"
@@ -757,7 +757,7 @@
       "The only nonzero coefficient in the stored half-spectrum is bin 2 with value 4. Recovered samples match the input; both transform plans are released after use."
     ],
     "c99": "docs/core_catalog/examples/kissfft-real-tone.c",
-    "lmx": "docs/core_catalog/examples/kissfft-real-tone.lm2",
+    "lmx": "docs/core_catalog/examples/kissfft-real-tone.lm3",
     "build": {
       "sources": [
         "third_party/lmx_c99_compact/vendor/kissfft/kiss_fft.c",
@@ -795,7 +795,7 @@
       "Dividing the inverse result by 4 gives [1,1,1,−3]. Zero padding preserves the linear convolution, and both transform plans are released."
     ],
     "c99": "docs/core_catalog/examples/kissfft-linear-convolution.c",
-    "lmx": "docs/core_catalog/examples/kissfft-linear-convolution.lm2",
+    "lmx": "docs/core_catalog/examples/kissfft-linear-convolution.lm3",
     "build": {
       "sources": [
         "third_party/lmx_c99_compact/vendor/kissfft/kiss_fft.c"
@@ -832,7 +832,7 @@
       "The left channel has value 2 at bin 1, and the right channel has DC value 8. The other checked components are zero; neither channel needed a separate input copy."
     ],
     "c99": "docs/core_catalog/examples/kissfft-interleaved-channels.c",
-    "lmx": "docs/core_catalog/examples/kissfft-interleaved-channels.lm2",
+    "lmx": "docs/core_catalog/examples/kissfft-interleaved-channels.lm3",
     "build": {
       "sources": [
         "third_party/lmx_c99_compact/vendor/kissfft/kiss_fft.c"
@@ -869,7 +869,7 @@
       "Both generators produce the same sequence, starting with 2,707,161,783 and 2,068,313,097. Saving the initialization pair makes a randomized experiment reproducible."
     ],
     "c99": "docs/core_catalog/examples/pcg-repeatable-sequence.c",
-    "lmx": "docs/core_catalog/examples/pcg-repeatable-sequence.lm2",
+    "lmx": "docs/core_catalog/examples/pcg-repeatable-sequence.lm3",
     "build": {
       "sources": [
         "third_party/lmx_c99_compact/vendor/pcg-c/src/pcg-rngs-64.c",
@@ -907,7 +907,7 @@
       "This reproducible experiment yields 4,4,3,2,2,5. The checks verify both the exact sequence and the allowed range."
     ],
     "c99": "docs/core_catalog/examples/pcg-six-sided-die.c",
-    "lmx": "docs/core_catalog/examples/pcg-six-sided-die.lm2",
+    "lmx": "docs/core_catalog/examples/pcg-six-sided-die.lm3",
     "build": {
       "sources": [
         "third_party/lmx_c99_compact/vendor/pcg-c/src/pcg-rngs-64.c",
@@ -948,7 +948,7 @@
       "The output changes from 0 to 2 after one update, reducing absolute error from 4 to 2. Explicit weights make the result independent of random initialization; the network is freed after checking."
     ],
     "c99": "docs/core_catalog/examples/genann-one-learning-step.c",
-    "lmx": "docs/core_catalog/examples/genann-one-learning-step.lm2",
+    "lmx": "docs/core_catalog/examples/genann-one-learning-step.lm3",
     "build": {
       "sources": [
         "third_party/lmx_c99_compact/vendor/genann/genann.c"
@@ -988,7 +988,7 @@
       "The original returns 7 and the copy returns 10. Modifying the copy leaves the original weights unchanged; free the two networks separately."
     ],
     "c99": "docs/core_catalog/examples/genann-independent-copy.c",
-    "lmx": "docs/core_catalog/examples/genann-independent-copy.lm2",
+    "lmx": "docs/core_catalog/examples/genann-independent-copy.lm3",
     "build": {
       "sources": [
         "third_party/lmx_c99_compact/vendor/genann/genann.c"

@@ -227,6 +227,10 @@ TaggedSize:
 
 [`crypto_aead_aegis128l_abytes`](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_4ef88f9e4de8749e) · [Исходные данные](../../docs/core_catalog/bindings/base_libsodium.help.lm2#L45) · [Проверка вызова](../../docs/core_catalog/bindings/base_libsodium.help.lm2#L57)
 
+**Практические примеры**
+
+- [Проверить сообщение по ключевой контрольной метке](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#scenario-more_systems_sodium_authentication)
+
 ### AEGIS-256
 
 Функции семейства используют согласованные размеры ключа, nonce и tag выбранного алгоритма.
@@ -2572,10 +2576,9 @@ TaggedSize:
 
   Зашифруем сообщение «launch at dawn», связав его с четырьмя открытыми байтами заголовка. Ключ и nonce заданы явно для воспроизводимости этого примера.
 
-  ```lm2
+  ```lm3
+  include: "../bindings/standard.lm2"
   include: "../bindings/crypto.lm2"
-  include: "<stdio.h>"
-  include: "<string.h>"
 
   MonocypherAuthenticatedMessage:
       return: int
@@ -2598,7 +2601,7 @@ TaggedSize:
           crypto\crypto_aead_lock(@ciphertext[0] @tag[0] @key[0] @nonce[0] @header[0] 4 @message[0] 14)
           int: ok crypto\crypto_aead_unlock(@restored[0] @tag[0] @key[0] @nonce[0] @header[0] 4 @ciphertext[0] 14) = 0
           if: ok != 0
-              ok := c.memcmp(@restored[0] @message[0] 14) = 0
+              ok := Standard\memcmp(@restored[0] @message[0] 14) = 0
           ciphertext[0] ^= 1
           if: crypto\crypto_aead_unlock(@restored[0] @tag[0] @key[0] @nonce[0] @header[0] 4 @ciphertext[0] 14) = 0
               ok := 0
@@ -2610,13 +2613,13 @@ TaggedSize:
           crypto\crypto_wipe(@restored[0] 14)
           if: ok = 0
               return: 1
-          c.puts("monocypher-authenticated-message: ok")
+          Standard\puts("monocypher-authenticated-message: ok")
           return: 0
   ```
 
   Исходное сообщение проходит проверку и восстанавливается. Изменение одного байта шифртекста или заголовка вызывает отказ проверки подлинности.
 
-  [Прототип C99](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmonocypher-authenticated-message.c&lang=ru&ref=main#line-1) · [Пример LMX](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmonocypher-authenticated-message.lm2&lang=ru&ref=main#line-1)
+  [Прототип C99](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmonocypher-authenticated-message.c&lang=ru&ref=main#line-1) · [Пример LMX](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmonocypher-authenticated-message.lm3&lang=ru&ref=main#line-1)
 
 - [`crypto\crypto_aead_write`](../../docs/core_catalog/bindings/crypto.lm2#L27283)
 

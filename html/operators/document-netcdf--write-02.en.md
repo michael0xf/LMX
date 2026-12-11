@@ -3038,6 +3038,45 @@ PnetCDF _all variants are collective; iget/iput return requests for later comple
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Array (data type)](https://en.wikipedia.org/wiki/Array_%28data_type%29) · [Wikipedia: NetCDF](https://en.wikipedia.org/wiki/NetCDF) · [Wikipedia: Array (data structure)](https://en.wikipedia.org/wiki/Array_%28data_structure%29) · [Repository: pnetcdf](https://github.com/Parallel-NetCDF/PnetCDF)
 
+  <a id="scenario-more_data_pnetcdf_collective"></a>
+  **Perform collective PnetCDF I/O**
+
+  Open PnetCDF on MPI_COMM_SELF, a communicator containing one process. Collective operations involve every process in that communicator; this gives a self-contained file round trip.
+
+  ```lm3
+  include: "../bindings/document.lm2"
+  include: "../bindings/standard.lm2"
+  include: "../bindings/extensions/scientific_formats_pnetcdf.lm2"
+
+  PnetcdfCollective:
+      return: int
+      run:
+          int: file
+          int: dimension
+          int: variable
+          [3]int: input [3, 6, 9]
+          [3]int: output
+          Standard\assert(PnetcdfNative\initialize() = PnetcdfNative\MPI_SUCCESS())
+          Standard\assert(document\netcdf\ncmpi_create(PnetcdfNative\MPI_COMM_SELF(), "parallel.nc", PnetcdfNative\NC_CLOBBER(), PnetcdfNative\MPI_INFO_NULL(), @file) = PnetcdfNative\NC_NOERR())
+          Standard\assert(document\netcdf\ncmpi_def_dim(file, "sample", 3, @dimension) = PnetcdfNative\NC_NOERR())
+          Standard\assert(document\netcdf\ncmpi_def_var(file, "readings", PnetcdfNative\NC_INT(), 1, @dimension, @variable) = PnetcdfNative\NC_NOERR())
+          Standard\assert(document\netcdf\ncmpi_enddef(file) = PnetcdfNative\NC_NOERR())
+          Standard\assert(document\netcdf\ncmpi_put_var_int_all(file, variable, @input[0]) = PnetcdfNative\NC_NOERR())
+          Standard\assert(document\netcdf\ncmpi_close(file) = PnetcdfNative\NC_NOERR())
+          Standard\assert(document\netcdf\ncmpi_open(PnetcdfNative\MPI_COMM_SELF(), "parallel.nc", PnetcdfNative\NC_NOWRITE(), PnetcdfNative\MPI_INFO_NULL(), @file) = PnetcdfNative\NC_NOERR())
+          Standard\assert(document\netcdf\ncmpi_inq_varid(file, "readings", @variable) = PnetcdfNative\NC_NOERR())
+          Standard\assert(document\netcdf\ncmpi_get_var_int_all(file, variable, @output[0]) = PnetcdfNative\NC_NOERR())
+          Standard\assert(Standard\memcmp(@input[0], @output[0], 3 * sizeof(input[0])) = 0)
+          Standard\assert(document\netcdf\ncmpi_close(file) = PnetcdfNative\NC_NOERR() && Standard\remove("parallel.nc") = 0)
+          Standard\assert(PnetcdfNative\finalize() = PnetcdfNative\MPI_SUCCESS())
+          Standard\puts("PnetCDF collective values: 3, 6, 9")
+          return: 0
+  ```
+
+  Writing and reading recover integers 3, 6, 9. Close and remove the file, then finalize MPI; extending to several processes requires the same operation order.
+
+  [C99 prototype](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_data_pnetcdf_collective.c&lang=en&ref=main#line-1) · [LMX source](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_data_pnetcdf_collective.lm3&lang=en&ref=main#line-1)
+
 - [`document\netcdf\ncmpi_put_var_long`](../../docs/core_catalog/bindings/document.lm2#L81045)
 
   **Call shape [`ncmpi_put_var_long`](../../docs/core_catalog/bindings/document.lm2#L81045):**

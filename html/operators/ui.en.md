@@ -899,6 +899,37 @@ ResetAssertionReport takes no arguments and clears the accumulated assertion rep
 
   **Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: Immediate mode (computer graphics)](https://en.wikipedia.org/wiki/Immediate_mode_%28computer_graphics%29) · [Wikipedia: Graphical user interface](https://en.wikipedia.org/wiki/Graphical_user_interface) · [Repository: microui: mu_init](https://github.com/rxi/microui/blob/0850aba860959c3e75fb3e97120ca92957f9d057/src/microui.h#L220)
 
+  <a id="scenario-more_systems_microui_input"></a>
+  **Collect text and key state for an interface**
+
+  Feed MicroUI two text chunks and presses of Shift and Ctrl. Text input and held keys are stored separately.
+
+  ```lm3
+  include: "../bindings/ui.lm2"
+  include: "../bindings/standard.lm2"
+  include: "../bindings/extensions/graphics_microui.lm2"
+
+  MoreSystemsMicrouiInput:
+      return: int
+      run:
+          ui\microui\mu_Context: context
+          ui\microui\mu_init(@context)
+          ui\microui\mu_input_text(@context "hel")
+          ui\microui\mu_input_text(@context "lo")
+          ui\microui\mu_input_keydown(@context MicrouiNative\MU_KEY_SHIFT())
+          ui\microui\mu_input_keydown(@context MicrouiNative\MU_KEY_CTRL())
+          ui\microui\mu_input_keyup(@context MicrouiNative\MU_KEY_SHIFT())
+          Standard\assert(Standard\strcmp(context\input_text "hello") = 0)
+          Standard\assert(context\key_down = MicrouiNative\MU_KEY_CTRL())
+          Standard\assert(context\key_pressed = (MicrouiNative\MU_KEY_SHIFT() | MicrouiNative\MU_KEY_CTRL()))
+          Standard\puts("MicroUI: hello; Ctrl held; Shift released")
+          return: 0
+  ```
+
+  The text becomes “hello”. Releasing Shift leaves Ctrl held, while the pressed-key mask retains both press events.
+
+  [C99 prototype](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_microui_input.c&lang=en&ref=main#line-1) · [LMX source](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_microui_input.lm3&lang=en&ref=main#line-1)
+
 - [`ui\mu_pool_init`](../../docs/core_catalog/bindings/ui.lm2#L573)
 
   ============================================================================ * pool *============================================================================
@@ -4292,6 +4323,33 @@ ACharVariableName or aIntVariableName names the tinyfiledialogs string or intege
 
   **Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: File dialog](https://en.wikipedia.org/wiki/File_dialog) · [Wikipedia: Graphical user interface](https://en.wikipedia.org/wiki/Graphical_user_interface) · [Repository: tinyfiledialogs](https://sourceforge.net/p/tinyfiledialogs/code/ci/5a93c0931fd3d298f9e045ce1d4cd37fa1ed8b2f/tree/)
 
+  <a id="scenario-more_systems_tinyfd_console_settings"></a>
+  **Temporarily select console dialog mode**
+
+  Save tinyfd_forceConsole and enable console mode for a later dialog call. Access by name configures the library through its public functions.
+
+  ```lm3
+  include: "../bindings/ui.lm2"
+  include: "../bindings/standard.lm2"
+
+  MoreSystemsTinyfdConsoleSettings:
+      return: int
+      run:
+          int: original ui\tinyfiledialogs\tinyfd_getGlobalInt("tinyfd_forceConsole")
+          Standard\assert(original >= 0)
+          Standard\assert(ui\tinyfiledialogs\tinyfd_setGlobalInt("tinyfd_forceConsole" 1) = 1)
+          Standard\assert(ui\tinyfiledialogs\tinyfd_getGlobalInt("tinyfd_forceConsole") = 1)
+          Standard\assert(ui\tinyfiledialogs\tinyfd_setGlobalInt("unknown_setting" 1) = -1)
+          Standard\assert(ui\tinyfiledialogs\tinyfd_setGlobalInt("tinyfd_forceConsole" original) = original)
+          Standard\assert(ui\tinyfiledialogs\tinyfd_getGlobalInt("tinyfd_forceConsole") = original)
+          Standard\puts("dialog console preference set and restored")
+          return: 0
+  ```
+
+  Reading returns the selected value 1. An unknown setting is rejected with −1, and the original setting is restored.
+
+  [C99 prototype](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_tinyfd_console_settings.c&lang=en&ref=main#line-1) · [LMX source](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_tinyfd_console_settings.lm3&lang=en&ref=main#line-1)
+
 <a id="example-capi_5ac89950768b6cae"></a>
 #### LMX example · `tinyfd_getGlobalInt`
 
@@ -4309,6 +4367,10 @@ UnknownOption:
 The library returns −1 for the unknown name, which distinguishes it from a setting with value 0.
 
 [`tinyfd_getGlobalInt`](../../docs/core_catalog/bindings/help/extras_tinyfiledialogs.md#method-capi_5ac89950768b6cae) · [Reference inputs](../../docs/core_catalog/bindings/extras_tinyfiledialogs.help.lm2#L46) · [Call check](../../docs/core_catalog/bindings/extras_tinyfiledialogs.help.lm2#L59)
+
+**Practical examples**
+
+- [Temporarily select console dialog mode](../../docs/core_catalog/bindings/help/extras_tinyfiledialogs.md#scenario-more_systems_tinyfd_console_settings)
 
 ### Settings and callbacks
 

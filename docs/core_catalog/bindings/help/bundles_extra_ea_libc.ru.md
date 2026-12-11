@@ -19,6 +19,10 @@ DistanceFromOrigin:
 
 [`lmx_ea_abs`](#method-capi_611d815c6d5a9e84)
 
+## Практические примеры
+
+- [Удалить префикс с перекрытием областей памяти](#scenario-more_systems_ea_overlap_move)
+
 ## Примеры вызовов
 
 [`lmx_ea_iswalnum`](#worked-capi_6eeefe0602ba068d)
@@ -1853,6 +1857,33 @@ text\ea_libc\lmx_ea_strcspn(input_s input_reject)
 Источник: [lmx_ea_libc.h:52](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/extensions/bundles_extra/include/lmx_ea_libc.h#L52)
 
 **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Строковый тип](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D1%80%D0%BE%D0%BA%D0%BE%D0%B2%D1%8B%D0%B9_%D1%82%D0%B8%D0%BF) · [Википедия: Стандартная библиотека языка Си](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B0%D0%BD%D0%B4%D0%B0%D1%80%D1%82%D0%BD%D0%B0%D1%8F_%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%D1%8F%D0%B7%D1%8B%D0%BA%D0%B0_%D0%A1%D0%B8) · [Репозиторий: ea_libc](https://github.com/embeddedartistry/libc)
+
+<a id="scenario-more_systems_ea_overlap_move"></a>
+**Удалить префикс с перекрытием областей памяти**
+
+В строке «prefix:value» найдём двоеточие и сдвинем значение к началу. memmove корректно работает, когда исходная и целевая области перекрываются.
+
+```lm3
+include: "../bindings/os.lm2"
+include: "../bindings/text.lm2"
+include: "../bindings/standard.lm2"
+
+MoreSystemsEaOverlapMove:
+    return: int
+    run:
+        []char: buffer "prefix:value"
+        size_t: prefix text\ea_libc\lmx_ea_strcspn(@buffer[0] ":")
+        Standard\assert(prefix = 6)
+        size_t: remaining text\ea_libc\lmx_ea_strlen(@buffer[0]) - prefix
+        Standard\assert(os\memory\ea_libc\lmx_ea_memmove(@buffer[0] @buffer[prefix + 1] remaining) = @buffer[0])
+        Standard\assert(text\ea_libc\lmx_ea_strlen(@buffer[0]) = 5 && Standard\strcmp(@buffer[0] "value") = 0)
+        Standard\puts("overlapping move: prefix:value -> value")
+        return: 0
+```
+
+Получится строка «value» длиной 5. Завершающий нулевой байт переносится вместе с содержимым.
+
+[Прототип C99](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_ea_overlap_move.c&lang=ru&ref=main#line-1) · [Пример LMX](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_ea_overlap_move.lm3&lang=ru&ref=main#line-1)
 
 
 <a id="method-capi_4c096699a7ad0c90"></a>

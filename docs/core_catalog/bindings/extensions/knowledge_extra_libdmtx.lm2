@@ -1,0 +1,25 @@
+include: "../image.lm2"
+include: "<assert.h>" "<stdio.h>" "<string.h>" "dmtx.h"
+
+DmtxNative:
+    DmtxFalseCall:
+        return: image\barcode\libdmtx\DmtxBoolean
+        run:
+            return: c.DmtxFalse
+    ---
+    DmtxFalseCallSignature :: DmtxFalseCall
+    @DmtxFalseCallSignature: DmtxFalse DmtxFalseCall\run
+    DmtxPassCall:
+        return: image\barcode\libdmtx\DmtxPassFail
+        run:
+            return: c.DmtxPass
+    ---
+    DmtxPassCallSignature :: DmtxPassCall
+    @DmtxPassCallSignature: DmtxPass DmtxPassCall\run
+    DmtxUndefinedCall:
+        return: int
+        run:
+            return: c.DmtxUndefined
+    ---
+    DmtxUndefinedCallSignature :: DmtxUndefinedCall
+    @DmtxUndefinedCallSignature: DmtxUndefined DmtxUndefinedCall\run

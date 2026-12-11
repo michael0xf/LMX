@@ -20,6 +20,10 @@ EmptyDirectoryName:
 
 [`tinydir_open`](#method-capi_a1cfc64ca51a6dae)
 
+## Практические примеры
+
+- [Выделить имя и расширение существующего файла](#scenario-more_systems_tinydir_file)
+
 ## Как читать справку
 
 В форме вызова `input_` обозначает значение из таблицы аргументов. До вызова подготовьте объекты и буферы. Сохраняйте их, пока библиотека ими пользуется.
@@ -120,6 +124,35 @@ os\path\tinydir\tinydir_file_open(input_file input_path)
 Источник: [tinydir.h:254](https://github.com/cxong/tinydir/blob/6ba79293a5e4ea015343e20453b4f4595c644515/tinydir.h#L254) · [file_open_sample.c:12](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/tinydir/samples/file_open_sample.c#L12)
 
 **По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Каталог (файловая система)](https://ru.wikipedia.org/wiki/%D0%9A%D0%B0%D1%82%D0%B0%D0%BB%D0%BE%D0%B3_%28%D1%84%D0%B0%D0%B9%D0%BB%D0%BE%D0%B2%D0%B0%D1%8F_%D1%81%D0%B8%D1%81%D1%82%D0%B5%D0%BC%D0%B0%29) · [Репозиторий: tinydir: tinydir_file_open](https://github.com/cxong/tinydir/blob/6ba79293a5e4ea015343e20453b4f4595c644515/tinydir.h#L254)
+
+<a id="scenario-more_systems_tinydir_file"></a>
+**Выделить имя и расширение существующего файла**
+
+Создадим небольшой файл report.csv и запросим его описание через tinydir. Проверка касается реального файла в рабочем каталоге.
+
+```lm3
+include: "../bindings/os.lm2"
+include: "../bindings/standard.lm2"
+
+MoreSystemsTinydirFile:
+    return: int
+    run:
+        @Standard\File: output Standard\fopen("report.csv" "wb")
+        Standard\assert(output != 0)
+        Standard\assert(Standard\fputs("name,value\n" output) >= 0)
+        Standard\assert(Standard\fclose(output) = 0)
+        os\path\tinydir\tinydir_file: file
+        Standard\assert(os\path\tinydir\tinydir_file_open(@file "report.csv") = 0)
+        Standard\assert(file\is_reg != 0 && file\is_dir = 0)
+        Standard\assert(Standard\strcmp(file\name "report.csv") = 0 && Standard\strcmp(file\extension "csv") = 0)
+        Standard\assert(Standard\remove("report.csv") = 0)
+        Standard\puts("file = report.csv; extension = csv")
+        return: 0
+```
+
+Описание различает обычный файл и каталог, возвращает имя report.csv и расширение csv. После проверки временный файл удаляется.
+
+[Прототип C99](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_tinydir_file.c&lang=ru&ref=main#line-1) · [Пример LMX](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_tinydir_file.lm3&lang=ru&ref=main#line-1)
 
 
 <a id="method-capi_9bd6fd5a2929cd21"></a>

@@ -20,6 +20,10 @@ SameEndpoint:
 
 [`cn_endpoint_equals`](#method-capi_250538f5fde876c0)
 
+## Практические примеры
+
+- [Разобрать адрес узла и сравнить конечные точки](#scenario-more_systems_cute_endpoint)
+
 ## Примеры вызовов
 
 [`cn_crypto_random_bytes`](#worked-capi_289e8abe792de50c) · [`cn_server_is_client_connected`](#worked-capi_8a777f03aeffb190) · [`cn_server_pop_event`](#worked-capi_8d16859e2d296079)
@@ -671,6 +675,36 @@ net\cute_net\cn_endpoint_init(input_endpoint input_address_and_port_string)
 Источник: [cute_net.h:277](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_net.h#L277)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: UDP](https://ru.wikipedia.org/wiki/UDP) · [Репозиторий: cute_net](https://github.com/RandyGaul/cute_headers)
+
+<a id="scenario-more_systems_cute_endpoint"></a>
+**Разобрать адрес узла и сравнить конечные точки**
+
+Конечная точка — IP-адрес вместе с номером порта. Разберём 127.0.0.1:4000, затем преобразуем результат обратно в текст.
+
+```lm3
+include: "../bindings/net.lm2"
+include: "../bindings/standard.lm2"
+
+MoreSystemsCuteEndpoint:
+    return: int
+    run:
+        net\cute_net\cn_endpoint_t: first
+        net\cute_net\cn_endpoint_t: restored
+        net\cute_net\cn_endpoint_t: other
+        [128]char: text
+        Standard\assert(net\cute_net\cn_endpoint_init(@first "127.0.0.1:4000") = 0)
+        net\cute_net\cn_endpoint_to_string(first @text[0] 128)
+        Standard\assert(Standard\strcmp(@text[0] "127.0.0.1:4000") = 0)
+        Standard\assert(net\cute_net\cn_endpoint_init(@restored @text[0]) = 0 && net\cute_net\cn_endpoint_equals(first restored))
+        Standard\assert(net\cute_net\cn_endpoint_init(@other "127.0.0.1:4001") = 0 && net\cute_net\cn_endpoint_equals(first other) = 0)
+        Standard\assert(net\cute_net\cn_endpoint_init(@other "invalid") != 0)
+        Standard\puts("endpoint = 127.0.0.1:4000; port change detected")
+        return: 0
+```
+
+Повторный разбор даёт равную конечную точку. Адрес с портом 4001 отличается, а недопустимый текст отвергается; сокеты не открываются.
+
+[Прототип C99](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_cute_endpoint.c&lang=ru&ref=main#line-1) · [Пример LMX](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_cute_endpoint.lm3&lang=ru&ref=main#line-1)
 
 
 <a id="method-capi_5fe3b37bea1cc0a4"></a>

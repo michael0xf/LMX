@@ -1,0 +1,11 @@
+include: "../document.lm2"
+include: "<assert.h>" "<stdio.h>" "<stdint.h>" "pb_encode.h" "pb_decode.h"
+
+NanopbNative:
+    PB_WT_VARINTCall:
+        return: document\binary\nanopb\pb_wire_type_t
+        run:
+            return: c.PB_WT_VARINT
+    ---
+    PB_WT_VARINTCallSignature :: PB_WT_VARINTCall
+    @PB_WT_VARINTCallSignature: PB_WT_VARINT PB_WT_VARINTCall\run

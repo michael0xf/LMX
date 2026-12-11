@@ -95,32 +95,33 @@
 
   Имя выходного файла получим из имени входного, заменив расширение. Затем отдельно выделим новое расширение, чтобы проверить его без повторного разбора пути вручную.
 
-  ```lm2
+  ```lm3
+  include: "../bindings/standard.lm2"
   include: "../bindings/os.lm2"
-  include: "<assert.h>" "<stdio.h>" "<stdlib.h>" "<string.h>"
+  include: "../bindings/extensions/cwalk.lm2"
 
   PathExtension:
       return: int
       run:
           []char: sourcePath "archive/report.csv\0"
           []char: newExtension ".json\0"
-          @char: output c.malloc(128)
+          @char: output Standard\malloc(128)
           const_char_ptr: extension 0
           size_t: length 0
-          c.assert(output != 0)
-          os\path\cwk_path_set_style(c.CWK_STYLE_UNIX)
-          c.assert(os\path\cwk_path_change_extension(@sourcePath[0], @newExtension[0], output, 128) < 128)
-          c.assert(c.strcmp(output, "archive/report.json") = 0)
-          c.assert(os\path\cwk_path_get_extension(output, @extension, @length))
-          c.assert(length = 5 && c.memcmp(extension, ".json", length) = 0)
-          c.puts(output)
-          c.free(output)
+          Standard\assert(output != 0)
+          os\path\cwk_path_set_style(CwalkNative\CWK_STYLE_UNIX())
+          Standard\assert(os\path\cwk_path_change_extension(@sourcePath[0], @newExtension[0], output, 128) < 128)
+          Standard\assert(Standard\strcmp(output, "archive/report.json") = 0)
+          Standard\assert(os\path\cwk_path_get_extension(output, @extension, @length))
+          Standard\assert(length = 5 && Standard\memcmp(extension, ".json", length) = 0)
+          Standard\puts(output)
+          Standard\free(output)
           return: 0
   ```
 
   archive/report.csv превращается в archive/report.json; выделенное расширение — .json длиной 5 байт. Оно указывает внутрь общего буфера и отдельно не освобождается.
 
-  [Прототип C99](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fdata_path_extension.c&lang=ru&ref=main#line-1) · [Пример LMX](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fdata_path_extension.lm2&lang=ru&ref=main#line-1)
+  [Прототип C99](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fdata_path_extension.c&lang=ru&ref=main#line-1) · [Пример LMX](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fdata_path_extension.lm3&lang=ru&ref=main#line-1)
 
 - [`os\path\cwk_path_change_root`](../../docs/core_catalog/bindings/os.lm2#L6230)
 
@@ -558,32 +559,34 @@
 
   Найдём путь от каталога страницы к изображению в соседнем каталоге. Затем восстановим абсолютный адрес по этой ссылке: обратное преобразование проверит выбранную точку отсчёта.
 
-  ```lm2
+  ```lm3
+  include: "../bindings/standard.lm2"
   include: "../bindings/os.lm2"
-  include: "<assert.h>" "<stdio.h>" "<stdlib.h>" "<string.h>"
+  include: "../bindings/extensions/cwalk.lm2"
 
   PathRelative:
       return: int
       run:
           []char: basePath "/srv/site/pages\0"
           []char: imagePath "/srv/site/assets/logo.svg\0"
-          @char: relative c.malloc(128)
-          @char: restored c.malloc(128)
-          c.assert(relative != 0 && restored != 0)
-          os\path\cwk_path_set_style(c.CWK_STYLE_UNIX)
-          c.assert(os\path\cwk_path_get_relative(@basePath[0], @imagePath[0], relative, 128) < 128)
-          c.assert(c.strcmp(relative, "../assets/logo.svg") = 0)
-          c.assert(os\path\cwk_path_get_absolute(@basePath[0], relative, restored, 128) < 128)
-          c.assert(c.strcmp(restored, "/srv/site/assets/logo.svg") = 0)
-          c.printf("link: %s\n", relative)
-          c.free(restored)
-          c.free(relative)
+          @char: relative Standard\malloc(128)
+          @char: restored Standard\malloc(128)
+          Standard\assert(relative != 0 && restored != 0)
+          os\path\cwk_path_set_style(CwalkNative\CWK_STYLE_UNIX())
+          Standard\assert(os\path\cwk_path_get_relative(@basePath[0], @imagePath[0], relative, 128) < 128)
+          Standard\assert(Standard\strcmp(relative, "../assets/logo.svg") = 0)
+          Standard\assert(os\path\cwk_path_get_absolute(@basePath[0], relative, restored, 128) < 128)
+          Standard\assert(Standard\strcmp(restored, "/srv/site/assets/logo.svg") = 0)
+          Standard\assert(Standard\strcmp(relative "../assets/logo.svg") = 0)
+          Standard\puts("link: ../assets/logo.svg")
+          Standard\free(restored)
+          Standard\free(relative)
           return: 0
   ```
 
   От /srv/site/pages до изображения нужна ссылка ../assets/logo.svg. Её разрешение относительно каталога страницы возвращает /srv/site/assets/logo.svg.
 
-  [Прототип C99](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fdata_path_relative.c&lang=ru&ref=main#line-1) · [Пример LMX](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fdata_path_relative.lm2&lang=ru&ref=main#line-1)
+  [Прототип C99](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fdata_path_relative.c&lang=ru&ref=main#line-1) · [Пример LMX](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fdata_path_relative.lm3&lang=ru&ref=main#line-1)
 
 - [`os\path\cwk_path_is_absolute`](../../docs/core_catalog/bindings/os.lm2#L6040)
 
@@ -745,28 +748,29 @@
 
   Выберем Unix-правила разделителей и уберём из пути текущий каталог и переход назад. Это строковое преобразование: существование файла для него не требуется.
 
-  ```lm2
+  ```lm3
+  include: "../bindings/standard.lm2"
   include: "../bindings/os.lm2"
-  include: "<assert.h>" "<stdio.h>" "<stdlib.h>" "<string.h>"
+  include: "../bindings/extensions/cwalk.lm2"
 
   PathNormalize:
       return: int
       run:
           []char: sourcePath "/home/ana/./notes/../report.txt\0"
-          @char: normalized c.malloc(128)
-          c.assert(normalized != 0)
-          os\path\cwk_path_set_style(c.CWK_STYLE_UNIX)
+          @char: normalized Standard\malloc(128)
+          Standard\assert(normalized != 0)
+          os\path\cwk_path_set_style(CwalkNative\CWK_STYLE_UNIX())
           size_t: length os\path\cwk_path_normalize(@sourcePath[0], normalized, 128)
-          c.assert(length < 128 && length = c.strlen(normalized))
-          c.assert(c.strcmp(normalized, "/home/ana/report.txt") = 0)
-          c.puts(normalized)
-          c.free(normalized)
+          Standard\assert(length < 128 && length = Standard\strlen(normalized))
+          Standard\assert(Standard\strcmp(normalized, "/home/ana/report.txt") = 0)
+          Standard\puts(normalized)
+          Standard\free(normalized)
           return: 0
   ```
 
   Путь /home/ana/./notes/../report.txt становится /home/ana/report.txt. Проверяем длину результата и освобождаем буфер.
 
-  [Прототип C99](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fdata_path_normalize.c&lang=ru&ref=main#line-1) · [Пример LMX](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fdata_path_normalize.lm2&lang=ru&ref=main#line-1)
+  [Прототип C99](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fdata_path_normalize.c&lang=ru&ref=main#line-1) · [Пример LMX](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fdata_path_normalize.lm3&lang=ru&ref=main#line-1)
 
 - [`os\path\path_is_absolute`](../../docs/core_catalog/bindings/os.lm2#L6455)
 
@@ -1090,6 +1094,35 @@ SimplifyPath:
 
   **По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Каталог (файловая система)](https://ru.wikipedia.org/wiki/%D0%9A%D0%B0%D1%82%D0%B0%D0%BB%D0%BE%D0%B3_%28%D1%84%D0%B0%D0%B9%D0%BB%D0%BE%D0%B2%D0%B0%D1%8F_%D1%81%D0%B8%D1%81%D1%82%D0%B5%D0%BC%D0%B0%29) · [Репозиторий: tinydir: tinydir_file_open](https://github.com/cxong/tinydir/blob/6ba79293a5e4ea015343e20453b4f4595c644515/tinydir.h#L254)
 
+  <a id="scenario-more_systems_tinydir_file"></a>
+  **Выделить имя и расширение существующего файла**
+
+  Создадим небольшой файл report.csv и запросим его описание через tinydir. Проверка касается реального файла в рабочем каталоге.
+
+  ```lm3
+  include: "../bindings/os.lm2"
+  include: "../bindings/standard.lm2"
+
+  MoreSystemsTinydirFile:
+      return: int
+      run:
+          @Standard\File: output Standard\fopen("report.csv" "wb")
+          Standard\assert(output != 0)
+          Standard\assert(Standard\fputs("name,value\n" output) >= 0)
+          Standard\assert(Standard\fclose(output) = 0)
+          os\path\tinydir\tinydir_file: file
+          Standard\assert(os\path\tinydir\tinydir_file_open(@file "report.csv") = 0)
+          Standard\assert(file\is_reg != 0 && file\is_dir = 0)
+          Standard\assert(Standard\strcmp(file\name "report.csv") = 0 && Standard\strcmp(file\extension "csv") = 0)
+          Standard\assert(Standard\remove("report.csv") = 0)
+          Standard\puts("file = report.csv; extension = csv")
+          return: 0
+  ```
+
+  Описание различает обычный файл и каталог, возвращает имя report.csv и расширение csv. После проверки временный файл удаляется.
+
+  [Прототип C99](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_tinydir_file.c&lang=ru&ref=main#line-1) · [Пример LMX](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_tinydir_file.lm3&lang=ru&ref=main#line-1)
+
 - [`os\path\tinydir_next`](../../docs/core_catalog/bindings/os.lm2#L6586)
 
   **Фрагмент исходного примера:**
@@ -1334,6 +1367,39 @@ SimplifyPath:
 
   **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Путь к файлу](https://ru.wikipedia.org/wiki/%D0%9F%D1%83%D1%82%D1%8C_%D0%BA_%D1%84%D0%B0%D0%B9%D0%BB%D1%83) · [Википедия: Исполняемый файл](https://ru.wikipedia.org/wiki/%D0%98%D1%81%D0%BF%D0%BE%D0%BB%D0%BD%D1%8F%D0%B5%D0%BC%D1%8B%D0%B9_%D1%84%D0%B0%D0%B9%D0%BB) · [Репозиторий: whereami: wai_getExecutablePath](https://github.com/gpakosz/whereami/blob/dcb52a058dc14530ba9ae05e4339bd3ddfae0e0e/src/whereami.h#L41)
 
+  <a id="scenario-more_systems_executable_directory"></a>
+  **Получить каталог выполняемой программы**
+
+  Сначала запросим длину пути исполняемого файла, затем выделим буфер с дополнительным байтом для завершающего нуля.
+
+  ```lm3
+  include: "../bindings/os.lm2"
+  include: "../bindings/standard.lm2"
+
+  MoreSystemsExecutableDirectory:
+      return: int
+      run:
+          int: length os\path\whereami\wai_getExecutablePath(0 0 0)
+          int: directoryEnd 0
+          Standard\assert(length > 0)
+          @char: path Standard\malloc(length + 1)
+          Standard\assert(path != 0)
+          Standard\assert(os\path\whereami\wai_getExecutablePath(path length @directoryEnd) = length)
+          path[length] := 0
+          Standard\assert(path[0] = 47 && directoryEnd > 0 && directoryEnd < length)
+          Standard\assert(path[directoryEnd] = 47)
+          @Standard\File: file Standard\fopen(path "rb")
+          Standard\assert(file != 0)
+          Standard\assert(Standard\fclose(file) = 0)
+          Standard\free(path)
+          Standard\puts("executable path and directory boundary found")
+          return: 0
+  ```
+
+  Повторный запрос заполняет абсолютный путь и смещение конца каталога. Проверим разделитель и существование файла, не привязываясь к имени временного каталога.
+
+  [Прототип C99](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_executable_directory.c&lang=ru&ref=main#line-1) · [Пример LMX](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_executable_directory.lm3&lang=ru&ref=main#line-1)
+
 - [`os\path\wai_getModulePath`](../../docs/core_catalog/bindings/os.lm2#L6651)
 
   **Фрагмент исходного примера:**
@@ -1401,6 +1467,10 @@ PathBufferSize:
 
 [`wai_getExecutablePath`](../../docs/core_catalog/bindings/help/extras_whereami.ru.md#method-capi_5f8b741ff264264e) · [Исходные данные](../../docs/core_catalog/bindings/extras_whereami.help.lm2#L57) · [Проверка вызова](../../docs/core_catalog/bindings/extras_whereami.help.lm2#L74)
 
+**Практические примеры**
+
+- [Получить каталог выполняемой программы](../../docs/core_catalog/bindings/help/extras_whereami.ru.md#scenario-more_systems_executable_directory)
+
 <a id="example-capi_a1cfc64ca51a6dae"></a>
 ### Пример на LMX · `tinydir_open`
 
@@ -1418,3 +1488,7 @@ EmptyDirectoryName:
 Результат −1 означает отказ. Описание каталога ещё нельзя использовать для чтения файлов.
 
 [`tinydir_open`](../../docs/core_catalog/bindings/help/systems_tinydir.ru.md#method-capi_a1cfc64ca51a6dae) · [Исходные данные](../../docs/core_catalog/bindings/systems_tinydir.help.lm2#L52) · [Проверка вызова](../../docs/core_catalog/bindings/systems_tinydir.help.lm2#L66)
+
+**Практические примеры**
+
+- [Выделить имя и расширение существующего файла](../../docs/core_catalog/bindings/help/systems_tinydir.ru.md#scenario-more_systems_tinydir_file)

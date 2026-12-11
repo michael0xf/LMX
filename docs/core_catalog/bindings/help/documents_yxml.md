@@ -129,9 +129,10 @@ Source: [yxml.h:134](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 
 Feed XML one byte at a time and count opening and closing events. Check completion after the last byte, then reuse the parser to detect a mismatched closing tag.
 
-```lm2
+```lm3
+include: "../bindings/standard.lm2"
 include: "../bindings/document.lm2"
-include: "<assert.h>" "<stdio.h>" "<stdlib.h>"
+include: "../bindings/extensions/yxml.lm2"
 
 YxmlStream:
     return: int
@@ -140,25 +141,25 @@ YxmlStream:
         const_char_ptr: input @inputBytes[0]
         []char: invalidBytes "<a></b>\0"
         const_char_ptr: invalid @invalidBytes[0]
-        @char: stack c.malloc(512)
+        @char: stack Standard\malloc(512)
         document\markup\yxml\yxml_t: parser
         document\markup\yxml\yxml_ret_t: event
         int: starts 0
         int: ends 0
         int: rejected 0
         size_t: i 0
-        c.assert(stack != 0)
+        Standard\assert(stack != 0)
         document\markup\yxml_init(@parser, stack, 512)
         while: input[i] != 0
             event := document\markup\yxml_parse(@parser, input[i])
-            c.assert(event >= 0)
-            if: event = c.YXML_ELEMSTART
+            Standard\assert(event >= 0)
+            if: event = YxmlNative\YXML_ELEMSTART()
                 starts := starts + 1
-            if: event = c.YXML_ELEMEND
+            if: event = YxmlNative\YXML_ELEMEND()
                 ends := ends + 1
             i := i + 1
-        c.assert(document\markup\yxml_eof(@parser) = c.YXML_OK)
-        c.assert(starts = 3 && ends = 3)
+        Standard\assert(document\markup\yxml_eof(@parser) = YxmlNative\YXML_OK())
+        Standard\assert(starts = 3 && ends = 3)
         document\markup\yxml_init(@parser, stack, 512)
         i := 0
         while: invalid[i] != 0
@@ -167,15 +168,15 @@ YxmlStream:
                 rejected := 1
                 break
             i := i + 1
-        c.assert(rejected)
-        c.free(stack)
-        c.puts("elements: 3, malformed XML rejected")
+        Standard\assert(rejected)
+        Standard\free(stack)
+        Standard\puts("elements: 3, malformed XML rejected")
         return: 0
 ```
 
 A shelf with two empty book elements produces three starts and three ends. The input `<a></b>` is rejected; release the parser stack after both parses.
 
-[C99 prototype](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fdata_yxml_stream.c&lang=en&ref=main#line-1) · [LMX source](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fdata_yxml_stream.lm2&lang=en&ref=main#line-1)
+[C99 prototype](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fdata_yxml_stream.c&lang=en&ref=main#line-1) · [LMX source](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fdata_yxml_stream.lm3&lang=en&ref=main#line-1)
 
 
 <a id="method-capi_0a12629201f8dfec"></a>

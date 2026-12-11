@@ -602,6 +602,34 @@ For example, a 2 × 3 matrix multiplied by a 3 × 4 matrix gives a 2 × 4 matrix
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Digital signal processing](https://en.wikipedia.org/wiki/Digital_signal_processing) · [Repository: liquid_dsp: dotprod_rrrf_execute](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L1404)
 
+  <a id="scenario-more_science_three_tap_smoothing"></a>
+  **Smoothing with three coefficients**
+
+  Smooth samples [2,4,6] with weights [0.25,0.5,0.25]. A dot-product object stores the coefficients for repeated use.
+
+  ```lm3
+  include: "../bindings/standard.lm2"
+  include: "../bindings/extensions/acoustic_liquid_dsp.lm2"
+
+  ThreeTapSmoothing:
+      return: int
+      run:
+          [3]float: weights [0.25, 0.5, 0.25]
+          [3]float: samples [2, 4, 6]
+          float: result
+          audio\dsp\liquid_dsp\dotprod_rrrf: filter audio\dsp\dotprod_rrrf_create(@weights[0] 3)
+          Standard\assert(filter != 0)
+          Standard\assert(audio\dsp\dotprod_rrrf_execute(filter @samples[0] @result) = LiquidDspNative\okay())
+          Standard\assert(result = 4)
+          Standard\assert(audio\dsp\dotprod_rrrf_destroy(filter) = LiquidDspNative\okay())
+          Standard\puts("three-tap smoothed sample = 4")
+          return: 0
+  ```
+
+  The result is 4: 0.25·2+0.5·4+0.25·6. The weights sum to 1, so a constant signal would retain its level.
+
+  [C99 prototype](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_science_three_tap_smoothing.c&lang=en&ref=main#line-1) · [LMX source](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_science_three_tap_smoothing.lm3&lang=en&ref=main#line-1)
+
 - [`audio\dsp\dotprod_rrrf_print`](../../docs/core_catalog/bindings/audio.lm2#L6293)
 
   Print dotprod object internals to standard output

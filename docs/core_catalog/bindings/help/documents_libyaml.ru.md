@@ -19,6 +19,10 @@ DepthWithinLimit:
 
 [`yaml_get_max_nest_level`](#method-capi_1a91736824a0826b)
 
+## Практические примеры
+
+- [Прочитать последовательность YAML](#scenario-more_data_yaml_sequence)
+
 ## Примеры вызовов
 
 [`yaml_emitter_set_width`](#worked-capi_f3e7d40768469049) · [`yaml_get_version_string`](#worked-capi_fe32af449fdb6bfb)
@@ -1336,6 +1340,43 @@ document\config\libyaml\yaml_parser_load(input_parser input_document)
 Источник: [yaml.h:1457](https://github.com/yaml/libyaml/blob/1ebd83d894d4fc476a23977e85a2164c28aadf6b/include/yaml.h#L1457) · [yaml.h:1451](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libyaml/include/yaml.h#L1451) · [yaml.h:1450](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libyaml/include/yaml.h#L1450)
 
 **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: YAML](https://ru.wikipedia.org/wiki/YAML) · [Репозиторий: libyaml: yaml_parser_load](https://github.com/yaml/libyaml/blob/1ebd83d894d4fc476a23977e85a2164c28aadf6b/include/yaml.h#L1457)
+
+<a id="scenario-more_data_yaml_sequence"></a>
+**Прочитать последовательность YAML**
+
+Загрузим YAML-последовательность из двух скалярных значений. Элементы последовательности хранят номера узлов; сам узел получим через yaml_document_get_node.
+
+```lm3
+include: "../bindings/document.lm2"
+include: "../bindings/standard.lm2"
+include: "../bindings/extensions/documents_libyaml.lm2"
+
+YamlSequence:
+    return: int
+    run:
+        []char: input "- red\n- blue\n\0"
+        document\config\libyaml\yaml_parser_t: parser
+        document\config\libyaml\yaml_document_t: yamlDocument
+        Standard\assert(document\config\yaml_parser_initialize(@parser))
+        document\config\yaml_parser_set_input_string(@parser, (cast: (const_uchar_ptr) @input[0]), 13)
+        Standard\assert(document\config\yaml_parser_load(@parser, @yamlDocument))
+        @document\config\libyaml\yaml_node_t: root document\config\yaml_document_get_root_node(@yamlDocument)
+        Standard\assert(root != 0 && root\type = YamlNative\YAML_SEQUENCE_NODE())
+        Standard\assert(YamlNative\sequenceLength(root) = 2)
+        @document\config\libyaml\yaml_node_t: first document\config\yaml_document_get_node(@yamlDocument, root\data\sequence\items\start[0])
+        @document\config\libyaml\yaml_node_t: second document\config\yaml_document_get_node(@yamlDocument, root\data\sequence\items\start[1])
+        Standard\assert(first\type = YamlNative\YAML_SCALAR_NODE() && second\type = YamlNative\YAML_SCALAR_NODE())
+        Standard\assert(Standard\strcmp((cast: (const_char_ptr) first\data\scalar\value), "red") = 0)
+        Standard\assert(Standard\strcmp((cast: (const_char_ptr) second\data\scalar\value), "blue") = 0)
+        document\config\yaml_document_delete(@yamlDocument)
+        document\config\yaml_parser_delete(@parser)
+        Standard\puts("YAML colors: red, blue")
+        return: 0
+```
+
+Проверим два элемента и строки red и blue. Сначала удалим документ, владеющий узлами, затем состояние парсера.
+
+[Прототип C99](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_data_yaml_sequence.c&lang=ru&ref=main#line-1) · [Пример LMX](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_data_yaml_sequence.lm3&lang=ru&ref=main#line-1)
 
 
 <a id="method-capi_3c71e56ca4bb5cc4"></a>

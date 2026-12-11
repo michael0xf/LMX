@@ -115,6 +115,33 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Алгоритм Левенберга — Марквардта](https://ru.wikipedia.org/wiki/%D0%90%D0%BB%D0%B3%D0%BE%D1%80%D0%B8%D1%82%D0%BC_%D0%9B%D0%B5%D0%B2%D0%B5%D0%BD%D0%B1%D0%B5%D1%80%D0%B3%D0%B0_%E2%80%94_%D0%9C%D0%B0%D1%80%D0%BA%D0%B2%D0%B0%D1%80%D0%B4%D1%82%D0%B0) · [Репозиторий: cminpack: hybrd1](https://github.com/devernay/cminpack/blob/49a7ea4e6edf5c7cd4850a163d8530c3f7d8638c/include/cminpack.h#L215)
 
+  <a id="scenario-more_science_nonlinear_square_root"></a>
+  **Корень нелинейного уравнения**
+
+  Найдём положительный корень x²−2=0 гибридным методом MINPACK. Начальное приближение 1 задаёт нужную ветвь; массив рабочей памяти для одной переменной содержит восемь элементов.
+
+  ```lm3
+  include: "../bindings/standard.lm2"
+  include: "../bindings/extensions/numeric_extra_cminpack.lm2"
+
+  NonlinearSquareRoot:
+      return: int
+      run:
+          [1]double: x [1]
+          [1]double: residual
+          [8]double: work
+          int: status math\fit\hybrd1(CminpackNative\squareRootResidual() 0 1 @x[0] @residual[0] 1e-10 @work[0] 8)
+          Standard\assert(status = 1)
+          Standard\assert(math\fabs(x[0] - math\sqrt(2.0)) < 1e-10)
+          Standard\assert(math\fabs(residual[0]) < 1e-12)
+          Standard\puts("root of x^2 - 2 = sqrt(2); residual < 1e-12")
+          return: 0
+  ```
+
+  Получаем √2 с абсолютной ошибкой меньше 10⁻¹⁰. Проверим статус сходимости и невязку меньше 10⁻¹².
+
+  [Прототип C99](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_science_nonlinear_square_root.c&lang=ru&ref=main#line-1) · [Пример LMX](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_science_nonlinear_square_root.lm3&lang=ru&ref=main#line-1)
+
 - [`math\fit\hybrd`](../../docs/core_catalog/bindings/math.lm2#L2274)
 
   **Форма вызова [`hybrd`](../../docs/core_catalog/bindings/math.lm2#L2274):**
@@ -321,6 +348,33 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Алгоритм Левенберга — Марквардта](https://ru.wikipedia.org/wiki/%D0%90%D0%BB%D0%B3%D0%BE%D1%80%D0%B8%D1%82%D0%BC_%D0%9B%D0%B5%D0%B2%D0%B5%D0%BD%D0%B1%D0%B5%D1%80%D0%B3%D0%B0_%E2%80%94_%D0%9C%D0%B0%D1%80%D0%BA%D0%B2%D0%B0%D1%80%D0%B4%D1%82%D0%B0) · [Исходники автора: cmpfit](https://pages.physics.wisc.edu/~craigm/idl/cmpfit.html)
 
+  <a id="scenario-more_science_fit_calibration_line"></a>
+  **Подбор линейной калибровки**
+
+  Подберём свободный член и наклон по четырём точкам (0,1), (1,3), (2,5), (3,7), начиная с нулевых параметров. Функция невязок возвращает разность модели и каждого измерения.
+
+  ```lm3
+  include: "../bindings/standard.lm2"
+  include: "../bindings/extensions/base_cmpfit.lm2"
+
+  FitCalibrationLine:
+      return: int
+      run:
+          [2]double: parameters [0, 0]
+          math\fit\cmpfit\mp_result: result
+          Standard\memset(@result 0 sizeof(result))
+          int: status math\fit\mpfit(CmpfitNative\calibrationResidual() 4 2 @parameters[0] 0 0 0 @result)
+          Standard\assert(status >= CmpfitNative\chiConverged() && status <= CmpfitNative\directionConverged())
+          Standard\assert(math\fabs(parameters[0] - 1) < 1e-9 && math\fabs(parameters[1] - 2) < 1e-9)
+          Standard\assert(result\bestnorm < 1e-18)
+          Standard\puts("fitted calibration: y = 1 + 2*x")
+          return: 0
+  ```
+
+  Метод наименьших квадратов находит y=1+2x. Проверим оба параметра с допуском 10⁻⁹, положительный статус сходимости и сумму квадратов невязок меньше 10⁻¹⁸.
+
+  [Прототип C99](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_science_fit_calibration_line.c&lang=ru&ref=main#line-1) · [Пример LMX](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_science_fit_calibration_line.lm3&lang=ru&ref=main#line-1)
+
 <a id="example-capi_093ab4309a828439"></a>
 ### Пример на LMX · `mpfit`
 
@@ -344,6 +398,10 @@ MissingResidualFunction:
 Код `MP_ERR_FUNC` (−17) означает, что вычислять отклонение нечем. Это позволяет сообщить о пропущенном аргументе до начала подгонки.
 
 [`mpfit`](../../docs/core_catalog/bindings/help/base_cmpfit.ru.md#method-capi_093ab4309a828439) · [Исходные данные](../../docs/core_catalog/bindings/base_cmpfit.help.lm2#L83) · [Проверка вызова](../../docs/core_catalog/bindings/base_cmpfit.help.lm2#L103)
+
+**Практические примеры**
+
+- [Подбор линейной калибровки](../../docs/core_catalog/bindings/help/base_cmpfit.ru.md#scenario-more_science_fit_calibration_line)
 
 <a id="purpose-configuration"></a>
 ## Параметры и рабочая память
@@ -623,3 +681,7 @@ ResidualLength:
 Квадраты дают в сумме 25. Евклидова норма равна 5.
 
 [`enorm`](../../docs/core_catalog/bindings/help/numeric_extra_cminpack.ru.md#method-capi_a3b86c2a6774e584) · [Исходные данные](../../docs/core_catalog/bindings/numeric_extra_cminpack.help.lm2#L53) · [Проверка вызова](../../docs/core_catalog/bindings/numeric_extra_cminpack.help.lm2#L67)
+
+**Практические примеры**
+
+- [Корень нелинейного уравнения](../../docs/core_catalog/bindings/help/numeric_extra_cminpack.ru.md#scenario-more_science_nonlinear_square_root)

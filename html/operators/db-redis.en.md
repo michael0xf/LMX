@@ -1504,6 +1504,10 @@ The length fields and line breaks bring the command to 14 bytes. Release the str
 
 [`redisFormatSdsCommandArgv`](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_4a84191e1a0e863d) · [Reference inputs](../../docs/core_catalog/bindings/databases_hiredis.help.lm2#L65) · [Call check](../../docs/core_catalog/bindings/databases_hiredis.help.lm2#L87)
 
+**Practical examples**
+
+- [Parse a Redis reply in chunks](../../docs/core_catalog/bindings/help/databases_hiredis.md#scenario-more_data_hiredis_resp)
+
 <a id="purpose-replies"></a>
 ## Replies and protocol parsing
 
@@ -1832,6 +1836,40 @@ The RESP parser accepts byte chunks and builds a reply tree. Numeric helpers par
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_c5165d3c00919540).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
+
+  <a id="scenario-more_data_hiredis_resp"></a>
+  **Parse a Redis reply in chunks**
+
+  Feed the Redis RESP parser an array containing the string name and integer 42. Split the input inside the final number; no complete reply exists until the remaining bytes arrive.
+
+  ```lm3
+  include: "../bindings/db.lm2"
+  include: "../bindings/standard.lm2"
+  include: "../bindings/extensions/databases_hiredis.lm2"
+
+  HiredisResp:
+      return: int
+      run:
+          @db\redis\hiredis\redisReader: reader db\redis\redisReaderCreate()
+          @: decoded 0
+          Standard\assert(reader != 0)
+          Standard\assert(db\redis\redisReaderFeed(reader, "*2\r\n$4\r\nname\r\n:4", 16) = HiredisNative\REDIS_OK())
+          Standard\assert(db\redis\redisReaderGetReply(reader, @decoded) = HiredisNative\REDIS_OK() && decoded = 0)
+          Standard\assert(db\redis\redisReaderFeed(reader, "2\r\n", 3) = HiredisNative\REDIS_OK())
+          Standard\assert(db\redis\redisReaderGetReply(reader, @decoded) = HiredisNative\REDIS_OK() && decoded != 0)
+          @HiredisNative\Reply: reply (cast: (@HiredisNative\Reply) decoded)
+          Standard\assert(reply\type = HiredisNative\REDIS_REPLY_ARRAY() && reply\elements = 2)
+          Standard\assert(reply\element[0]\type = HiredisNative\REDIS_REPLY_STRING() && Standard\strcmp(reply\element[0]\str, "name") = 0)
+          Standard\assert(reply\element[1]\type = HiredisNative\REDIS_REPLY_INTEGER() && reply\element[1]\integer = 42)
+          db\redis\freeReplyObject(reply)
+          db\redis\redisReaderFree(reader)
+          Standard\puts("RESP reply: name, 42")
+          return: 0
+  ```
+
+  The second chunk completes a two-element array with the expected types and values. Freeing the reply recursively releases its elements, then release the parser.
+
+  [C99 prototype](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_data_hiredis_resp.c&lang=en&ref=main#line-1) · [LMX source](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_data_hiredis_resp.lm3&lang=en&ref=main#line-1)
 
 - [`db\redis\redisReaderFree`](../../docs/core_catalog/bindings/db.lm2#L20274)
 

@@ -354,6 +354,37 @@ A value belongs to the current thread and a thread-local storage key.
 
   **Further reading:** [DevDocs: Concurrency support (related C reference)](https://devdocs.io/c/thread) · [Wikipedia: C11 (C standard revision)](https://en.wikipedia.org/wiki/C11_%28C_standard_revision%29) · [Repository: tinycthread: tss_create](https://github.com/tinycthread/tinycthread/blob/8d1608be0e9b47d7d80c1ce28efa5608da5fd1b5/source/tinycthread.h#L410)
 
+  <a id="scenario-more_systems_thread_local_slot"></a>
+  **Keep context in a thread-local slot**
+
+  Create a thread-local storage key and associate it with a counter’s address. Such a slot lets helper code find the current thread’s context.
+
+  ```lm3
+  include: "../bindings/os.lm2"
+  include: "../bindings/standard.lm2"
+  include: "../bindings/extensions/systems_tinycthread.lm2"
+
+  MoreSystemsThreadLocalSlot:
+      return: int
+      run:
+          os\thread\tinycthread\tss_t: key
+          int: counter 42
+          Standard\assert(os\thread\tinycthread\tss_create(@key 0) = TinycthreadNative\thrd_success())
+          Standard\assert(os\thread\tinycthread\tss_get(key) = 0)
+          Standard\assert(os\thread\tinycthread\tss_set(key @counter) = TinycthreadNative\thrd_success())
+          @int: saved os\thread\tinycthread\tss_get(key)
+          Standard\assert(saved = @counter && saved[0] = 42)
+          Standard\assert(os\thread\tinycthread\tss_set(key 0) = TinycthreadNative\thrd_success())
+          Standard\assert(os\thread\tinycthread\tss_get(key) = 0)
+          os\thread\tinycthread\tss_delete(key)
+          Standard\puts("thread-local slot: 42, then empty")
+          return: 0
+  ```
+
+  Reading the slot returns the same address and the value 42. Clearing it leaves an empty slot; deleting the key does not free the counter.
+
+  [C99 prototype](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_thread_local_slot.c&lang=en&ref=main#line-1) · [LMX source](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_thread_local_slot.lm3&lang=en&ref=main#line-1)
+
 - [`os\thread\tss_delete`](../../docs/core_catalog/bindings/os.lm2#L13362)
 
   Delete a thread-specific storage. The function releases any resources used by the given thread-specific storage.
@@ -1585,6 +1616,10 @@ SameThread:
 Result 0 indicates distinct threads, regardless of the representation of their identifiers.
 
 [`thrd_equal`](../../docs/core_catalog/bindings/help/systems_tinycthread.md#method-capi_dd46ba538bf8ad27) · [Reference inputs](../../docs/core_catalog/bindings/systems_tinycthread.help.lm2#L53) · [Call check](../../docs/core_catalog/bindings/systems_tinycthread.help.lm2#L67)
+
+**Practical examples**
+
+- [Keep context in a thread-local slot](../../docs/core_catalog/bindings/help/systems_tinycthread.md#scenario-more_systems_thread_local_slot)
 
 ### Signals and handlers
 
@@ -3918,6 +3953,34 @@ Waiting acquires a permit and post makes a permit available to a waiting partici
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_cute_sync.md#method-capi_152910621df72896).
 
   **Further reading:** [DevDocs: Concurrency support (related C reference)](https://devdocs.io/c/thread) · [Wikipedia: Semaphore (programming)](https://en.wikipedia.org/wiki/Semaphore_%28programming%29) · [Wikipedia: Synchronization (computer science)](https://en.wikipedia.org/wiki/Synchronization_%28computer_science%29) · [Wikipedia: Concurrent computing](https://en.wikipedia.org/wiki/Concurrent_computing) · [Repository: cute_sync](https://github.com/RandyGaul/cute_headers)
+
+  <a id="scenario-more_systems_cute_semaphore"></a>
+  **Track available slots with a semaphore**
+
+  A semaphore counts available permits. Start with two permits and acquire them using the nonblocking try operation.
+
+  ```lm3
+  include: "../bindings/os.lm2"
+  include: "../bindings/standard.lm2"
+
+  MoreSystemsCuteSemaphore:
+      return: int
+      run:
+          os\thread\cute_sync\cute_semaphore_t: slots os\thread\cute_sync\cute_semaphore_create(2)
+          Standard\assert(os\thread\cute_sync\cute_semaphore_try(@slots))
+          Standard\assert(os\thread\cute_sync\cute_semaphore_try(@slots))
+          Standard\assert(os\thread\cute_sync\cute_semaphore_try(@slots) = 0)
+          Standard\assert(os\thread\cute_sync\cute_semaphore_post(@slots))
+          Standard\assert(os\thread\cute_sync\cute_semaphore_try(@slots))
+          Standard\assert(os\thread\cute_sync\cute_semaphore_try(@slots) = 0)
+          os\thread\cute_sync\cute_semaphore_destroy(@slots)
+          Standard\puts("semaphore: 2 permits consumed, 1 returned and consumed")
+          return: 0
+  ```
+
+  The first two attempts succeed and the third reports no available slot. Returning one permit lets the next attempt succeed.
+
+  [C99 prototype](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_cute_semaphore.c&lang=en&ref=main#line-1) · [LMX source](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_cute_semaphore.lm3&lang=en&ref=main#line-1)
 
 - [`os\thread\cute_semaphore_destroy`](../../docs/core_catalog/bindings/os.lm2#L11035)
 
@@ -6467,6 +6530,10 @@ JobsLeft:
 Eight jobs remain at the time of the read. Another thread may change the count before the next read.
 
 [`cute_atomic_get`](../../docs/core_catalog/bindings/help/bundles_extra_cute_sync.md#method-capi_1485a27592554898) · [Reference inputs](../../docs/core_catalog/bindings/bundles_extra_cute_sync.help.lm2#L47) · [Call check](../../docs/core_catalog/bindings/bundles_extra_cute_sync.help.lm2#L60)
+
+**Practical examples**
+
+- [Track available slots with a semaphore](../../docs/core_catalog/bindings/help/bundles_extra_cute_sync.md#scenario-more_systems_cute_semaphore)
 
 ### Memory and synchronization barriers
 

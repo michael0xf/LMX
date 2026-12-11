@@ -424,6 +424,10 @@ MessagePackRevision:
 
 [`cmp_mp_version`](../../docs/core_catalog/bindings/help/archives_cmp.ru.md#method-capi_08f8746b69de6589) · [Исходные данные](../../docs/core_catalog/bindings/archives_cmp.help.lm2#L41) · [Проверка вызова](../../docs/core_catalog/bindings/archives_cmp.help.lm2#L53)
 
+**Практические примеры**
+
+- [Записать и прочитать массив MessagePack](../../docs/core_catalog/bindings/help/archives_cmp.ru.md#scenario-more_data_cmp_messagepack)
+
 <a id="purpose-trees"></a>
 ## Деревья и обход
 

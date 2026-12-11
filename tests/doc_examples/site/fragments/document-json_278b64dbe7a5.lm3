@@ -1,0 +1,23 @@
+  include: "../bindings/standard.lm2"
+  include: "../bindings/document.lm2"
+
+  JsonArrayTotal:
+      return: int
+      run:
+          []char: pricesJson "{\"prices\":[12,18,7]}\0"
+          []char: pricesKey "prices\0"
+          @document\json\cjson\cJSON: root document\json\Parse(@pricesJson[0])
+          Standard\assert(root != 0)
+          @document\json\cjson\cJSON: prices document\json\GetObjectItemCaseSensitive(root, @pricesKey[0])
+          Standard\assert(document\json\IsArray(prices))
+          int: count document\json\GetArraySize(prices)
+          double: total 0
+          int: i 0
+          while: i < count
+              total := total + document\json\GetNumberValue(document\json\GetArrayItem(prices, i))
+              i := i + 1
+          Standard\assert(count = 3 && total = 37)
+          document\json\Delete(root)
+          Standard\assert(count = 3 && total = 37)
+          Standard\puts("prices: 3, total: 37")
+          return: 0

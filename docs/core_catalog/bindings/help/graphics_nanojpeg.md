@@ -19,6 +19,10 @@ The decoder reports a width of 16. The right half starts at zero-based column 8.
 
 [`njGetWidth`](#method-capi_ce856e10ad48ded1)
 
+## Practical examples
+
+- [Decode a grey JPEG image](#scenario-more_systems_jpeg_gray)
+
 ## Function examples
 
 [`njGetHeight`](#worked-capi_37f50cffca86a3bb)
@@ -250,6 +254,39 @@ image\nanojpeg\njInit()
 Source: [nanojpeg.c:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nanojpeg/nanojpeg.c#L127) · [nanojpeg.c:130](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nanojpeg/nanojpeg.c#L130)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: JPEG](https://en.wikipedia.org/wiki/JPEG) · [Repository: nanojpeg](https://svn.emphy.de/nanojpeg/!svn/bc/21/trunk/nanojpeg/)
+
+<a id="scenario-more_systems_jpeg_gray"></a>
+**Decode a grey JPEG image**
+
+Decode an 8 × 8 JPEG of constant intensity 128 from memory. A greyscale image produces one output byte per pixel.
+
+```lm3
+include: "../bindings/image.lm2"
+include: "../bindings/standard.lm2"
+include: "../bindings/extensions/graphics_nanojpeg.lm2"
+include: "fixtures/more_systems_media.lm3"
+
+MoreSystemsJpegGray:
+    return: int
+    run:
+        image\nanojpeg\njInit()
+        Standard\assert(image\nanojpeg\njDecode(@SystemsFixtures\jpeg[0] length(SystemsFixtures\jpeg)) = NanojpegNative\NJ_OK())
+        Standard\assert(image\nanojpeg\njGetWidth() = 8 && image\nanojpeg\njGetHeight() = 8 && image\nanojpeg\njIsColor() = 0)
+        Standard\assert(image\nanojpeg\njGetImageSize() = 64)
+        @uchar: pixels image\nanojpeg\njGetImage()
+        Standard\assert(pixels != 0)
+        int: i 0
+        while: i < 64
+            Standard\assert(pixels[i] = 128)
+            i += 1
+        image\nanojpeg\njDone()
+        Standard\puts("JPEG: 8x8 grey, all pixels = 128")
+        return: 0
+```
+
+The output contains 64 bytes, all equal to 128. Finishing releases the decoder’s internal image.
+
+[C99 prototype](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_jpeg_gray.c&lang=en&ref=main#line-1) · [LMX source](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_jpeg_gray.lm3&lang=en&ref=main#line-1)
 
 
 <a id="method-capi_782971db28315e2c"></a>

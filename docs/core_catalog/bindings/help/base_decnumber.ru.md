@@ -20,6 +20,10 @@ SavedFlag:
 
 [`decContextTestSavedStatus`](#method-capi_29b390a260c00729)
 
+## Практические примеры
+
+- [Точная сумма десятичных цен](#scenario-more_science_decimal_invoice)
+
 ## Примеры вызовов
 
 [`decContextTestEndian`](#worked-capi_ccd6f7c45cce979e) · [`decContextTestStatus`](#worked-capi_fe75137035c1e9cb) · [`decDoubleCanonical`](#worked-capi_2eca16938b6c5ecc) · [`decDoubleClass`](#worked-capi_ac31d07fe619328e)
@@ -625,6 +629,38 @@ number\decimal\decnumber\decDoubleAdd(input_arg1 input_arg2 input_arg3 input_arg
 Источник: [decDouble.h:84](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decDouble.h#L84) · [decBasic.c:1102](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L1102) · [decDouble.c:72](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decDouble.c#L72) · [decNumberLocal.h:1](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumberLocal.h#L1)
 
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Десятичная система счисления](https://ru.wikipedia.org/wiki/%D0%94%D0%B5%D1%81%D1%8F%D1%82%D0%B8%D1%87%D0%BD%D0%B0%D1%8F_%D1%81%D0%B8%D1%81%D1%82%D0%B5%D0%BC%D0%B0_%D1%81%D1%87%D0%B8%D1%81%D0%BB%D0%B5%D0%BD%D0%B8%D1%8F) · [Википедия: Десятичное число с плавающей запятой](https://ru.wikipedia.org/wiki/%D0%94%D0%B5%D1%81%D1%8F%D1%82%D0%B8%D1%87%D0%BD%D0%BE%D0%B5_%D1%87%D0%B8%D1%81%D0%BB%D0%BE_%D1%81_%D0%BF%D0%BB%D0%B0%D0%B2%D0%B0%D1%8E%D1%89%D0%B5%D0%B9_%D0%B7%D0%B0%D0%BF%D1%8F%D1%82%D0%BE%D0%B9) · [Исходники автора: decnumber](https://speleotrove.com/decimal/decnumber.html)
+
+<a id="scenario-more_science_decimal_invoice"></a>
+**Точная сумма десятичных цен**
+
+Сложим цены 0,10 и 0,20 в десятичном формате decDouble. Контекст задаёт точность и правила округления.
+
+```lm3
+include: "../bindings/standard.lm2"
+include: "../bindings/extensions/base_decnumber.lm2"
+
+DecimalInvoice:
+    return: int
+    run:
+        number\decimal\decnumber\decContext: ctx
+        number\decimal\decnumber\decDouble: a
+        number\decimal\decnumber\decDouble: b
+        number\decimal\decnumber\decDouble: total
+        [25]char: text
+        number\decimal\decContextDefault(@ctx DecNumberNative\decimal64Context())
+        number\decimal\decDoubleFromString(@a "0.10" @ctx)
+        number\decimal\decDoubleFromString(@b "0.20" @ctx)
+        number\decimal\decDoubleAdd(@total @a @b @ctx)
+        number\decimal\decDoubleToString(@total @text[0])
+        Standard\assert(Standard\strcmp(@text[0] "0.30") = 0)
+        Standard\assert(ctx\status = 0)
+        Standard\puts("decimal total = 0.30")
+        return: 0
+```
+
+Получаем строку 0.30 без ошибки двоичного представления десятых; флаги контекста подтверждают точное вычисление.
+
+[Прототип C99](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_science_decimal_invoice.c&lang=ru&ref=main#line-1) · [Пример LMX](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_science_decimal_invoice.lm3&lang=ru&ref=main#line-1)
 
 
 <a id="method-capi_357b00c9585bd4e7"></a>

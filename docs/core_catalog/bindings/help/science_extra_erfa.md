@@ -19,6 +19,10 @@ Adding a full turn gives about 6.183 radians without changing the direction.
 
 [`eraAnp`](#method-capi_d75e5c4f7bf302fb)
 
+## Practical examples
+
+- [A calendar date and Julian day](#scenario-more_science_calendar_julian_day)
+
 ## Function examples
 
 [`eraAnpm`](#worked-capi_f8c98d4361137977) · [`eraEpb`](#worked-capi_cff463e139ba6d73) · [`eraEpj`](#worked-capi_2d019c8fcddcccef) · [`eraEpv00`](#worked-capi_a181ee2fab5178d3)
@@ -1884,6 +1888,36 @@ astro\erfa\eraCal2jd(input_iy input_im input_id input_djm0 input_djm)
 Source: [erfa.h:50](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfa.h#L50) · [erfa.h:51](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfa.h#L51) · [cal2jd.c:17](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/cal2jd.c#L17) · [cal2jd.c:16](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/cal2jd.c#L16) · [cal2jd.c:13](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/cal2jd.c#L13)
 
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Astronomy](https://en.wikipedia.org/wiki/Astronomy) · [Repository: erfa](https://github.com/liberfa/erfa)
+
+<a id="scenario-more_science_calendar_julian_day"></a>
+**A calendar date and Julian day**
+
+Convert midnight on 1 January 2000 to a two-part Julian date. Keeping two parts preserves precision when working with small time intervals.
+
+```lm3
+include: "../bindings/standard.lm2"
+include: "../bindings/astro.lm2"
+
+CalendarJulianDay:
+    return: int
+    run:
+        double: base
+        double: day
+        double: fraction
+        int: year
+        int: month
+        int: date
+        Standard\assert(astro\eraCal2jd(2000 1 1 @base @day) = 0)
+        Standard\assert(base + day = 2451544.5)
+        Standard\assert(astro\eraJd2cal(base day @year @month @date @fraction) = 0)
+        Standard\assert(year = 2000 && month = 1 && date = 1 && fraction = 0)
+        Standard\puts("2000-01-01 00:00 = JD 2451544.5; calendar round trip passed")
+        return: 0
+```
+
+The parts sum to 2451544.5; conversion back yields 2000-01-01 with a zero fraction of a day.
+
+[C99 prototype](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_science_calendar_julian_day.c&lang=en&ref=main#line-1) · [LMX source](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_science_calendar_julian_day.lm3&lang=en&ref=main#line-1)
 
 
 <a id="method-capi_f257df4a71838d8e"></a>

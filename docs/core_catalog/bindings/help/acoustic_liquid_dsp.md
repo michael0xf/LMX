@@ -19,6 +19,10 @@ Shifting right by 16 bits leaves the major version, 1. This groups all 1.x relea
 
 [`liquid_libversion_number`](#method-capi_39a0f53f6dcd0327)
 
+## Practical examples
+
+- [Smoothing with three coefficients](#scenario-more_science_three_tap_smoothing)
+
 ## Function examples
 
 [`agc_crcf_get_bandwidth`](#worked-capi_df1fb95fb188e1e6) · [`ampmodem_get_delay_mod`](#worked-capi_abf1ece6d24e7bbf) · [`asgramf_copy`](#worked-capi_e7d30974669dabfa) · [`bpacketgen_get_packet_len`](#worked-capi_a2d1a1fc5c72f1bd)
@@ -11011,6 +11015,34 @@ execute vectorized structured inner dot product
 Source: [dotprod_rrrf.av.c:181](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/dotprod/src/dotprod_rrrf.av.c#L181) · [liquid.h:1396](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L1396) · [liquid.h:1404](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L1404)
 
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Digital signal processing](https://en.wikipedia.org/wiki/Digital_signal_processing) · [Repository: liquid_dsp: dotprod_rrrf_execute](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L1404)
+
+<a id="scenario-more_science_three_tap_smoothing"></a>
+**Smoothing with three coefficients**
+
+Smooth samples [2,4,6] with weights [0.25,0.5,0.25]. A dot-product object stores the coefficients for repeated use.
+
+```lm3
+include: "../bindings/standard.lm2"
+include: "../bindings/extensions/acoustic_liquid_dsp.lm2"
+
+ThreeTapSmoothing:
+    return: int
+    run:
+        [3]float: weights [0.25, 0.5, 0.25]
+        [3]float: samples [2, 4, 6]
+        float: result
+        audio\dsp\liquid_dsp\dotprod_rrrf: filter audio\dsp\dotprod_rrrf_create(@weights[0] 3)
+        Standard\assert(filter != 0)
+        Standard\assert(audio\dsp\dotprod_rrrf_execute(filter @samples[0] @result) = LiquidDspNative\okay())
+        Standard\assert(result = 4)
+        Standard\assert(audio\dsp\dotprod_rrrf_destroy(filter) = LiquidDspNative\okay())
+        Standard\puts("three-tap smoothed sample = 4")
+        return: 0
+```
+
+The result is 4: 0.25·2+0.5·4+0.25·6. The weights sum to 1, so a constant signal would retain its level.
+
+[C99 prototype](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_science_three_tap_smoothing.c&lang=en&ref=main#line-1) · [LMX source](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_science_three_tap_smoothing.lm3&lang=en&ref=main#line-1)
 
 
 <a id="method-capi_f28f782731669b4d"></a>

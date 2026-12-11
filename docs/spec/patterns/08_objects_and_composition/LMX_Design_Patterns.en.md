@@ -13,7 +13,7 @@ All ten original patterns are retained and reviewed for useful operands and sepa
 
 ## Catalog
 
-### 072. [Dependency Injection](072_dependency_injection_comparision.md)
+### 072. [Dependency Injection](072_dependency_injection_comparision.en.md)
 
 The composition root supplies a ready dependency to the client.
 
@@ -23,7 +23,7 @@ The composition root supplies a ready dependency to the client.
 
 LMX uses call injection; Java/Python use constructor injection. The source contract is the same: ()→int with no additional effects.
 
-### 073. [Service Locator](073_service_locator_comparision.md)
+### 073. [Service Locator](073_service_locator_comparision.en.md)
 
 The client retrieves a service from an explicitly chosen registry.
 
@@ -33,7 +33,7 @@ The client retrieves a service from an explicitly chosen registry.
 
 Unlike DI, the client requests the concrete service within its own logic. Every version uses one fixed key and a defined fallback.
 
-### 074. [Null Object](074_null_object_comparision.md)
+### 074. [Null Object](074_null_object_comparision.en.md)
 
 A neutral implementation satisfies the same contract so the client needs no null check.
 
@@ -43,7 +43,7 @@ A neutral implementation satisfies the same contract so the client needs no null
 
 A neutral callable is sufficient for a one-operation contract. This is a functional Null Object without a mandatory wrapper class.
 
-### 075. [Object Pool](075_object_pool_comparision.md)
+### 075. [Object Pool](075_object_pool_comparision.en.md)
 
 A pool lends a resource and accepts it back for reuse.
 
@@ -53,7 +53,7 @@ A pool lends a resource and accepts it back for reuse.
 
 All versions show identity reuse, occupancy, and return. LMX arena collection does not replace release of a foreign resource.
 
-### 076. [Simple Factory](076_simple_factory_comparision.md)
+### 076. [Simple Factory](076_simple_factory_comparision.en.md)
 
 One function selects and creates a concrete product from an input discriminator.
 
@@ -63,7 +63,7 @@ One function selects and creates a concrete product from an input discriminator.
 
 Product selection is encapsulated in a function. This is Simple Factory, without a virtual factory method or Abstract Factory family.
 
-### 077. [Multiton](077_multiton_comparision.md)
+### 077. [Multiton](077_multiton_comparision.en.md)
 
 One owner provides one stable instance per key.
 
@@ -73,7 +73,7 @@ One owner provides one stable instance per key.
 
 Unlike Flyweight, these objects are mutable and keyed, not automatically interned by content.
 
-### 078. [Marker Interface](078_marker_interface_comparision.md)
+### 078. [Marker Interface](078_marker_interface_comparision.en.md)
 
 A separate marker admits an object without adding behavioral methods.
 
@@ -83,7 +83,7 @@ A separate marker admits an object without adding behavioral methods.
 
 Java and Python check nominal membership. LMX checks an explicit structure that another author can reproduce. The positive scenario matches, but nominal guarantees differ.
 
-### 079. [Fluent Interface](079_fluent_interface_comparision.md)
+### 079. [Fluent Interface](079_fluent_interface_comparision.en.md)
 
 API operations return a context so the interaction can continue fluently.
 
@@ -93,7 +93,7 @@ API operations return a context so the interaction can continue fluently.
 
 LMX now shows the fluent chain directly in an expression; Java and Python use method chaining. All three mutate and return the same object rather than create independent configuration values. The common operand header is accounted for by the copy line.
 
-### 080. [Type Object](080_type_object_comparision.md)
+### 080. [Type Object](080_type_object_comparision.en.md)
 
 An object’s kind is described by ordinary data shared by instances.
 
@@ -103,7 +103,7 @@ An object’s kind is described by ordinary data shared by instances.
 
 Shared properties become data in all three languages. LMX graph inspection/composition can help load such descriptions, but this example needs no loader.
 
-### 081. [Extension Object](081_extension_object_comparision.md)
+### 081. [Extension Object](081_extension_object_comparision.en.md)
 
 An object exposes a separate extension with additional behavior and access to its state.
 

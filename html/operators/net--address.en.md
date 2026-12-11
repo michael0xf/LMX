@@ -380,6 +380,36 @@ Conversions connect textual addresses with their fields; comparison and subnet t
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: User Datagram Protocol](https://en.wikipedia.org/wiki/User_Datagram_Protocol) · [Repository: cute_net](https://github.com/RandyGaul/cute_headers)
 
+  <a id="scenario-more_systems_cute_endpoint"></a>
+  **Parse a node address and compare endpoints**
+
+  An endpoint combines an IP address and a port number. Parse 127.0.0.1:4000 and format the result back as text.
+
+  ```lm3
+  include: "../bindings/net.lm2"
+  include: "../bindings/standard.lm2"
+
+  MoreSystemsCuteEndpoint:
+      return: int
+      run:
+          net\cute_net\cn_endpoint_t: first
+          net\cute_net\cn_endpoint_t: restored
+          net\cute_net\cn_endpoint_t: other
+          [128]char: text
+          Standard\assert(net\cute_net\cn_endpoint_init(@first "127.0.0.1:4000") = 0)
+          net\cute_net\cn_endpoint_to_string(first @text[0] 128)
+          Standard\assert(Standard\strcmp(@text[0] "127.0.0.1:4000") = 0)
+          Standard\assert(net\cute_net\cn_endpoint_init(@restored @text[0]) = 0 && net\cute_net\cn_endpoint_equals(first restored))
+          Standard\assert(net\cute_net\cn_endpoint_init(@other "127.0.0.1:4001") = 0 && net\cute_net\cn_endpoint_equals(first other) = 0)
+          Standard\assert(net\cute_net\cn_endpoint_init(@other "invalid") != 0)
+          Standard\puts("endpoint = 127.0.0.1:4000; port change detected")
+          return: 0
+  ```
+
+  Parsing that text produces an equal endpoint. Port 4001 identifies a different endpoint, and invalid text is rejected; no socket is opened.
+
+  [C99 prototype](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_cute_endpoint.c&lang=en&ref=main#line-1) · [LMX source](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_cute_endpoint.lm3&lang=en&ref=main#line-1)
+
 - [`net\cn_endpoint_to_string`](../../docs/core_catalog/bindings/net.lm2#L3797)
 
   **Call shape [`cn_endpoint_to_string`](../../docs/core_catalog/bindings/net.lm2#L3797):**
@@ -1268,6 +1298,10 @@ The result 1 confirms that both address and port match. The comparison requires 
 
 [`cn_endpoint_equals`](../../docs/core_catalog/bindings/help/bundles_extra_cute_net.md#method-capi_250538f5fde876c0) · [Reference inputs](../../docs/core_catalog/bindings/bundles_extra_cute_net.help.lm2#L50) · [Call check](../../docs/core_catalog/bindings/bundles_extra_cute_net.help.lm2#L64)
 
+**Practical examples**
+
+- [Parse a node address and compare endpoints](../../docs/core_catalog/bindings/help/bundles_extra_cute_net.md#scenario-more_systems_cute_endpoint)
+
 ### Name resolution
 
 Host and service names are mapped to network addresses and ports.
@@ -1501,6 +1535,35 @@ This family handles numeric IPv4 addresses, their text form and subnet masks.
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
 
+  <a id="scenario-more_systems_lwip_ipv4_text"></a>
+  **Parse an IPv4 address and validate its netmask**
+
+  Convert 192.0.2.25 from text and back. An IPv4 netmask is valid when its one bits form a contiguous prefix.
+
+  ```lm3
+  include: "../bindings/net.lm2"
+  include: "../bindings/standard.lm2"
+
+  MoreSystemsLwipIpv4Text:
+      return: int
+      run:
+          net\lwip\ip4_addr_t: address
+          net\lwip\ip4_addr_t: mask
+          [16]char: text
+          Standard\assert(net\lwip\ip4addr_aton("192.0.2.25" @address))
+          Standard\assert(net\lwip\ip4addr_ntoa_r(@address @text[0] 16) = @text[0])
+          Standard\assert(Standard\strcmp(@text[0] "192.0.2.25") = 0)
+          Standard\assert(net\lwip\ip4addr_aton("255.255.255.0" @mask) && net\lwip\ip4_addr_netmask_valid(mask\addr))
+          Standard\assert(net\lwip\ip4addr_aton("255.0.255.0" @mask) && net\lwip\ip4_addr_netmask_valid(mask\addr) = 0)
+          Standard\assert(net\lwip\ip4addr_aton("300.0.0.1" @address) = 0)
+          Standard\puts("IPv4 preserved; /24 mask valid; broken mask rejected")
+          return: 0
+  ```
+
+  The address is preserved, 255.255.255.0 is a valid mask and 255.0.255.0 is not. These operations require no network interface.
+
+  [C99 prototype](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_lwip_ipv4_text.c&lang=en&ref=main#line-1) · [LMX source](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_lwip_ipv4_text.lm3&lang=en&ref=main#line-1)
+
 - [`net\ip4addr_ntoa`](../../docs/core_catalog/bindings/net.lm2#L24038)
 
   returns ptr to static buffer; not reentrant!
@@ -1579,6 +1642,10 @@ SingleAddressMask:
 The result 1 indicates a valid mask. No address bits are left free, so it selects a single address.
 
 [`ip4_addr_netmask_valid`](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_d07e10ad3700a329) · [Reference inputs](../../docs/core_catalog/bindings/control_extra_lwip.help.lm2#L47) · [Call check](../../docs/core_catalog/bindings/control_extra_lwip.help.lm2#L60)
+
+**Practical examples**
+
+- [Parse an IPv4 address and validate its netmask](../../docs/core_catalog/bindings/help/control_extra_lwip.md#scenario-more_systems_lwip_ipv4_text)
 
 ### IPv6 addresses
 

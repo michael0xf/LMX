@@ -1,0 +1,16 @@
+  include: "../bindings/audio.lm2"
+  include: "../bindings/standard.lm2"
+  include: "fixtures/more_systems_media.lm3"
+
+  MoreSystemsFlacSamples:
+      return: int
+      run:
+          @audio\dr_flac\drflac: decoder audio\dr_flac\drflac_open_memory(@SystemsFixtures\flac[0] length(SystemsFixtures\flac) 0)
+          Standard\assert(decoder != 0 && decoder\channels = 1 && decoder\sampleRate = 8000)
+          [4]short: pcm
+          Standard\assert(audio\dr_flac\drflac_read_pcm_frames_s16(decoder 4 @pcm[0]) = 4)
+          Standard\assert(pcm[0] = -1000 && pcm[1] = 0 && pcm[2] = 1000 && pcm[3] = 2000)
+          Standard\assert(audio\dr_flac\drflac_read_pcm_frames_s16(decoder 1 @pcm[0]) = 0)
+          audio\dr_flac\drflac_close(decoder)
+          Standard\puts("FLAC samples = -1000, 0, 1000, 2000")
+          return: 0

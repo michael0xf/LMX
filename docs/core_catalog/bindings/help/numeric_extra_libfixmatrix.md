@@ -20,6 +20,10 @@ The dot product is 1 × 3 + 2 × 4, or 11. In the same fixed-point format this i
 
 [`v2d_dot`](#method-capi_0200870c1a405c7c)
 
+## Practical examples
+
+- [Scaling a point with a matrix](#scenario-more_science_fixed_matrix_scale)
+
 ## Function examples
 
 [`fa16_norm`](#worked-capi_c894517d45a4f507) · [`mf16_fill`](#worked-capi_d47daf5b099cb261) · [`v2d_norm`](#worked-capi_116d8407d7e2e312)
@@ -450,6 +454,44 @@ Operations between 2 matrices *
 Source: [fixmatrix.c:35](https://github.com/PetteriAimonen/libfixmatrix/blob/a8d583e4fe1fa27ba2e0ec55970f73a1b1e6928b/fixmatrix.c#L35) · [fixmatrix.h:71](https://github.com/PetteriAimonen/libfixmatrix/blob/a8d583e4fe1fa27ba2e0ec55970f73a1b1e6928b/fixmatrix.h#L71) · [fixmatrix.h:72](https://github.com/PetteriAimonen/libfixmatrix/blob/a8d583e4fe1fa27ba2e0ec55970f73a1b1e6928b/fixmatrix.h#L72)
 
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [Repository: libfixmatrix: mf16_mul](https://github.com/PetteriAimonen/libfixmatrix/blob/a8d583e4fe1fa27ba2e0ec55970f73a1b1e6928b/fixmatrix.h#L72)
+
+<a id="scenario-more_science_fixed_matrix_scale"></a>
+**Scaling a point with a matrix**
+
+The matrix diag(2,3) scales the two coordinates independently. Multiply it by the column [4,5] in Q16.16 fixed-point format.
+
+```lm3
+include: "../bindings/standard.lm2"
+include: "../bindings/math.lm2"
+include: "../bindings/extensions/numeric_extra_libfixmath.lm2"
+
+FixedMatrixScale:
+    return: int
+    run:
+        math\linear\libfixmatrix\mf16: a
+        math\linear\libfixmatrix\mf16: b
+        math\linear\libfixmatrix\mf16: out
+        Standard\memset(@a 0 sizeof(a))
+        Standard\memset(@b 0 sizeof(b))
+        Standard\memset(@out 0 sizeof(out))
+        a\rows := 2
+        a\columns := 2
+        b\rows := 2
+        b\columns := 1
+        a\data[0][0] := 2 * LibFixMathNative\one()
+        a\data[1][1] := 3 * LibFixMathNative\one()
+        b\data[0][0] := 4 * LibFixMathNative\one()
+        b\data[1][0] := 5 * LibFixMathNative\one()
+        math\linear\mf16_mul(@out @a @b)
+        Standard\assert(out\rows = 2 && out\columns = 1 && out\errors = 0)
+        Standard\assert(out\data[0][0] = 8 * LibFixMathNative\one() && out\data[1][0] = 15 * LibFixMathNative\one())
+        Standard\puts("Q16.16 matrix result = [8, 15]; shape = 2x1")
+        return: 0
+```
+
+The result is a 2×1 column [8,15]. Also check that no overflow or incompatible-dimension flags were raised.
+
+[C99 prototype](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_science_fixed_matrix_scale.c&lang=en&ref=main#line-1) · [LMX source](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_science_fixed_matrix_scale.lm3&lang=en&ref=main#line-1)
 
 
 <a id="method-capi_1b658dde67f7005f"></a>

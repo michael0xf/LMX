@@ -681,6 +681,10 @@ Four letters take 5 bytes because é occupies two. The terminating zero is exclu
 
 [`xmlStrlen`](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_de52a96810e94fae) · [Reference inputs](../../docs/core_catalog/bindings/scientific_formats_libxml2.help.lm2#L47) · [Call check](../../docs/core_catalog/bindings/scientific_formats_libxml2.help.lm2#L60)
 
+**Practical examples**
+
+- [Read an XML attribute from memory](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#scenario-more_data_libxml_attribute)
+
 ### Encodings and conversion
 
 | Arguments | Meaning and use |

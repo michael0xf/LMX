@@ -132,7 +132,7 @@ The adapter selects the corresponding `curl_easy_getinfo` parameter. Check the m
   ```lm2
   net\curl\curl_socket_t: socket
   net\curl\CURLcode: status net\curl\curl_easy_getinfo_activesocket(easy, @socket)
-  int: connected status = 0 && socket != c.CURL_SOCKET_BAD
+  int: connected status = 0 && socket != CurlNative\CURL_SOCKET_BAD()
   ```
 
   A successful query may still return `CURL_SOCKET_BAD`. In that case there is no socket for the event loop to monitor.
@@ -450,7 +450,7 @@ To have libcurl call your code, supply a callback. For example, `curl_easy_setop
 
   ```lm2
   net\curl\CURLcode: status net\curl\curl_easy_setopt_conv_from_network_function(easy convert)
-  int: unsupported status = c.CURLE_UNKNOWN_OPTION
+  int: unsupported status = CurlNative\CURLE_UNKNOWN_OPTION()
   ```
 
   This library returns `CURLE_UNKNOWN_OPTION`. The application must convert the received bytes itself.
@@ -1533,6 +1533,39 @@ Supporting functions compare and convert textual values.
 
   **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
+  <a id="scenario-more_systems_apu_uri_components"></a>
+  **Build a public URL from parsed components**
+
+  Parse a URL containing a user name, port and query. apr_uri_unparse selects which components to include in a new string.
+
+  ```lm3
+  include: "../bindings/net.lm2"
+  include: "../bindings/os.lm2"
+  include: "../bindings/standard.lm2"
+  include: "../bindings/extensions/platform_extra_apr_util.lm2"
+
+  MoreSystemsApuUriComponents:
+      return: int
+      run:
+          Standard\assert(os\apr\initialize() = AprUtilNative\APR_SUCCESS())
+          @os\memory\apr\apr_pool_t: pool 0
+          Standard\assert(os\memory\apr\pool_create_ex(@pool 0 0 0) = AprUtilNative\APR_SUCCESS())
+          net\apr_util\apr_uri_t: parts
+          Standard\assert(net\apr_util\uri_parse(pool "https://user@example.test:8443/a?x=1" @parts) = AprUtilNative\APR_SUCCESS())
+          Standard\assert(Standard\strcmp(parts\hostname "example.test") = 0 && parts\port = 8443)
+          Standard\assert(Standard\strcmp(parts\path "/a") = 0 && Standard\strcmp(parts\query "x=1") = 0)
+          @char: publicUrl net\apr_util\uri_unparse(pool @parts AprUtilNative\APR_URI_UNP_OMITUSERINFO() | AprUtilNative\APR_URI_UNP_OMITQUERY())
+          Standard\assert(publicUrl != 0 && Standard\strcmp(publicUrl "https://example.test:8443/a") = 0)
+          os\memory\apr\pool_destroy(pool)
+          os\apr\terminate()
+          Standard\puts("public URL = https://example.test:8443/a")
+          return: 0
+  ```
+
+  The new URL https://example.test:8443/a preserves the host, port and path while omitting user information and the query. All strings live until the pool is destroyed.
+
+  [C99 prototype](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_apu_uri_components.c&lang=en&ref=main#line-1) · [LMX source](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_apu_uri_components.lm3&lang=en&ref=main#line-1)
+
 - [`net\uri_parse_hostinfo`](../../docs/core_catalog/bindings/net.lm2#L1069)
 
   Special case for CONNECT parsing: it comes with the hostinfo part only
@@ -1941,6 +1974,10 @@ SameProtocol:
 A result of 1 means the names match when ASCII letter case is ignored.
 
 [`curl_strequal`](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_24a6fc47304e058f) · [Reference inputs](../../docs/core_catalog/bindings/base_curl.help.lm2#L57) · [Call check](../../docs/core_catalog/bindings/base_curl.help.lm2#L71)
+
+**Practical examples**
+
+- [Change a URL path with correct escaping](../../docs/core_catalog/bindings/help/base_curl.md#scenario-more_systems_curl_url_parts)
 
 ### Single transfer: easy
 
@@ -2864,6 +2901,41 @@ URL parsing and encoding are separate from constructing and reading request head
   [Full method reference](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_c6d8a63c6aafabe5).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [Wikipedia: CURL](https://en.wikipedia.org/wiki/CURL) · [Documentation: curl_url](https://curl.se/libcurl/c/curl_url.html) · [Repository: curl](https://github.com/curl/curl)
+
+  <a id="scenario-more_systems_curl_url_parts"></a>
+  **Change a URL path with correct escaping**
+
+  Parse a URL containing a/../b, then replace its path with “/red blue”. curl stores URL components separately and escapes the space when setting the path.
+
+  ```lm3
+  include: "../bindings/net.lm2"
+  include: "../bindings/standard.lm2"
+  include: "../bindings/extensions/base_curl.lm2"
+
+  MoreSystemsCurlUrlParts:
+      return: int
+      run:
+          @net\curl\CURLU: url net\curl\curl_url()
+          Standard\assert(url != 0)
+          Standard\assert(net\curl\curl_url_set(url CurlNative\CURLUPART_URL() "https://example.test/a/../b" 0) = CurlNative\CURLUE_OK())
+          @char: text 0
+          Standard\assert(net\curl\curl_url_get(url CurlNative\CURLUPART_PATH() @text 0) = CurlNative\CURLUE_OK() && Standard\strcmp(text "/b") = 0)
+          net\curl\curl_free(text)
+          Standard\assert(net\curl\curl_url_set(url CurlNative\CURLUPART_PATH() "/red blue" CurlNative\CURLU_URLENCODE()) = CurlNative\CURLUE_OK())
+          Standard\assert(net\curl\curl_url_get(url CurlNative\CURLUPART_URL() @text 0) = CurlNative\CURLUE_OK())
+          Standard\assert(Standard\strcmp(text "https://example.test/red%20blue") = 0)
+          net\curl\curl_free(text)
+          Standard\assert(net\curl\curl_url_get(url CurlNative\CURLUPART_PATH() @text CurlNative\CURLU_URLDECODE()) = CurlNative\CURLUE_OK())
+          Standard\assert(Standard\strcmp(text "/red blue") = 0)
+          net\curl\curl_free(text)
+          net\curl\curl_url_cleanup(url)
+          Standard\puts("URL = https://example.test/red%20blue")
+          return: 0
+  ```
+
+  The initial path normalizes to /b. The full URL becomes https://example.test/red%20blue, while requesting a decoded path returns “/red blue”.
+
+  [C99 prototype](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_curl_url_parts.c&lang=en&ref=main#line-1) · [LMX source](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_curl_url_parts.lm3&lang=en&ref=main#line-1)
 
 - [`net\curl_url_cleanup`](../../docs/core_catalog/bindings/net.lm2#L3316)
 

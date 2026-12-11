@@ -22,6 +22,10 @@ UnpackLetters:
 
 [`cp_inflate`](#method-capi_aaeba1d4aaa853bc)
 
+## Практические примеры
+
+- [Умножить цвет PNG на прозрачность](#scenario-more_systems_cute_png_alpha)
+
 ## Примеры вызовов
 
 [`cp_make_atlas`](#worked-capi_51dcaf983d581812)
@@ -377,6 +381,40 @@ image\cute_png\cp_load_png_mem(input_png_data input_png_length)
 Источник: [cute_png.h:170](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_png.h#L170)
 
 **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: PNG](https://ru.wikipedia.org/wiki/PNG) · [Репозиторий: cute_png](https://github.com/RandyGaul/cute_headers)
+
+<a id="scenario-more_systems_cute_png_alpha"></a>
+**Умножить цвет PNG на прозрачность**
+
+Прочитаем PNG из двух пикселей и умножим цветовые каналы на альфа-канал. Такое представление удобно для последующего смешивания изображений.
+
+```lm3
+include: "../bindings/image.lm2"
+include: "../bindings/standard.lm2"
+include: "fixtures/more_systems_media.lm3"
+
+MoreSystemsCutePngAlpha:
+    return: int
+    run:
+        image\cute_png\cp_image_t: pixels image\cute_png\cp_load_png_mem(@SystemsFixtures\png[0] length(SystemsFixtures\png))
+        Standard\assert(pixels\pix != 0 && pixels\w = 2 && pixels\h = 1)
+        image\cute_png\cp_premultiply(@pixels)
+        Standard\assert(pixels\pix[0]\r = 255 && pixels\pix[0]\a = 255)
+        Standard\assert(pixels\pix[1]\g = 128 && pixels\pix[1]\a = 128)
+        image\cute_png\cp_saved_png_t: encoded image\cute_png\cp_save_png_to_memory(@pixels)
+        Standard\assert(encoded\data != 0 && encoded\size > 0)
+        image\cute_png\cp_image_t: restored image\cute_png\cp_load_png_mem(encoded\data encoded\size)
+        Standard\assert(restored\pix != 0 && restored\w = 2 && restored\h = 1)
+        Standard\assert(Standard\memcmp(restored\pix pixels\pix 8) = 0)
+        image\cute_png\cp_free_png(@restored)
+        Standard\free(encoded\data)
+        image\cute_png\cp_free_png(@pixels)
+        Standard\puts("premultiplied green = 128; alpha = 128")
+        return: 0
+```
+
+Зелёный канал полупрозрачного пикселя меняется с 255 на 128, его альфа остаётся 128. Запись и повторное чтение PNG сохраняют эти байты.
+
+[Прототип C99](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_cute_png_alpha.c&lang=ru&ref=main#line-1) · [Пример LMX](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_cute_png_alpha.lm3&lang=ru&ref=main#line-1)
 
 
 <a id="method-capi_1f6c5ef8d872f001"></a>

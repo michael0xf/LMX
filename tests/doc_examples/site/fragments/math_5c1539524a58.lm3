@@ -1,0 +1,12 @@
+  include: "../bindings/standard.lm2"
+  include: "../bindings/math.lm2"
+
+  CephesBinomialInspection:
+      return: int
+      run:
+          double: accepted math\bdtr(1 10 0.1)
+          double: rejected math\bdtrc(1 10 0.1)
+          Standard\assert(math\fabs(accepted - 0.7360989291) < 1e-12)
+          Standard\assert(math\fabs(accepted + rejected - 1.0) < 1e-12)
+          Standard\puts("accept = 0.7360989291; reject = 0.2639010709")
+          return: 0

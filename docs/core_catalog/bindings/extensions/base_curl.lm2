@@ -1,0 +1,53 @@
+include: "../net.lm2"
+include: "curl/curl.h"
+
+CurlNative:
+    CURLUPART_URLCall:
+        return: net\curl\CURLUPart
+        run:
+            return: c.CURLUPART_URL
+    ---
+    CURLUPART_URLCallSignature :: CURLUPART_URLCall
+    @CURLUPART_URLCallSignature: CURLUPART_URL CURLUPART_URLCall\run
+    CURLUE_OKCall:
+        return: net\curl\CURLUcode
+        run:
+            return: c.CURLUE_OK
+    ---
+    CURLUE_OKCallSignature :: CURLUE_OKCall
+    @CURLUE_OKCallSignature: CURLUE_OK CURLUE_OKCall\run
+    CURLUPART_PATHCall:
+        return: net\curl\CURLUPart
+        run:
+            return: c.CURLUPART_PATH
+    ---
+    CURLUPART_PATHCallSignature :: CURLUPART_PATHCall
+    @CURLUPART_PATHCallSignature: CURLUPART_PATH CURLUPART_PATHCall\run
+    CURLU_URLENCODECall:
+        return: uint
+        run:
+            return: c.CURLU_URLENCODE
+    ---
+    CURLU_URLENCODECallSignature :: CURLU_URLENCODECall
+    @CURLU_URLENCODECallSignature: CURLU_URLENCODE CURLU_URLENCODECall\run
+    CURLU_URLDECODECall:
+        return: uint
+        run:
+            return: c.CURLU_URLDECODE
+    ---
+    CURLU_URLDECODECallSignature :: CURLU_URLDECODECall
+    @CURLU_URLDECODECallSignature: CURLU_URLDECODE CURLU_URLDECODECall\run
+    CURL_SOCKET_BADCall:
+        return: net\curl\curl_socket_t
+        run:
+            return: c.CURL_SOCKET_BAD
+    ---
+    CURL_SOCKET_BADCallSignature :: CURL_SOCKET_BADCall
+    @CURL_SOCKET_BADCallSignature: CURL_SOCKET_BAD CURL_SOCKET_BADCall\run
+    CURLE_UNKNOWN_OPTIONCall:
+        return: net\curl\CURLcode
+        run:
+            return: c.CURLE_UNKNOWN_OPTION
+    ---
+    CURLE_UNKNOWN_OPTIONCallSignature :: CURLE_UNKNOWN_OPTIONCall
+    @CURLE_UNKNOWN_OPTIONCallSignature: CURLE_UNKNOWN_OPTION CURLE_UNKNOWN_OPTIONCall\run

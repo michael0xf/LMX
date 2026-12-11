@@ -21,6 +21,10 @@ AscendingPair:
 
 [`bf_cmp`](#method-capi_da0b7b16007e4fd2)
 
+## Практические примеры
+
+- [Сохранение малого приращения](#scenario-more_science_retain_tiny_increment)
+
 ## Примеры вызовов
 
 [`bf_get_fft_size`](#worked-capi_191ddf7f12270312) · [`bf_is_nan`](#worked-capi_b7b6b7def5381422) · [`bf_resize`](#worked-capi_0817dbcfc406c738) · [`bfdec_get_int32`](#worked-capi_bbefd6dc01cb1250)
@@ -100,6 +104,46 @@ number\real\libbf\add(input_r input_a input_b input_prec input_flags)
 Источник: [libbf.h:282](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.h#L282)
 
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Длинная арифметика](https://ru.wikipedia.org/wiki/%D0%94%D0%BB%D0%B8%D0%BD%D0%BD%D0%B0%D1%8F_%D0%B0%D1%80%D0%B8%D1%84%D0%BC%D0%B5%D1%82%D0%B8%D0%BA%D0%B0) · [Исходники автора: libbf](https://bellard.org/libbf/)
+
+<a id="scenario-more_science_retain_tiny_increment"></a>
+**Сохранение малого приращения**
+
+При точности 256 бит вычислим (1+2⁻¹⁰⁰)−1. Приращение слишком мало, чтобы сохраняться при сложении с 1 в обычном binary64.
+
+```lm3
+include: "../bindings/standard.lm2"
+include: "../bindings/extensions/numeric_extra_libbf.lm2"
+
+RetainTinyIncrement:
+    return: int
+    run:
+        number\real\libbf\bf_context_t: context
+        number\real\libbf\bf_t: one
+        number\real\libbf\bf_t: epsilon
+        number\real\libbf\bf_t: sum
+        number\real\libbf\bf_t: difference
+        number\real\context_init(@context LibBfNative\reallocator() 0)
+        number\real\init(@context @one)
+        number\real\init(@context @epsilon)
+        number\real\init(@context @sum)
+        number\real\init(@context @difference)
+        Standard\assert(number\real\set_ui(@one 1) = 0 && number\real\set_ui(@epsilon 1) = 0)
+        Standard\assert(number\real\mul_2exp(@epsilon, -100, 256, LibBfNative\roundToNearest()) = 0)
+        Standard\assert(number\real\add(@sum @one @epsilon 256 LibBfNative\roundToNearest()) = 0)
+        Standard\assert(number\real\sub(@difference @sum @one 256 LibBfNative\roundToNearest()) = 0)
+        Standard\assert(! number\real\is_zero(@difference) && number\real\cmp_eq(@difference @epsilon))
+        number\real\delete(@difference)
+        number\real\delete(@sum)
+        number\real\delete(@epsilon)
+        number\real\delete(@one)
+        number\real\context_end(@context)
+        Standard\puts("256-bit real: (1 + 2^-100) - 1 = 2^-100")
+        return: 0
+```
+
+LibBF возвращает ненулевое значение, точно равное 2⁻¹⁰⁰. Проверим статусы операций, затем удалим числа и контекст выделения памяти.
+
+[Прототип C99](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_science_retain_tiny_increment.c&lang=ru&ref=main#line-1) · [Пример LMX](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_science_retain_tiny_increment.lm3&lang=ru&ref=main#line-1)
 
 
 <a id="method-capi_11151dd089183532"></a>

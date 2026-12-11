@@ -20,6 +20,10 @@ The conversion gives π radians for 180 degrees. A quarter turn is about 1.571 r
 
 [`FusionDegreesToRadians`](#method-capi_dfee8ba25a523c7d)
 
+## Practical examples
+
+- [Heading from an orientation quaternion](#scenario-more_science_quaternion_heading)
+
 ## Function examples
 
 [`FusionAhrsGetFlags`](#worked-capi_8e43735e0344f0a3) · [`FusionConventionToString`](#worked-capi_05764c99e17b0f39) · [`FusionVectorIsZero`](#worked-capi_dae2363464d74ddf)
@@ -1321,6 +1325,36 @@ Page 168.
 Source: [FusionMath.h:562](https://github.com/xioTechnologies/Fusion/blob/a8d7224f36a0ec82345ef49a3db50e65f8d3bab8/Fusion/FusionMath.h#L562) · [FusionMath.h:571](https://github.com/xioTechnologies/Fusion/blob/a8d7224f36a0ec82345ef49a3db50e65f8d3bab8/Fusion/FusionMath.h#L571)
 
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Sensor fusion](https://en.wikipedia.org/wiki/Sensor_fusion) · [Wikipedia: Sensor](https://en.wikipedia.org/wiki/Sensor) · [Repository: fusion: FusionQuaternionToEuler](https://github.com/xioTechnologies/Fusion/blob/a8d7224f36a0ec82345ef49a3db50e65f8d3bab8/Fusion/FusionMath.h#L571)
+
+<a id="scenario-more_science_quaternion_heading"></a>
+**Heading from an orientation quaternion**
+
+The quaternion (√½,0,0,√½) describes a 90° rotation about the vertical axis. Convert it to Euler angles: roll, pitch, and yaw.
+
+```lm3
+include: "../bindings/standard.lm2"
+include: "../bindings/sensor.lm2"
+include: "../bindings/math.lm2"
+
+QuaternionHeading:
+    return: int
+    run:
+        sensor\fusion\FusionQuaternion: q
+        q\element\w := 0.7071067811865475
+        q\element\x := 0
+        q\element\y := 0
+        q\element\z := 0.7071067811865475
+        sensor\fusion\FusionEuler: angles sensor\FusionQuaternionToEuler(q)
+        Standard\assert(math\fabsf(angles\angle\roll) < 0.001)
+        Standard\assert(math\fabsf(angles\angle\pitch) < 0.001)
+        Standard\assert(math\fabsf(angles\angle\yaw - 90.0) < 0.001)
+        Standard\puts("roll = 0 deg; pitch = 0 deg; yaw = 90 deg")
+        return: 0
+```
+
+Roll and pitch are zero, and yaw is 90° within 0.001°. This conversion presents sensor orientation as familiar angles.
+
+[C99 prototype](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_science_quaternion_heading.c&lang=en&ref=main#line-1) · [LMX source](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_science_quaternion_heading.lm3&lang=en&ref=main#line-1)
 
 
 <a id="method-capi_e0e0ed3c0b0faf65"></a>

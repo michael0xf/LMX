@@ -24,6 +24,10 @@ The decoder rejects the Layer I header and clears the sample count. The first tw
 
 [`jo_read_mp1`](#method-capi_dd7db9a5c2d6654c)
 
+## Practical examples
+
+- [Decode a silent MPEG Layer I frame](#scenario-more_systems_mp1_silent_frame)
+
 ## Reading the reference
 
 In a call shape, a name starting with `input_` stands for a value in the argument table. Prepare objects and buffers before calling and keep them alive while the library uses them.
@@ -80,3 +84,39 @@ free(output);
 Source: [jo_mp1.cpp:1](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/jo_mp1/jo_mp1.cpp#L1) · [jo_mp1.cpp:18](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/jo_mp1/jo_mp1.cpp#L18)
 
 **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: MPEG-1 Audio Layer I](https://en.wikipedia.org/wiki/MPEG-1_Audio_Layer_I) · [Author's source: jo_mp1](https://www.jonolick.com/code.html)
+
+<a id="scenario-more_systems_mp1_silent_frame"></a>
+**Decode a silent MPEG Layer I frame**
+
+Supply a short MPEG-1 Layer I frame with zero bit allocations across frequency bands. It decodes to silence in two channels.
+
+```lm3
+include: "../bindings/audio.lm2"
+include: "../bindings/standard.lm2"
+
+MoreSystemsMp1SilentFrame:
+    return: int
+    run:
+        [136]uchar: frame
+        Standard\memset(@frame[0] 0 136)
+        frame[0] := 0xff
+        frame[1] := 0xff
+        frame[2] := 0x40
+        @short: pcm 0
+        int: count 0
+        int: rate 0
+        int: channels 0
+        Standard\assert(audio\jo_mp1\jo_read_mp1(@frame[0] 136 @pcm @count @rate @channels))
+        Standard\assert(pcm != 0 && count = 768 && rate = 44100 && channels = 2)
+        int: i 0
+        while: i < count
+            Standard\assert(pcm[i] = 0)
+            i += 1
+        Standard\free(pcm)
+        Standard\puts("MPEG Layer I: 384 silent stereo samples at 44100 Hz")
+        return: 0
+```
+
+The result contains 768 PCM values: 384 per channel at 44100 Hz. Every value is zero, and the application frees the returned buffer.
+
+[C99 prototype](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_mp1_silent_frame.c&lang=en&ref=main#line-1) · [LMX source](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_mp1_silent_frame.lm3&lang=en&ref=main#line-1)

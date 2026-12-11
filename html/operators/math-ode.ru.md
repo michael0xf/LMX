@@ -135,6 +135,45 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Numerical methods for ordinary differential equations (англ.)](https://en.wikipedia.org/wiki/Numerical_methods_for_ordinary_differential_equations) · [Википедия: Обыкновенное дифференциальное уравнение](https://ru.wikipedia.org/wiki/%D0%9E%D0%B1%D1%8B%D0%BA%D0%BD%D0%BE%D0%B2%D0%B5%D0%BD%D0%BD%D0%BE%D0%B5_%D0%B4%D0%B8%D1%84%D1%84%D0%B5%D1%80%D0%B5%D0%BD%D1%86%D0%B8%D0%B0%D0%BB%D1%8C%D0%BD%D0%BE%D0%B5_%D1%83%D1%80%D0%B0%D0%B2%D0%BD%D0%B5%D0%BD%D0%B8%D0%B5) · [Репозиторий: liblsoda](https://github.com/sdwfrost/liblsoda)
 
+  <a id="scenario-more_science_exponential_decay"></a>
+  **Интегрирование экспоненциального затухания**
+
+  Решим дифференциальное уравнение y′=−y с начальным условием y(0)=1 до времени 2. LSODA получает относительный допуск 10⁻⁹ и абсолютный 10⁻¹¹.
+
+  ```lm3
+  include: "../bindings/standard.lm2"
+  include: "../bindings/extensions/science_extra_liblsoda.lm2"
+
+  ExponentialDecay:
+      return: int
+      run:
+          math\ode\liblsoda\struct_lsoda_context_t: context
+          math\ode\liblsoda\struct_lsoda_opt_t: options
+          Standard\memset(@context 0 sizeof(context))
+          Standard\memset(@options 0 sizeof(options))
+          [1]double: rtol [1e-9]
+          [1]double: atol [1e-11]
+          [1]double: state [1]
+          double: time 0
+          context\function := LsodaNative\decayDerivative()
+          context\neq := 1
+          context\state := 1
+          options\itask := 1
+          options\rtol := @rtol[0]
+          options\atol := @atol[0]
+          Standard\assert(math\ode\lsoda_prepare(@context @options))
+          Standard\assert(math\ode\lsoda(@context @state[0] @time 2) = 2)
+          Standard\assert(context\state = 2 && time = 2)
+          Standard\assert(math\fabs(state[0] - math\exp(-2.0)) < 2e-9)
+          math\ode\lsoda_free(@context)
+          Standard\puts("y(2) = exp(-2) within 2e-9")
+          return: 0
+  ```
+
+  Ответ согласуется с точным exp(−2) в пределах 2·10⁻⁹. Проверим успешное завершение и конечное время, затем освободим рабочую память решателя.
+
+  [Прототип C99](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_science_exponential_decay.c&lang=ru&ref=main#line-1) · [Пример LMX](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_science_exponential_decay.lm3&lang=ru&ref=main#line-1)
+
 <a id="example-capi_beaed5e4b0c57a46"></a>
 ### Пример на LMX · `lsoda`
 
@@ -154,6 +193,10 @@ ExponentialDecay:
 Код 2 означает, что расчёт дошёл до времени 1. В `value` теперь около 0,367879, что соответствует экспоненциальному убыванию.
 
 [`lsoda`](../../docs/core_catalog/bindings/help/science_extra_liblsoda.ru.md#method-capi_beaed5e4b0c57a46) · [Исходные данные](../../docs/core_catalog/bindings/science_extra_liblsoda.help.lm2#L68) · [Проверка вызова](../../docs/core_catalog/bindings/science_extra_liblsoda.help.lm2#L96)
+
+**Практические примеры**
+
+- [Интегрирование экспоненциального затухания](../../docs/core_catalog/bindings/help/science_extra_liblsoda.ru.md#scenario-more_science_exponential_decay)
 
 <a id="purpose-cleanup"></a>
 ## Сброс и освобождение ресурсов

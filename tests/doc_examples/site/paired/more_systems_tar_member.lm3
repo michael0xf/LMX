@@ -1,0 +1,26 @@
+include: "../bindings/archive.lm2"
+include: "../bindings/standard.lm2"
+include: "../bindings/extensions/systems_microtar.lm2"
+
+MoreSystemsTarMember:
+    return: int
+    run:
+        archive\microtar\mtar_t: tar
+        archive\microtar\mtar_header_t: header
+        []char: text "milk, bread"
+        [12]char: restored
+        Standard\memset(@restored[0] 0 12)
+        Standard\assert(archive\microtar\mtar_open(@tar "notes.tar" "w") = MicrotarNative\MTAR_ESUCCESS())
+        Standard\assert(archive\microtar\mtar_write_file_header(@tar "notes.txt" 11) = MicrotarNative\MTAR_ESUCCESS())
+        Standard\assert(archive\microtar\mtar_write_data(@tar @text[0] 11) = MicrotarNative\MTAR_ESUCCESS())
+        Standard\assert(archive\microtar\mtar_finalize(@tar) = MicrotarNative\MTAR_ESUCCESS())
+        Standard\assert(archive\microtar\mtar_close(@tar) = MicrotarNative\MTAR_ESUCCESS())
+        Standard\assert(archive\microtar\mtar_open(@tar "notes.tar" "r") = MicrotarNative\MTAR_ESUCCESS())
+        Standard\assert(archive\microtar\mtar_find(@tar "notes.txt" @header) = MicrotarNative\MTAR_ESUCCESS())
+        Standard\assert(header\size = 11)
+        Standard\assert(archive\microtar\mtar_read_data(@tar @restored[0] 11) = MicrotarNative\MTAR_ESUCCESS())
+        Standard\assert(Standard\strcmp(@restored[0] @text[0]) = 0)
+        Standard\assert(archive\microtar\mtar_close(@tar) = MicrotarNative\MTAR_ESUCCESS())
+        Standard\assert(Standard\remove("notes.tar") = 0)
+        Standard\puts("TAR: notes.txt contains 11 bytes")
+        return: 0

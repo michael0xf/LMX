@@ -66,6 +66,38 @@ Expat и yxml разбирают XML, MD4C — Markdown, Gumbo — HTML. Пот�
 
   **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Expat](https://ru.wikipedia.org/wiki/Expat) · [Репозиторий: expat](https://github.com/libexpat/libexpat)
 
+  <a id="scenario-more_data_expat_events"></a>
+  **Читать XML событиями Expat**
+
+  Передадим документ XML двумя частями. Обработчики считают открытые элементы и собирают текст; они сохраняют состояние между вызовами XML_Parse.
+
+  ```lm3
+  include: "../bindings/document.lm2"
+  include: "../bindings/standard.lm2"
+  include: "../bindings/extensions/xlsxio_expat.lm2"
+
+  ExpatEvents:
+      return: int
+      run:
+          document\markup\expat\XML_Parser: parser document\markup\XML_ParserCreate(0)
+          ExpatNative\Events: events
+          Standard\memset(@events, 0, sizeof(events))
+          Standard\assert(parser != 0)
+          document\markup\XML_SetUserData(parser, @events)
+          document\markup\XML_SetElementHandler(parser, ExpatNative\startCallback(), ExpatNative\endCallback())
+          document\markup\XML_SetCharacterDataHandler(parser, ExpatNative\textCallback())
+          Standard\assert(document\markup\XML_Parse(parser, "<root><value>4", 14, ExpatNative\XML_FALSE()) = ExpatNative\XML_STATUS_OK())
+          Standard\assert(document\markup\XML_Parse(parser, "2</value></root>", 16, ExpatNative\XML_TRUE()) = ExpatNative\XML_STATUS_OK())
+          Standard\assert(events\starts = 2 && events\depth = 0 && Standard\strcmp(@events\text[0], "42") = 0)
+          document\markup\XML_ParserFree(parser)
+          Standard\puts("Expat: 2 elements, text 42")
+          return: 0
+  ```
+
+  После последней части прочитаны два элемента, глубина вернулась к нулю, а текст равен 42. Флаг последней части заставляет парсер проверить завершённость XML.
+
+  [Прототип C99](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_data_expat_events.c&lang=ru&ref=main#line-1) · [Пример LMX](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_data_expat_events.lm3&lang=ru&ref=main#line-1)
+
 - [`document\markup\XML_Parse64`](../../docs/core_catalog/bindings/document.lm2#L67605)
 
   **Форма вызова [`XML_Parse64`](../../docs/core_catalog/bindings/document.lm2#L67605):**
@@ -480,6 +512,37 @@ Expat и yxml разбирают XML, MD4C — Markdown, Gumbo — HTML. Пот�
 
   **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Репозиторий: gumbo: gumbo_parse](https://github.com/google/gumbo-parser/blob/3973c58d759574f2899528d2b3379e17d66dbcad/src/gumbo.h#L655)
 
+  <a id="scenario-more_data_gumbo_html"></a>
+  **Получить атрибут из восстановленного HTML**
+
+  Разберём HTML без явно написанных html и body. Gumbo добавляет эти элементы по правилам HTML, а затем позволяет читать атрибуты полученного дерева.
+
+  ```lm3
+  include: "../bindings/document.lm2"
+  include: "../bindings/standard.lm2"
+  include: "../bindings/extensions/documents_gumbo.lm2"
+
+  GumboHtml:
+      return: int
+      run:
+          @document\markup\gumbo\GumboOutput: output document\markup\gumbo_parse("<p id='notice'>A&amp;B</p>")
+          Standard\assert(output != 0 && output\root\v\element\tag = GumboNative\GUMBO_TAG_HTML())
+          @GumboNative\Node: body (cast: (@GumboNative\Node) output\root\v\element\children\data[1])
+          @GumboNative\Node: paragraph (cast: (@GumboNative\Node) body\v\element\children\data[0])
+          @GumboNative\Node: text (cast: (@GumboNative\Node) paragraph\v\element\children\data[0])
+          Standard\assert(body\v\element\tag = GumboNative\GUMBO_TAG_BODY() && paragraph\v\element\tag = GumboNative\GUMBO_TAG_P())
+          @document\markup\gumbo\GumboAttribute: id document\markup\gumbo_get_attribute(@paragraph\v\element\attributes, "id")
+          Standard\assert(id != 0 && Standard\strcmp(id\value, "notice") = 0)
+          Standard\assert(text\type = GumboNative\GUMBO_NODE_TEXT() && Standard\strcmp(text\v\text\text, "A&B") = 0)
+          document\markup\gumbo_destroy_output(GumboNative\defaultOptions(), output)
+          Standard\puts("paragraph notice: A&B")
+          return: 0
+  ```
+
+  Найдём абзац, проверим id=notice и текст A&B после раскрытия &amp;. Выходное дерево и все принадлежащие ему строки освобождаются вместе.
+
+  [Прототип C99](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_data_gumbo_html.c&lang=ru&ref=main#line-1) · [Пример LMX](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_data_gumbo_html.lm3&lang=ru&ref=main#line-1)
+
 - [`document\markup\gumbo_parse_with_options`](../../docs/core_catalog/bindings/document.lm2#L68562)
 
   Расширенная версия gumbo_parse, которая принимает явную structure параметров, buffer и длину.
@@ -567,9 +630,10 @@ Expat и yxml разбирают XML, MD4C — Markdown, Gumbo — HTML. Пот�
 
   Передадим XML последовательно и посчитаем события открытия и закрытия элементов. После последнего байта явно проверим завершённость документа, затем тем же парсером проверим ошибочное закрытие тега.
 
-  ```lm2
+  ```lm3
+  include: "../bindings/standard.lm2"
   include: "../bindings/document.lm2"
-  include: "<assert.h>" "<stdio.h>" "<stdlib.h>"
+  include: "../bindings/extensions/yxml.lm2"
 
   YxmlStream:
       return: int
@@ -578,25 +642,25 @@ Expat и yxml разбирают XML, MD4C — Markdown, Gumbo — HTML. Пот�
           const_char_ptr: input @inputBytes[0]
           []char: invalidBytes "<a></b>\0"
           const_char_ptr: invalid @invalidBytes[0]
-          @char: stack c.malloc(512)
+          @char: stack Standard\malloc(512)
           document\markup\yxml\yxml_t: parser
           document\markup\yxml\yxml_ret_t: event
           int: starts 0
           int: ends 0
           int: rejected 0
           size_t: i 0
-          c.assert(stack != 0)
+          Standard\assert(stack != 0)
           document\markup\yxml_init(@parser, stack, 512)
           while: input[i] != 0
               event := document\markup\yxml_parse(@parser, input[i])
-              c.assert(event >= 0)
-              if: event = c.YXML_ELEMSTART
+              Standard\assert(event >= 0)
+              if: event = YxmlNative\YXML_ELEMSTART()
                   starts := starts + 1
-              if: event = c.YXML_ELEMEND
+              if: event = YxmlNative\YXML_ELEMEND()
                   ends := ends + 1
               i := i + 1
-          c.assert(document\markup\yxml_eof(@parser) = c.YXML_OK)
-          c.assert(starts = 3 && ends = 3)
+          Standard\assert(document\markup\yxml_eof(@parser) = YxmlNative\YXML_OK())
+          Standard\assert(starts = 3 && ends = 3)
           document\markup\yxml_init(@parser, stack, 512)
           i := 0
           while: invalid[i] != 0
@@ -605,15 +669,15 @@ Expat и yxml разбирают XML, MD4C — Markdown, Gumbo — HTML. Пот�
                   rejected := 1
                   break
               i := i + 1
-          c.assert(rejected)
-          c.free(stack)
-          c.puts("elements: 3, malformed XML rejected")
+          Standard\assert(rejected)
+          Standard\free(stack)
+          Standard\puts("elements: 3, malformed XML rejected")
           return: 0
   ```
 
   Для shelf с двумя пустыми book получаем по три открытия и закрытия. Строка `<a></b>` отвергается; рабочий стек освобождаем после обоих разборов.
 
-  [Прототип C99](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fdata_yxml_stream.c&lang=ru&ref=main#line-1) · [Пример LMX](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fdata_yxml_stream.lm2&lang=ru&ref=main#line-1)
+  [Прототип C99](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fdata_yxml_stream.c&lang=ru&ref=main#line-1) · [Пример LMX](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fdata_yxml_stream.lm3&lang=ru&ref=main#line-1)
 
 <a id="example-capi_30bf1b1fd3228f1f"></a>
 ### Пример на LMX · `md_parse`
@@ -634,6 +698,10 @@ ReadHeading:
 Код 0 означает успешное завершение. Пять событий открывают документ и заголовок, передают текст H и закрывают обе структуры.
 
 [`md_parse`](../../docs/core_catalog/bindings/help/documents_md4c.ru.md#method-capi_30bf1b1fd3228f1f) · [Исходные данные](../../docs/core_catalog/bindings/documents_md4c.help.lm2#L69) · [Проверка вызова](../../docs/core_catalog/bindings/documents_md4c.help.lm2#L109)
+
+**Практические примеры**
+
+- [Преобразовать Markdown в HTML](../../docs/core_catalog/bindings/help/documents_md4c.ru.md#scenario-more_data_md4c_html)
 
 <a id="purpose-nodes"></a>
 ## Узлы и обход
@@ -700,9 +768,9 @@ ReadHeading:
 
   Создадим элемент note с атрибутом и дочерним title. При сериализации амперсанд внутри текста превращается в XML-последовательность `&amp;`; повторный разбор и вывод должны сохранить тот же документ.
 
-  ```lm2
+  ```lm3
+  include: "../bindings/standard.lm2"
   include: "../bindings/document.lm2"
-  include: "<assert.h>" "<stdio.h>" "<stdlib.h>" "<string.h>"
 
   EzxmlRoundtrip:
       return: int
@@ -715,31 +783,31 @@ ReadHeading:
           []char: expectedBytes "<note id=\"7\"><title>A &amp; B</title></note>\0"
           const_char_ptr: expected @expectedBytes[0]
           document\markup\ezxml\ezxml_t: root document\markup\ezxml_new(@rootName[0])
-          c.assert(root != 0)
-          c.assert(document\markup\ezxml_set_attr(root, @idKey[0], @idValue[0]) = root)
+          Standard\assert(root != 0)
+          Standard\assert(document\markup\ezxml_set_attr(root, @idKey[0], @idValue[0]) = root)
           document\markup\ezxml\ezxml_t: title document\markup\ezxml_add_child(root, @titleName[0], 0)
-          c.assert(title != 0)
-          c.assert(document\markup\ezxml_set_txt(title, @titleText[0]) = title)
+          Standard\assert(title != 0)
+          Standard\assert(document\markup\ezxml_set_txt(title, @titleText[0]) = title)
           @char: encoded document\markup\ezxml_toxml(root)
-          c.assert(encoded != 0 && c.strcmp(encoded, expected) = 0)
-          document\markup\ezxml\ezxml_t: restored document\markup\ezxml_parse_str(encoded, c.strlen(encoded))
-          c.assert(restored != 0)
+          Standard\assert(encoded != 0 && Standard\strcmp(encoded, expected) = 0)
+          document\markup\ezxml\ezxml_t: restored document\markup\ezxml_parse_str(encoded, Standard\strlen(encoded))
+          Standard\assert(restored != 0)
           const_char_ptr: error document\markup\ezxml_error(restored)
-          c.assert(error[0] = 0)
-          c.assert(c.strcmp(document\markup\ezxml_attr(restored, @idKey[0]), "7") = 0)
+          Standard\assert(error[0] = 0)
+          Standard\assert(Standard\strcmp(document\markup\ezxml_attr(restored, @idKey[0]), "7") = 0)
           @char: again document\markup\ezxml_toxml(restored)
-          c.assert(again != 0 && c.strcmp(again, expected) = 0)
-          c.puts(again)
-          c.free(again)
+          Standard\assert(again != 0 && Standard\strcmp(again, expected) = 0)
+          Standard\puts(again)
+          Standard\free(again)
           document\markup\ezxml_free(restored)
-          c.free(encoded)
+          Standard\free(encoded)
           document\markup\ezxml_free(root)
           return: 0
   ```
 
   Восстановленный атрибут id равен 7, а повторно записанный документ полностью совпадает с ожидаемым XML. Буфер, который парсер использует на месте, освобождаем после дерева.
 
-  [Прототип C99](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fdata_ezxml_roundtrip.c&lang=ru&ref=main#line-1) · [Пример LMX](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fdata_ezxml_roundtrip.lm2&lang=ru&ref=main#line-1)
+  [Прототип C99](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fdata_ezxml_roundtrip.c&lang=ru&ref=main#line-1) · [Пример LMX](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fdata_ezxml_roundtrip.lm3&lang=ru&ref=main#line-1)
 
 - [`document\markup\ezxml_child`](../../docs/core_catalog/bindings/document.lm2#L68244)
 
@@ -1830,6 +1898,10 @@ XmlLine:
 
 [`XML_GetCurrentLineNumber64`](../../docs/core_catalog/bindings/help/xlsxio_expat.ru.md#method-capi_34b7ef32abb4b031) · [Исходные данные](../../docs/core_catalog/bindings/xlsxio_expat.help.lm2#L48) · [Проверка вызова](../../docs/core_catalog/bindings/xlsxio_expat.help.lm2#L61)
 
+**Практические примеры**
+
+- [Читать XML событиями Expat](../../docs/core_catalog/bindings/help/xlsxio_expat.ru.md#scenario-more_data_expat_events)
+
 ### Буферы и данные парсера
 
 | Аргументы | Назначение и использование |
@@ -2446,6 +2518,32 @@ XmlLine:
 
   **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Markdown](https://ru.wikipedia.org/wiki/Markdown) · [Репозиторий: md4c: md_html](https://github.com/mity/md4c/blob/7fc1815a5eeba2af7d6120a76202bf59f3b6e6e4/src/md4c-html.h#L59)
 
+  <a id="scenario-more_data_md4c_html"></a>
+  **Преобразовать Markdown в HTML**
+
+  Преобразуем абзац с выделением и амперсандом. Обработчик вывода собирает поступающие части HTML в ограниченный буфер и проверяет запас перед каждым копированием.
+
+  ```lm3
+  include: "../bindings/document.lm2"
+  include: "../bindings/standard.lm2"
+  include: "../bindings/extensions/documents_md4c.lm2"
+
+  Md4CHtml:
+      return: int
+      run:
+          []char: markdown "Hello **world** & friends.\n\0"
+          Md4cNative\OutputBuffer: output
+          Standard\memset(@output, 0, sizeof(output))
+          Standard\assert(document\markup\md_html(@markdown[0], (cast: (document\markup\md4c\MD_SIZE) Standard\strlen(@markdown[0])), Md4cNative\outputCallback(), @output, 0, 0) = 0)
+          Standard\assert(Standard\strcmp(@output\text[0], "<p>Hello <strong>world</strong> &amp; friends.</p>\n") = 0)
+          Standard\puts("<p>Hello <strong>world</strong> &amp; friends.</p>")
+          return: 0
+  ```
+
+  Результат содержит strong для выделения и &amp; для амперсанда. Сравнение полной строки проверяет также перенос строки в конце абзаца.
+
+  [Прототип C99](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_data_md4c_html.c&lang=ru&ref=main#line-1) · [Пример LMX](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_data_md4c_html.lm3&lang=ru&ref=main#line-1)
+
 - [`document\markup\yxml_eof`](../../docs/core_catalog/bindings/document.lm2#L68797)
 
   Может вызываться после того, как в yxml_parse() был передан последний символ. Возвращает YXML_OK, если документ XML действителен, и YXML_EEOF в противном случае. Использование этой function на самом деле не обязательно, но ее можно использовать для обнаружения документов, которые заканчиваются неправильно. В частности, возвращается ошибка, когда документ XML не содержит (полный) корневой элемент или когда документ заканчивается в комментарии или инструкции обработки.
@@ -2786,3 +2884,7 @@ SameText:
 Сравнение возвращает истину, поскольку совпадают длина и содержимое фрагментов.
 
 [`gumbo_string_equals`](../../docs/core_catalog/bindings/help/documents_gumbo.ru.md#method-capi_cafcbfab56552dae) · [Исходные данные](../../docs/core_catalog/bindings/documents_gumbo.help.lm2#L50) · [Проверка вызова](../../docs/core_catalog/bindings/documents_gumbo.help.lm2#L64)
+
+**Практические примеры**
+
+- [Получить атрибут из восстановленного HTML](../../docs/core_catalog/bindings/help/documents_gumbo.ru.md#scenario-more_data_gumbo_html)

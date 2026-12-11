@@ -1,0 +1,66 @@
+include: "<stddef.h>"
+
+TranslationResult:
+    arena_job_container_index_occurrence_to_ref_lmx:
+        @KernelArena: arena
+        @TranslationJob: job
+        size_t: container
+        size_t: index
+        int: occurrence
+        return: @lmx
+        make:
+            if: arena = 0 || job = 0 || job\unit = 0 || job\refusal = 0
+                return: 0
+            if: job\failed = 0 && job\finished = 0
+                return: 0
+            if: occurrence != 0 && container = 0U
+                return: 0
+            @lmx: result Graph\arena_parent_count\create(arena 0 2U)
+            if: result = 0
+                return: 0
+            @@: fields (cast: (@@) result\storage)
+            if: Names\arena_slot_bytes_count\bind(arena @fields[0] "l1" 2U) != 0 || Names\arena_slot_bytes_count\bind(arena @fields[1] "errors" 6U) != 0
+                return: 0
+            size_t: errors_count 0U
+            if: job\failed != 0
+                errors_count := 1U
+            @lmx: errors Graph\arena_parent_count\create(arena result errors_count)
+            if: errors = 0
+                return: 0
+            fields[1] := errors
+            if: job\failed = 0
+                @LowerText: declarations job\unit\declarations
+                @LowerText: methods job\unit\methods_text
+                if: declarations = 0 || methods = 0 || declarations\used > (cast: (size_t) -1) - methods\used || declarations\used + methods\used > (cast: (size_t) -1) - 4U
+                    return: 0
+                size_t: bytes declarations\used + methods\used + 4U
+                @char: combined (cast: (@char) Memory\count_size\allocate(bytes 1U))
+                if: combined = 0
+                    return: 0
+                Memory\destination_source_count\copy(combined declarations\bytes declarations\used)
+                Memory\destination_source_count\copy(combined + declarations\used "---\n" 4U)
+                Memory\destination_source_count\copy(combined + declarations\used + 4U methods\bytes methods\used)
+                @byte: text Literal\arena_bytes_count\text(arena combined bytes)
+                Memory\address\free(combined)
+                if: text = 0
+                    return: 0
+                fields[0] := text
+                return: result
+            @lmx: diagnostic Graph\arena_parent_count\create(arena errors 4U)
+            if: diagnostic = 0
+                return: 0
+            @@: details (cast: (@@) diagnostic\storage)
+            if: Names\arena_slot_bytes_count\bind(arena @details[0] "rule" 4U) != 0 || Names\arena_slot_bytes_count\bind(arena @details[1] "container" 9U) != 0 || Names\arena_slot_bytes_count\bind(arena @details[2] "index" 5U) != 0 || Names\arena_slot_bytes_count\bind(arena @details[3] "occurrence" 10U) != 0
+                return: 0
+            @char: rule job\refusal\rule
+            if: rule = 0
+                rule := "allocation"
+            details[0] := Literal\arena_bytes_count\text(arena rule Memory\text\measure(rule))
+            details[1] := Records\arena_description_source\write(arena Types\arena_to_ref_lmx\size(arena) @container)
+            details[2] := Records\arena_description_source\write(arena Types\arena_to_ref_lmx\size(arena) @index)
+            details[3] := Records\arena_description_source\write(arena Types\arena_to_ref_lmx\integer(arena) @occurrence)
+            if: details[0] = 0 || details[1] = 0 || details[2] = 0 || details[3] = 0
+                return: 0
+            @@: rows (cast: (@@) errors\storage)
+            rows[0] := diagnostic
+            return: result

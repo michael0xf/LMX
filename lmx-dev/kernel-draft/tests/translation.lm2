@@ -25,6 +25,8 @@ TranslationCheck:
                 result := TranslationCheck\arena_path_to_int\modules(arena root)
             if: result = 0
                 result := TranslationMapCheck\run()
+            if: result = 0
+                result := TranslationResultCheck\run()
         Arena\arena\release(arena)
         return: result
     ---

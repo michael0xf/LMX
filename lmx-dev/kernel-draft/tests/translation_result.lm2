@@ -1,0 +1,143 @@
+include: "<stddef.h>"
+
+TranslationResultCheck:
+    return: int
+    run:
+        @KernelArena: arena Message\chunk_size\open(4096U)
+        if: arena = 0
+            return: 1
+        @TranslationJob: job (cast: (@TranslationJob) Memory\count_size\allocate(1U sizeof(TranslationJob)))
+        @BindingRefusal: refusal (cast: (@BindingRefusal) Memory\count_size\allocate(1U sizeof(BindingRefusal)))
+        @LowerUnit: unit LowerPlan\to_ref_unit\new(0 0)
+        if: job = 0 || refusal = 0 || unit = 0
+            Memory\address\free(job)
+            Memory\address\free(refusal)
+            LowerPlan\unit_to_int\release(unit)
+            Ownership\arena\release(arena)
+            return: 2
+        job\unit := unit,
+        job\refusal := refusal
+        int: result TranslationResultCheck\arena_job_to_int\check(arena job)
+        Memory\address\free(refusal)
+        LowerPlan\unit_to_int\release(unit)
+        Memory\address\free(job)
+        if: result = 0
+            result := TranslationResultCheck\arena_to_int\after_release(arena)
+        if: Ownership\arena\release(arena) != 0
+            return: 3
+        return: result
+    ---
+    arena_to_int:
+        @KernelArena: arena
+        return: int
+        after_release:
+            @TranslationJob: job (cast: (@TranslationJob) Memory\count_size\allocate(1U sizeof(TranslationJob)))
+            if: job = 0
+                return: 15
+            job\unit := LowerPlan\to_ref_unit\new(0 0)
+            job\refusal := (cast: (@BindingRefusal) Memory\count_size\allocate(1U sizeof(BindingRefusal)))
+            if: job\unit = 0 || job\refusal = 0
+                Translation\job\release(job)
+                return: 16
+            if: LowerOut\text_word_to_int\add(job\unit\declarations "a\n") != 0 || LowerOut\text_word_to_int\add(job\unit\methods_text "b\n") != 0
+                Translation\job\release(job)
+                return: 17
+            job\finished := 1
+            @lmx: result TranslationResult\arena_job_container_index_occurrence_to_ref_lmx\make(arena job 0U 0U 0)
+            Translation\job\release(job)
+            if: result = 0
+                return: 18
+            @@: reused (cast: (@@) Memory\count_size\allocate(8U sizeof(@)))
+            if: reused = 0
+                return: 26
+            size_t: at 0U
+            while: at < 8U
+                reused[at] := Memory\count_size\allocate(256U 1U)
+                if: reused[at] = 0
+                    while: at > 0U
+                        at -= 1U
+                        Memory\address\free(reused[at])
+                    Memory\address\free(reused)
+                    return: 27
+                Memory\destination_value_count\fill(reused[at] 120 256U)
+                at += 1U
+            while: at > 0U
+                at -= 1U
+                Memory\address\free(reused[at])
+            Memory\address\free(reused)
+            @@: fields (cast: (@@) result\storage)
+            @lmx: text (cast: (@lmx) fields[0])
+            @lmx: errors (cast: (@lmx) fields[1])
+            if: text = 0 || errors = 0 || length(errors) != 0U || length(text) != 8U || Memory\left_right_count\compare(text\storage "a\n---\nb\n" 8U) != 0
+                return: 19
+            job := (cast: (@TranslationJob) Memory\count_size\allocate(1U sizeof(TranslationJob)))
+            if: job = 0
+                return: 20
+            job\unit := LowerPlan\to_ref_unit\new(0 0)
+            job\refusal := (cast: (@BindingRefusal) Memory\count_size\allocate(1U sizeof(BindingRefusal)))
+            if: job\unit = 0 || job\refusal = 0
+                Translation\job\release(job)
+                return: 21
+            job\failed := 1,
+            job\refusal\rule := "B1"
+            result := TranslationResult\arena_job_container_index_occurrence_to_ref_lmx\make(arena job 7U 2U 1)
+            Translation\job\release(job)
+            if: result = 0
+                return: 22
+            fields := (cast: (@@) result\storage)
+            errors := (cast: (@lmx) fields[1])
+            if: errors = 0 || length(errors) != 1U
+                return: 23
+            @@: rows (cast: (@@) errors\storage)
+            @lmx: diagnostic (cast: (@lmx) rows[0])
+            if: diagnostic = 0 || length(diagnostic) != 4U
+                return: 24
+            @@: details (cast: (@@) diagnostic\storage)
+            @lmx: rule (cast: (@lmx) details[0])
+            if: rule = 0 || length(rule) != 2U || Memory\left_right_count\compare(rule\storage "B1" 2U) != 0 || \(cast: (@size_t) details[1]) != 7U || \(cast: (@size_t) details[2]) != 2U
+                return: 25
+            return: 0
+    ---
+    arena_job_to_int:
+        @KernelArena: arena
+        @TranslationJob: job
+        return: int
+        check:
+            if: TranslationResult\arena_job_container_index_occurrence_to_ref_lmx\make(arena job 0U 0U 0) != 0
+                return: 4
+            if: LowerOut\text_word_to_int\add(job\unit\declarations "a\n") != 0 || LowerOut\text_word_to_int\add(job\unit\methods_text "b\n") != 0
+                return: 5
+            job\finished := 1
+            @lmx: success TranslationResult\arena_job_container_index_occurrence_to_ref_lmx\make(arena job 0U 0U 0)
+            if: success = 0 || length(success) != 2U
+                return: 6
+            @@: fields (cast: (@@) success\storage)
+            @lmx: text (cast: (@lmx) fields[0])
+            @lmx: errors (cast: (@lmx) fields[1])
+            if: text = 0 || errors = 0 || length(errors) != 0U || length(text) != 8U || Memory\left_right_count\compare(text\storage "a\n---\nb\n" 8U) != 0
+                return: 7
+            if: Names\arena_slot\lookup(arena @fields[0]) != Names\arena_bytes_count\intern(arena "l1" 2U) || Names\arena_slot\lookup(arena @fields[1]) != Names\arena_bytes_count\intern(arena "errors" 6U)
+                return: 8
+            job\finished := 0,
+            job\failed := 1,
+            job\refusal\rule := "B1"
+            if: TranslationResult\arena_job_container_index_occurrence_to_ref_lmx\make(arena job 0U 2U 1) != 0
+                return: 9
+            @lmx: refused TranslationResult\arena_job_container_index_occurrence_to_ref_lmx\make(arena job 7U 2U 1)
+            if: refused = 0
+                return: 10
+            @@: failed_fields (cast: (@@) refused\storage)
+            if: Records\value\type_of((cast: (@byte) failed_fields[0])) != Types\arena_to_ref_lmx\absent_pointer(arena)
+                return: 11
+            errors := (cast: (@lmx) failed_fields[1])
+            if: errors = 0 || length(errors) != 1U
+                return: 12
+            @@: rows (cast: (@@) errors\storage)
+            @lmx: diagnostic (cast: (@lmx) rows[0])
+            if: diagnostic = 0 || length(diagnostic) != 4U
+                return: 13
+            @@: details (cast: (@@) diagnostic\storage)
+            @lmx: rule (cast: (@lmx) details[0])
+            if: rule = 0 || length(rule) != 2U || Memory\left_right_count\compare(rule\storage "B1" 2U) != 0 || \(cast: (@size_t) details[1]) != 7U || \(cast: (@size_t) details[2]) != 2U || \(cast: (@int) details[3]) != 1
+                return: 14
+            return: 0

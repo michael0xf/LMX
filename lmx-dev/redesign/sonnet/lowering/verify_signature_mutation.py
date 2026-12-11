@@ -35,7 +35,8 @@ def main():
             sys.exit(f"A successful and stable {name} case is required")
 
     case = cases["lower"]
-    compiler = report["compiler"]["path"]
+    compiler = report["compiler"]
+    compiler_prefix = compiler.get("prefix", [compiler["path"]])
     config = settings(Runner(ROOT, args.config.resolve()))
     markers = [Path(path) for path in config.get("busy_markers", [])]
     temporary_root = Path(tempfile.gettempdir()).resolve()
@@ -54,7 +55,7 @@ def main():
             sys.exit(f"{name} did not complete")
         return exit_code
 
-    environment = dict(os.environ, LMX_GCC=compiler)
+    environment = dict(os.environ)
     with machine_lock(Path(config["lock"]), markers), tempfile.TemporaryDirectory(
             prefix="lmx-signature-source-", dir=temporary_root) as scratch:
         snapshot = Path(scratch)
@@ -84,7 +85,7 @@ def main():
         target.write_bytes(contents[:start] + method.replace(original, b"            return: 0") + contents[end:])
 
         probes = [sys.executable, "-I", "-B", str(Path(__file__).with_name("run_probes.py")),
-                  cases["lower_run"]["execution"]["log"], str(output / "normal")]
+                  cases["lower_run"]["execution"]["log"], str(output / "normal"), *compiler_prefix]
         if run_phase(probes, "normal-probes", environment):
             sys.exit("A normal emitted probe failed")
         generated_c = output / "lower.c"
@@ -95,8 +96,8 @@ def main():
         if run_phase(translate, "translate", environment):
             sys.exit("The mutation did not translate")
         executable = output / ("lower.exe" if os.name == "nt" else "lower")
-        flags = case["compilation"]["argv"][1:-3]
-        if run_phase([compiler, *flags, str(generated_c), "-o", str(executable)], "compile", environment):
+        command = case["compilation"]["argv"][:-3]
+        if run_phase([*command, str(generated_c), "-o", str(executable)], "compile", environment):
             sys.exit("The mutation did not compile")
         mutant_environment = {**environment, **case["environment"], "LMX_KERNEL_TEST_ROOT": str(fixture_root)}
         exit_code = run_phase([str(executable)], "mutated-lower", mutant_environment)

@@ -36,8 +36,9 @@ import uuid
 
 
 ROOT = Path(__file__).resolve().parents[2]
-sys.path.insert(0, str(ROOT))
+sys.path[:0] = [str(ROOT), str(ROOT / "lmx-dev")]
 
+from c99 import Compiler, PROFILES, native_compiler, native_flags
 from tools.lmx_dev.new_sources import NAME, settings, source_set
 from tools.lmx_dev.process import execute
 from tools.lmx_dev.runner import Runner, machine_lock, sha, write_json
@@ -369,7 +370,7 @@ def inventory(entries: list[str], runner: Runner, target: dict | None = None,
         raise ValueError("The draft verification closure must stay inside lmx-dev/kernel-draft")
     producers = sorted((ROOT / "lmx-dev/bootstrap").glob("*.py"))
     producers += sorted((ROOT / "tools/lmx_dev").glob("*.py"))
-    watched = {*sources, *producers, Path(request["manifest"])}
+    watched = {*sources, *producers, ROOT / "lmx-dev/c99.py", Path(request["manifest"])}
     if runner.config.exists():
         watched.add(runner.config)
     fixture_dir = draft / "tests"
@@ -575,7 +576,7 @@ def case_environment(name: str, sanitizers: bool) -> dict:
     return variables
 
 
-def compile_case(work: dict, ctx: dict, cancel: Event, args, compiler: str, flags: list[str],
+def compile_case(work: dict, ctx: dict, cancel: Event, args, compiler: Compiler, flags: list[str],
                  config: dict, shared: bool) -> None:
     """Compile one case and record the executable that will be checked before running it."""
     name = work["case"]
@@ -584,7 +585,7 @@ def compile_case(work: dict, ctx: dict, cancel: Event, args, compiler: str, flag
     executable = directory / ("program.exe" if os.name == "nt" else "program")
     print(name + ": C compilation", flush=True)
     compile_before = children_peak_rss_mb()
-    compilation = process([compiler, *flags, artifacts["c"]["path"], "-o", str(executable)],
+    compilation = process([*compiler.prefix, *flags, artifacts["c"]["path"], "-o", str(executable)],
                           directory, "compile", args.timeout, cancel,
                           memory_floor=config.get("memory_floor_mb", 0))
     compilation["memory"] = stage_memory(compile_before, children_peak_rss_mb(), shared)
@@ -658,7 +659,7 @@ def execute_case(work: dict, ctx: dict, runner: Runner, target: dict | None, can
 
 
 def finish_case(work: dict, ctx: dict, runner: Runner, target: dict | None, cancel: Event, args,
-                compiler: str, flags: list[str], config: dict, shared: bool) -> None:
+                compiler: Compiler, flags: list[str], config: dict, shared: bool) -> None:
     """Compile and run a case in the original shared-pool mode and in lowered checks."""
     try:
         compile_case(work, ctx, cancel, args, compiler, flags, config, shared)
@@ -668,7 +669,7 @@ def finish_case(work: dict, ctx: dict, runner: Runner, target: dict | None, canc
 
 
 def finish_and_record(ledger: Ledger, case: dict, work: dict, ctx: dict, slots: threading.BoundedSemaphore,
-                      runner: Runner, target: dict | None, cancel: Event, args, compiler: str, flags: list[str],
+                      runner: Runner, target: dict | None, cancel: Event, args, compiler: Compiler, flags: list[str],
                       config: dict, shared: bool) -> None:
     try:
         finish_case(work, ctx, runner, target, cancel, args, compiler, flags, config, shared)
@@ -693,7 +694,7 @@ def execute_and_record(ledger: Ledger, case: dict, work: dict, ctx: dict, runner
 
 def compile_and_queue(ledger: Ledger, case: dict, work: dict, ctx: dict, slots: threading.BoundedSemaphore,
                       execution_pool: ThreadPoolExecutor, runner: Runner, target: dict | None, cancel: Event, args,
-                      compiler: str, flags: list[str], config: dict) -> None:
+                      compiler: Compiler, flags: list[str], config: dict) -> None:
     try:
         compile_case(work, ctx, cancel, args, compiler, flags, config, shared=True)
         ledger.merge(case, work)
@@ -706,7 +707,7 @@ def compile_and_queue(ledger: Ledger, case: dict, work: dict, ctx: dict, slots: 
         slots.release()
 
 
-def run_cases(ledger: Ledger, runner: Runner, target: dict | None, args, config: dict, compiler: str,
+def run_cases(ledger: Ledger, runner: Runner, target: dict | None, args, config: dict, compiler: Compiler,
               flags: list[str], cancel: Event, output: Path, cases: list[dict]) -> None:
     """Translate the cases, then compile and run them with the selected bounded pools.
 
@@ -770,7 +771,7 @@ def run_cases(ledger: Ledger, runner: Runner, target: dict | None, args, config:
             execution_pool.shutdown(wait=True)
 
 
-def run_lowered(ledger: Ledger, runner: Runner, target: dict | None, args, config: dict, compiler: str,
+def run_lowered(ledger: Ledger, runner: Runner, target: dict | None, args, config: dict, compiler: Compiler,
                 flags: list[str], cancel: Event, output: Path, translator: dict, cases: list[dict]) -> None:
     """Reuse the verified translator and compile the C it writes under the already-held machine lock."""
     for case in cases:
@@ -843,8 +844,11 @@ def main(argv=None) -> int:
                         help="Run lower_case, then have its verified translator lower NAME and compile and run the C "
                              "it writes with the same native checks. Repeatable.")
     parser.add_argument("--cc", default=os.environ.get("CC", "cc"),
-                        help="One GCC/Clang executable or path (default: CC, then cc); not a shell command.")
-    parser.add_argument("--no-sanitizers", action="store_true", help="Disable ASAN/UBSAN; record that reduced coverage.")
+                        help="C compiler executable or path (default: CC, then cc).")
+    profiles = parser.add_mutually_exclusive_group()
+    profiles.add_argument("--profile", choices=PROFILES, default="checked",
+                          help="checked (default) uses ASan and UBSan. fast and small are unsanitized.")
+    profiles.add_argument("--no-sanitizers", action="store_true", help="Alias for --profile fast.")
     parser.add_argument("--timeout", type=float, default=900,
                         help="Timeout in seconds per native compilation/execution (default: 900).")
     parser.add_argument("--jobs", type=int, default=1,
@@ -866,6 +870,8 @@ def main(argv=None) -> int:
     parser.add_argument("--config", type=Path, default=ROOT / "build/lmx_dev/config.json",
                         help="Service configuration, including bootstrapSourceChecks.timeout and the shared machine lock.")
     args = parser.parse_args(argv)
+    profile = "fast" if args.no_sanitizers else args.profile
+    args.no_sanitizers = profile != "checked"
     if not math.isfinite(args.timeout) or args.timeout <= 0:
         parser.error("--timeout must be a positive finite number")
     if args.jobs < 1:
@@ -930,27 +936,27 @@ def main(argv=None) -> int:
         before_run = run_inventory(entries, runner, target)
         report.update(sourceManifest=first["manifest"], inputsBefore=before_run,
                       inputsBeforeSha256=inventory_hash(before_run))
-        compiler = shutil.which(args.cc)
-        if compiler is None:
-            raise ValueError("--cc/CC must name an available GCC/Clang executable, without shell arguments")
-        compiler = str(Path(compiler).resolve())
-        version = process([compiler, "--version"], output, "compiler-version", 20, cancel)
+        compiler = native_compiler(profile, args.cc)
+        flags = native_flags(compiler, profile)
+        if compiler.family == "tcc":
+            flags += ["-Wall"]
+        else:
+            if "-g0" not in flags:
+                flags.append("-g0")
+            flags += ["-Wall", "-Wextra", "-Werror=implicit-function-declaration", "-Wno-unused-function",
+                      "-Wno-unused-variable", "-Wno-unused-parameter", "-Wno-unused-but-set-variable"]
+        if os.name != "nt":
+            flags += ["-pthread"]
+        version = process([*compiler.prefix, "-v" if compiler.family == "tcc" else "--version"],
+                          output, "compiler-version", 20, cancel)
         if not passed(version):
             raise ValueError("The C compiler did not report its version")
         version_text = Path(version["log"]).read_text(encoding="utf-8", errors="replace")
-        if (not any(marker in version_text.lower() for marker in ("gcc", "clang", "free software foundation"))
-                or Path(compiler).stem.lower() in ("cl", "clang-cl")):
-            raise ValueError("This verifier uses GCC/Clang command-line flags; MSVC/clang-cl are not supported")
-        report["compiler"] = {"path": compiler, "sha256": sha(Path(compiler)), "version": version_text,
-                              "versionProcess": version}
+        report["compiler"] = {"path": compiler.driver, "sha256": sha(Path(compiler.driver)),
+                              "family": compiler.family, "prefix": compiler.prefix, "profile": profile,
+                              "flags": flags, "version": version_text, "versionProcess": version}
         write_json(report_path, report)
         print("Report: " + str(report_path), flush=True)
-        flags = ["-std=c99", "-O0", "-g0", "-Wall", "-Wextra", "-Werror=implicit-function-declaration",
-                 "-Wno-unused-function", "-Wno-unused-variable", "-Wno-unused-parameter", "-Wno-unused-but-set-variable"]
-        if os.name != "nt":
-            flags += ["-pthread"]
-        if not args.no_sanitizers:
-            flags += ["-fsanitize=address,undefined", "-fno-sanitize-recover=all", "-fno-omit-frame-pointer"]
         config = settings(runner)
         # One machine lock for the whole run. The translations take it held by this process, so they do not wait on it.
         with machine_lock(Path(config["lock"]), [Path(path) for path in config.get("busy_markers", [])]):

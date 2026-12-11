@@ -14,7 +14,31 @@ sys.path.insert(0, str(ROOT / "lmx-dev/bootstrap"))
 import check_kernel_draft as checker
 
 
+COMPILER = checker.Compiler("/tools/zig", "zig", ("/tools/zig", "cc"))
+
+
 class AcceptancePoolsTest(unittest.TestCase):
+    def test_compile_preserves_a_multi_argument_compiler_prefix(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            source = root / "translated.c"
+            work = {"case": "base", "directory": tmp}
+            ctx = {"artifacts": {"c": {"path": str(source)}}}
+
+            def compile_program(argv, directory, *args, **kwargs):
+                Path(argv[-1]).write_bytes(b"executable")
+                log = directory / "compile.log"
+                log.write_text("", encoding="utf-8")
+                return {"execution": "completed", "exitCode": 0, "log": str(log)}
+
+            flags = checker.native_flags(COMPILER, "checked")
+            with patch.object(checker, "process", side_effect=compile_program) as process:
+                checker.compile_case(work, ctx, threading.Event(), SimpleNamespace(timeout=30),
+                                     COMPILER, flags, {}, shared=False)
+            argv = process.call_args.args[0]
+            self.assertEqual(argv, [*COMPILER.prefix, *flags, str(source), "-o", work["executable"]["path"]])
+            self.assertIn("-fsanitize=address,undefined", argv)
+
     def test_per_case_memory_marks_possible_concurrent_native_work(self):
         runner = Mock()
         runner.run.return_value = {"result": "passed"}
@@ -66,7 +90,7 @@ class AcceptancePoolsTest(unittest.TestCase):
             with patch.dict(checker.CASES, entries), patch.object(checker, "translate_case", translate), \
                     patch.object(checker, "compile_case", compile_case), \
                     patch.object(checker, "execute_case", execute_case):
-                checker.run_cases(ledger, None, None, args, {}, "cc", [], threading.Event(), root, cases)
+                checker.run_cases(ledger, None, None, args, {}, COMPILER, [], threading.Event(), root, cases)
             self.assertEqual([case["case"] for case in cases], ["first", "second", "third"])
             self.assertEqual([case["result"] for case in cases], ["passed", "passed", "failed"])
             self.assertEqual(cases[2]["message"], "compile refused")
@@ -100,7 +124,7 @@ class AcceptancePoolsTest(unittest.TestCase):
             with patch.dict(checker.CASES, {"first": "First", "second": "Second"}), \
                     patch.object(checker, "translate_case", return_value={}) as translate, \
                     patch.object(checker, "finish_case", finish):
-                checker.run_cases(ledger, None, None, args, {}, "cc", [], threading.Event(), root, cases)
+                checker.run_cases(ledger, None, None, args, {}, COMPILER, [], threading.Event(), root, cases)
             self.assertEqual([call.kwargs["concurrent_stages"] for call in translate.call_args_list], [False, True])
             self.assertEqual(order, ["first", "second"])
             self.assertEqual([case["result"] for case in cases], ["passed", "passed"])
@@ -110,7 +134,7 @@ class AcceptancePoolsTest(unittest.TestCase):
         work = {"case": "first", "result": "notRun"}
         with patch.object(checker, "compile_case", side_effect=lambda *a, **k: phases.append("compile")), \
                 patch.object(checker, "execute_case", side_effect=lambda *a, **k: phases.append("execute")):
-            checker.finish_case(work, {}, None, None, threading.Event(), None, "cc", [], {}, shared=False)
+            checker.finish_case(work, {}, None, None, threading.Event(), None, COMPILER, [], {}, shared=False)
         self.assertEqual(phases, ["compile", "execute"])
 
 

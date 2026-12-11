@@ -32,7 +32,7 @@ target.write_text(json.dumps(config, ensure_ascii=False, indent=2) + "\n", encod
 print("config", target)
 PY
 start=$(date +%s)
-"$python_bin" -B lmx-dev/bootstrap/check_kernel_draft.py --config build/lmx_dev/acceptance-source-config.json --timeout 900
+"$python_bin" -B lmx-dev/bootstrap/check_kernel_draft.py --config build/lmx_dev/acceptance-source-config.json --profile checked --timeout 900
 rc=$?
 echo "check_kernel_draft rc $rc seconds $(( $(date +%s) - start ))"
 exit $rc

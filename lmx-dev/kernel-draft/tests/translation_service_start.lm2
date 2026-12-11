@@ -1,0 +1,110 @@
+include: "<stddef.h>"
+
+# This control runs the service as a real child and sends two materialized donor requests through its mailbox.
+TranslationServiceStartCheck:
+    Host :: @TranslationServiceStartCheck\lexical
+    bindings:
+        @Host: starting @TranslationServiceStartCheck\lexical\starting
+    return: int
+    run:
+        @lmx: launch Executor\chunk_size_turn_limit_close_limit\open(8192U 10000U 10000U)
+        if: launch = 0
+            return: 1
+        int: started Executor\item_entry\run(launch TranslationServiceStartCheck\bindings\starting)
+        int: closed Executor\item_to_int\close(launch)
+        if: started != Executor\status\ok || closed != 0
+            return: 2
+        Platform\text\line("translation service start: PASS")
+        return: 0
+    lexical:
+        @lmx: lexical
+        return: int
+        starting:
+            @lmx: parent Thread\ref_lmx\current()
+            @KernelArena: arena Thread\item_to_ref_KernelArena\arena(parent)
+            if: parent = 0 || arena = 0
+                return: 1
+            size_t: before Thread\item_to_size_t\count(parent)
+            @lmx: service parent
+            @KernelArena: remainder arena
+            if: TranslationService\arena_parent_result_remainder\start(0 parent @service @remainder) != TranslationService\start_status\refused || service != 0 || remainder != 0 || Thread\item_to_size_t\count(parent) != before
+                return: 2
+            int: status TranslationService\arena_parent_result_remainder\start(arena parent @service @remainder)
+            if: status != TranslationService\start_status\ok || service = 0 || remainder != 0
+                return: 3
+            if: Thread\item_to_size_t\count(parent) != before + 1U || Thread\parent_child\contains(parent service) = 0 || Thread\item_to_ref_lmx\parent(service) != parent
+                return: 4
+            @KernelArena: child_arena Thread\item_to_ref_KernelArena\arena(service)
+            @lmx: schedule Thread\item_to_ref_lmx\schedule(service)
+            @ScheduleFields: slot Schedule\item_to_ref_ScheduleFields\fields(schedule)
+            if: child_arena = 0 || child_arena = arena || slot = 0 || \slot\lane = 0
+                return: 5
+            if: TranslationServiceStartCheck\arena_asker_service_number_unknown\request(arena, parent, service, 31U, 0) != 0
+                Platform\text\line("translation service: success request failed")
+                return: 6
+            if: TranslationServiceStartCheck\arena_asker_service_number_unknown\request(arena, parent, service, 32U, 1) != 0
+                Platform\text\line("translation service: refusal request failed")
+                return: 7
+            @ThreadFields: fields Thread\item_to_ref_ThreadFields\fields(parent)
+            Memory\flag_value\store(fields\success 1)
+            return: 0
+        ---
+    arena_asker_service_number_unknown:
+        @KernelArena: arena
+        @lmx: asker
+        @lmx: service
+        size_t: number
+        int: unknown
+        return: int
+        request:
+            @KernelArena: donor Message\canonical_chunk_size\open(Types\arena_to_ref_KernelArena\canonical(arena), arena\chunk_size)
+            if: donor = 0
+                return: 1
+            @char: source "Program:\n    return: int\n    keep:\n        return: 7\n"
+            @P0Document: document Parser\arena_source_count\parse(donor, source, Memory\text\measure(source))
+            if: document = 0 || document\code != 0 || Builder\arena_root\graph(donor, document\root) != 0
+                if: document != 0
+                    Parser\document\close(document)
+                Ownership\arena\release(donor)
+                return: 2
+            @lmx: program document\root
+            @lmx: group TranslationCheck\arena_owner_word\field(donor, program, "Program")
+            @lmx: entry TranslationCheck\arena_owner_word\field(donor, group, "keep")
+            Parser\document\close(document)
+            @lmx: roots Graph\arena_parent_count\create(donor, 0, 1U)
+            @lmx: nodes Graph\arena_parent_count\create(donor, 0, 1U)
+            @lmx: entries Graph\arena_parent_count\create(donor, 0, 1U)
+            @lmx: payload Graph\arena_parent_count\create(donor, 0, TranslationService\request_fields\count)
+            if: entry = 0 || roots = 0 || nodes = 0 || entries = 0 || payload = 0
+                Ownership\arena\release(donor)
+                return: 3
+            @@: root_slots (cast: (@@) roots\storage)
+            @@: node_slots (cast: (@@) nodes\storage)
+            @@: entry_slots (cast: (@@) entries\storage)
+            @@: request_slots (cast: (@@) payload\storage)
+            root_slots[0] := program,
+            node_slots[0] := entry
+            size_t: entry_id 1U
+            if: unknown != 0
+                entry_id := 2U
+            entry_slots[0] := Records\arena_description_source\write(donor, Types\arena_to_ref_lmx\size(donor), @entry_id)
+            request_slots[TranslationService\request_fields\number] := Records\arena_description_source\write(donor, Types\arena_to_ref_lmx\size(donor), @number),
+            request_slots[TranslationService\request_fields\roots] := roots,
+            request_slots[TranslationService\request_fields\nodes] := nodes,
+            request_slots[TranslationService\request_fields\entries] := entries
+            if: entry_slots[0] = 0 || request_slots[TranslationService\request_fields\number] = 0
+                Ownership\arena\release(donor)
+                return: 4
+            @lmx: letter Deliver\arena_destination_payload\create(donor, asker, payload)
+            if: letter = 0 || ThreadMail\arena_item_target_donor_queue\accept(Thread\item_to_ref_KernelArena\arena(service), service, letter, donor, Post\lane\inbox) != Post\status\ok
+                Ownership\arena\release(donor)
+                return: 5
+            @lmx: reply 0
+            if: TranslationService\arena_asker_service_number_result\awaited(arena, asker, service, number, (cast: (@@) @reply)) != Post\status\ok || reply = 0
+                return: 6
+            @@: answer (cast: (@@) reply\storage)
+            @lmx: result (cast: (@lmx) answer[TranslationService\reply_fields\result])
+            if: unknown = 0
+                return: (cast: (int) (TranslationWorkerCheck\arena_result_rule_to_int\matches(arena, result, 0) = 0))
+            return: (cast: (int) (TranslationWorkerCheck\arena_result_rule_to_int\matches(arena, result, "entry_unknown") = 0))
+        ---

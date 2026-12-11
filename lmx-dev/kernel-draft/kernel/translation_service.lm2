@@ -59,6 +59,117 @@ TranslationService:
             size_t: number \(cast: (@size_t) number_record)
             return: (cast: (int) (TranslationService\arena_letter_asker_service_number\payload(home letter asker service number) != 0))
         ---
+    arena_asker_service_number_result:
+        @KernelArena: arena
+        @lmx: asker
+        @lmx: service
+        size_t: number
+        @@: result
+        return: int
+        # Wait for this reply only. An attach refusal is returned distinctly from a timeout or unmatched mailbox.
+        awaited:
+            if: result = 0
+                return: Post\status\invalid
+            \result := 0
+            if: arena = 0 || asker = 0 || service = 0 || number = 0U || Thread\ref_lmx\current() != asker || Thread\item_to_ref_KernelArena\arena(asker) != arena
+                return: Post\status\invalid
+            @ThreadFields: fields Thread\item_to_ref_ThreadFields\fields(asker)
+            @ScheduleFields: schedule Schedule\item_to_ref_ScheduleFields\fields(Thread\item_to_ref_lmx\schedule(asker))
+            @lmx: model TranslationService\arena_asker_service_number\model(arena, asker, service, number)
+            if: fields = 0 || \fields\mail = 0 || schedule = 0 || model = 0
+                return: Post\status\invalid
+            @lmx: box (cast: (@lmx) \fields\mail)
+            ulong: started Clock\ulong\now()
+            while: 1
+                @lmx: letter 0
+                int: status Post\arena_box_model_match_result\select_owned(arena, box, model, @TranslationService\owned_reply\match, (cast: (@@) @letter))
+                if: status = Post\status\ok
+                    @lmx: payload TranslationService\arena_letter_asker_service_number\payload(arena, letter, asker, service, number)
+                    if: payload = 0
+                        return: Post\status\invalid
+                    \result := payload
+                    return: Post\status\ok
+                if: status != Post\status\empty
+                    return: status
+                if: Thread\item_to_int\running(asker) = 0 || Clock\stamp_now\read(started, Clock\ulong\now()) >= \schedule\limit
+                    return: Post\status\empty
+                Platform\ms\milliseconds(1U)
+            return: Post\status\invalid
+        ---
+    start_status:
+        int: ok 0
+        int: refused 1
+        int: cleanup_refused 2
+    arena_parent_result_remainder:
+        @KernelArena: arena
+        @lmx: parent
+        @@lmx: result
+        @@KernelArena: remainder
+        return: int
+        # The caller is the parent in its own turn. On cleanup_refused the caller receives the still-live arena and,
+        # if one was made, its service; it must not treat the attempt as a fully rolled-back refusal. The service's
+        # parent and mailbox fields show whether removal and close completed; a possibly running lane must be joined.
+        start:
+            if: result = 0 || remainder = 0
+                return: start_status\refused
+            \result := 0,
+            \remainder := 0
+            if: arena = 0 || parent = 0 || Thread\ref_lmx\current() != parent || Thread\item_to_ref_KernelArena\arena(parent) != arena
+                return: start_status\refused
+            @lmx: children Thread\item_to_ref_lmx\children(parent)
+            if: children = 0 || length(children) > (cast: (size_t) -1) - 2U
+                return: start_status\refused
+            @KernelArena: own Message\canonical_chunk_size\open(Types\arena_to_ref_KernelArena\canonical(arena) arena\chunk_size)
+            if: own = 0
+                return: start_status\refused
+            @lmx: graph Graph\arena_parent_count\create(own 0 0U)
+            @lmx: service Thread\arena_graph_limit\create(own graph (cast: (ulong) -1))
+            if: service = 0
+                return: TranslationService\arena_parent_service_joined_result_remainder\abandon(own parent service 0 result remainder)
+            if: Calls\arena_graph_body\put(own graph @TranslationService\arena_lexical_result\serve) != 0
+                return: TranslationService\arena_parent_service_joined_result_remainder\abandon(own parent service 0 result remainder)
+            @lmx: schedule Thread\item_to_ref_lmx\schedule(service)
+            if: Schedule\item_now\wait(schedule Clock\ulong\now()) != 0
+                return: TranslationService\arena_parent_service_joined_result_remainder\abandon(own parent service 0 result remainder)
+            # Keep one spare child position after append, so the capacity row needed by removal already exists.
+            if: Thread\arena_parent_count\reserve(arena parent 2U) != Thread\status\ok || Thread\arena_parent_child\add(arena parent service) != Thread\status\ok
+                return: TranslationService\arena_parent_service_joined_result_remainder\abandon(own parent service 0 result remainder)
+            if: Thread\parent_child\keep(parent service) != Thread\status\ok
+                return: TranslationService\arena_parent_service_joined_result_remainder\abandon(own parent service 1 result remainder)
+            if: RunningLane\arena_schedule\start(own schedule) != Manager\status\ok
+                return: TranslationService\arena_parent_service_joined_result_remainder\abandon(own parent service 1 result remainder)
+            @ScheduleFields: slot Schedule\item_to_ref_ScheduleFields\fields(schedule)
+            if: slot = 0 || \slot\lane = 0
+                # Once start has returned success, an invalid observation cannot prove that no carrier was launched.
+                \result := service,
+                \remainder := own
+                return: start_status\cleanup_refused
+            \result := service
+            return: start_status\ok
+    ---
+    arena_parent_service_joined_result_remainder:
+        @KernelArena: own
+        @lmx: parent
+        @lmx: service
+        int: joined
+        @@lmx: result
+        @@KernelArena: remainder
+        return: int
+        abandon:
+            if: joined != 0 && Thread\parent_child\remove(parent service) != Thread\status\ok
+                \result := service,
+                \remainder := own
+                return: start_status\cleanup_refused
+            if: service != 0 && ThreadMail\arena_item\close(own service) != Post\status\ok
+                \result := service,
+                \remainder := own
+                return: start_status\cleanup_refused
+            if: Ownership\arena\release(own) != 0
+                \result := service,
+                \remainder := own
+                return: start_status\cleanup_refused
+            return: start_status\refused
+    ---
     arena_lexical_result:
         @KernelArena: arena
         @lmx: lexical

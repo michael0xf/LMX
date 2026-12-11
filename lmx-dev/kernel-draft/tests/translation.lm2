@@ -29,6 +29,8 @@ TranslationCheck:
                 result := TranslationResultCheck\run()
             if: result = 0
                 result := TranslationResultInvalidCheck\run()
+            if: result = 0
+                result := TranslationServiceStartCheck\run()
         Arena\arena\release(arena)
         return: result
     ---

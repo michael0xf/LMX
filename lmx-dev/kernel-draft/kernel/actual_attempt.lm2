@@ -1,7 +1,10 @@
 include: "<stddef.h>"
 
-# A private experiment for one dynamic evaluation of one occurrence. The call owner keeps its source, context and
-# snapshot records alive until close. It is not wired to Expression, sys, or the public language call path.
+# A private experiment for one dynamic evaluation of one occurrence. The owner keeps context and snapshot records
+# alive, and this attempt retains the actual source record until close. slot is provenance only: neither the attempt
+# nor its callbacks may dereference an old storage address just because its former container is alive. A PLACE resolver
+# supplies an owner-validated handle; the reader must revalidate that handle before any live access. No global slot ID
+# or mutation detector is implied. This is not wired to Expression, sys, or the public language call path.
 ActualAttempt:
     status:
         int: ok 0
@@ -23,14 +26,29 @@ ActualAttempt:
         @: place
         @@: output
         return: int
+    arena_to_int:
+        @KernelArena: arena
+        return: int
+        owner:
+            if: arena = 0 || arena\root = 0 || arena\ready = 0
+                return: 0
+            @KernelRootFields: roots (cast: (@KernelRootFields) arena\root\storage)
+            return: (cast: (int) (\roots\thread = 0 || (cast: (@lmx) \roots\thread) = Thread\ref_lmx\current()))
+        ---
     source:
         @ActualSource: source
         return: @ActualAttemptState
         open:
-            if: source = 0
+            if: source = 0 || source\retained = 0 || ActualAttempt\arena_to_int\owner(source\owner) = 0
                 return: 0
             @ActualAttemptState: attempt (cast: (@ActualAttemptState) Memory\count_size\allocate(1U, sizeof(ActualAttemptState)))
             if: attempt = 0
+                return: 0
+            attempt\owner := source\owner,
+            attempt\retained := source\retained
+            attempt\root_token := ExecutionRoots\arena_value\retain(attempt\owner, (cast: (@byte) attempt\retained))
+            if: attempt\root_token = 0
+                Memory\address\free(attempt)
                 return: 0
             attempt\slot := source\slot,
             attempt\region := source\region,
@@ -49,8 +67,12 @@ ActualAttempt:
         close:
             if: attempt = 0
                 return: status\ok
+            if: ActualAttempt\arena_to_int\owner(attempt\owner) = 0
+                return: status\invalid
             if: attempt\value_state = state\busy || attempt\place_state = state\busy
                 return: status\reentrant
+            if: ExecutionRoots\arena_token\release(attempt\owner, attempt\root_token) != 0
+                return: status\invalid
             Memory\address\free(attempt)
             return: status\ok
         ---
@@ -60,7 +82,7 @@ ActualAttempt:
         return: int
         # A computed result (a typed snapshot record) or its refusal belongs to this attempt only.
         value:
-            if: attempt = 0 || output = 0
+            if: attempt = 0 || output = 0 || ActualAttempt\arena_to_int\owner(attempt\owner) = 0
                 return: status\invalid
             \output := 0
             if: attempt\value_state = state\busy
@@ -88,7 +110,7 @@ ActualAttempt:
             return: status\ok
         # Resolving a place is cached, but it is not a read of that place.
         place:
-            if: attempt = 0 || output = 0
+            if: attempt = 0 || output = 0 || ActualAttempt\arena_to_int\owner(attempt\owner) = 0
                 return: status\invalid
             \output := 0
             if: attempt\place_state = state\busy
@@ -122,7 +144,7 @@ ActualAttempt:
         return: int
         # Each requested read is ordinary and returns the reader's own typed snapshot; earlier snapshots are untouched.
         read:
-            if: attempt = 0 || reader = 0 || output = 0
+            if: attempt = 0 || reader = 0 || output = 0 || ActualAttempt\arena_to_int\owner(attempt\owner) = 0
                 return: status\invalid
             \output := 0
             @: resolved 0
@@ -142,7 +164,7 @@ ActualAttempt:
         return: @
         # Fetching a BODY recipe does not run it; each execution is a separate consumer action.
         body:
-            if: attempt = 0
+            if: attempt = 0 || ActualAttempt\arena_to_int\owner(attempt\owner) = 0
                 return: 0
             return: attempt\body
         ---

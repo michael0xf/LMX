@@ -61,6 +61,7 @@ CASES = {
     "binding_draft": "BindingDraftCheck\\run",
     "expression": "ExpressionCheck\\run",
     "expression_draft": "ExpressionDraftCheck\\run",
+    "actual_attempt": "ActualAttemptCheck\\run",
     "lower": "LowerCheck\\run",
     "lower_draft": "LowerDraftCheck\\run",
     "lower_run": "LowerRunCheck\\run",

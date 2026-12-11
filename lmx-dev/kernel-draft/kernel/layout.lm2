@@ -890,6 +890,8 @@ layout:
         @@: label
     # Isolated runtime experiment: one source occurrence and one dynamic demand attempt. These are not ExpressionActual.
     ActualSource:
+        @KernelArena: owner
+        @lmx: retained
         @@: slot
         @lmx: region
         @lmx: label
@@ -900,6 +902,9 @@ layout:
         @: resolver
         @: body
     ActualAttemptState:
+        @KernelArena: owner
+        @lmx: retained
+        @lmx: root_token
         @@: slot
         @lmx: region
         @lmx: label

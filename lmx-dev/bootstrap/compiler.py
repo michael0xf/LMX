@@ -15,7 +15,7 @@ from model import (Type, Scope, Field, Signature, Program, UNSIGNED_SCALARS, ana
                    member_owner, method_parameters, parse_type, pointer_depth, pointer_signature, record_pointee,
                    record_through, resolve, string_pointer_record, unqualified)
 from syntax import BootstrapError, Expr, Statement, Token, bare, destination_root, expr_path, literal_value
-from runtime import PRELUDE
+from runtime import CORE_PRELUDE, thread_local_declarations
 from numeric import NumericABI, guard_c, integer_bits, literal_exact
 from semantic import (ASSIGNMENTS, COMPARISONS, LOGICAL, Callee, Measure, Result, analyse, analyse_elements,
                       c_member, condition_refusal, converted, door_callee, place_of, refused, require_storage_type)
@@ -226,11 +226,6 @@ class Backend:
                     lines.append(f"typedef char lm_{name}_unsigned[(({ctype})-1 > ({ctype})0) ? 1 : -1];")
                 else:
                     lines.append(f"typedef char lm_{name}_signed[(({ctype})-1 < ({ctype})0) ? 1 : -1];")
-        if self.program.c_tls:
-            lines += ["#ifdef _MSC_VER", "#define LMX_THREAD_LOCAL __declspec(thread)", "#else",
-                      "#define LMX_THREAD_LOCAL __thread", "#endif"]
-            for item in self.program.c_tls.values():
-                lines.append(f"static LMX_THREAD_LOCAL {self.ctype(item.type)} {item.name} = 0;")
         return "\n".join(lines)
 
     def c_field(self, typ: Type, name: str, token: Token | None) -> Field | None:
@@ -959,6 +954,9 @@ class Backend:
         for header in sorted(set(self.program.includes)):
             generated.append("#include " + (header if header.startswith("<") else quote(header)))
         generated.append(self.c_declarations())
+        generated.append(thread_local_declarations([
+            (self.ctype(item.type), item.name) for item in self.program.c_tls.values()
+        ]))
         generated.extend(self.layout_checks())
         owners_at = len(generated)
         generated.append(self.frames())
@@ -1005,14 +1003,20 @@ class Backend:
         emitter.line("return result;")
         emitter.indent -= 1
         emitter.line("}")
-        emitter.line("int main(void) { return lm_R0(); }")
+        emitter.line("int main(void) {")
+        emitter.indent += 1
+        emitter.line("int result = lm_R0();")
+        emitter.line("lm_release_thread_storage();")
+        emitter.line("return result;")
+        emitter.indent -= 1
+        emitter.line("}")
         generated.append("\n".join(emitter.lines))
         # every section has registered the statics it reads; their declarations and filling stand before the first of them
         generated.insert(statics_at, self.frame_initializers())
         generated.insert(statics_at, self.statics())
         generated.insert(owners_at, self.owners())
         # decided last: any section may be the first to name a callback TYPE
-        generated[1] = cells + ("#define LMX_CALLBACKS 1\n" if self.uses_callbacks else "") + PRELUDE
+        generated[1] = cells + ("#define LMX_CALLBACKS 1\n" if self.uses_callbacks else "") + CORE_PRELUDE
         return "\n\n".join(generated) + "\n"
 
     def empty_call(self, method: Scope) -> str:
@@ -1406,7 +1410,10 @@ class Body:
                 name = expr.value[2:]
                 if name.startswith("lmx_callback_"):
                     self.b.uses_callbacks = True
-                return Value(name, analysis.type, "&" + name if name in self.b.program.c_tls else None)
+                if name in self.b.program.c_tls:
+                    place = f"LMX_TLS_PLACE({name})"
+                    return Value(place, analysis.type, "&" + place)
+                return Value(name, analysis.type)
             return self.resolve_value(expr)
         if expr.kind == "group":
             return self.expression(expr.args[0], expected)

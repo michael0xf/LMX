@@ -5,7 +5,7 @@ operate on C locals and on the single source graph. The graph's records share
 one source graph; native callback activations own separate allocation arenas.
 """
 
-PRELUDE = r'''
+CORE_PRELUDE = r'''
 #ifndef _POSIX_C_SOURCE
 #define _POSIX_C_SOURCE 200809L
 #endif
@@ -21,27 +21,7 @@ PRELUDE = r'''
 #include <windows.h>
 #endif
 
-#ifdef _MSC_VER
-#define LM_THREAD_LOCAL __declspec(thread)
-#else
-#define LM_THREAD_LOCAL __thread
-#endif
-
-/* What this OS thread took from the heap (for activation contexts here, and what the kernel counts), the part of it
-   that a collection scratch grew by, the kernel's searches and the name table rows it looked at; the checks read them
-   around what they count. */
-static LM_THREAD_LOCAL size_t lm_allocation_count;
-static LM_THREAD_LOCAL size_t lm_growth_count;
-static LM_THREAD_LOCAL size_t lm_search_count;
-static LM_THREAD_LOCAL size_t lm_name_row_count;
-static size_t lmx_allocations(void) { return lm_allocation_count; }
-static void lmx_count_allocation(void) { ++lm_allocation_count; }
-static size_t lmx_growth(void) { return lm_growth_count; }
-static void lmx_count_growth(void) { ++lm_growth_count; }
-static size_t lmx_searches(void) { return lm_search_count; }
-static void lmx_count_search(void) { ++lm_search_count; }
-static size_t lmx_name_rows(void) { return lm_name_row_count; }
-static void lmx_count_name_row(void) { ++lm_name_row_count; }
+static void lmx_count_allocation(void);
 
 typedef struct Lmx Lmx;
 typedef const Lmx *TypeRef;
@@ -122,7 +102,7 @@ static void *lm_allocate_bytes(LmContext *context, size_t bytes, size_t alignmen
         if (capacity > SIZE_MAX - offsetof(LmChunk, bytes)) lm_fail("arena size overflow");
         chunk = (LmChunk *)malloc(offsetof(LmChunk, bytes) + capacity);
         if (!chunk) lm_fail("out of memory");
-        ++lm_allocation_count;
+        lmx_count_allocation();
         chunk->next = NULL;
         chunk->used = 0;
         chunk->capacity = capacity;
@@ -616,7 +596,7 @@ static void lm_context_rewind(LmContext *context, const LmMark *mark) {
 static LmxCallback *lm_callback_create(LmContext *parent, const void *call, void *argument, LmCallbackInvoke invoke) {
     LmxCallback *packet = (LmxCallback *)calloc(1, sizeof *packet);
     if (!packet) lm_fail("native callback packet allocation failed");
-    ++lm_allocation_count;
+    lmx_count_allocation();
     lm_context_fork(&packet->context, parent);
     lm_context_mark(&packet->context, &packet->mark);
     packet->call = call;
@@ -766,3 +746,86 @@ static void lm_comment(LmContext *context, Lmx *owner, size_t index, size_t plac
     lm_append(context, context->comments, row);
 }
 '''
+
+
+def thread_local_declarations(fields: list[tuple[str, str]]) -> str:
+    """Emit one set of typed places for LMX TLS declarations and runtime counters."""
+    fields = [
+        ("size_t", "lm_allocation_count"),
+        ("size_t", "lm_growth_count"),
+        ("size_t", "lm_search_count"),
+        ("size_t", "lm_name_row_count"),
+        *fields,
+    ]
+    members = "\n".join(f"    {ctype} {name};" for ctype, name in fields)
+    native = "\n".join(f"static LMX_THREAD_LOCAL {ctype} {name} = 0;" for ctype, name in fields)
+    return r'''
+#if defined(LMX_USE_PTHREAD_TLS) && LMX_USE_PTHREAD_TLS
+#include <pthread.h>
+
+typedef struct LmThreadState {
+''' + members + r'''
+} LmThreadState;
+
+static pthread_once_t lm_tls_once = PTHREAD_ONCE_INIT;
+static pthread_key_t lm_tls_key;
+static int lm_tls_key_status;
+
+static void lm_tls_create_key(void) {
+    lm_tls_key_status = pthread_key_create(&lm_tls_key, free);
+}
+
+static LmThreadState *lm_tls_state(void) {
+    LmThreadState *state;
+    if (pthread_once(&lm_tls_once, lm_tls_create_key) != 0 || lm_tls_key_status != 0)
+        lm_fail("POSIX TLS key creation failed");
+    state = pthread_getspecific(lm_tls_key);
+    if (!state) {
+        state = malloc(sizeof *state);
+        if (!state) lm_fail("POSIX TLS allocation failed");
+        *state = (LmThreadState){0};
+        if (pthread_setspecific(lm_tls_key, state) != 0) {
+            free(state);
+            lm_fail("POSIX TLS attachment failed");
+        }
+    }
+    return state;
+}
+
+static void lm_release_thread_storage(void) {
+    LmThreadState *state;
+    if (pthread_once(&lm_tls_once, lm_tls_create_key) != 0 || lm_tls_key_status != 0)
+        return;
+    state = pthread_getspecific(lm_tls_key);
+    if (state) {
+        if (pthread_setspecific(lm_tls_key, NULL) != 0)
+            lm_fail("POSIX TLS release failed");
+        free(state);
+    }
+}
+
+#define LMX_TLS_PLACE(name) (lm_tls_state()->name)
+#else
+#ifdef _MSC_VER
+#define LMX_THREAD_LOCAL __declspec(thread)
+#else
+#define LMX_THREAD_LOCAL __thread
+#endif
+''' + native + r'''
+
+static void lm_release_thread_storage(void) {}
+#define LMX_TLS_PLACE(name) (name)
+#endif
+
+static size_t lmx_allocations(void) { return LMX_TLS_PLACE(lm_allocation_count); }
+static void lmx_count_allocation(void) { ++LMX_TLS_PLACE(lm_allocation_count); }
+static size_t lmx_growth(void) { return LMX_TLS_PLACE(lm_growth_count); }
+static void lmx_count_growth(void) { ++LMX_TLS_PLACE(lm_growth_count); }
+static size_t lmx_searches(void) { return LMX_TLS_PLACE(lm_search_count); }
+static void lmx_count_search(void) { ++LMX_TLS_PLACE(lm_search_count); }
+static size_t lmx_name_rows(void) { return LMX_TLS_PLACE(lm_name_row_count); }
+static void lmx_count_name_row(void) { ++LMX_TLS_PLACE(lm_name_row_count); }
+'''
+
+
+PRELUDE = CORE_PRELUDE + thread_local_declarations([])

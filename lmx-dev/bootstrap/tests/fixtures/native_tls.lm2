@@ -1,3 +1,4 @@
 tls:
     @: lmx_test_current 0
+    size_t: lmx_test_count 0
 sys\c\tls:

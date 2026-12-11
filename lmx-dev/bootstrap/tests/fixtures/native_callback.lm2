@@ -4,13 +4,21 @@ probe:
         @int: payload
         return: int
         run:
-            c.lmx_test_current := payload
+            if: c.lmx_test_current != 0 || c.lmx_test_count != 0U
+                return: 8
+            @@: current @c.lmx_test_current
+            @size_t: seen_count @c.lmx_test_count
+            size_t: tag (cast: (size_t) \payload)
+            \current := payload
+            \seen_count := tag
             int: i 0
             while: i < 1000
                 []int: scratch [1; 2; 3]
                 \payload := \payload + scratch[1]
                 i += 1
-            if: c.lmx_test_current != payload
+            if: c.lmx_test_current != payload || c.lmx_test_count != tag
+                return: 8
+            if: @c.lmx_test_current != current || @c.lmx_test_count != seen_count
                 return: 8
             return: 7
     Work :: worker
@@ -32,6 +40,7 @@ probe:
         int: first 1
         int: second 5
         c.lmx_test_current := @first
+        c.lmx_test_count := 19U
         @api: methods @api
         @Work: target methods\invoke
         @c.LmxCallback: a sys\c\callback(target, @first)
@@ -47,7 +56,7 @@ probe:
         Seen\first := first
         Seen\second := second
         Seen\status := c.lmx_callback_status(a) + c.lmx_callback_status(b)
-        Seen\parent_tls := c.lmx_test_current = @first
+        Seen\parent_tls := c.lmx_test_current = @first && c.lmx_test_count = 19U
         c.lmx_callback_release(a)
         c.lmx_callback_release(b)
         @Echo: echo_target @echo\run

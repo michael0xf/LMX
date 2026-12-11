@@ -233,8 +233,11 @@ class BootstrapTests(unittest.TestCase):
         self.native([FIXTURES / "c_math_door.lm2"], {"root": 9, "cosine": 1}, libraries=["-lm"])
 
     def test_native_callbacks_have_private_frames_and_tls(self):
-        self.native([FIXTURES / "native_tls.lm2", FIXTURES / "native_callback.lm2"],
-                    {"first": 2001, "second": 2005, "status": 14, "parent_tls": 1, "pointer_result": 1}, libraries=["-pthread"])
+        inputs = [FIXTURES / "native_tls.lm2", FIXTURES / "native_callback.lm2"]
+        expected = {"first": 2001, "second": 2005, "status": 14, "parent_tls": 1, "pointer_result": 1}
+        self.native(inputs, expected, libraries=["-pthread"])
+        if os.name == "posix":
+            self.native(inputs, expected, libraries=["-pthread"], compiler_flags=["-DLMX_USE_PTHREAD_TLS=1"])
 
     def test_a_callback_entered_again_takes_no_memory(self):
         self.native([FIXTURES / "native_callback_again.lm2"],

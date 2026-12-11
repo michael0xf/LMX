@@ -1,0 +1,148 @@
+include: "<stddef.h>"
+
+# A private experiment for one dynamic evaluation of one occurrence. The call owner keeps its source, context and
+# snapshot records alive until close. It is not wired to Expression, sys, or the public language call path.
+ActualAttempt:
+    status:
+        int: ok 0
+        int: invalid 1
+        int: reentrant 2
+    state:
+        int: pending 0
+        int: busy 1
+        int: ready 2
+        int: refused 3
+    Produce :: @ActualAttempt\context_output
+    ReadPlace :: @ActualAttempt\context_place_output
+    context_output:
+        @: context
+        @@: output
+        return: int
+    context_place_output:
+        @: context
+        @: place
+        @@: output
+        return: int
+    source:
+        @ActualSource: source
+        return: @ActualAttemptState
+        open:
+            if: source = 0
+                return: 0
+            @ActualAttemptState: attempt (cast: (@ActualAttemptState) Memory\count_size\allocate(1U, sizeof(ActualAttemptState)))
+            if: attempt = 0
+                return: 0
+            attempt\slot := source\slot,
+            attempt\region := source\region,
+            attempt\label := source\label,
+            attempt\root := source\root,
+            attempt\group := source\group,
+            attempt\context := source\context,
+            attempt\producer := source\producer,
+            attempt\resolver := source\resolver,
+            attempt\body := source\body
+            return: attempt
+        ---
+    attempt:
+        @ActualAttemptState: attempt
+        return: int
+        close:
+            if: attempt = 0
+                return: status\ok
+            if: attempt\value_state = state\busy || attempt\place_state = state\busy
+                return: status\reentrant
+            Memory\address\free(attempt)
+            return: status\ok
+        ---
+    attempt_output:
+        @ActualAttemptState: attempt
+        @@: output
+        return: int
+        # A computed result (a typed snapshot record) or its refusal belongs to this attempt only.
+        value:
+            if: attempt = 0 || output = 0
+                return: status\invalid
+            \output := 0
+            if: attempt\value_state = state\busy
+                return: status\reentrant
+            if: attempt\value_state = state\ready
+                \output := attempt\value
+                return: status\ok
+            if: attempt\value_state = state\refused
+                return: attempt\value_status
+            @Produce: producer (cast: (@Produce) attempt\producer)
+            if: producer = 0
+                return: status\invalid
+            attempt\value_state := state\busy
+            @: made 0
+            int: answer producer(attempt\context, @made)
+            if: answer = 0 && made = 0
+                answer := status\invalid
+            if: answer != 0
+                attempt\value_state := state\refused,
+                attempt\value_status := answer
+                return: answer
+            attempt\value := made,
+            attempt\value_state := state\ready,
+            \output := made
+            return: status\ok
+        # Resolving a place is cached, but it is not a read of that place.
+        place:
+            if: attempt = 0 || output = 0
+                return: status\invalid
+            \output := 0
+            if: attempt\place_state = state\busy
+                return: status\reentrant
+            if: attempt\place_state = state\ready
+                \output := attempt\place
+                return: status\ok
+            if: attempt\place_state = state\refused
+                return: attempt\place_status
+            @Produce: resolver (cast: (@Produce) attempt\resolver)
+            if: resolver = 0
+                return: status\invalid
+            attempt\place_state := state\busy
+            @: made 0
+            int: answer resolver(attempt\context, @made)
+            if: answer = 0 && made = 0
+                answer := status\invalid
+            if: answer != 0
+                attempt\place_state := state\refused,
+                attempt\place_status := answer
+                return: answer
+            attempt\place := made,
+            attempt\place_state := state\ready,
+            \output := made
+            return: status\ok
+        ---
+    attempt_reader_output:
+        @ActualAttemptState: attempt
+        @ReadPlace: reader
+        @@: output
+        return: int
+        # Each requested read is ordinary and returns the reader's own typed snapshot; earlier snapshots are untouched.
+        read:
+            if: attempt = 0 || reader = 0 || output = 0
+                return: status\invalid
+            \output := 0
+            @: resolved 0
+            int: answer ActualAttempt\attempt_output\place(attempt, @resolved)
+            if: answer != 0
+                return: answer
+            answer := reader(attempt\context, resolved, output)
+            if: answer != 0
+                \output := 0
+                return: answer
+            if: \output = 0
+                return: status\invalid
+            return: status\ok
+        ---
+    attempt_to_ref:
+        @ActualAttemptState: attempt
+        return: @
+        # Fetching a BODY recipe does not run it; each execution is a separate consumer action.
+        body:
+            if: attempt = 0
+                return: 0
+            return: attempt\body
+        ---

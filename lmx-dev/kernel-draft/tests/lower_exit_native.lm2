@@ -1,0 +1,127 @@
+include: "<stddef.h>"
+
+# P2 translation of the actual P5 LowerExit methods. This component probe does
+# not implement source-language throws, catch, finally or Thread delivery.
+LowerExitNativeCheck:
+    return: int
+    run:
+        @KernelArena: canonical Message\chunk_size\open(4096U)
+        if: canonical = 0
+            return: 1
+        @KernelArena: arena Message\canonical_chunk_size\open(canonical 4096U)
+        if: arena = 0
+            Ownership\arena\release(canonical)
+            return: 2
+        @lmx: thread Thread\arena_graph_limit\create(arena Graph\arena_parent_count\create(arena 0 0U) 1000U)
+        if: thread = 0
+            Ownership\arena\release(arena)
+            Ownership\arena\release(canonical)
+            return: 3
+        if: ParserService\arena_thread\start(arena thread) != 0
+            return: 4
+        Thread\item\make_current(thread)
+        int: result LowerExitNativeCheck\arena_to_int\build(arena)
+        Thread\item\make_current(0)
+        if: Settle\item_arena_deadline\one_level(thread, arena, Clock\size_t\now() + 10000U) != 0 || ThreadMail\arena_item\close(arena thread) != 0 || Ownership\arena\release(arena) != 0 || Ownership\arena\release(canonical) != 0
+            return: 5
+        return: result
+    ---
+    arena_to_int:
+        @KernelArena: arena
+        return: int
+        build:
+            @lmx: roots Graph\arena_parent_count\create(arena 0 0U)
+            @LowerUnit: unit LowerPlan\to_ref_unit\new(roots 0)
+            if: roots = 0 || unit = 0
+                return: 6
+            unit\exit_needed := 1
+            int: result 0
+            if: LowerOut\text_word_word_to_int\once(unit\declarations "include: " "\"<stdio.h>\"") != 0 || LowerPlan\unit_arena_to_int\declarations(unit arena) != 0 || LowerExit\unit_to_int\methods(unit) != 0
+                result := 7
+            if: result = 0 && LowerOut\text_word_to_int\add(unit\methods_text "external:\n    return: int\n    main:\n        LmExit: value\n        @LmExit: state @value\n        state\\name := 0,\n        @char: first \"ProbeFailure\\0ProbeFailure\"\n        @char: equal first + 13\n        if: first = equal\n            return: 1\n        if: LmExitOps\\raise(state first) != 0\n            return: 2\n        if: LmExitOps\\matches(state equal) != 1\n            return: 3\n        if: LmExitOps\\raise(state \"OutOfMemory\") != 1\n            return: 4\n        @char: saved LmExitSave\\suspend(state)\n        if: saved != first || state\\name != 0\n            return: 5\n        if: LmExitOps\\resume(state saved) != 0 || LmExitOps\\matches(state equal) != 1\n            return: 6\n        saved := LmExitSave\\suspend(state)\n        if: LmExitOps\\raise(state \"OutOfMemory\") != 0\n            return: 7\n        if: LmExitOps\\resume(state saved) != 0\n            return: 8\n        if: LmExitOps\\matches(state \"OutOfMemory\") != 1 || LmExitOps\\matches(state first) != 0\n            return: 9\n        if: LmExitOps\\clear(state 0) != 0 || state\\name != 0\n            return: 10\n        if: LmExitOps\\clear(state 0) != 1\n            return: 11\n        c.puts(\"named exit probe: PASS\")\n        return: 0\n") != 0
+                result := 8
+            if: result = 0
+                result := LowerExitNativeCheck\arena_unit_to_int\translate(arena unit)
+            if: LowerPlan\unit_to_int\release(unit) != 0
+                return: 9
+            return: result
+    ---
+    arena_unit_to_int:
+        @KernelArena: arena
+        @LowerUnit: unit
+        return: int
+        translate:
+            @lmx: declarations L1Graph\read\source(PrinterCheck\arena_text\made(arena unit\declarations\bytes))
+            @lmx: methods L1Graph\read\source(PrinterCheck\arena_text\made(arena unit\methods_text\bytes))
+            if: declarations = 0 || methods = 0
+                return: 10
+            @lmx: roots Graph\arena_parent_count\create(arena 0 2U)
+            if: roots = 0
+                return: 11
+            @@: fields (cast: (@@) roots\storage)
+            fields[0] := declarations
+            fields[1] := methods
+            @BindingWalk: walk Binding\arena_roots_target_to_ref_walk\make(arena roots 0)
+            @BindingWork: work (cast: (@BindingWork) Memory\count_size\allocate(1U sizeof(BindingWork)))
+            if: walk = 0 || work = 0
+                return: 12
+            int: result LowerExitNativeCheck\arena_methods_walk_work_to_int\emit(arena declarations methods walk work)
+            Binding\walk_to_int\release(walk)
+            Memory\address\free(work\items)
+            Memory\address\free(work)
+            return: result
+    ---
+    arena_methods_walk_work_to_int:
+        @KernelArena: arena
+        @lmx: declarations
+        @lmx: methods
+        @BindingWalk: walk
+        @BindingWork: work
+        return: int
+        emit:
+            if: L1Unit\arena_methods_work_to_int\exports(arena methods work) != 0
+                return: 13
+            size_t: index 0U
+            while: index < work\count
+                @lmx: code (cast: (@lmx) work\items[index])
+                @BindingRefusal: refusal (cast: (@BindingRefusal) Memory\count_size\allocate(1U sizeof(BindingRefusal)))
+                if: refusal = 0
+                    return: 14
+                int: bound Binding\walk_group_code_refusal_work_to_int\bind_l1(walk code\parent code refusal work)
+                Memory\address\free(refusal)
+                if: bound != 0
+                    return: 15
+                index := index + 1U
+            @char: detail 0
+            @lmx: culprit 0
+            @char: printed L1Unit\write(arena := arena, declarations := declarations, methods := methods, source := "lower_exit_native.lm2", calls := walk, work := work, refused_rule := @detail, refused_node := @culprit)
+            if: printed = 0
+                if: detail != 0
+                    Platform\text\line(detail)
+                return: 16
+            int: result LowerExitNativeCheck\text_to_int\save(printed)
+            Memory\address\free(printed)
+            return: result
+    ---
+    text_to_int:
+        @char: printed
+        return: int
+        save:
+            # This checks direct allocator references in the generated unit;
+            # it is not an allocator-interposition measurement of libc.
+            if: c.strstr(printed "malloc(") != 0 || c.strstr(printed "calloc(") != 0 || c.strstr(printed "realloc(") != 0 || c.strstr(printed "free(") != 0
+                return: 17
+            @char: output Platform\name\environment("LMX_P5_EXIT_PROBE_OUT")
+            if: output = 0
+                return: 18
+            @: stream Platform\path_mode\open(output "wb")
+            if: stream = 0
+                return: 19
+            size_t: bytes Memory\text\measure(printed)
+            size_t: written Platform\stream_bytes_count\write(stream (cast: (@) printed) bytes)
+            Platform\stream\close(stream)
+            if: written != bytes
+                return: 20
+            return: 0
+    ---
+---

@@ -1,0 +1,205 @@
+include: "<stddef.h>"
+
+# Structural no-payload catalogue. The caller holds the graph and immutable provider rows until close.
+# The provider, not this catalogue, identifies CODE blocks and their grouped statement heads. This
+# component does not bind descendants, resolve names, publish BindingWork, or enter an executable path.
+BindingExit:
+    roles:
+        int: handler 1
+        int: declared 2
+        int: thrown 3
+    ---
+    arena_boundaries_count_to_ref_catalog:
+        @KernelArena: arena
+        @BindingExitBoundary: boundaries
+        size_t: count
+        return: @BindingExitCatalog
+        open:
+            if: arena = 0 || boundaries = 0 || count = 0U
+                return: 0
+            size_t: i 0U
+            while: i < count
+                @BindingExitBoundary: block boundaries + i
+                if: block\list = 0 || block\start > block\end || block\end > length(block\list) || block\parent > i || (i = 0U && block\parent != 0U) || (i != 0U && block\parent = 0U)
+                    return: 0
+                if: block\count != 0U && (block\statements = 0 || block\list\storage = 0)
+                    return: 0
+                size_t: at 0U
+                while: at < block\count
+                    size_t: position block\statements[at]
+                    if: position < block\start || position >= block\end
+                        return: 0
+                    if: at != 0U && block\statements[at - 1U] >= position
+                        return: 0
+                    at := at + 1U
+                i := i + 1U
+            @BindingExitCatalog: catalog (cast: (@BindingExitCatalog) Memory\count_size\allocate(1U sizeof(BindingExitCatalog)))
+            if: catalog = 0
+                return: 0
+            catalog\arena := arena,
+            catalog\boundaries := boundaries,
+            catalog\block_count := count
+            if: BindingExit\catalog_to_int\scan(catalog) != 0
+                BindingExit\catalog_to_int\close(catalog)
+                return: 0
+            return: catalog
+    ---
+    catalog_to_int:
+        @BindingExitCatalog: catalog
+        return: int
+        close:
+            if: catalog != 0
+                Memory\address\free(catalog\events)
+                Memory\address\free(catalog)
+            return: 0
+        scan:
+            size_t: i 0U
+            while: i < catalog\block_count
+                @BindingExitBoundary: block catalog\boundaries + i
+                size_t: k 0U
+                while: k < block\count
+                    size_t: position block\statements[k]
+                    @@: slot (cast: (@@) block\list\storage) + position
+                    if: Printer\arena_place\field(catalog\arena slot) = Printer\field\frame
+                        @lmx: head Names\arena_slot\lookup(catalog\arena slot)
+                        int: status 0
+                        if: Printer\arena_name_word\equals(catalog\arena head "catch") != 0
+                            status := BindingExit\catalog_block_position_slot_to_int\handlers(catalog i position slot)
+                        if: Printer\arena_name_word\equals(catalog\arena head "throws") != 0
+                            status := BindingExit\catalog_block_position_slot_to_int\declared(catalog i position slot)
+                        if: Printer\arena_name_word\equals(catalog\arena head "throw") != 0
+                            status := BindingExit\catalog_block_position_slot_to_int\thrown(catalog i position slot)
+                        if: status != 0
+                            return: status
+                    k := k + 1U
+                i := i + 1U
+            return: 0
+    ---
+    catalog_role_block_position_end_slot_container_name_handler_to_int:
+        @BindingExitCatalog: catalog
+        int: role
+        size_t: block
+        size_t: position
+        size_t: end
+        @@: slot
+        @lmx: container
+        @lmx: name
+        @@: handler
+        return: int
+        add:
+            size_t: maximum (cast: (size_t) -1)
+            if: catalog\count = maximum
+                return: -1
+            if: catalog\count = catalog\room
+                size_t: room 8U
+                if: catalog\room != 0U
+                    if: catalog\room > maximum / 2U
+                        return: -1
+                    room := 2U * catalog\room
+                if: room > maximum / sizeof(BindingExitEvent)
+                    return: -1
+                @BindingExitEvent: grown (cast: (@BindingExitEvent) Memory\count_size\allocate(room sizeof(BindingExitEvent)))
+                if: grown = 0
+                    return: -1
+                if: catalog\count != 0U
+                    Memory\destination_source_count\copy(grown catalog\events catalog\count * sizeof(BindingExitEvent))
+                Memory\address\free(catalog\events)
+                catalog\events := grown,
+                catalog\room := room
+            @BindingExitEvent: made catalog\events + catalog\count
+            made\role := role,
+            made\block := block,
+            made\position := position,
+            made\region_end := end,
+            made\slot := slot,
+            made\container := container,
+            made\name := name,
+            made\handler := handler,
+            catalog\count := catalog\count + 1U
+            return: 0
+    ---
+    catalog_block_position_slot_to_int:
+        @BindingExitCatalog: catalog
+        size_t: block
+        size_t: position
+        @@: slot
+        return: int
+        handlers:
+            @KernelArena: arena catalog\arena
+            @lmx: body (cast: (@lmx) \slot)
+            @BindingExitBoundary: boundary catalog\boundaries + block
+            # This is a physical next-catch boundary, not a predicate for handler applicability.
+            size_t: end boundary\end
+            size_t: next 0U
+            while: next < boundary\count
+                size_t: candidate boundary\statements[next]
+                if: candidate > position
+                    @@: place (cast: (@@) boundary\list\storage) + candidate
+                    if: Printer\arena_place\field(arena place) = Printer\field\frame && Printer\arena_name_word\equals(arena Names\arena_slot\lookup(arena place) "catch") != 0
+                        end := candidate
+                        break
+                next := next + 1U
+            size_t: at Binding\arena_list_at_to_size_t\after(arena body 0U)
+            size_t: found 0U
+            while: at < length(body)
+                @@: handler (cast: (@@) body\storage) + at
+                @lmx: name Names\arena_slot\lookup(arena handler)
+                if: Printer\arena_place\field(arena handler) != Printer\field\frame || Binding\arena_name_to_int\portable(arena name) = 0
+                    return: 1
+                size_t: j 0U
+                while: j < catalog\count
+                    @BindingExitEvent: previous catalog\events + j
+                    if: previous\role = BindingExit\roles\handler && previous\block = block && BindingExit\left_right_to_int\same(previous\name name) != 0
+                        return: 1
+                    j := j + 1U
+                if: BindingExit\catalog_role_block_position_end_slot_container_name_handler_to_int\add(catalog BindingExit\roles\handler block position end slot body name handler) != 0
+                    return: -1
+                found := found + 1U,
+                at := Binding\arena_list_at_to_size_t\after(arena body at + 1U)
+            return: (cast: (int) (found = 0U))
+        declared:
+            if: block != 0U
+                return: 1
+            @KernelArena: arena catalog\arena
+            @lmx: body (cast: (@lmx) \slot)
+            size_t: at Binding\arena_list_at_to_size_t\after(arena body 0U)
+            size_t: found 0U
+            while: at < length(body)
+                @@: place (cast: (@@) body\storage) + at
+                @lmx: name Names\arena_slot\lookup(arena place)
+                if: Printer\arena_place\field(arena place) != Printer\field\atom || Binding\arena_name_to_int\portable(arena name) = 0
+                    return: 1
+                size_t: previous_at 0U
+                while: previous_at < catalog\count
+                    @BindingExitEvent: previous catalog\events + previous_at
+                    if: previous\role = BindingExit\roles\declared && BindingExit\left_right_to_int\same(previous\name name) != 0
+                        return: 1
+                    previous_at := previous_at + 1U
+                if: BindingExit\catalog_role_block_position_end_slot_container_name_handler_to_int\add(catalog BindingExit\roles\declared block position 0U slot body name place) != 0
+                    return: -1
+                found := found + 1U,
+                at := Binding\arena_list_at_to_size_t\after(arena body at + 1U)
+            return: (cast: (int) (found = 0U))
+        thrown:
+            @KernelArena: arena catalog\arena
+            @lmx: body (cast: (@lmx) \slot)
+            size_t: first Binding\arena_list_at_to_size_t\after(arena body 0U)
+            if: first >= length(body)
+                return: 1
+            @@: place (cast: (@@) body\storage) + first
+            if: Printer\arena_place\field(arena place) != Printer\field\frame || Binding\arena_list_at_to_size_t\after(arena body first + 1U) != length(body)
+                return: 1
+            @lmx: name Names\arena_slot\lookup(arena place)
+            @lmx: payload (cast: (@lmx) \place)
+            if: Binding\arena_name_to_int\portable(arena name) = 0 || Binding\arena_list_at_to_size_t\after(arena payload 0U) != length(payload)
+                return: 1
+            return: BindingExit\catalog_role_block_position_end_slot_container_name_handler_to_int\add(catalog BindingExit\roles\thrown block position 0U slot body name place)
+    ---
+    left_right_to_int:
+        @lmx: left
+        @lmx: right
+        return: int
+        same:
+            if: left = 0 || right = 0 || length(left) != length(right)
+                return: 0
+            return: (cast: (int) (Memory\left_right_count\compare(left\storage right\storage length(left)) = 0))

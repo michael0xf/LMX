@@ -1,0 +1,124 @@
+include: "<stddef.h>"
+
+# The arrays below are this fixture's known grouped statement heads, not an inference made by BindingExit.
+P6BindingExitCatalogCheck:
+    return: int
+    run:
+        @char: good "probe:\n    run:\n        throws: Issue\n        catch:\n            First:\n                return: 0\n        if: 1\n            catch:\n                Shared:\n                    return: 0\n        if: 1\n            catch:\n                Shared:\n                    return: 0\n        throw: Issue()\n        catch:\n            After:\n                return: 0\n"
+        @char: duplicate "probe:\n    run:\n        catch:\n            Same:\n                return: 0\n        catch:\n            Same:\n                return: 0\n"
+        @char: payload "probe:\n    run:\n        throws: Issue\n        throw: Issue(1)\n"
+        if: P6BindingExitCatalogCheck\source_expect_to_int\check(good 1) != 0
+            return: 1
+        if: P6BindingExitCatalogCheck\source_expect_to_int\check(duplicate 0) != 0
+            return: 2
+        if: P6BindingExitCatalogCheck\source_expect_to_int\check(payload 0) != 0
+            return: 3
+        Platform\text\line("binding exit catalogue: PASS")
+        return: 0
+    ---
+    source_expect_to_int:
+        @char: source
+        int: expect
+        return: int
+        check:
+            @KernelArena: arena Arena\chunk_size\create(4096U)
+            if: arena = 0
+                return: 1
+            int: result 2
+            if: Types\arena_to_int\start(arena) = 0
+                @P0Document: document Parser\arena_source_count\parse(arena source Memory\text\measure(source))
+                if: document != 0
+                    if: document\code = 0 && Builder\arena_root\graph(arena document\root) = 0
+                        @lmx: group BindingCheck\arena_root_to_lmx\probe(arena document\root)
+                        if: group != 0
+                            @lmx: code BindingCheck\arena_group\method(arena group)
+                            if: code != 0
+                                result := P6BindingExitCatalogCheck\arena_code_expect_to_int\exercise(arena code expect)
+                    Parser\document\close(document)
+            Arena\arena\release(arena)
+            return: result
+    ---
+    arena_code_expect_to_int:
+        @KernelArena: arena
+        @lmx: code
+        int: expect
+        return: int
+        exercise:
+            @BindingExitBoundary: boundaries (cast: (@BindingExitBoundary) Memory\count_size\allocate(3U sizeof(BindingExitBoundary)))
+            @size_t: root_heads (cast: (@size_t) Memory\count_size\allocate(length(code) + 1U sizeof(size_t)))
+            @size_t: child_heads (cast: (@size_t) Memory\count_size\allocate(2U sizeof(size_t)))
+            @BindingWork: work (cast: (@BindingWork) Memory\count_size\allocate(1U sizeof(BindingWork)))
+            int: result 3
+            if: boundaries != 0 && root_heads != 0 && child_heads != 0 && work != 0
+                work\count := 17U,
+                work\matched := 9U
+                result := P6BindingExitCatalogCheck\arena_code_expect_rows_heads_children_work_to_int\cases(arena code expect boundaries root_heads child_heads work)
+            Memory\address\free(boundaries)
+            Memory\address\free(root_heads)
+            Memory\address\free(child_heads)
+            Memory\address\free(work)
+            return: result
+    ---
+    arena_code_expect_rows_heads_children_work_to_int:
+        @KernelArena: arena
+        @lmx: code
+        int: expect
+        @BindingExitBoundary: rows
+        @size_t: heads
+        @size_t: children
+        @BindingWork: work
+        return: int
+        cases:
+            rows[0]\list := code,
+            rows[0]\start := 0U,
+            rows[0]\end := length(code),
+            rows[0]\statements := heads
+            size_t: blocks 1U
+            size_t: at 0U
+            while: at < length(code)
+                @@: slot (cast: (@@) code\storage) + at
+                if: Printer\arena_place\field(arena slot) = Printer\field\frame
+                    heads[rows[0]\count] := at,
+                    rows[0]\count := rows[0]\count + 1U
+                    if: Printer\arena_name_word\equals(arena Names\arena_slot\lookup(arena slot) "if") != 0
+                        if: blocks >= 3U
+                            return: 4
+                        @lmx: body (cast: (@lmx) \slot)
+                        size_t: child 0U
+                        while: child < length(body) && Printer\arena_place\field(arena (cast: (@@) body\storage) + child) != Printer\field\frame
+                            child := child + 1U
+                        if: child >= length(body)
+                            return: 5
+                        children[blocks - 1U] := child,
+                        rows[blocks]\list := body,
+                        rows[blocks]\start := 0U,
+                        rows[blocks]\end := length(body),
+                        rows[blocks]\parent := 1U,
+                        rows[blocks]\statements := children + (blocks - 1U),
+                        rows[blocks]\count := 1U,
+                        blocks := blocks + 1U
+                at := at + 1U
+            @BindingExitCatalog: catalog BindingExit\arena_boundaries_count_to_ref_catalog\open(arena rows blocks)
+            if: expect = 0
+                if: catalog != 0
+                    BindingExit\catalog_to_int\close(catalog)
+                    return: 6
+                return: (cast: (int) (work\count != 17U || work\matched != 9U))
+            if: catalog = 0
+                return: 7
+            int: result 0
+            if: blocks != 3U || catalog\count != 6U
+                result := 8
+            else:
+                if: catalog\events[0]\role != BindingExit\roles\declared || catalog\events[1]\role != BindingExit\roles\handler || catalog\events[2]\role != BindingExit\roles\thrown || catalog\events[3]\role != BindingExit\roles\handler || catalog\events[4]\block != 1U || catalog\events[5]\block != 2U
+                    result := 8
+                if: catalog\events[1]\region_end != catalog\events[3]\position || catalog\events[3]\region_end != length(code) || work\count != 17U || work\matched != 9U
+                    result := 9
+            BindingExit\catalog_to_int\close(catalog)
+            # Out-of-range source interval is refused without publishing any catalogue.
+            rows[0]\end := length(code) + 1U
+            catalog := BindingExit\arena_boundaries_count_to_ref_catalog\open(arena rows blocks)
+            if: catalog != 0
+                BindingExit\catalog_to_int\close(catalog)
+                return: 10
+            return: result

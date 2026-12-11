@@ -1,0 +1,109 @@
+# P5 native regression for one Array value per written actual. Lower `P6ArrayActual\run`
+# with the ordinary draft module closure and execute the emitted program; success is 0.
+# The two anonymous Structures in the first call are separate source occurrences.
+P6ArrayActual:
+    A:
+        int: identity 11
+    B:
+        int: identity 22
+    Source:
+        []@: items [@A, @B]
+    Triple:
+        []@: first
+        []@: second
+        []@: third
+        return: int
+        method:
+            if: length(first) != 2U || length(second) != 2U || length(third) != 2U
+                return: 1
+            if: first[0] != @A || first[1] != @B || second[0] != @A || second[1] != @B || third[0] != @A || third[1] != @B
+                return: 2
+            if: @first[0] = @second[0] || @first[0] = @third[0] || @second[0] = @third[0]
+                return: 3
+            if: @first[1] = @second[1] || @first[1] = @third[1] || @second[1] = @third[1]
+                return: 4
+            @lmx: expected Records\value\type_of((cast: (@byte) @Source\items))
+            if: expected = 0 || Records\value\type_of((cast: (@byte) @first)) != expected || Records\value\type_of((cast: (@byte) @second)) != expected || Records\value\type_of((cast: (@byte) @third)) != expected
+                return: 5
+            return: 0
+    Links:
+        lmx: first
+        lmx: second
+        return: int
+        check:
+            if: first = 0 || second = 0 || first = second
+                return: 6
+            if: length(first) != 2U || length(second) != 2U
+                return: 7
+            if: first[0] != @A || first[1] != @B || second[0] != @A || second[1] != @B
+                return: 8
+            return: 0
+    Matrix:
+        lmx: linked
+        []@: copied
+        return: int
+        check:
+            if: linked != @Source\items || length(linked) != 2U || length(copied) != 2U
+                return: 9
+            if: linked[0] != @A || copied[0] != @A || linked[1] != @B || copied[1] != @B
+                return: 10
+            if: @linked[0] = @copied[0] || @linked[1] = @copied[1]
+                return: 11
+            Source\items[0] := @B
+            if: linked[0] != @B || copied[0] != @A || linked[1] != @B || copied[1] != @B
+                return: 12
+            return: 0
+    Later:
+        int: calls 0
+        return: int
+        change:
+            calls := calls + 1
+            Source\items[0] := @B
+            return: 7
+        verify:
+            Source\items[0] := @A
+            int: outcome Snapshot\check(Source\items change())
+            if: outcome != 0
+                return: outcome
+            if: calls != 1
+                return: 18
+            return: 0
+    Snapshot:
+        []@: copied
+        int: later
+        return: int
+        check:
+            if: later != 7 || copied[0] != @A || copied[1] != @B || Source\items[0] != @B
+                return: 13
+            if: @copied[0] = @Source\items[0]
+                return: 14
+            return: 0
+    return: int
+    run:
+        @lmx: originalA @A
+        @lmx: originalB @B
+        @lmx: parentA originalA\parent
+        @lmx: parentB originalB\parent
+        @lmx: typeA Records\value\type_of((cast: (@byte) originalA))
+        @lmx: typeB Records\value\type_of((cast: (@byte) originalB))
+        if: originalA = originalB || parentA != @P6ArrayActual || parentB != @P6ArrayActual || typeA = 0 || typeB = 0
+            return: 15
+        int: triple Triple\method(@(@A, @B) @(@A, @B) [@A, @B])
+        if: triple != 0
+            return: triple
+        int: links Links\check(@(@A, @B) @(@A, @B))
+        if: links != 0
+            return: links
+        int: matrix Matrix\check(Source\items Source\items)
+        if: matrix != 0
+            return: matrix
+        int: snapshot Later\verify()
+        if: snapshot != 0
+            return: snapshot
+        if: originalA != @A || originalB != @B || originalA\parent != parentA || originalB\parent != parentB
+            return: 16
+        if: Records\value\type_of((cast: (@byte) originalA)) != typeA || Records\value\type_of((cast: (@byte) originalB)) != typeB
+            return: 19
+        if: A\identity != 11 || B\identity != 22 || Source\items[0] != @B || Source\items[1] != @B
+            return: 17
+        return: 0

@@ -1,0 +1,26 @@
+# P6 selected-address reach contract. This is source-only and is not registered
+# as a kernel-draft case. The permanent P5 fixtures remain the translation
+# examples in translation-entries.txt and translation-program.txt.
+#
+# Selecting only @Case\keep must retain this method and its ordinary DATA,
+# but must not reach BadMethod merely because its address is stored in `saved`.
+# The entry-list acceptance cases are [@Case\keep] (L1, run result 42) and
+# [@Case\keep, @Case\BadMethod] (unknowncall reached through BadMethod, not
+# B1 on keep). Passing @Case\BadMethod to a compatible @Signature likewise
+# admits an address without reaching CODE. An explicit direct call to
+# Case\BadMethod must reach and fail at Missing; directBad is that standalone
+# selected-entry source pattern. An incompatible @Signature must refuse at
+# admission without making that call. Entry-list and signature checks await
+# the public receiver runner; this file adds no sys fixture or registry entry.
+
+Case:
+    return: int
+    keep:
+        []@: saved [@Case\BadMethod]
+        if: length(saved) != 1U || saved[0] != @Case\BadMethod
+            return: 41
+        return: 42
+    directBad:
+        return: Case\BadMethod()
+    BadMethod:
+        return: Missing\value()

@@ -3,6 +3,13 @@ include: "<stdint.h>"
 # An owner-local, temporary snapshot of a typed Array. The returned token keeps
 # the snapshot and its pointer elements live until the caller releases it.
 ArraySnapshot:
+    # Stage of refusal, not a diagnosis of OutOfMemory. The underlying root and Array constructors can each refuse for
+    # more than one reason, so neither stage is by itself proof that allocation failed.
+    status:
+        int: ok 0
+        int: invalid 1
+        int: retain_refused 2
+        int: copy_refused 3
     arena_source_snapshot_token_to_int:
         @KernelArena: arena
         @lmx: source
@@ -10,6 +17,15 @@ ArraySnapshot:
         @@lmx: token
         return: int
         capture:
+            # Preserve the original 0/nonzero contract for existing callers.
+            @KernelArena: owner arena
+            @lmx: original source
+            @@lmx: snapshot_out snapshot
+            @@lmx: token_out token
+            if: detailed(owner original snapshot_out token_out) != status\ok
+                return: 1
+            return: 0
+        detailed:
             # The caller keeps the source live and supplies distinct local output
             # cells that do not alias the source or its storage.
             @KernelArena: owner arena
@@ -21,56 +37,58 @@ ArraySnapshot:
             if: token_out != 0
                 \token_out := 0
             if: snapshot_out = 0 || token_out = 0 || snapshot_out = token_out
-                return: 1
+                return: status\invalid
             if: owner = 0 || owner\root = 0 || owner\ready = 0 || original = 0
-                return: 1
+                return: status\invalid
             @KernelRootFields: roots (cast: (@KernelRootFields) owner\root\storage)
             if: roots = 0
-                return: 1
+                return: status\invalid
             if: \roots\thread != 0 && (cast: (@lmx) \roots\thread) != Thread\ref_lmx\current()
-                return: 1
+                return: status\invalid
+            if: Arena\arena_address\held_value(owner (cast: (@byte) original)) = 0
+                return: status\invalid
             # Retain the source before any allocation which could run collection.
             @lmx: held ExecutionRoots\arena_value\retain(owner (cast: (@byte) original))
             if: held = 0
-                return: 1
+                return: status\retain_refused
             @lmx: description Records\value\type_of((cast: (@byte) original))
             if: description = 0 || Records\arena_item\valid(owner description) = 0 || Arena\arena_address_count\held(owner (cast: (@byte) original) sizeof(lmx)) = 0
                 ExecutionRoots\arena_token\release(owner held)
-                return: 1
+                return: status\invalid
             @KernelTypeFields: kind (cast: (@KernelTypeFields) description\storage)
             if: kind\family != Types\arena_to_ref_lmx\characters(owner)
                 ExecutionRoots\arena_token\release(owner held)
-                return: 1
+                return: status\invalid
             if: Arrays\arena_description_count\admits(owner description length(original)) = 0 || (length(original) != 0U && original\storage = 0)
                 ExecutionRoots\arena_token\release(owner held)
-                return: 1
+                return: status\invalid
             @lmx: element Arrays\arena_description\dense(owner description)
             if: element = 0
                 ExecutionRoots\arena_token\release(owner held)
-                return: 1
+                return: status\invalid
             size_t: width Types\item\bytes(element)
             if: width = 0U || length(original) > (cast: (size_t) -1) / width
                 ExecutionRoots\arena_token\release(owner held)
-                return: 1
+                return: status\invalid
             if: length(original) != 0U
                 @KernelOwned: region Arena\arena_address_to_ref_KernelOwned\held(owner (cast: (@byte) original\storage))
                 if: region = 0 || region\start = 0 || (cast: (uintptr_t) original\storage) < (cast: (uintptr_t) region\start)
                     ExecutionRoots\arena_token\release(owner held)
-                    return: 1
+                    return: status\invalid
                 size_t: offset (cast: (size_t) ((cast: (uintptr_t) original\storage) - (cast: (uintptr_t) region\start)))
                 if: offset > region\bytes || length(original) * width > region\bytes - offset
                     ExecutionRoots\arena_token\release(owner held)
-                    return: 1
+                    return: status\invalid
             @lmx: made Arrays\arena_description_parent_count_source\create(owner description 0 length(original) original\storage)
             if: made = 0
                 ExecutionRoots\arena_token\release(owner held)
-                return: 1
+                return: status\copy_refused
             # No allocation occurs between construction and rooting the copy.
             @KernelLinkFields: link (cast: (@KernelLinkFields) held\storage)
             link\value := made
             \snapshot_out := made,
             \token_out := held
-            return: 0
+            return: status\ok
     ---
     arena_token_to_int:
         @KernelArena: arena

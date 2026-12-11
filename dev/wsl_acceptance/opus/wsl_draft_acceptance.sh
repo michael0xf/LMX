@@ -23,7 +23,9 @@ config = json.loads(base.read_text(encoding="utf-8")) if base.exists() else {
     "memory_start_mb": 0,
     "memory_floor_mb": 0,
 }
-config.setdefault("bootstrapSourceChecks", {})["timeout"] = 1800
+options = config.setdefault("bootstrapSourceChecks", {})
+options["timeout"] = 1800
+options.setdefault("keepRuns", 3)
 target = root / "build/lmx_dev/acceptance-source-config.json"
 target.parent.mkdir(parents=True, exist_ok=True)
 target.write_text(json.dumps(config, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")

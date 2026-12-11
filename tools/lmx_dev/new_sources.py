@@ -107,24 +107,40 @@ def settings(runner) -> dict:
         if options.get("enabled", True) is not True:
             from .runner import Unavailable
             raise Unavailable("Python bootstrap source checks are disabled in the service configuration")
-        keep = options.get("keepRuns")
+        keep = options.get("keepRuns", 3)
         if keep is not None and (type(keep) is not int or keep < 1):
-            raise ValueError("bootstrapSourceChecks.keepRuns must be a positive integer or absent (unlimited)")
+            raise ValueError("bootstrapSourceChecks.keepRuns must be a positive integer or null (unlimited)")
         return dict(config, _bootstrap_timeout=options.get("timeout", 300), _keep_runs=keep)
     return {"lock": str(runner.root / "build2/lmx_dev/machine.lock.d"),
             "runs": str(runner.root / "build2/lmx_dev/runs"), "busy_markers": [],
-            "memory_start_mb": 0, "memory_floor_mb": 0, "_bootstrap_timeout": 300, "_keep_runs": None}
+            "memory_start_mb": 0, "memory_floor_mb": 0, "_bootstrap_timeout": 300, "_keep_runs": 3}
 
 
 def prune_runs(runs: Path, keep: int, current: str) -> list[str]:
-    """Delete run folders older than the newest `keep`. Called only after a run has written its receipt.
+    """Delete completed folders older than the newest keep, after a final receipt.
 
-    A folder is kept when its receipt is missing, unreadable or still says running: another run may be using it.
-    The current run is never deleted.
+    Missing, unreadable or running receipts and the current folder are retained.
+    A run created before its receipt is safe: it is skipped as unreadable until
+    the owning request finishes.
     """
-    folders = sorted((path for path in runs.iterdir()
-                      if RUN_FOLDER.match(path.name) and path.is_dir() and not path.is_symlink()),
-                     key=lambda path: path.name)
+    try:
+        root = runs.resolve(strict=True)
+        entries = list(runs.iterdir())
+    except OSError:
+        return []
+    folders = []
+    for path in entries:
+        if not RUN_FOLDER.match(path.name) or not path.is_dir() or path.is_symlink():
+            continue
+        is_junction = getattr(path, "is_junction", None)
+        if is_junction is not None and is_junction():
+            continue
+        try:
+            if path.resolve(strict=True).parent == root:
+                folders.append(path)
+        except OSError:
+            continue
+    folders.sort(key=lambda path: path.name)
     removed = []
     for folder in folders[:max(0, len(folders) - keep)]:
         if folder.name == current:

@@ -164,6 +164,23 @@ class NewSourceTests(unittest.TestCase):
         self.assertIn("configuration changed", refused["message"])
         self.assertNotIn("runDirectory", refused)
 
+    def test_keep_runs_cleanup_runs_after_a_completed_request(self):
+        runs = self.root / "build2/lmx_dev/runs"
+        runs.mkdir(parents=True)
+        old_names = []
+        for index in range(1, 5):
+            name = f"20200101-00000{index}-0000000000{index:02d}"
+            folder = runs / name
+            folder.mkdir()
+            write_json(folder / "receipt.json", {"execution": "completed"})
+            old_names.append(name)
+        answer = self.check("syntax")
+        remaining = sorted(path.name for path in runs.iterdir())
+        self.assertEqual((answer["execution"], answer["result"]), ("completed", "passed"), answer)
+        self.assertEqual(len(remaining), 3)
+        self.assertIn(Path(answer["runDirectory"]).name, remaining)
+        self.assertEqual(remaining, sorted(old_names[-2:] + [Path(answer["runDirectory"]).name]))
+
     def test_source_changes_are_not_a_successful_verdict(self):
         from tools.lmx_dev.process import execute
         def edit_after(*args, **kwargs):

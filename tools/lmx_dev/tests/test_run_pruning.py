@@ -61,6 +61,15 @@ class PruneRunsTest(unittest.TestCase):
         self.assertEqual(prune_runs(self.runs, keep=2, current=names[1]), [])
         self.assertEqual(self.remaining(), sorted(names))
 
+    def test_parallel_retries_without_a_final_receipt_survive_pruning(self):
+        names = [make_run(self.runs, 1, "completed"), make_run(self.runs, 2, "completed"),
+                 make_run(self.runs, 3, "running"), make_run(self.runs, 4, None),
+                 make_run(self.runs, 5, "completed")]
+        removed = prune_runs(self.runs, keep=1, current=names[4])
+        self.assertEqual(removed, [names[0], names[1]])
+        self.assertEqual(self.remaining(), sorted(names[2:]))
+
+
 
 if __name__ == "__main__":
     unittest.main()

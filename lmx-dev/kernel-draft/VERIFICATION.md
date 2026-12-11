@@ -112,6 +112,28 @@ ASan и UBSan прошли `lower_case`, `--lowered c_call_one_actual` с код
 На WSL пакет Ubuntu Jammy TinyCC `0.9.27+git20200814.62c30a4a-1` отказал при компиляции сохранённого `base` от `708878ccf`. На объявлении с `__thread` получено `';' expected (got "void")`, запуск не состоялся. Журнал `/opt/apps/LMX/build/lmx_dev/terra-tcc-fast.log`.
 
 <a id="tinycc-bootstrap-windows"></a>
+<a id="p2-posix-tls-wsl-20261211"></a>
+### POSIX TLS в P2 на WSL
+
+На `340548acdd5b7d4e1e00b1e98fd5d5fbbf283041` проверка Linux LP64 с GCC,
+ASan и UBSan завершилась `passed` при `stale=false`. Хостовый `lower_case`
+и `l1_unit`, `l1_receivers` прошли перевод, сборку и запуск с кодами
+0/0/0. Для C, напечатанного P5, коды перевода, сборки и запуска составили
+0/0/0 у `base` и 0/0/7 у `c_call_one_actual`. Во всех командах компиляции
+есть `-DLMX_USE_PTHREAD_TLS=1`, при компоновке передан `-pthread`.
+
+Напечатанный C `base` содержит типизированное состояние потока,
+`pthread_key_create`, `pthread_getspecific` и присваивание через
+`LMX_TLS_PLACE`. В C `c_call_one_actual` этих объявлений и вызовов нет.
+Срабатываний ASan и UBSan не зарегистрировано.
+Отчёт `/opt/apps/LMX/build/kernel-draft/verification-20261211-130529-1aa7304e1f91/report.json`.
+
+На Ubuntu Jammy TinyCC `0.9.27` штатный `base` на `f017603d5` с POSIX TLS
+успешно прошёл исходный перевод и остановился при компиляции C на
+`__ATOMIC_ACQUIRE` с кодом 1. Отчёт
+`/opt/apps/LMX/build/kernel-draft/verification-20261211-125749-9da8b7021ec8/report.json`.
+[Точечная проверка TinyCC и libatomic](../../dev/wsl_acceptance/terra/TINYCC_ATOMIC_RECEIPT.md)
+
 ### Атомарные операции, TLS и ABI Windows-затравки TinyCC
 
 Проверен TinyCC `0.9.28rc master@e89d00a` из пакета UCRT64

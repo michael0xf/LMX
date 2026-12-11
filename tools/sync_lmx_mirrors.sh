@@ -92,6 +92,69 @@ for path in targets:
 PY
 }
 
+# Bitbucket mirrors keep Git LFS filters that LMX source does not ship. Sync
+# overwrites .gitattributes from LMX; append the mirror LFS block when missing.
+ensure_bitbucket_lfs_attrs() {
+    attrs=$1/.gitattributes
+    if [ -f "$attrs" ] && grep -q 'filter=lfs' "$attrs"; then
+        return 0
+    fi
+    # shellcheck disable=SC2129
+    cat >> "$attrs" <<'EOF'
+
+# Mirror policy: binaries live in Git LFS so git object history does not accumulate
+# old binary blobs. These remotes stay single-commit; orphan+force-push and
+# `git lfs prune` keep only current LFS objects reachable.
+html/search-index/**/*.json.gz filter=lfs diff=lfs merge=lfs -text
+**/*.gz filter=lfs diff=lfs merge=lfs -text
+*.exe filter=lfs diff=lfs merge=lfs -text
+*.pdf filter=lfs diff=lfs merge=lfs -text
+*.png filter=lfs diff=lfs merge=lfs -text
+*.jpg filter=lfs diff=lfs merge=lfs -text
+*.jpeg filter=lfs diff=lfs merge=lfs -text
+*.webp filter=lfs diff=lfs merge=lfs -text
+*.jar filter=lfs diff=lfs merge=lfs -text
+*.xlsx filter=lfs diff=lfs merge=lfs -text
+*.zip filter=lfs diff=lfs merge=lfs -text
+*.dll filter=lfs diff=lfs merge=lfs -text
+*.dylib filter=lfs diff=lfs merge=lfs -text
+*.so filter=lfs diff=lfs merge=lfs -text
+*.wasm filter=lfs diff=lfs merge=lfs -text
+*.ico filter=lfs diff=lfs merge=lfs -text
+*.mp3 filter=lfs diff=lfs merge=lfs -text
+*.docx filter=lfs diff=lfs merge=lfs -text
+EOF
+}
+
+# Bitbucket destinations always publish as one orphan commit on main (force-push).
+# History never accumulates, so delete+recreate is not needed for quota.
+# Skip only when main is already a single commit with the same tree.
+publish_bitbucket_orphan() {
+    message=$1
+    identity=$(git var GIT_AUTHOR_IDENT)
+    author=${identity%% <*}
+    tree=$(git write-tree)
+    if [ "$(git rev-list --count HEAD)" -eq 1 ] \
+        && [ "$tree" = "$(git rev-parse 'HEAD^{tree}')" ]; then
+        printf '%s: уже один orphan-коммит, дерево без изменений.\n' "$PWD"
+        return 0
+    fi
+    commit=$(git commit-tree "$tree" -m "[$author] $message")
+    git update-ref refs/heads/main "$commit"
+    git reset --hard "$commit"
+    if git push --force --quiet origin refs/heads/main:refs/heads/main 2>"$work/push.log"; then
+        printf '%s: orphan main отправлен (force) в origin/main.\n' "$PWD"
+        # Drop unreachable local LFS objects from previous orphan generations.
+        if git lfs version >/dev/null 2>&1; then
+            git lfs prune -f >/dev/null 2>&1 || true
+        fi
+        return 0
+    fi
+    printf '%s: не удалось force-push orphan main в origin/main.\n' "$PWD" >&2
+    sed -E 's#(https?://)[^/@[:space:]]+@#\1#g' "$work/push.log" >&2
+    return 1
+}
+
 for mirror in "$bitbucket" "$gitlab"; do
     list=$work/$(basename "$(dirname "$mirror")").files
     # Чёрный список: не переносим VCS и локальные настройки хоста публикации.
@@ -133,6 +196,9 @@ PY
         localize_mirror "$mirror" gitlab
     else
         localize_mirror "$mirror" bitbucket
+        # rsync copies LMX .gitattributes (no LFS). Re-apply Bitbucket mirror LFS
+        # filters so orphan commits keep binaries as pointers, not git blobs.
+        ensure_bitbucket_lfs_attrs "$mirror"
     fi
     # Sitemap берёт базовый адрес из локализованного robots.txt зеркала.
     python3 "$mirror/tools/build_site_index.py"
@@ -257,21 +323,38 @@ for repo in "$bitbucket" "$gitlab" "$public_repo"; do
     if [ "$repo" = "$public_repo" ]; then
         scope=lmx/
         message='Update the public LMX site'
+        # Pages root keeps non-LMX site assets; LFS filters live in root attrs.
+        ensure_bitbucket_lfs_attrs "$repo"
         add_new_files "$bitbucket" "$scope" "$work/site.files"
-        # Удаляем из индекса прежний не-сайтовый мусор под lmx/.
-        git add -A -- "$scope"
-    else
-        scope=.
-        message='Sync the LMX mirror'
-        add_new_files "$source_dir" "" "$work/$(basename "$(dirname "$repo")").files"
-        git add -u -- "$scope"
-        # Локализованные и перекрытые сайтом пути тоже входят в коммит.
-        git add -u -- html index.html 404.html robots.txt LICENSE sitemap.xml _config.yml \
-            tools/sync_lmx_mirrors.sh tools/build_site_index.py 2>/dev/null || true
-        # build_site_index regenerates content-addressed search shards; add -u
-        # alone drops renamed shards without picking up the new names.
-        git add -A -- html/search-index
+        # Full-tree stage: orphan commit must snapshot the whole Pages repo.
+        git add -A
+        if ! publish_bitbucket_orphan "$message"; then
+            result=1
+        fi
+        continue
     fi
+    if [ "$repo" = "$bitbucket" ]; then
+        message='Sync the LMX mirror'
+        add_new_files "$source_dir" "" "$work/bb.files"
+        # Full-tree stage so orphan main always matches the working mirror.
+        git add -A
+        # build_site_index regenerates content-addressed search shards; ensure
+        # renamed shards are picked up even if an ignore rule would drop them.
+        git add -A -- html/search-index
+        if ! publish_bitbucket_orphan "$message"; then
+            result=1
+        fi
+        continue
+    fi
+
+    # GitLab: keep incremental history (safe default; not under BB free-plan quota).
+    scope=.
+    message='Sync the LMX mirror'
+    add_new_files "$source_dir" "" "$work/gitlab.files"
+    git add -u -- "$scope"
+    git add -u -- html index.html 404.html robots.txt LICENSE sitemap.xml _config.yml \
+        tools/sync_lmx_mirrors.sh tools/build_site_index.py 2>/dev/null || true
+    git add -A -- html/search-index
     if git diff --cached --quiet -- "$scope"; then
         printf '%s: нет изменений для коммита.\n' "$repo"
     else

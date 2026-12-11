@@ -55,6 +55,9 @@ probe:
         int: compounded 0
         int: listed 0
         int: compound_field 0
+        int: skipped_default 0
+        int: skipped_supplied 0
+        int: conditional_write 0
     run:
         int: v 99
         probe\Seen\author_nested := probe\Three\run(1 + (b := 2) + (a := 3) + 5)
@@ -74,4 +77,7 @@ probe:
         probe\Seen\compounded := probe\Ten\run(4, v += 1)
         probe\Seen\listed := probe\Three\run(1, b := 2)
         probe\Seen\compound_field := probe\Three\run(11, b += 2, 1)
+        probe\Seen\skipped_default := probe\Ten\run(1 + (0 && (v := 4)))
+        probe\Seen\skipped_supplied := probe\Ten\run(7, 1 + (0 && (x := 4)))
+        probe\Seen\conditional_write := probe\Ten\run(7, 1 + (1 && (x := 4)))
         probe\Seen\caller_v := v

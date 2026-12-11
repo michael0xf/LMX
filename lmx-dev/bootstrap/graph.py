@@ -332,7 +332,6 @@ class GraphEmitter:
         self.declared = {id(item.node.tokens[0]): item for item in program.fields_by_node.values()}
         self.operations: list[tuple] = []
         self.types: dict[str, int] = {'e->structure_type': 0}
-        self.names: dict[str, int] = {}
         self.values: dict[tuple[str, str], int] = {}      # (C type, initializer) of a record
         self.data: dict[tuple[str, str], str] = {}        # (C type, initializer) of the elements of Arrays
         self.arrays: dict[tuple, int] = {}                # (data, C type, count, flexible)
@@ -410,9 +409,6 @@ class GraphEmitter:
     def type_index(self, expression: str) -> int:
         return self.types.setdefault(expression, len(self.types))
 
-    def name_index(self, text: str) -> int:
-        return self.names.setdefault(self.backend.static_name(text), len(self.names))
-
     def array(self, descriptor: str, native: str, initializer: str | None, count: int | None, flexible: int) -> None:
         self.operations.append(('array', self.type_index(descriptor), self.array_index(native, initializer, count, flexible)))
 
@@ -438,11 +434,11 @@ class GraphEmitter:
         self.operations.append(('structure', self.type_index(descriptor), count))
 
     def word(self, token: Token) -> None:
-        self.operations.append(('word', self.name_index(token.text)))
+        self.operations.append(('word', self.backend.name_index(token.text)))
 
     def name(self, text: str) -> None:
         """Names the slot filled last."""
-        self.operations.append(('name', self.name_index(text)))
+        self.operations.append(('name', self.backend.name_index(text)))
 
     def number(self, token: Token) -> None:
         text = token.text
@@ -664,21 +660,19 @@ class GraphEmitter:
         output.append(_words('lm_graph_code', contents))
         output.append(f'static Lmx *lm_graph_frames[{depth}];\nstatic size_t lm_graph_at[{depth}];')
         shared = 'lm_graph_scopes, lm_graph_frames, lm_graph_at'
-        names = ', '.join(self.names) or '0'
         types = ', '.join(self.types)
         output.append(f'''static void lm_build_graph(LmContext *e) {{
     lm_names_init(e);
-    char *const names[] = {{{names}}};
     e->root = lm_structure(e, e->structure_type, NULL, {len(self.backend.top_statements)});
     {{
-        const LmGraphData data = {{0, names, 0, 0, 0, {shared}}};
+        const LmGraphData data = {{0, lm_names, 0, 0, 0, {shared}}};
         lm_graph_run(e, &data, lm_graph_scope_code, lm_graph_scope_code_count);
     }}
     lm_owners_init(e);
     lm_prepare_requirements(e);
     {{
         const TypeRef types[] = {{{types}}};
-        const LmGraphData data = {{types, names, lm_graph_values, lm_graph_arrays, lm_graph_comments, {shared}}};
+        const LmGraphData data = {{types, lm_names, lm_graph_values, lm_graph_arrays, lm_graph_comments, {shared}}};
         lm_graph_run(e, &data, lm_graph_code, lm_graph_code_count);
     }}
 }}''')

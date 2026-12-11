@@ -182,7 +182,7 @@ class BootstrapTests(unittest.TestCase):
                      "norm_two": 602,
                      "compound": 1211, "first_reference": 302, "second_reference": 2222, "nested": 30503,
                      "filled": 504, "elements": 435, "through": 207, "compounded": 411, "listed": 10200, "compound_field": 110201,
-                     "caller_v": 99})
+                     "skipped_default": 110, "skipped_supplied": 701, "conditional_write": 402, "caller_v": 99})
 
     def test_a_conditional_is_one_expression_in_any_statement(self):
         # grammar 3.5: a colon pairs with the nearest waiting ?, so it opens no Frame there

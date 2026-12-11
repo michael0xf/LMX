@@ -27,7 +27,7 @@ COMPILER = shutil.which("gcc") or shutil.which("cc")
 
 def statements(emitter: graph.GraphEmitter, making: list[tuple], contents: list[tuple]) -> str:
     """GraphEmitter.render with each operation as C statements: a Structure is filled right where it is made."""
-    types, names = list(emitter.types), list(emitter.names)
+    types = list(emitter.types)
     values, arrays = list(emitter.values), list(emitter.arrays)
     body: list[str] = []
 
@@ -45,7 +45,7 @@ def statements(emitter: graph.GraphEmitter, making: list[tuple], contents: list[
                 frame[1] = operands[0]
                 continue
             if kind == "name":
-                body.append(f"lm_name_at(e, &{last}, {names[operands[0]]});")
+                body.append(f"lm_name_at(e, &{last}, lm_names[{operands[0]}]);")
                 continue
             if kind in ("comment", "document_comment"):
                 owner, index = (frame[0], frame[1]) if kind == "comment" else ("e->root", "SIZE_MAX")
@@ -62,7 +62,7 @@ def statements(emitter: graph.GraphEmitter, making: list[tuple], contents: list[
                 body.append(f"{place} = {made};")
             elif kind == "word":
                 body.append(f"{place} = lm_record(e, e->name_type, 0, 1, NULL);")
-                body.append(f"lm_name_at(e, &{place}, {names[operands[0]]});")
+                body.append(f"lm_name_at(e, &{place}, lm_names[{operands[0]}]);")
             elif kind == "value":
                 native, initializer = values[operands[1]]
                 body.append(f"{{ {native} value = {initializer}; {place} = lm_record(e, {types[operands[0]]}, "

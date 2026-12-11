@@ -156,8 +156,9 @@ class Backend:
         self.requirements = Requirements(program)
         # TYPE descriptions and canonical strings of the closure: construction -> C static, filled once at the start.
         self.static_types: dict[str, str] = {}
-        self.static_names: dict[str, str] = {}
+        self.static_names: dict[str, int] = {}
         self.owner_names: dict[int, tuple[Scope, str]] = {}
+        self.initialized_frames: set[Scope] = set()
         for method in program.methods:
             result = self.method_result(method)
             if result.kind == "c" and result.name in program.c_layouts:
@@ -315,19 +316,23 @@ class Backend:
             name = self.static_types[construction] = f"lm_t_{len(self.static_types)}"
         return name
 
+    def name_index(self, text: str) -> int:
+        return self.static_names.setdefault(text, len(self.static_names))
+
     def static_name(self, text: str) -> str:
-        """The C static holding the canonical string `text`."""
-        name = self.static_names.get(text)
-        if name is None:
-            name = self.static_names[text] = f"lm_n_{len(self.static_names)}"
-        return name
+        return f"lm_names[{self.name_index(text)}]"
 
     def statics(self) -> str:
         """The statics and their one filling: names before the graph, TYPEs once the requirement Structures exist."""
         lines = [f"static TypeRef {name};" for name in self.static_types.values()]
-        lines += [f"static char *{name};" for name in self.static_names.values()]
-        lines += ["static void lm_names_init(LmContext *e) {", "    (void)e;"]
-        lines += [f"    {name} = lm_intern(e, {quote(text)});" for text, name in self.static_names.items()]
+        lines += [f"static char *lm_names[{max(1, len(self.static_names))}];", "static void lm_names_init(LmContext *e) {"]
+        if self.static_names:
+            lines.append("    static const char *const spelling[] = {")
+            lines.extend(f"        {quote(text)}," for text in self.static_names)
+            lines += ["    };", "    for (size_t i = 0; i < sizeof spelling / sizeof *spelling; ++i)",
+                      "        lm_names[i] = lm_intern(e, spelling[i]);"]
+        else:
+            lines.append("    (void)e;")
         lines += ["}", "static void lm_types_init(LmContext *e) {", "    (void)e;"]
         lines += [f"    {name} = {construction};" for construction, name in self.static_types.items()]
         lines.append("}")
@@ -539,13 +544,38 @@ class Backend:
         return ", ".join(parts)
 
     def initialize_frame(self, emitter, scope: Scope, pointer: str):
-        emitter.line(f"memset({pointer}, 0, sizeof *({pointer}));")
-        emitter.line(f"({pointer})->base.owner = {self.scope_ref(scope)};")
-        for field in scope.fields.values():
-            if field.init is not None and self.terminal(field):
-                name = self.field_name(field)
-                emitter.line(f"({pointer})->{name} = *{self.graph_place(field)};")
-                emitter.line(f"({pointer})->ready_{name} = 1;")
+        self.initialized_frames.add(scope)
+        emitter.line(f"lm_init_{self.name(scope)}({pointer});")
+
+    def frame_initializers(self) -> str:
+        """One initializer per used DATA owner. Each activation still reads its current source graph values."""
+        lines = []
+        called = {method.parent for method in self.program.methods}
+        for scope in self.groups:
+            if scope not in self.initialized_frames:
+                continue
+            owner = self.name(scope)
+            lines.extend([f"static void lm_init_{owner}(Frame_{owner} *frame) {{",
+                          "    memset(frame, 0, sizeof *frame);",
+                          f"    frame->base.owner = {self.scope_ref(scope)};"])
+            for field in scope.fields.values():
+                if field.init is not None and self.terminal(field):
+                    name = self.field_name(field)
+                    lines.extend([f"    frame->{name} = *{self.graph_place(field)};",
+                                  f"    frame->ready_{name} = 1;"])
+            lines.append("}")
+            if scope in called:
+                cell = self.cell(scope)
+                lines.extend([f"static LmActivation *lm_open_{owner}(LmContext *e, void *storage) {{",
+                              f"    LmActivation *saved = {cell};",
+                              "    if (!saved) {",
+                              f"        Frame_{owner} *frame = storage;",
+                              f"        lm_init_{owner}(frame);",
+                              f"        {cell} = &frame->base;",
+                              "    }",
+                              "    return saved;",
+                              "}"])
+        return "\n".join(lines)
 
     def method_target(self, scope: Scope, expr: Expr) -> tuple[Scope, Scope | None]:
         path = expr_path(expr)
@@ -640,10 +670,9 @@ class Backend:
             arguments = ", ".join(["LmContext *", *(part for typ in parameters for part in ("int", self.ctype(typ)))])
             lines.append(f"typedef struct LmShape_{index} {{")
             lines.append(f"    {self.ctype(result)} (*entry)({arguments});")
-            lines.append("    void (*open)(LmContext *e, void *storage);")
+            lines.append("    LmActivation *(*open)(LmContext *e, void *storage);")
             lines.append("    unsigned cell;")
             for position, typ in enumerate(parameters):
-                lines.append(f"    void (*receive_{position})(LmContext *e, {self.ctype(typ)} value);")
                 lines.append(f"    {self.ctype(typ)} *(*place_{position})(LmContext *e, LmActivation *const *outer, unsigned depth);")
             lines.append(f"}} LmShape_{index};")
         if self.shapes:
@@ -670,57 +699,28 @@ class Backend:
 
     def acquire(self, emitter, owner) -> str:
         """Put a DATA frame of `owner` into its cell unless one is there; the statement returned restores the cell."""
-        name, cell = self.name(owner), self.cell(owner)
-        emitter.line(f"LmActivation *saved = {cell};")
-        emitter.line(f"Frame_{name} local_{name};")
-        emitter.line("if (!saved) {")
-        emitter.indent += 1
-        self.initialize_frame(emitter, owner, f"&local_{name}")
-        emitter.line(f"{cell} = &local_{name}.base;")
-        emitter.indent -= 1
-        emitter.line("}")
-        return f"{cell} = saved;"
+        self.initialized_frames.add(owner)
+        name = self.name(owner)
+        emitter.line(f"Frame_{name} local;")
+        emitter.line(f"LmActivation *saved = lm_open_{name}(e, &local);")
+        return f"{self.cell(owner)} = saved;"
 
     def entry_descriptors(self) -> str:
         """For each method a typed reference can hold: its wrapper, the opening of its DATA frame and the receiving of
         each argument. The method's Structure finds the descriptor (lm_entry)."""
-        output, opened, received = [], set(), set()
+        output, places = [], set()
         for method in self.entries:
             owner = method.parent
             name = self.name(owner)
-            if owner not in opened:
-                opened.add(owner)
-                emitter = Body(self, owner)
-                emitter.line(f"static void lm_open_{name}(LmContext *e, void *storage) {{")
-                emitter.indent += 1
-                emitter.line(f"Frame_{name} *local = (Frame_{name} *)storage;")
-                emitter.line(f"if (!{self.cell(owner)}) {{")
-                emitter.indent += 1
-                self.initialize_frame(emitter, owner, "local")
-                emitter.line(f"{self.cell(owner)} = &local->base;")
-                emitter.indent -= 1
-                emitter.line("}")
-                emitter.indent -= 1
-                emitter.line("}")
-                output.extend(emitter.lines)
             members = [f"call_{self.name(method)}", f"lm_open_{name}", str(self.cells[owner])]
             for field in method_parameters(method):
                 fname = self.field_name(field)
-                members += [f"lm_receive_{name}_{fname}", f"lm_place_{name}_{fname}"]
-                if field in received:
+                members.append(f"lm_place_{name}_{fname}")
+                if field in places:
                     continue
-                received.add(field)
+                places.add(field)
                 native = self.ctype(field.type)
                 emitter = Body(self, owner)
-                emitter.line(f"static void lm_receive_{name}_{fname}(LmContext *e, {native} value) {{")
-                emitter.indent += 1
-                if field.type.kind == "record":
-                    emitter.line("(void)e; (void)value;")
-                    emitter.line('lm_fail("record actual escaped static bootstrap admission");')
-                else:
-                    emitter.receive(field, Value("value", field.type), field.node.tokens[0])
-                emitter.indent -= 1
-                emitter.line("}")
                 emitter.line(f"static {native} *lm_place_{name}_{fname}(LmContext *e, LmActivation *const *outer, unsigned depth) {{")
                 emitter.indent += 1
                 emitter.line(f"Frame_{name} *f = (Frame_{name} *){self.cell(owner)};")
@@ -836,17 +836,11 @@ class Backend:
             emitter.line(f"static {self.ctype(result)} call_{self.name(method)}({self.parameters(method)}) {{")
             emitter.indent += 1
             parent_name, cell = self.name(method.parent), self.cell(method.parent)
-            emitter.line(f"LmActivation *saved = {cell};")
-            emitter.line(f"Frame_{parent_name} local_{parent_name};")
-            emitter.line(f"Frame_{parent_name} *f_{parent_name} = (Frame_{parent_name} *)saved;")
-            emitter.line(f"if (!f_{parent_name}) {{")
-            emitter.indent += 1
-            self.initialize_frame(emitter, method.parent, f"&local_{parent_name}")
-            emitter.line(f"f_{parent_name} = &local_{parent_name};")
-            emitter.line(f"{cell} = &f_{parent_name}->base;")
-            emitter.indent -= 1
-            emitter.line("}")
-            for field in method_parameters(method):
+            restore = self.acquire(emitter, method.parent)
+            fields = method_parameters(method)
+            if fields:
+                emitter.line(f"Frame_{parent_name} *f_{parent_name} = (Frame_{parent_name} *){cell};")
+            for field in fields:
                 fname = self.field_name(field)
                 emitter.line(f"if (has_{fname}) {{")
                 emitter.indent += 1
@@ -870,10 +864,10 @@ class Backend:
                 emitter.line("}")
             if result.kind == "void":
                 emitter.line(f"body_{self.name(method)}(e);")
-                emitter.line(f"{cell} = saved;")
+                emitter.line(restore)
             else:
                 emitter.line(f"{self.ctype(result)} result = body_{self.name(method)}(e);")
-                emitter.line(f"{cell} = saved;")
+                emitter.line(restore)
                 emitter.line("return result;")
             emitter.indent -= 1
             emitter.line("}")
@@ -1014,6 +1008,7 @@ class Backend:
         emitter.line("int main(void) { return lm_R0(); }")
         generated.append("\n".join(emitter.lines))
         # every section has registered the statics it reads; their declarations and filling stand before the first of them
+        generated.insert(statics_at, self.frame_initializers())
         generated.insert(statics_at, self.statics())
         generated.insert(owners_at, self.owners())
         # decided last: any section may be the first to name a callback TYPE
@@ -1728,8 +1723,7 @@ class Body:
             if owners:
                 members = " ".join(f"Frame_{self.b.name(owner)} f{position};" for position, owner in enumerate(owners))
                 self.line(f"union {{ {members} }} storage_{self.b.sequence};")
-                self.line(f"LmActivation *saved = e->cells[{call}->cell];")
-                self.line(f"{call}->open(e, &storage_{self.b.sequence});")
+                self.line(f"LmActivation *saved = {call}->open(e, &storage_{self.b.sequence});")
                 restore = f"e->cells[{call}->cell] = saved;"
             receivers = {field.name: Receiver(field.type, call=call if owners else None, position=position, at=at)
                          for position, field in enumerate(fields)}
@@ -1745,11 +1739,9 @@ class Body:
             code = self.b.convert(fields[index].type, value, token)
             self.receivers = outer
             self.supply(receivers[fields[index].name], self.temp(fields[index].type, code), token)
-        for field in fields:
-            self.bind(receivers[field.name])
         arguments = ["e"]
         for field in fields:
-            arguments.extend(("0", f"({self.b.ctype(field.type)})0"))
+            arguments.extend(self.actual_argument(receivers[field.name]))
         invocation = (f"{call}->entry" if method is None else f"call_{self.b.name(method)}") + f"({', '.join(arguments)})"
         self.line((f"{result} = " if result is not None else "") + invocation + ";")
         if restore is not None:
@@ -1823,32 +1815,22 @@ class Body:
 
     def supply(self, receiver: Receiver, value: str, token: Token):
         """The value of an actual that supplies a place: it waits until every actual is evaluated."""
+        if receiver.field is None and receiver.call is None:
+            return
         if receiver.pending is not None:
             self.deliver(receiver, Value(value, receiver.type), token)
         receiver.supplied, receiver.token = value, token
 
-    def bind(self, receiver: Receiver):
-        """Every actual is evaluated: the place takes what the call gives it, if anything."""
+    def actual_argument(self, receiver: Receiver) -> tuple[str, str]:
+        """Pass evaluated temporaries to the entry, which binds each supplied place once in declaration order."""
+        if receiver.supplied is not None:
+            value = receiver.supplied
+            if receiver.pending is not None:
+                value = f"({receiver.flag} ? {receiver.pending} : {value})"
+            return "1", value
         if receiver.pending is not None:
-            self.line(f"if ({receiver.flag}) {{")
-            self.indent += 1
-            self.take(receiver, Value(receiver.pending, receiver.type))
-            self.indent -= 1
-            if receiver.supplied is not None:
-                self.line("} else {")
-                self.indent += 1
-                self.take(receiver, Value(receiver.supplied, receiver.type))
-                self.indent -= 1
-            self.line("}")
-        elif receiver.supplied is not None:
-            self.take(receiver, Value(receiver.supplied, receiver.type))
-
-    def take(self, receiver: Receiver, value: Value):
-        """Write a value into a receiving place."""
-        if receiver.field is not None:
-            self.receive(receiver.field, value, receiver.token)
-        elif receiver.call is not None:
-            self.line(f"{receiver.call}->receive_{receiver.position}(e, {value.code});")
+            return receiver.flag, receiver.pending
+        return "0", f"({self.b.ctype(receiver.type)})0"
 
     def received_assignment(self, expr: Expr) -> Value:
         """An assignment inside an actual writes the receiving call's place (semantics 6.1.3); the expression takes the
@@ -1865,25 +1847,6 @@ class Body:
         value = Value(self.temp(field_type, self.b.convert(field_type, right, expr.token)), field_type)
         self.deliver(receiver, value, expr.token)
         return value
-
-    def receive(self, field: Field, value: Value, token: Token):
-        owner = self.b.name(field.scope)
-        name = self.b.field_name(field)
-        frame = f"((Frame_{owner} *){self.b.cell(field.scope)})"
-        if field.type.kind == "array":
-            self.line(f"if ({frame}->ready_{name}) {{")
-            self.indent += 1
-            self.line(f"lm_array_copy({frame}->{name}, {value.code}, sizeof({self.b.ctype(field.type.target)}));")
-            self.indent -= 1
-            self.line("} else {")
-            self.indent += 1
-            initial = self.array_from_value(field.type, value, self.b.scope_ref(field.scope), token)
-            self.line(f"{frame}->{name} = {initial.code};")
-            self.indent -= 1
-            self.line("}")
-        else:
-            self.line(f"{frame}->{name} = {self.b.convert(field.type, value, token)};")
-        self.line(f"{frame}->ready_{name} = 1;")
 
     def statements(self, statements: list[Statement]):
         statements = [stmt for stmt in statements if id(stmt) not in self.b.program.semantic_closers]

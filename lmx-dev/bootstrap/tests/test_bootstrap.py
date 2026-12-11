@@ -70,6 +70,13 @@ FIXTURE_EXPECTATIONS = {
     "array_coordinates": {"flat": 50, "coordinates": 50, "row_carry": 44},
     "array_actual_first_call": {"received": 17, "changed": 42, "original": 17},
     "array_pointer_actual": {"changed": 42, "original": 42},
+    "array_pointer_implicit_actual": {
+        "implicit_changed": 42, "implicit_original": 42, "implicit_second": 23,
+        "explicit_changed": 42, "explicit_original": 42, "explicit_second": 23,
+        "value_changed": 42, "value_original": 17, "value_second": 23,
+        "indirect_changed": 42, "indirect_original": 42,
+        "initializer_calls": 1, "lazy_changed": 42, "lazy_original": 42, "lazy_second": 23,
+    },
     "actual_bound_after_evaluation": {"value": 11},
     "call_order": {"direct": 31, "indirect": 11, "reference": 31, "written": 60905, "elements": 135},
     "receiving_default_outer": {"direct": 22, "by_reference": 32},
@@ -221,6 +228,32 @@ class BootstrapTests(unittest.TestCase):
         self.assertEqual(output.read_bytes(), sentinel, "Failure replaced an existing output")
         self.assertNotIn(MARKER, rejected.stdout)
         self.assertNotIn(MARKER, again.stdout)
+
+    def test_array_pointer_wrong_element_type(self):
+        # Equal-width uint and int remain distinct element types in both forms.
+        for stem, offered in (("array_pointer_implicit_wrong_element", "@[]uint"),
+                              ("array_pointer_explicit_wrong_element", "@[]uint")):
+            with self.subTest(stem=stem):
+                output = self.work / f"{stem}.c"
+                rejected = self.translate([FIXTURES / f"{stem}.lm2"], output)
+                self.assertNotEqual(rejected.returncode, 0)
+                self.assertIn(f"cannot supply {offered}", rejected.stderr)
+                self.assertIn("[]int", rejected.stderr)
+                self.assertFalse(output.exists(), "Failed translation published a C file")
+
+    def test_array_pointer_wrong_shape_matches_explicit_address(self):
+        for kind in ("implicit", "explicit"):
+            with self.subTest(kind=kind):
+                source = (FIXTURES / f"array_pointer_{kind}_wrong_element.lm2").read_text(encoding="utf-8")
+                source = source.replace("@[]int", "@[3]int").replace("[]uint: original", "[2]int: original")
+                source = source.replace("17U 23U", "17 23")
+                path = self.work / f"{kind}_wrong_shape.lm2"
+                path.write_text(source, encoding="utf-8")
+                output = self.work / f"{kind}_wrong_shape.c"
+                rejected = self.translate([path], output)
+                self.assertNotEqual(rejected.returncode, 0)
+                self.assertIn("cannot supply @[2]int to @[3]int", rejected.stderr)
+                self.assertFalse(output.exists(), "Failed translation published a C file")
 
     def test_author_c_call_one_actual(self):
         self.assertTrue(AUTHOR_C_CALL.is_file(), f"Missing author's source: {AUTHOR_C_CALL}")

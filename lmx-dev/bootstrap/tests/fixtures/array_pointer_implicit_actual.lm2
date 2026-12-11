@@ -1,0 +1,66 @@
+probe:
+    pointer_consumer:
+        @[]int: values
+        @[]int: expected
+        return: int
+        change:
+            if: values != expected
+                return: -1
+            values[0] := 42
+            return: values[0]
+    ---
+    value_consumer:
+        []int: values
+        return: int
+        change:
+            values[0] := 42
+            return: values[0]
+    ---
+    PointerCall :: @pointer_consumer
+    @PointerCall: pointer_change @pointer_consumer\change
+    seed:
+        return: int
+        next:
+            Seen\initializer_calls := Seen\initializer_calls + 1
+            return: 17
+    ---
+    store:
+        []int: values [seed\next() 23]
+        read:
+            Seen\lazy_changed := pointer_consumer\change(values @values)
+            Seen\lazy_original := values[0]
+            Seen\lazy_second := values[1]
+    ---
+    Seen:
+        int: implicit_changed 0
+        int: implicit_original 0
+        int: implicit_second 0
+        int: explicit_changed 0
+        int: explicit_original 0
+        int: explicit_second 0
+        int: value_changed 0
+        int: value_original 0
+        int: value_second 0
+        int: initializer_calls 0
+        int: lazy_changed 0
+        int: lazy_original 0
+        int: lazy_second 0
+        int: indirect_changed 0
+        int: indirect_original 0
+    run:
+        []int: implicit [17 23]
+        []int: explicit [17 23]
+        []int: by_value [17 23]
+        []int: indirect [17 23]
+        Seen\implicit_changed := pointer_consumer\change(implicit @implicit)
+        Seen\implicit_original := implicit[0]
+        Seen\implicit_second := implicit[1]
+        Seen\explicit_changed := pointer_consumer\change(@explicit @explicit)
+        Seen\explicit_original := explicit[0]
+        Seen\explicit_second := explicit[1]
+        Seen\value_changed := value_consumer\change(by_value)
+        Seen\value_original := by_value[0]
+        Seen\value_second := by_value[1]
+        Seen\indirect_changed := pointer_change(indirect @indirect)
+        Seen\indirect_original := indirect[0]
+        store\read()

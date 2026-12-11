@@ -18,7 +18,8 @@ from syntax import BootstrapError, Expr, Statement, Token, bare, destination_roo
 from runtime import ATOMIC_DECLARATIONS, CORE_PRELUDE, thread_local_declarations
 from numeric import NumericABI, guard_c, integer_bits, literal_exact
 from semantic import (ASSIGNMENTS, COMPARISONS, LOGICAL, Callee, Measure, Result, analyse, analyse_elements,
-                      c_member, condition_refusal, converted, door_callee, place_of, refused, require_storage_type)
+                      array_reference_actual, c_member, condition_refusal, converted, door_callee, place_of, refused,
+                      require_storage_type)
 from ctables import (C_ATOMIC, C_ATOMIC_ADAPTER, C_CONSTANTS, C_RETURNS, CALLBACK_TYPES, CHAR, DOUBLE, FOREIGN_TYPES, INT, SIZE,
                      STRUCT_TAGS, STRUCTURE_REFERENCE, VOID)
 from arrays import extent_count, initializer_elements, string_length, validate_count
@@ -1751,7 +1752,13 @@ class Body:
                 self.receivers = outer
                 continue
             value = self.expression(value_expr, fields[index].type)
-            code = self.b.convert(fields[index].type, value, token)
+            formal_type = fields[index].type
+            if array_reference_actual(formal_type, value_expr, self.analysed(value_expr)):
+                # The address has the source Array TYPE and carries its descriptor without a copy.
+                addressed = Value(value.code, Type("pointer", "", value.type))
+                code = self.b.convert(formal_type, addressed, token)
+            else:
+                code = self.b.convert(formal_type, value, token)
             self.receivers = outer
             self.supply(receivers[fields[index].name], self.temp(fields[index].type, code), token)
         arguments = ["e"]

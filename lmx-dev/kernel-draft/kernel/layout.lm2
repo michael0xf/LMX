@@ -888,43 +888,6 @@ layout:
     ExpressionActual:
         size_t: place
         @@: label
-    # Isolated runtime experiment: one source occurrence and one dynamic demand attempt. These are not ExpressionActual.
-    ActualSource:
-        @KernelArena: owner
-        @lmx: retained
-        @@: slot
-        @lmx: region
-        @lmx: label
-        size_t: root
-        int: group
-        @: context
-        @: producer
-        @: resolver
-        @: reader
-        int: place_expression
-        @: body
-    ActualAttemptState:
-        @KernelArena: owner
-        @lmx: retained
-        @lmx: root_token
-        @@: slot
-        @lmx: region
-        @lmx: label
-        size_t: root
-        int: group
-        @: context
-        @: producer
-        @: resolver
-        @: reader
-        int: place_expression
-        @: body
-        @: value
-        @: place
-        int: value_state
-        int: value_status
-        int: place_state
-        int: place_status
-        int: read_active
     # an input of the call being matched: its name, and whether an actual filled it
     ExpressionFormal:
         @lmx: name

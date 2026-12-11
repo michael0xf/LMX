@@ -407,7 +407,13 @@ def closing(tokens: list[Token], start: int) -> int:
 
 def _touches(left: Token, right: Token) -> bool:
     """Nothing is written between the two tokens: `right` is attached to `left`."""
-    return left.line == right.line and left.column + len(left.text) == right.column
+    if left.source != right.source:
+        return False
+    if "\r" not in left.text and "\n" not in left.text:
+        return left.line == right.line and left.column + len(left.text) == right.column
+    lines = re.split(r"\r\n|\r|\n", left.text)
+    end_line = left.line + len(lines) - 1
+    return end_line == right.line and len(lines[-1]) + 1 == right.column
 
 
 def head_end(tokens: list[Token], start: int) -> int:
@@ -661,7 +667,7 @@ def bare(node: Expr) -> Expr:
 def is_destination(node: Expr) -> bool:
     """A written destination: a name, a member path, an index, or a \\ dereference, possibly grouped."""
     node = bare(node)
-    return node.kind in ("name", "path", "index") or node.kind == "unary" and node.value == "\\"
+    return node.kind in ("name", "path", "index", "occurrence") or node.kind == "unary" and node.value == "\\"
 
 
 def is_assignment(node: Expr) -> bool:
@@ -673,7 +679,7 @@ def destination_root(node: Expr) -> Expr:
     """The node a destination is written through: x in x, x\\a\\b, x[i], \\x and (x)."""
     while True:
         node = bare(node)
-        if node.kind not in ("path", "index") and not (node.kind == "unary" and node.value == "\\"):
+        if node.kind not in ("path", "index", "occurrence") and not (node.kind == "unary" and node.value == "\\"):
             return node
         node = node.args[0]
 
@@ -722,7 +728,7 @@ def _is_head(node: Expr) -> bool:
     """What can head a colon receiver (grammar 4.1): a name, path, index or bounded group, possibly after @."""
     while node.kind == "unary" and node.value == "@":
         node = node.args[0]
-    return node.kind in ("name", "path", "index", "group")
+    return node.kind in ("name", "path", "index", "occurrence", "group")
 
 
 class _ExpressionParser:
@@ -794,6 +800,19 @@ class _ExpressionParser:
                     left = Expr("index", None, [left, parse_expression(inner)], following)
                 elif op in {"\\", "."}:
                     name = self.take()
+                    if op == "\\" and name.text == "[":
+                        inner = self.region(name)
+                        if not inner:
+                            raise BootstrapError("a path occurrence needs an index expression", name)
+                        close = self.tokens[self.pos - 1]
+                        field = self.peek()
+                        if field is None or field.kind != "name":
+                            raise BootstrapError("an occurrence-indexed path needs a following field name", field or close)
+                        if not _touches(close, field):
+                            raise BootstrapError("a path occurrence field name must touch the closing bracket", field)
+                        self.take()
+                        left = Expr("occurrence", field.text, [left, parse_expression(inner)], following)
+                        continue
                     if name.kind != "name":
                         raise BootstrapError("a path step needs a name", name)
                     left = Expr("path", name.text, [left], following)

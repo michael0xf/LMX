@@ -26,6 +26,14 @@ CASES = {
         "tls_allocs": "1", "attach_calls": "1", "release_failures": "1", "tls_block_frees": "0",
     }),
 }
+PROCESS_TIMEOUT_SECONDS = 30
+
+
+def release_asan_options(value: str) -> str:
+    """Disable leak detection only for the injected failed-release process."""
+    options = [item for item in value.split(":") if item and not item.startswith("detect_leaks=")]
+    options.append("detect_leaks=0")
+    return ":".join(options)
 
 
 def main() -> int:
@@ -40,8 +48,14 @@ def main() -> int:
     for mode, (expected_exit, expected_message, expected_counts) in CASES.items():
         environment = os.environ.copy()
         environment["LMX_TLS_FAULT_MODE"] = mode
-        result = subprocess.run([str(executable)], env=environment, capture_output=True, text=True, check=False)
         prefix = f"{mode}: "
+        if mode == "release":
+            environment["ASAN_OPTIONS"] = release_asan_options(environment.get("ASAN_OPTIONS", ""))
+        try:
+            result = subprocess.run([str(executable)], env=environment, capture_output=True, text=True,
+                                    check=False, timeout=PROCESS_TIMEOUT_SECONDS)
+        except subprocess.TimeoutExpired as error:
+            raise AssertionError(f"{prefix}process timed out after {PROCESS_TIMEOUT_SECONDS}s") from error
         if result.returncode != expected_exit:
             raise AssertionError(f"{prefix}exit {result.returncode}, expected {expected_exit}; stderr={result.stderr!r}")
         if result.stdout:
@@ -63,8 +77,11 @@ def main() -> int:
                 raise AssertionError(f"{prefix}{name}={counts.get(name)!r}, expected {expected!r}; report={reports[0]}")
         for calls, delegated in (("other_malloc_calls", "other_malloc_delegated"),
                                  ("other_free_calls", "other_free_delegated")):
-            if counts.get(calls) != counts.get(delegated):
-                raise AssertionError(f"{prefix}{calls}={counts.get(calls)!r}, {delegated}={counts.get(delegated)!r}")
+            values = (counts.get(calls), counts.get(delegated))
+            if any(value is None or not value.isdecimal() for value in values):
+                raise AssertionError(f"{prefix}missing or nonnumeric {calls}/{delegated}: {values!r}")
+            if values[0] != values[1]:
+                raise AssertionError(f"{prefix}{calls}={values[0]}, {delegated}={values[1]}")
         print(f"P2_TLS_FAULT mode={mode} exit={result.returncode} diagnostics={len(expected_diagnostics)} "
               f"tls_block_frees={counts.get('tls_block_frees')}")
 

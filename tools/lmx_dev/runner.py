@@ -242,6 +242,13 @@ class Runner:
                 # admitted: the permit names the closure and its registered content; the window is compilerWindow.
                 "closures": listing(config, permit), "sourceChecks": bootstrap_status(self)}
 
+    def translate_batch(self, file: str, cases: list[tuple[str, str]], cancel: Event | None = None,
+                        target: dict | None = None, keep_runs: int | None = None, held_lock: bool = False,
+                        jobs: int = 1, timeout: float | None = None) -> tuple[dict, dict]:
+        """The Python bootstrap's batch translation of several entries of one closure: (summary, receipts by case)."""
+        from .new_sources import run_batch
+        return run_batch(self, file, cancel or Event(), cases, target, keep_runs, held_lock, jobs, timeout)
+
     def run(self, operation: str, file: str | None = None, cancel: Event | None = None, closure: str = "",
             entry: str = "", target: dict | None = None, catalogue: bool = True,
             keep_runs: int | None = None, held_lock: bool = False) -> dict:

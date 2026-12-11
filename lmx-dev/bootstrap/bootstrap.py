@@ -111,6 +111,8 @@ def main(argv=None) -> int:
                              "analysed once and each entry is translated in turn (batch.py), one JSON line per event on stdout")
     parser.add_argument("--verify-single", type=int, default=0, metavar="N",
                         help="with --batch: translate the first N items again the single-entry way and require equal C and manifest")
+    parser.add_argument("--jobs", type=int, default=1, metavar="N",
+                        help="with --batch: fork N workers after the one analysis, Linux only (batch_fork.py); 1 is the plain batch")
     parser.add_argument("--observe", action="append", default=[], metavar="PATH",
                         help="print a ready scalar graph field after entry, for bootstrap checks")
     parser.add_argument("--manifest", type=Path, help="write deterministic source/closure information as JSON")
@@ -124,6 +126,15 @@ def main(argv=None) -> int:
     if args.batch is not None:
         if args.entry or args.output or args.manifest or args.catalogue_output or args.timings or args.observe:
             parser.error("--batch takes the entries, outputs and manifests from its file")
+        if args.jobs < 1:
+            parser.error("--jobs must be at least 1")
+        if args.jobs > 1:
+            if os.name == "nt" or not hasattr(os, "fork"):
+                parser.error("--jobs above 1 needs fork: this host has none (Linux only)")
+            if args.verify_single:
+                parser.error("--verify-single does not combine with --jobs above 1")
+            from batch_fork import run_forked
+            return run_forked(args, input_files, publish, Phases, peak_rss, args.jobs)
         from batch import run_batch
         return run_batch(args, input_files, publish, Phases, peak_rss)
     if args.entry is None or args.output is None:

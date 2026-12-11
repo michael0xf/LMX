@@ -24,7 +24,17 @@ def main() -> int:
     sources = [(path.relative_to(common).as_posix(), path.read_text(encoding="utf-8-sig")) for path in paths]
     code = 0
     try:
-        if phase == "translate":
+        if phase == "translate" and request.get("batch"):
+            # One analysis for all entries of the run (bootstrap.py --batch). The event lines go to their own file;
+            # stderr stays in the run's output log. Exit: 0 all written, 1 a case refused, 3 unsupported.
+            with open(request["events"], "w", encoding="utf-8") as events:
+                with contextlib.redirect_stdout(events):
+                    code = bootstrap.main([*request["sources"], "--batch", request["batch_file"],
+                                           "--data-model", request["data_model"], "--target-os", request["target_os"],
+                                           "--jobs", str(request.get("jobs", 1))])
+            report["result"] = {0: "passed", 1: "rejected", 3: "notRun"}.get(code, "indeterminate")
+            report["coverage"] = "The batch translation: one analysis, every entry of the run. No C compilation or execution."
+        elif phase == "translate":
             # The real driver performs parsing, entry selection, flow and
             # lowering once. A preliminary analysis would duplicate that work.
             errors = io.StringIO()

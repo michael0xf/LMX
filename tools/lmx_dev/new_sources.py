@@ -299,3 +299,192 @@ def run(runner, operation: str, file: str, cancel, closure: str, entry: str, tar
             if keep is not None:
                 prune_runs(Path(config["runs"]), keep, run_dir.name)
     return result
+
+
+def read_events(path: Path) -> list[dict]:
+    """The JSON event lines of a batch run. A line that is not JSON is an error of the run, raised to the caller."""
+    return [json.loads(text) for text in path.read_text(encoding="utf-8").splitlines() if text.strip()]
+
+
+def case_requests(runner, source: Path, cases: list[tuple[str, str]], target: dict | None) -> dict:
+    """The closure request of each case. One batch analyses one closure: every case must name the same sources and models."""
+    from .runner import Unavailable
+    requests = {case: source_set(runner.root, source, entry, target) for case, entry in cases}
+    first = requests[cases[0][0]]
+    for case, entry in cases:
+        request = requests[case]
+        if request["entry"] != entry:
+            raise Unavailable(f"{case}: the entry of the closure is {request['entry']}, not {entry}")
+        if (request["sources"], request["manifest"], request["data_model"], request["target_os"]) != (
+                first["sources"], first["manifest"], first["data_model"], first["target_os"]):
+            raise Unavailable("the batch needs one closure: the cases name different sources, data models or targets")
+    return requests
+
+
+def case_receipt(summary: dict, case: str, entry: str, directory: Path, event: dict | None, stale: bool,
+                 analysis: dict | None) -> dict:
+    """The receipt of one case of a batch: the same fields run() gives a single entry, with the case's own verdict."""
+    from .runner import sha
+    receipt = {key: summary[key] for key in ("operation", "mode", "jobs", "runId", "runDirectory", "log", "dataModel",
+                                             "targetOs", "sourceFiles", "sourceManifest", "bootstrapProducerSha256",
+                                             "closure", "argv", "cwd", "inputSnapshot", "inputCoverage")}
+    output, manifest = directory / "output.c", directory / "closure.json"
+    receipt.update(case=case, entry=entry, execution="completed", exitCode=1, stale=stale, executesProgram=False,
+                   achievedPhase=None, receipt=str(directory / "service-receipt.json"), caseDirectory=str(directory),
+                   timings={"batch": True, "seconds": (event or {}).get("seconds", {}),
+                            "peakRssBytes": (event or {}).get("peakRssBytes"),
+                            "analysisSeconds": (analysis or {}).get("seconds")})
+    if stale:
+        receipt.update(result="indeterminate", message="Inputs changed during this run; not a verdict on the current tree.")
+    elif event is None:
+        receipt.update(result="indeterminate", message="The batch wrote no event for this case.")
+    elif event.get("ok") is not True:
+        receipt.update(result="rejected", message=str(event.get("message", "refused")))
+    elif not (output.is_file() and manifest.is_file()):
+        receipt.update(result="indeterminate", message="The batch reported this case written, but its files are missing.")
+    else:
+        receipt.update(result="passed", exitCode=0, achievedPhase=PHASES["translate"],
+                       artifacts={str(output): sha(output), str(manifest): sha(manifest)})
+    return receipt
+
+
+def run_batch(runner, file: str, cancel, cases: list[tuple[str, str]], target: dict | None = None,
+              keep_runs: int | None = None, held_lock: bool = False, jobs: int = 1,
+              timeout: float | None = None) -> tuple[dict, dict]:
+    """Translate every case of a run in one process: the sources are analysed once (bootstrap.py --batch), and each case
+    is written with a receipt of the kind run() gives a single entry. Returns (the run's summary, the receipts by case).
+    The receipts are empty when the batch gave no verdict; the summary then says why, and the caller translates the cases
+    one by one. Nothing is deleted during the run; the run's folder is pruned after its receipts are final, as in run()."""
+    from .runner import Unavailable, held_machine_lock, machine_lock, sha, snapshot, write_json
+    summary = {"operation": "check:translate", "mode": "batch", "jobs": jobs, "execution": "unavailable",
+               "result": "notRun", "achievedPhase": None, "stale": None, "executesProgram": False}
+    receipts: dict[str, dict] = {}
+    run_dir = None
+    config = None
+    try:
+        if not cases:
+            raise Unavailable("No case to translate.")
+        if jobs < 1:
+            raise Unavailable("jobs must be at least 1")
+        source = (runner.root / file).resolve()
+        if source.suffix.lower() != ".lm2":
+            raise Unavailable("The temporary Python bootstrap supports .lm2 sources only")
+        bootstrap = runner.root / "lmx-dev/bootstrap"
+        if not (bootstrap / "bootstrap.py").is_file():
+            raise Unavailable("The temporary Python bootstrap translator is missing")
+        config = settings(runner)
+        lock = held_machine_lock if held_lock else machine_lock
+        with lock(Path(config["lock"]), [Path(p) for p in config.get("busy_markers", [])]):
+            if runner.config.exists():
+                if config.get("_loadedHash") != sha(runner.config):
+                    raise Unavailable("Service configuration changed before the source check; retry on the current configuration")
+            elif config.get("_loadedHash"):
+                raise Unavailable("Service configuration disappeared before the source check")
+            requests = case_requests(runner, source, cases, target)
+            first = requests[cases[0][0]]
+            available = available_memory_mb()
+            if available is not None and available < config.get("memory_start_mb", 0):
+                raise Unavailable(f"Insufficient available RAM/commit: {available} MiB")
+            run_dir = Path(config["runs"]) / (time.strftime("%Y%m%d-%H%M%S-") + uuid.uuid4().hex[:12])
+            run_dir.mkdir(parents=True)
+            producer_files = sorted(bootstrap.glob("*.py")) + sorted(Path(__file__).parent.glob("*.py"))
+            producer_hashes = {str(path): sha(path) for path in producer_files}
+            effective = hashlib.sha256(json.dumps(producer_hashes, sort_keys=True).encode()).hexdigest()
+            bootstrap_hashes = {path.relative_to(runner.root).as_posix(): sha(path)
+                                for path in sorted(bootstrap.glob("*.py"))}
+            bootstrap_hash = hashlib.sha256(json.dumps(bootstrap_hashes, sort_keys=True,
+                                                       separators=(",", ":")).encode()).hexdigest()
+            summary.update(runId=run_dir.name, runDirectory=str(run_dir), receipt=str(run_dir / "receipt.json"),
+                           log=str(run_dir / "output.log"), cases=[case for case, _ in cases],
+                           dataModel=first["data_model"], targetOs=first["target_os"],
+                           sourceFiles=first["sources"], sourceManifest=first["manifest"],
+                           bootstrapProducerSha256=bootstrap_hash,
+                           closure={"name": NAME, "role": "bootstrap", "selection": "explicit",
+                                    "effectiveHash": effective, "producers": producer_hashes,
+                                    "permit": "source-only route; legacy compiler permit unchanged"})
+            watch = [Path(p) for p in first["sources"]] + producer_files
+            if first["manifest"]:
+                watch.append(Path(first["manifest"]))
+            if runner.config.exists():
+                watch.append(runner.config)
+            before = snapshot(watch)
+            write_json(run_dir / "inputs-before.json", before)
+            common = Path(os.path.commonpath([Path(path).parent for path in first["sources"]]))
+            items = []
+            for case, entry in cases:
+                directory = run_dir / case
+                directory.mkdir()
+                items.append({"case": case, "entry": entry, "output": str(directory / "output.c"),
+                              "manifest": str(directory / "closure.json")})
+            batch_file = run_dir / "batch.json"
+            write_json(batch_file, items)
+            request = {"sourceMapping": {Path(path).relative_to(common).as_posix():
+                                         Path(path).relative_to(runner.root).as_posix() for path in first["sources"]},
+                       "sourceHashes": {Path(path).relative_to(runner.root).as_posix(): sha(Path(path))
+                                        for path in first["sources"]},
+                       "producer": bootstrap_hash, "producerHashes": bootstrap_hashes,
+                       "root": str(runner.root), "phase": "translate", "sources": first["sources"],
+                       "batch": True, "batch_file": str(batch_file), "events": str(run_dir / "events.jsonl"),
+                       "report": str(run_dir / "validation.json"),
+                       "jobs": jobs, "data_model": first["data_model"], "target_os": first["target_os"]}
+            request_path = run_dir / "request.json"
+            write_json(request_path, request)
+            argv = [sys.executable, "-B", str(Path(__file__).with_name("bootstrap_worker.py")), str(request_path)]
+            env = dict(os.environ, PYTHONDONTWRITEBYTECODE="1")
+            summary.update(argv=argv, cwd=str(runner.root), inputSnapshot=str(run_dir / "inputs-before.json"),
+                           inputCoverage="All listed source files, closure manifest, bootstrap and service Python modules; "
+                                         "source membership and hashes are checked again after the run.")
+            write_json(run_dir / "receipt.json", dict(summary, execution="running", result="indeterminate"))
+            started = time.monotonic()
+            state, code = execute(argv, runner.root, env, run_dir / "output.log",
+                                  timeout or config["_bootstrap_timeout"], cancel, config.get("memory_floor_mb", 0))
+            summary.update(execution=state, exitCode=code, result="indeterminate",
+                           durationSeconds=round(time.monotonic() - started, 3))
+            events_path = run_dir / "events.jsonl"
+            events = read_events(events_path) if events_path.is_file() else []
+            analysis = next((event for event in events if event.get("event") == "analysis"), None)
+            unsupported = next((event for event in events if event.get("event") == "unsupported"), None)
+            if unsupported is not None or code == 3:
+                summary.update(execution="unavailable", result="notRun",
+                               message=(unsupported or {}).get("message", "The program needs one analysis per entry."))
+            else:
+                if state != "completed" or code not in (0, 1) or analysis is None:
+                    summary["message"] = f"The batch did not give a verdict (exit {code}, {state})."
+                summary["analysis"] = analysis
+                after = snapshot(watch)
+                write_json(run_dir / "inputs-after.json", after)
+                try:
+                    latest = source_set(runner.root, source, cases[0][1], target)
+                    stale = (before != after or latest["sources"] != first["sources"]
+                             or latest["entry"] != first["entry"] or latest["data_model"] != first["data_model"]
+                             or latest["target_os"] != first["target_os"])
+                except (OSError, ValueError):
+                    stale = True
+                summary["stale"] = stale
+                done = next((event for event in events if event.get("event") == "done"), None)
+                # the exit status must say what the events say: 1 exactly when a case was refused
+                consistent = done is not None and code == (1 if done.get("failed") else 0)
+                if state == "completed" and not consistent:
+                    summary["message"] = f"The batch exit ({code}) contradicts its events; no verdict."
+                verdict = state == "completed" and consistent and analysis is not None
+                if verdict:
+                    by_case = {event["case"]: event for event in events if event.get("event") == "case"}
+                    for case, entry in cases:
+                        directory = run_dir / case
+                        receipt = case_receipt(summary, case, entry, directory, by_case.get(case), stale, analysis)
+                        write_json(directory / "service-receipt.json", receipt)
+                        receipts[case] = receipt
+                    summary["result"] = "passed" if all(r["result"] == "passed" for r in receipts.values()) else "rejected"
+    except Unavailable as error:
+        summary["message"] = str(error)
+    except KeyboardInterrupt:
+        summary.update(execution="cancelled", result="indeterminate", message="Interrupted; owned process tree terminated")
+    except Exception as error:
+        summary.update(execution="protocolError", result="indeterminate", message=str(error))
+    finally:
+        if run_dir:
+            write_json(run_dir / "receipt.json", summary)
+            keep = keep_runs if keep_runs is not None else (config or {}).get("_keep_runs")
+            if keep is not None:
+                prune_runs(Path(config["runs"]), keep, run_dir.name)
+    return summary, receipts

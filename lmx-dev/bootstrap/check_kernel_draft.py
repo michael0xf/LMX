@@ -120,6 +120,8 @@ ACCEPTANCE_SOURCE = "lmx-dev/kernel-draft/tests/acceptance.lm2"
 ACCEPTANCE_ENTRY = "DraftAcceptance\\run"
 # The service keeps only this many newest run folders while acceptance runs (folders older than that are deleted).
 SERVICE_RUNS_KEPT = 60
+# The batch translation of all cases of a run, in one service call: seconds (one analysis, then each case).
+BATCH_TIMEOUT = 3600
 DEADLINE_DIAGNOSTIC = "the overall close deadline expired with the close still running"
 
 
@@ -410,31 +412,51 @@ class Ledger:
             case.update(values)
             write_json(self.path, self.report)
 
+    def note(self, key: str, value) -> None:
+        """A top-level field of the report, written under the same lock."""
+        with self.lock:
+            self.report[key] = value
+            write_json(self.path, self.report)
 
-def translate_case(work: dict, runner: Runner, target: dict | None, cancel: Event, jobs: int) -> dict:
-    """Translate one case through the service and check what it returns. Runs in the main thread, one case at a time."""
+
+def translate_case(work: dict, runner: Runner, target: dict | None, cancel: Event, jobs: int,
+                   service: dict | None = None) -> dict:
+    """Translate one case and check what the service returns. Runs in the main thread, one case at a time.
+
+    With `service` (the receipt of the case from the batch translation) nothing is translated here: the receipt is checked
+    the same way as the receipt of a single-entry translation.
+    """
     entry = work["entry"]
     directory = Path(work["directory"])
     case_request, before_case = source_inventory(entry, runner, target)
     work["sourceManifest"] = case_request["manifest"]
     work["sourceFiles"] = case_request["sources"]
     work["inputsBeforeSha256"] = inventory_hash(before_case)
-    print(work["case"] + ": lmx-dev translate (" + entry + ")", flush=True)
-    sampler = MemorySampler()
-    sampler.start()
-    started = time.monotonic()
-    try:
-        service = runner.run("check:translate", str(ROOT / ACCEPTANCE_SOURCE),
-                             cancel=cancel, closure=NAME, entry=entry, target=target,
-                             catalogue=False, keep_runs=SERVICE_RUNS_KEPT, held_lock=True)
-    finally:
-        peak = sampler.stop()
+    if service is None:
+        print(work["case"] + ": lmx-dev translate (" + entry + ")", flush=True)
+        sampler = MemorySampler()
+        sampler.start()
+        started = time.monotonic()
+        try:
+            service = runner.run("check:translate", str(ROOT / ACCEPTANCE_SOURCE),
+                                 cancel=cancel, closure=NAME, entry=entry, target=target,
+                                 catalogue=False, keep_runs=SERVICE_RUNS_KEPT, held_lock=True)
+        finally:
+            peak = sampler.stop()
+        seconds = round(time.monotonic() - started, 3)
+    else:
+        peak = None
+        timed = (service.get("timings") or {}).get("seconds", {})
+        # the batch gives the case's own total; the single-entry timings have no total, so their phases are added
+        seconds = round(timed.get("total", sum(timed.values())), 3)
     timings = service.get("timings")
-    work["translation"] = {"entry": entry, "seconds": round(time.monotonic() - started, 3),
+    work["translation"] = {"entry": entry, "seconds": seconds, "batch": service.get("mode") == "batch",
                            "memory": peak, "memoryIncludesConcurrentStages": jobs > 1,
                            "processPeakRssMb": bootstrap_peak_mb(timings), "bootstrapTimings": timings}
     write_json(directory / "service-result.json", service)
     work["service"] = service
+    if service.get("result") != "passed":
+        raise ValueError(f"The translation of {entry} was not written: {service.get('message', service.get('result'))}")
     artifacts = verified_artifacts(service, case_request, before_case, directory)
     work["artifacts"] = artifacts
     work["cComposition"] = c_composition(Path(artifacts["c"]["path"]))
@@ -533,6 +555,21 @@ def run_cases(ledger: Ledger, runner: Runner, target: dict | None, args, config:
     and execution of the earlier ones, and the report keeps the order of the cases. Each case has its own folder.
     """
     shared = args.jobs > 1
+    services: dict = {}
+    if args.translation == "batch":
+        # One analysis for every case of the run (bootstrap.py --batch in the service); the receipts are then checked case
+        # by case. Without a verdict the cases are translated one by one, as before, and the report says why.
+        pending = [(case["case"], CASES[case["case"]]) for case in cases if not cancel.is_set()]
+        summary, receipts = runner.translate_batch(str(ACCEPTANCE_SOURCE), pending, cancel=cancel, target=target,
+                                                   keep_runs=SERVICE_RUNS_KEPT, held_lock=True,
+                                                   jobs=args.translate_jobs, timeout=BATCH_TIMEOUT)
+        ledger.note("batchTranslation", summary)
+        if receipts:
+            services = receipts
+            ledger.note("translation", {**ledger.report["translation"], "mode": "batch: one analysis for all cases"})
+        else:
+            ledger.note("translation", {**ledger.report["translation"],
+                                        "mode": "per case (the batch gave no verdict: " + str(summary.get("message")) + ")"})
     slots = threading.BoundedSemaphore(args.jobs)
     pool = ThreadPoolExecutor(max_workers=args.jobs, thread_name_prefix="case")
     try:
@@ -546,7 +583,7 @@ def run_cases(ledger: Ledger, runner: Runner, target: dict | None, args, config:
             work = {"case": name, "entry": CASES[name], "directory": str(directory), "result": "notRun",
                     "startedUtc": utc_now()}
             try:
-                ctx = translate_case(work, runner, target, cancel, args.jobs)
+                ctx = translate_case(work, runner, target, cancel, args.jobs, service=services.get(name))
             except Exception as error:
                 work.update(result="failed", message=str(error), finishedUtc=utc_now())
                 ledger.merge(case, work)
@@ -573,6 +610,11 @@ def main(argv=None) -> int:
     parser.add_argument("--jobs", type=int, default=1,
                         help="Compile and run this many translated cases at once in a pool, while the next case is "
                              "translated (default 1: one case at a time, as before).")
+    parser.add_argument("--translation", choices=("batch", "per-case"), default="batch",
+                        help="batch (default): the service analyses the draft once for all cases of the run; per-case: "
+                             "one service translation per case, as before.")
+    parser.add_argument("--translate-jobs", type=int, default=1, metavar="N",
+                        help="with the batch: fork N translation workers after the one analysis (Linux only; default 1).")
     parser.add_argument("--target-os", choices=("linux", "win"),
                         help="Check this target instead of the one in bootstrap-check.json; it must be the host platform "
                              "because the executable is run here. Needs --data-model.")
@@ -585,6 +627,10 @@ def main(argv=None) -> int:
         parser.error("--timeout must be a positive finite number")
     if args.jobs < 1:
         parser.error("--jobs must be a positive integer")
+    if args.translate_jobs < 1:
+        parser.error("--translate-jobs must be a positive integer")
+    if args.translate_jobs > 1 and (os.name == "nt" or not hasattr(os, "fork")):
+        parser.error("--translate-jobs above 1 needs fork: this host has none (Linux only)")
     if (args.target_os is None) != (args.data_model is None):
         parser.error("--target-os and --data-model are given together")
     target = None if args.target_os is None else {"data_model": args.data_model, "target_os": args.target_os}

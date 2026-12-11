@@ -174,9 +174,25 @@ Linux x86_64, LP64, профиль `fast` прошёл на закреплённ
 
 Путь отчёта — `/opt/apps/LMX/build/kernel-draft/verification-20261211-165528-7159afeb886f/report.json`, его SHA-256 — `13c5f924f0c0223c007379814d1354f01f22ba2390ef76360141cc9fc76f2322`. SHA-256 верхнеуровневого снимка входов — `5b20308f0527eff7760ed6203a3a523c8309bfef5b03d77a969bfeffc82be953`; `inputsBefore` и `inputsAfter` совпали.
 
-Случай `mail` прошёл через дочерний Thread и lane Executor с двумя донорскими запросами. Он проверил L1 для успешного ответа, `entry_unknown` без L1 и штатное закрытие службы. В `lower` также вошли проверки guard, FIFO и отказа attach. В отчёте HEAD до и после совпадает с закреплённым коммитом, tracked diff пуст; `git status` перечисляет untracked файлы `executor-mail-stderr.bin`, `executor-mail-stdout.bin` и `executor-mail-verdict.bin`.
+В случае `lower` `TranslationCheck\run` вызвал `TranslationServiceStartCheck\run`, который проверил настоящий дочерний Thread/lane Executor и два запроса. Он также проверил L1 для успешного ответа, `entry_unknown` без L1 и штатное закрытие службы. Случай `mail` исполнил общий `MailCheck\run`. В `lower` также вошли проверки guard, FIFO и отказа attach. В отчёте HEAD до и после совпадает с закреплённым коммитом, tracked diff пуст; `git status` перечисляет untracked файлы `executor-mail-stderr.bin`, `executor-mail-stdout.bin` и `executor-mail-verdict.bin`.
 
-Опубликованный тест `a1430dafc` получил только Python-bootstrap syntax PASS и не входил в этот прогон. Его исполнение ожидает следующего targeted P6. После принятого базового обмена через Thread следующий срез — owner-side packet с `TranslationMap` и representation IDs, затем common actuals и публичные `sys`-приёмники. Публичные приёмники, общий путь actuals, lazy loading и multi-owner в этой проверке не участвовали.
+Опубликованный тест `a1430dafc` получил только Python-bootstrap syntax PASS и не входил в прогон `f8892e768`. Позднее он исполнился в `lower` на `cf65b4961`, как записано ниже. После принятого обмена через Thread следующим срезом был owner-side packet с `TranslationMap` и representation IDs. Публичные приёмники, общий путь actuals, lazy loading и multi-owner в проверке Thread не участвовали.
+
+<a id="translation-packet-owner-20261211"></a>
+## Owner-side TranslationPacket в штатном lower, 11 декабря 2026 года
+
+На `cf65b4961bec2dde39397709e950b58b8fd8506f` штатная проверка прошла на Linux x86_64, LP64, профиль `fast`, с закреплённым TinyCC 0.9.27 и SHA-256 `fb07d3c3d5d2ee7fbc5821dbe870c7651aea8f41dc38c089c5dcbb266f62ba89`. Оба случая прошли перевод, компиляцию и исполнение с кодами `0/0/0`, `warnings=0` и `stale=false`.
+
+| Случай | Перевод, компиляция, исполнение | Результат |
+| --- | --- | --- |
+| `lower` | `0/0/0` | `passed`, `stale=false` |
+| `mail` | `0/0/0` | `passed`, `stale=false` |
+
+Отчёт `/opt/apps/LMX/build/kernel-draft/verification-20261211-174641-dae576a9dd25/report.json` имеет SHA-256 `d7b1402058a66a99a4387b873ae06d4b4b26addbe8019a35bffa0cddc8cb399d`. SHA-256 снимка входов до и после равен `96f439500b1b0002e7af6e026154460959f0e0fc7c1a081dff05405800ef23b2`. HEAD до и после совпал с `cf65b4961bec2dde39397709e950b58b8fd8506f`, tracked diff пуст. Память измерялась с интервалом 0.5 секунды: 411 отсчётов, без неполных снимков, максимум PSS дерева процессов `836712448` байта.
+
+Вызванный из `TranslationCheck\run` тест `TranslationPacketOwnerCheck\run` сверяет один материализованный корень в одной физической owner-arena. Он проверяет, что контейнер `roots` не получает ID узла, alias двух слотов, цикл, фактический parent скопированного child, порядок entry `child, root, child` и повторный ID. Отдельный случай передаёт entry вне допущенных roots, ожидает отказ `prepare` и проверяет освобождаемость исходной arena. SHA-256 файла `tests/translation_packet_owner.lm2` — `f0558666bc65d5e4d5d411222396b83571bfe9d0aa560d3d2247aaf6ddf5c215`. Рядом выполнялся `TranslationPacketSmokeCheck\run`.
+
+В `lower` `TranslationCheck\run` отдельно вызвал `TranslationServiceStartCheck\run` для проверки дочернего Thread/lane и двух запросов, а также `TranslationServiceCheck\arena_roots_keep_value_to_int\check`. Последний вызывает `TranslationServiceMailCheck\arena_asker_service\check`; тест `a1430dafc` проверил удержание payload донором до `take`, удержание получателем после `take` и сохранение соседних писем. Отдельный случай `mail` выполнил общий `MailCheck\run`. В этой приёмке проверен материализованный пакет одного owner-графа. Публичный `sys`-приёмник, ленивый provider и несколько owner-arena остаются непроверенными границами.
 
 ## Последовательные проверки на WSL, 11 декабря 2026 года
 

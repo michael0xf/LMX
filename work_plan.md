@@ -62,10 +62,9 @@ SHA‑256 входов. Короткая и полная штатные сбор
 измеренный расход полной цепочки укладывается в границу.
 Переход принят с указанным покрытием измерения.
 
-P6 вход, карта адресов, `l1/errors` и дочерний Thread приняты.
-Следующий срез — owner-side packet с `TranslationMap`
-и representation IDs, затем common actuals и публичные `sys`-приёмники.
-Тест `a1430dafc` получил только syntax PASS и ожидает targeted P6.
+P6 внутренний вход, карта адресов, `l1/errors`, Thread сервиса и owner-side packet приняты.
+На принятом `cf65b4961` тест `a1430dafc` исполнялся в `lower`.
+Следующий срез — common actuals и публичные `sys`-приёмники.
 `parser_set` на `d0e7fb4da` прошёл на WSL тем же TinyCC. [Статус P6](#p6-request-20261211)
 [Квитанции TLS](lmx-dev/kernel-draft/VERIFICATION.md#p2-posix-tls-wsl-20261211) ·
 [Полный повтор TinyCC](lmx-dev/kernel-draft/VERIFICATION.md#wsl-tinycc-full-repeat-20261211) ·
@@ -98,19 +97,14 @@ P6 вход, карта адресов, `l1/errors` и дочерний Thread �
 отказных проверок. На `2765190a7` прошёл перевод результата в обычные
 `l1/errors`, включая чтение после освобождения буферов задания.
 
-Официальный WSL-прогон на `f8892e768cf385c188bd4c18998c9dce27f58d40`
-принял `lower` и `mail` на TinyCC 0.9.27, `fast`, Linux LP64. Каждый
-случай прошёл перевод, сборку и исполнение с `0/0/0`, `stale=false`.
-`mail` подтвердил дочерний Thread/lane Executor, два донорских запроса,
-L1 для успешного ответа, `entry_unknown` без L1 и штатное закрытие.
-В `lower` также проверены guard, FIFO и отказ attach. Отчёт и точные SHA
-зафиксированы в [квитанции](lmx-dev/kernel-draft/VERIFICATION.md#child-thread-owned-replies-20261211).
-
-Тест `a1430dafc` получил только syntax PASS; его исполнение ожидает
-следующий targeted P6. Базовый обмен через Thread принят. Следующий срез —
-owner-side packet с `TranslationMap` и representation IDs, затем common
-actuals и публичные `sys`-приёмники. Общий путь actuals, lazy loading и
-multi-owner остаются последующими проверками. [Договор и оставшиеся задачи](design/stage-3-translator/DESIGN.md#selected-call-translation)
+Прогоны `f8892e768` и `cf65b4961` прошли на закреплённом TinyCC 0.9.27,
+`fast`, Linux LP64. `lower` и `mail` дали `0/0/0`, `stale=false`.
+`TranslationServiceStartCheck` в `lower` проверяет дочерний Thread/lane
+Executor и два запроса; `mail` — общий почтовый контроль. В принятом
+`cf65b4961` также исполнены `a1430dafc` и owner-side packet. Полные данные
+и SHA находятся в [VERIFICATION](lmx-dev/kernel-draft/VERIFICATION.md).
+Следующий срез — общий путь actuals и публичные `sys`-приёмники.
+Lazy loading и multi-owner остаются открытыми. [Договор](design/stage-3-translator/DESIGN.md#selected-call-translation)
 
 <a id="c99-memory-and-targets"></a>
 ### Память и целевые программы C99

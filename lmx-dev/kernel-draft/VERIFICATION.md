@@ -194,6 +194,17 @@ Linux x86_64, LP64, профиль `fast` прошёл на закреплённ
 
 В `lower` `TranslationCheck\run` отдельно вызвал `TranslationServiceStartCheck\run` для проверки дочернего Thread/lane и двух запросов, а также `TranslationServiceCheck\arena_roots_keep_value_to_int\check`. Последний вызывает `TranslationServiceMailCheck\arena_asker_service\check`; тест `a1430dafc` проверил удержание payload донором до `take`, удержание получателем после `take` и сохранение соседних писем. Отдельный случай `mail` выполнил общий `MailCheck\run`. В этой приёмке проверен материализованный пакет одного owner-графа. Публичный `sys`-приёмник, ленивый provider и несколько owner-arena остаются непроверенными границами.
 
+В сквозной проверке `TranslationServiceStartCheck` два пакета прошли через дочерний service Thread. `Program.good` с `return: 7` получил успешный результат, а `Program.bad` с `return: Missing` — диагностику `B1`. Container ID из диагностики разрешился через `TranslationMap\map_id_to_ref_lmx\resolve(packet\map, container)` в исходный узел `bad\return`.
+
+<a id="actual-attempt-callback-20261211"></a>
+## ActualAttempt callback API в штатной targeted-проверке, 11 декабря 2026 года
+
+На `b9fbee01f7e9b1b7a21c1ef20658a56ab6900bc6` случай `actual_attempt` выполнил перевод, компиляцию и запуск с кодами `0/0/0`, `warnings=0` и `stale=false`. Цель — Linux x86_64 LP64, профиль `fast`, закреплённый TinyCC 0.9.27 с SHA-256 `fb07d3c3d5d2ee7fbc5821dbe870c7651aea8f41dc38c089c5dcbb266f62ba89`.
+
+Отчёт `/opt/apps/LMX/build/kernel-draft/verification-20261211-182950-dbbe41f4c1ff/report.json` имеет SHA-256 `d20142ed25fcdc1dd5dcd1c167c0035b6adaa9547d368b3e0d88194a6e631306`. SHA-256 снимка входов до и после совпадает: `bfd0bb309d19b4c551b14c72a248605f16cc716339732aa6254746665f4d6170`. HEAD до и после совпадает с указанным коммитом. POSIX TLS был включён. Загрузчик разрешил `libatomic.so.1` в файл SHA-256 `d4a3c900a38ad280bb34003fbf8326fff53229d4bc4fc368bd48783b74680a36`, одинаковый до и после запуска.
+
+`ActualAttemptCheck\run` проверил изолированный callback API в одной owner-arena: producer и отказ вычислялись один раз за попытку, новая попытка вычисляла их заново; `VALUE` и `PLACE` проверялись в обоих порядках; resolver вызывался один раз, прежний снимок сохранялся, а повторное чтение после записи возвращало 9. Получение `BODY` не исполняло тело, два вызова меняли счётчик с 0 на 2. Проверены refusal, повторный вход close из reader и освобождение attempts и удержанных записей. Измеритель с интервалом 0.5 секунды получил 68 полных отсчётов; пик PSS дерева процессов составил `583027712` байт. Эта targeted-проверка покрывает private callback API. Она не расширяет прежнюю полную проверку 53+2 и не проверяет общий `Expression`, публичный `sys` или sequence-приёмник.
+
 ## Последовательные проверки на WSL, 11 декабря 2026 года
 
 Ubuntu, Linux LP64, GCC, ASan и UBSan, по одному работнику компиляции и

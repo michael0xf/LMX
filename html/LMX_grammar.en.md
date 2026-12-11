@@ -1042,12 +1042,12 @@ A path selects successive fields inside a structure. Backslashes separate its st
 result\harvest
 struct\struct2\field
 struct[i]\[j]
-struct \ [i] \ [j] \ [k]
+struct[ii] \ [i] \ [j] \ [k]
 s\[2]field
 s\[myIndex()]field
 ```
 
-In `struct \ [i] \ [j] \ [k]`, the backslashes separate three path steps through nested Arrays. Each step indexes the Array reached so far.
+In the path through nested Arrays, `struct[ii]` selects the Array for the `\ [i]` step. The `\ [j]` step indexes the result of `\ [i]`, and `\ [k]` indexes the result of `\ [j]`.
 
 In an occurrence step, the field name must immediately follow `]`. Both `struct\[i]field` and `struct\ [i]field` select occurrence `i` of `field`. The space in `struct\[i] field` is an error for that selection.
 

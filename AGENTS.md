@@ -1,5 +1,8 @@
 # LMX
 
+<a id="site-index-history"></a>
+**Публикация бинарных поисковых индексов сайта.** По поручению владельца от 11 декабря 2026 года старые версии генерируемых бинарных индексов не накапливаются в GitHub. Издатели `html/search-index/**/*.json.gz` и соответствующих `*.gz` в `docs/core_catalog/` используют режим очистки только бинарной истории по [окончательному плану](HISTORY_REWRITE_PLAN_2026-12.md#8-правило-для-дальнейшей-публикации-поисковых-индексов). Актуальное дерево сохраняется, последующая история текстовых файлов продолжается. Обычный Git commit сам не удаляет прошлые бинарные blob. Единственный orphan-коммит и squash текстовой истории для этой цели не применяются. Это правило относится к публикации индексов сайта; разработка ядра продолжает обычные текстовые коммиты.
+
 In project prose, write the full language name as `Lingvamyxa (LMX)`. The short form `LMX` can stand alone.
 
 **Never store any agent-owned data in `build/` or `build2/`, even temporarily.** This includes drafts, source files, patches, diagnostic scripts, notes, handoffs and Git worktrees. Save authored files directly in the appropriate source directory or `dev/<topic>/<agent>/` and commit them. The repository-root `build/` is disposable and holds only generated build and test output. This rule applies on Windows and WSL. [Shared rule](AGENT_RULES.md#agent-work-storage)

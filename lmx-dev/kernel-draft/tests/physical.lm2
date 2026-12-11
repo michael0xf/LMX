@@ -166,28 +166,57 @@ PhysicalCheck:
             Arena\arena\release(tiny)
             return: 0
         source_count_guard:
-            @byte: storage Arena\arena_count_alignment\allocate(arena 24U sys\alignof(@))
-            @byte: expected Arena\arena_count_alignment\allocate(arena 24U sys\alignof(@))
-            @byte: source Arena\arena_count_alignment\allocate(arena 16U sys\alignof(@))
-            if: storage = 0 || expected = 0 || source = 0
+            @lmx: long_double_type spelled\system("ldouble")
+            if: long_double_type = 0
                 return: 108
-            @char: input "ABCDEfghFGHIJklm"
-            Memory\destination_source_count\copy(source input 16U)
-            Memory\destination_value_count\fill(storage '!' 24U)
-            Memory\destination_value_count\fill(expected '!' 24U)
-            @byte: place storage + 4U
-            if: Records\place_source_count_bytes_held\put(place source 1U 8U 10U) != 1
+            size_t: long_double_bytes Types\item\bytes(long_double_type)
+            size_t: long_double_held Types\arena_item_to_size_t\held(arena long_double_type)
+            if: long_double_bytes != sizeof(ldouble)
                 return: 109
-            if: Memory\left_right_count\compare(storage expected 24U) != 0 || Memory\left_right_count\compare(source input 16U) != 0 || place != storage + 4U
+            if: Memory\ldouble_format\digits() = 64 && Types\item_to_ref_lmx\numeric(long_double_type) = Types\arena_to_ref_lmx\floating_class(arena) && long_double_held != 10U
                 return: 110
-            Memory\destination_source_count\copy(expected + 4U input 5U)
-            Memory\destination_value_count\fill(expected + 9U 0 3U)
-            Memory\destination_source_count\copy(expected + 12U, input + 8U, 5U)
-            Memory\destination_value_count\fill(expected + 17U 0 3U)
-            if: Records\place_source_count_bytes_held\put(place source 2U 8U 5U) != 0
+            @byte: rejected_guard Arena\arena_count_alignment\allocate(arena 24U sys\alignof(@))
+            @byte: rejected_before Arena\arena_count_alignment\allocate(arena 24U sys\alignof(@))
+            @byte: rejected_source Arena\arena_count_alignment\allocate(arena 10U sys\alignof(@))
+            @byte: rejected_source_before Arena\arena_count_alignment\allocate(arena 10U sys\alignof(@))
+            @char: rejected_input "Qw7eR8tYz1"
+            if: rejected_guard = 0 || rejected_before = 0 || rejected_source = 0 || rejected_source_before = 0
                 return: 111
-            if: Memory\left_right_count\compare(storage expected 24U) != 0 || Memory\left_right_count\compare(source input 16U) != 0 || place != storage + 4U
+            Memory\destination_value_count\fill(rejected_guard '!' 24U)
+            Memory\destination_source_count\copy(rejected_before rejected_guard 24U)
+            Memory\destination_source_count\copy(rejected_source rejected_input 10U)
+            Memory\destination_source_count\copy(rejected_source_before rejected_source 10U)
+            @byte: rejected_place rejected_guard + 4U
+            @byte: rejected_place_before rejected_place
+            @byte: rejected_source_before_address rejected_source
+            if: Records\place_source_count_bytes_held\put(rejected_place (cast: (@) rejected_source) 1U 8U 10U) != 1
                 return: 112
+            if: Memory\left_right_count\compare(rejected_guard rejected_before 24U) != 0 || Memory\left_right_count\compare(rejected_source rejected_source_before 10U) != 0 || rejected_place != rejected_place_before || rejected_source != rejected_source_before_address || rejected_guard[3] != '!' || rejected_guard[12] != '!'
+                return: 113
+            @byte: copied_guard Arena\arena_count_alignment\allocate(arena 24U sys\alignof(@))
+            @byte: copied_expected Arena\arena_count_alignment\allocate(arena 24U sys\alignof(@))
+            @byte: copied_source Arena\arena_count_alignment\allocate(arena 16U sys\alignof(@))
+            @byte: copied_source_before Arena\arena_count_alignment\allocate(arena 16U sys\alignof(@))
+            @char: copied_input "ABCDEfghFGHIJklm"
+            if: copied_guard = 0 || copied_expected = 0 || copied_source = 0 || copied_source_before = 0
+                return: 114
+            Memory\destination_value_count\fill(copied_guard '!' 24U)
+            Memory\destination_value_count\fill(copied_expected '!' 24U)
+            Memory\destination_source_count\copy(copied_source copied_input 16U)
+            Memory\destination_source_count\copy(copied_source_before copied_source 16U)
+            Memory\destination_source_count\copy(copied_expected + 4U copied_source 5U)
+            Memory\destination_value_count\fill(copied_expected + 9U 0 3U)
+            Memory\destination_source_count\copy(copied_expected + 12U copied_source + 8U 5U)
+            Memory\destination_value_count\fill(copied_expected + 17U 0 3U)
+            @byte: copied_place copied_guard + 4U
+            @byte: copied_place_before copied_place
+            @byte: copied_source_address copied_source
+            if: Records\place_source_count_bytes_held\put(copied_place (cast: (@) copied_source) 2U 8U 5U) != 0
+                return: 115
+            if: Memory\left_right_count\compare(copied_guard copied_expected 24U) != 0 || Memory\left_right_count\compare(copied_source copied_source_before 16U) != 0 || copied_place != copied_place_before || copied_place != copied_guard + 4U || copied_source != copied_source_address
+                return: 116
+            if: copied_guard[3] != '!' || copied_guard[20] != '!' || copied_place[5] != 0U || copied_place[6] != 0U || copied_place[7] != 0U || copied_place[13] != 0U || copied_place[14] != 0U || copied_place[15] != 0U
+                return: 117
             return: 0
         growth:
             @lmx: int_type Types\arena_to_ref_lmx\integer(arena)

@@ -62,6 +62,9 @@ L1EmitExpr:
         deref_call:
             return: "a call of a dereferenced callee needs the grouping of P4 (section 7l)"
         ---
+        call_place:
+            return: "a call through a C place needs a function pointer type"
+        ---
         assign:
             return: "an assignment is written only as the first operator of its stream, with one operand before it (section 7l)"
         ---
@@ -267,9 +270,7 @@ L1EmitExpr:
                 word_text := chars + 2U
                 word_size := n - 2U
                 if: L1Headers\arena_registry_word_count\tls_field(arena tls_registry word_text word_size) != 0
-                    if: c_uses != 0
-                        c_uses\tls := 1
-                    if: word\add("LMX_TLS_PLACE(") != 0 || bytes\add(word_text word_size) != 0 || word\add(")") != 0
+                    if: tls_place\write(word_text word_size) != 0
                         return: 1
                     return: operand_done\mark(was_deref)
             @char: spelled L1Text\ctype\of(word_text word_size)
@@ -283,19 +284,36 @@ L1EmitExpr:
                 sys_name := 1
             return: operand_done\mark(was_deref)
     ---
-    # a name written as C: the door c. names a foreign C symbol (L1_spec section 21), which is written without the door
-    door_name:
+    # A TLS read, address operand or callee evaluates the same C lvalue.
+    tls_place:
+        @char: symbol
+        size_t: count
+        return: int
+        write:
+            if: c_uses != 0
+                c_uses\tls := 1
+            return: word\add("LMX_TLS_PLACE(") != 0 || bytes\add(symbol count) != 0 || word\add(")") != 0
+    ---
+    # The call head can be a TLS place or a direct C symbol.
+    call_name:
         @char: chars
         size_t: n
+        @lmx: name
         return: int
         write:
             if: n > 2U && chars[0] = 'c' && chars[1] = '.'
+                @char: symbol chars + 2U
+                size_t: count n - 2U
+                @@: field L1Headers\arena_registry_word_count\tls_field(arena tls_registry symbol count)
+                if: field != 0
+                    @lmx: type_name L1Graph\cell_name\lookup(arena field)
+                    if: type_name = 0 || L1Headers\declared\named(arena unit_declarations (cast: (@char) type_name\storage) length(type_name) 1) = 0
+                        return: refusal\refuse(rule\call_place(), name)
+                    return: tls_place\write(symbol count)
                 if: c_uses != 0
-                    @char: symbol chars + 2U
-                    size_t: count n - 2U
                     if: L1Text\words\equals\text(symbol count "LMX_ATOMIC_LOAD") != 0 || L1Text\words\equals\text(symbol count "LMX_ATOMIC_STORE") != 0 || L1Text\words\equals\text(symbol count "LMX_ATOMIC_EXCHANGE") != 0
                         c_uses\atomics := 1
-                return: bytes\add(chars + 2U n - 2U)
+                return: bytes\add(symbol count)
             return: bytes\add(chars n)
     ---
     # a text or a character constant as a C literal of the same bytes (L1_spec section 22): a value of the characters type is a
@@ -833,7 +851,7 @@ L1EmitExpr:
                     word\add(callee)
                     Memory\address\free(callee)
                 else:
-                    if: door_name\write(chars n) != 0
+                    if: call_name\write(chars n name) != 0
                         return: 1
                 word\add("(")
                 return: push\body(3 value 0)

@@ -26,6 +26,50 @@ L1UnitCheck:
         if: result = 0
             Platform\text\line("kernel l1_unit: PASS")
         return: result
+    TLS:
+        @KernelArena: arena
+        return: int
+        run:
+            @lmx: declarations L1Graph\read\source(PrinterCheck\arena_text\made(arena "fnptr: TlsUnary (int: input) int\ntls:\n    TlsUnary: tls_target 0\n    size_t: tls_counter 0U\n"))
+            if: declarations = 0
+                return: 186
+            @lmx: methods L1Graph\read\source(PrinterCheck\arena_text\made(arena "external:\n    return: int\n    p2_tls_invoke:\n        return: c.tls_target(5)\n    p2_tls_discard:\n        c.tls_target(5)\n        return: 0\n    p2_tls_address_stable:\n        @TlsUnary: address @c.tls_target\n        return: address = @c.tls_target\n"))
+            if: methods = 0
+                return: 187
+            @char: detail 0
+            @lmx: invalid_field 0
+            @char: printed L1Unit\write(arena := arena, declarations := declarations, methods := methods, source := "tls.lm2", refused_rule := @detail, refused_node := @invalid_field)
+            if: printed = 0
+                if: detail != 0
+                    Platform\text\line(detail)
+                return: 188
+            @char: output Platform\name\environment("LMX_P2_TLS_PROBE_OUT")
+            if: output != 0
+                @: stream Platform\path_mode\open(output "wb")
+                if: stream = 0
+                    Memory\address\free(printed)
+                    return: 192
+                size_t: bytes Memory\text\measure(printed)
+                size_t: written Platform\stream_bytes_count\write(stream (cast: (@) printed) bytes)
+                Platform\stream\close(stream)
+                if: written != bytes
+                    Memory\address\free(printed)
+                    return: 193
+            if: c.strstr(printed "typedef int (*TlsUnary)(int input);") = 0 || c.strstr(printed "TlsUnary tls_target;") = 0 || c.strstr(printed "return LMX_TLS_PLACE(tls_target)(5);") = 0 || c.strstr(printed "\n    LMX_TLS_PLACE(tls_target)(5);") = 0 || c.strstr(printed "TlsUnary * address = &LMX_TLS_PLACE(tls_target);") = 0
+                Platform\text\line(printed)
+                Memory\address\free(printed)
+                return: 189
+            Memory\address\free(printed)
+            @lmx: wrong L1Graph\read\source(PrinterCheck\arena_text\made(arena "external:\n    return: int\n    invalid:\n        return: c.tls_counter(5)\n"))
+            if: wrong = 0
+                return: 190
+            @char: rule 0
+            @lmx: culprit 0
+            @char: refused L1Unit\write(arena := arena, declarations := declarations, methods := wrong, source := "tls.lm2", refused_rule := @rule, refused_node := @culprit)
+            if: refused != 0 || rule = 0 || c.strcmp(rule "a call through a C place needs a function pointer type") != 0 || L1Headers\heads\same(arena culprit "c.tls_counter" 13U) = 0
+                return: 191
+            return: 0
+    ---
     arena_root:
         @KernelArena: arena
         return: int
@@ -71,25 +115,28 @@ L1UnitCheck:
             # A registry with no used places emits the same C.
             @lmx: tls_declarations L1Graph\read\source(PrinterCheck\arena_text\made(arena "include: \"<stdio.h>\"\ntls:\n    size_t: tls_counter 0U\n"))
             if: tls_declarations = 0
-                return: 70
+                return: 180
             @char: unused_tls L1Unit\write(arena := arena, declarations := tls_declarations, methods := methods, source := "unit.lm2", work := ticks_work)
             if: same\run(unused_tls unit_text) != 0
-                return: 71
+                return: 181
             Memory\address\free(unused_tls)
             @lmx: tls_methods L1Graph\read\source(PrinterCheck\arena_text\made(arena "external:\n    return: size_t\n    tls_probe:\n        c.tls_counter := 11U,\n        @size_t: address @c.tls_counter\n        return: c.tls_counter + \\address\n"))
             if: tls_methods = 0
-                return: 72
+                return: 182
             @char: used_tls L1Unit\write(arena := arena, declarations := tls_declarations, methods := tls_methods, source := "unit.lm2")
             if: used_tls = 0 || c.strstr(used_tls "LMX_TLS_PLACE(tls_counter) = 11") = 0 || c.strstr(used_tls "&LMX_TLS_PLACE(tls_counter)") = 0 || c.strstr(used_tls "return LMX_TLS_PLACE(tls_counter)") = 0
-                return: 73
+                return: 183
             Memory\address\free(used_tls)
             @lmx: atomic_methods L1Graph\read\source(PrinterCheck\arena_text\made(arena "external:\n    atomic_probe:\n        int: state 0\n        int: next 7\n        c.LMX_ATOMIC_STORE(sizeof(int) @state @next c.LMX_ATOMIC_RELEASE)\n        return\n"))
             if: atomic_methods = 0
-                return: 74
+                return: 184
             @char: used_atomics L1Unit\write(arena := arena, declarations := declarations, methods := atomic_methods, source := "unit.lm2")
             if: used_atomics = 0 || c.strstr(unit_text "LMX_USE_LIBATOMIC") != 0 || c.strstr(used_atomics "extern void __atomic_store(size_t") = 0 || c.strstr(used_atomics "LMX_ATOMIC_STORE(sizeof(int), &state, &next, LMX_ATOMIC_RELEASE)") = 0
-                return: 75
+                return: 185
             Memory\address\free(used_atomics)
+            int: tls_callable TLS\run(arena)
+            if: tls_callable != 0
+                return: tls_callable
             # a declaration the header refuses (an external item belongs to the methods root): the unit is 0 and the rule is the header's
             @lmx: refused_declarations L1Graph\read\source(PrinterCheck\arena_text\made(arena "external:\n    lm_x:\n        return\n"))
             if: refused_declarations = 0

@@ -63,13 +63,13 @@ L1Headers:
         @lmx: registry
         @char: word
         size_t: count
-        return: int
+        return: @@
         tls_field:
             size_t: i 0U
             @@: slot cells\nth(arena registry i)
             while: slot != 0
-                if: heads\same(arena L1Graph\cell_name\lookup(arena slot) word count) != 0
-                    return: 1
+                if: heads\same(arena L1Graph\declaration_name\lookup(arena slot) word count) != 0
+                    return: slot
                 i += 1U
                 slot := cells\nth(arena registry i)
             return: 0

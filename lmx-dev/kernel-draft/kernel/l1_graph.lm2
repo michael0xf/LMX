@@ -121,6 +121,24 @@ L1Graph:
                 return: 0
             return: type
     ---
+    # System-typed records are named on their slot; other declarations name their first child.
+    declaration_name:
+        @KernelArena: arena
+        @@: cell
+        return: @lmx
+        lookup:
+            if: cell = 0
+                return: 0
+            if: L1Graph\declaration_type\record(arena cell) != 0
+                return: L1Graph\cell_name\lookup(arena cell)
+            @lmx: value \cell
+            if: value = 0 || Records\value\type_of((cast: (@byte) value)) != Types\arena_to_ref_lmx\structure(arena)
+                return: 0
+            size_t: first L1Graph\first_active\index(arena value 0U)
+            if: first >= L1Graph\slots\count(value)
+                return: 0
+            return: L1Graph\cell_name\lookup(arena L1Graph\slot_at\address(value first))
+    ---
     # the number of pointer steps of a TYPE: 1 for @int, 0 for int
     type_pointer_depth:
         @KernelArena: arena

@@ -273,8 +273,6 @@ L1EmitDecl:
                         return: refusal\refuse(rule\spelling(), owner\of(arena current name))
                     base := (cast: (@char) spelled\storage)
                     base_size := length(spelled)
-                printed := (cast: (@char) head\storage)
-                printed_size := length(head)
             if: by_record = 0
                 steps := L1Graph\pointer_depth\leading(arena head)
                 base := (cast: (@char) head\storage) + steps
@@ -290,21 +288,16 @@ L1EmitDecl:
                     # a struct tag the platform gives is written with its struct (section 7r)
                     if: L1Text\struct_tag\is(base base_size) != 0
                         struct_base := 1
-                if: name = 0
+            @lmx: written_name name
+            if: written_name = 0
+                written_name := L1Graph\declaration_name\lookup(arena current)
+                if: written_name = 0
                     @lmx: value \current
-                    if: value = 0 || Records\value\type_of((cast: (@byte) value)) != Types\arena_to_ref_lmx\structure(arena)
+                    if: value = 0 || Records\value\type_of((cast: (@byte) value)) != Types\arena_to_ref_lmx\structure(arena) || L1Graph\first_active\index(arena value 0U) >= L1Graph\slots\count(value)
                         return: refusal\refuse(rule\declaration(), owner\of(arena current name))
-                    size_t: first L1Graph\first_active\index(arena value 0U)
-                    if: first >= L1Graph\slots\count(value)
-                        return: refusal\refuse(rule\declaration(), owner\of(arena current name))
-                    @lmx: inner L1Graph\cell_name\lookup(arena L1Graph\slot_at\address(value first))
-                    if: inner = 0
-                        return: refusal\refuse(rule\name(), owner\of(arena current name))
-                    printed := (cast: (@char) inner\storage)
-                    printed_size := length(inner)
-            if: name != 0
-                printed := (cast: (@char) name\storage)
-                printed_size := length(name)
+                    return: refusal\refuse(rule\name(), owner\of(arena current name))
+            printed := (cast: (@char) written_name\storage)
+            printed_size := length(written_name)
             if: printed = 0 || base = 0
                 return: refusal\refuse(rule\declaration(), owner\of(arena current name))
             if: protected_target != 0 || (fixed != 0 && steps = 0U)

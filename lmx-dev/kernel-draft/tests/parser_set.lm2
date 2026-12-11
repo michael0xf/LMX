@@ -323,6 +323,8 @@ ParserSetCheck:
                 return: 71
             if: text_expected\differs("f(())\n" "structure fields=1\n  frame head=\"f\" body=structure fields=1\n    structure fields=0\n") != 0
                 return: 72
+            if: text_expected\differs("method(@(@A, @B) @(@A, @B) [@A, @B])\n" "structure fields=1\n  frame head=\"method\" body=structure fields=3\n    frame head=\"@\" body=structure fields=2\n      atom \"@A\"\n      atom \"@B\"\n    frame head=\"@\" body=structure fields=2\n      atom \"@A\"\n      atom \"@B\"\n    Square structure fields=2\n      atom \"@A\"\n      atom \"@B\"\n") != 0
+                return: 73
             if: text_expected\differs("f(a, -b)\n" "structure fields=1\n  frame head=\"f\" body=structure fields=2\n    atom \"a\"\n    structure fields=2\n      atom \"-\"\n      atom \"b\"\n") != 0
                 return: 30
             if: text_expected\differs("f(a (-b))\n" "structure fields=1\n  frame head=\"f\" body=structure fields=2\n    atom \"a\"\n    structure fields=2\n      atom \"-\"\n      atom \"b\"\n") != 0

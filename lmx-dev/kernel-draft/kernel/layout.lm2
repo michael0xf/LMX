@@ -388,7 +388,9 @@ layout:
         @@: arena
         @@: thread
         @@: root_token
+        @@: watchdog
         @size_t: close_limit
+        @int: close_outcome
         @int: state
     ReservationFields:
         @@: result

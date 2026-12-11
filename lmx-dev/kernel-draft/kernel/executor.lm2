@@ -3,6 +3,8 @@ Executor:
         int: preparing 0
         int: opened 1
         int: closed 2
+        int: closing 3
+        int: awaiting_watchdog 4
     status:
         int: ok 0
         int: invalid 1
@@ -92,7 +94,9 @@ Executor:
             fields\arena := RuntimeRecords\arena_value_to_ref_ref\make(arena arena)
             fields\thread := RuntimeRecords\arena_value_to_ref_ref\make(arena thread)
             fields\root_token := RuntimeRecords\arena_value_to_ref_ref\make(arena 0)
+            fields\watchdog := RuntimeRecords\arena_value_to_ref_ref\make(arena 0)
             fields\close_limit := RuntimeRecords\arena_value_to_ref_size_t\make(arena close_limit)
+            fields\close_outcome := RuntimeRecords\arena_value_to_ref_int\make(arena 0)
             fields\state := RuntimeRecords\arena_value_to_ref_int\make(arena state\preparing)
             if: RuntimeRecords\item\complete(item) = 0
                 canonical_parent_arena_arena\allocation(canonical parent_arena arena)
@@ -219,45 +223,51 @@ Executor:
                     ThreadMail\arena_item\shut(arena thread)
                 # leaving the stub also takes R0 out of the stub's registry
                 Thread\parent_child\remove(parent thread)
-                @lmx: token (cast: (@lmx) \fields\root_token)
-                if: token != 0
-                    ExecutionRoots\arena_token\release(arena token)
-                \fields\root_token := 0
                 return: 0
         ---
         close:
             @ExecutorFields: fields item_to_ref_ExecutorFields\fields(item)
-            if: fields = 0 || \fields\state != state\opened
+            if: fields = 0 || (\fields\state != state\opened && \fields\state != state\awaiting_watchdog)
                 return: 1
             @KernelArena: arena (cast: (@KernelArena) \fields\arena)
             @KernelArena: parent_arena (cast: (@KernelArena) \fields\parent_arena)
             @KernelArena: canonical (cast: (@KernelArena) \fields\canonical)
-            size_t: deadline Clock\size_t\now() + (cast: (size_t) \fields\close_limit)
-            if: deadline = 0U
-                deadline := 1U
-            # the checks of the final releases come before anything changes; the arena of R0 is releasable once the finish below has
-            # released the root token, so what the check asks is that the root token is the only execution root retained in it
-            if: Ownership\arena\releasable(parent_arena) != 0 || Ownership\arena\releasable(canonical) != 0
-                return: 1
-            @KernelRootFields: arena_roots (cast: (@KernelRootFields) arena\root\storage)
-            @lmx: held (cast: (@lmx) \arena_roots\execution_roots)
-            if: held != (cast: (@lmx) \fields\root_token)
-                return: 1
-            if: held != 0
-                @KernelLinkFields: link (cast: (@KernelLinkFields) held\storage)
-                if: \link\next != 0
+            @KernelRootFields: roots (cast: (@KernelRootFields) arena\root\storage)
+            if: \fields\state = state\opened
+                size_t: deadline Clock\size_t\now() + (cast: (size_t) \fields\close_limit)
+                if: deadline = 0U
+                    deadline := 1U
+                # The final releases require R0's executor token to be the only execution root in this arena.
+                if: Ownership\arena\releasable(parent_arena) != 0 || Ownership\arena\releasable(canonical) != 0
                     return: 1
+                @lmx: held (cast: (@lmx) \roots\execution_roots)
+                if: held != (cast: (@lmx) \fields\root_token)
+                    return: 1
+                if: held != 0
+                    @KernelLinkFields: link (cast: (@KernelLinkFields) held\storage)
+                    if: \link\next != 0
+                        return: 1
+                    ---
+                @lmx: watchdog ProcessDeadline\arena_deadline\arm(arena deadline)
+                if: watchdog = 0
+                    return: 1
+                \fields\watchdog := watchdog,
+                \fields\state := state\closing,
+                \fields\close_outcome := item_deadline\finish(item deadline),
+                \fields\state := state\awaiting_watchdog
                 ---
-            @lmx: watchdog ProcessDeadline\arena_deadline\arm(arena deadline)
-            if: watchdog = 0
+            # A refused join leaves the close stage, the original watchdog and its deadline available for retry.
+            if: ProcessDeadline\item\disarm((cast: (@lmx) \fields\watchdog)) != 0
                 return: 1
-            int: outcome item_deadline\finish(item deadline)
-            # disarm has no refusal
-            ProcessDeadline\item\disarm(watchdog)
-            if: outcome != 0
+            \fields\watchdog := 0
+            if: \fields\close_outcome != 0
+                \fields\state := state\opened
                 return: 1
             \fields\state := state\closed
-            @KernelRootFields: roots (cast: (@KernelRootFields) arena\root\storage)
+            @lmx: token (cast: (@lmx) \fields\root_token)
+            if: token != 0
+                ExecutionRoots\arena_token\release(arena token)
+            \fields\root_token := 0
             @KernelRootFields: parent_roots (cast: (@KernelRootFields) parent_arena\root\storage)
             @KernelRootFields: context_roots (cast: (@KernelRootFields) canonical\root\storage)
             \roots\opened := 0,

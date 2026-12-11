@@ -13,10 +13,11 @@ Python нужен только для этого первого перевода
 
 ## Запуск
 
-Из корня репозитория, с Python 3.10 или новее и компилятором C99:
+Из корня репозитория, с окружением службы `.venv/lmx-dev` и компилятором C99. Ниже указан путь Python для Linux;
+на Windows используется `.venv/lmx-dev/Scripts/python.exe`:
 
 ```sh
-python -B lmx-dev/bootstrap/bootstrap.py \
+.venv/lmx-dev/bin/python -B lmx-dev/bootstrap/bootstrap.py \
   lmx-dev/redesign/fable/bootstrap-probe/p01_group_call.lm2 \
   --entry 'probe\run' \
   --observe 'probe\Seen\sum' \
@@ -47,7 +48,7 @@ probe\Seen\named=13
 все исходники передаются явно. Для рабочего `src/` команда будет иметь тот же вид:
 
 ```sh
-python -B lmx-dev/bootstrap/bootstrap.py src \
+.venv/lmx-dev/bin/python -B lmx-dev/bootstrap/bootstrap.py src \
   --entry 'Compiler\run' \
   --manifest build/bootstrap/kernel.json \
   -o build/bootstrap/kernel.c
@@ -663,7 +664,7 @@ build check, соответствующий исполнитель должен 
 `HEAD` без правок, причину не выясняли. Любой другой отказ — дефект. На WSL эти четыре теста в этом проходе не запускались.
 
 ```sh
-python -B -m unittest discover -s lmx-dev/bootstrap/tests -p 'test_*.py' -v
+.venv/lmx-dev/bin/python -B -m unittest discover -s lmx-dev/bootstrap/tests -p 'test_*.py' -v
 ```
 
 Команда проверяет синтаксис, имена, числовую модель, Array, физическое представление и публичный путь
@@ -689,7 +690,7 @@ LMX → C → GCC → executable. Она не запускает прежний 
 [воспроизведении проверки черновика](../kernel-draft/VERIFICATION.md#reproduce).
 
 ```sh
-python -B lmx-dev/bootstrap/check_kernel_draft.py --config build/lmx_dev/acceptance-source-config.json --timeout 900
+.venv/lmx-dev/bin/python -B lmx-dev/bootstrap/check_kernel_draft.py --config build/lmx_dev/acceptance-source-config.json --timeout 900
 ```
 
 Временный проверочный драйвер переводит общий `DraftAcceptance\run` из `lmx-dev/kernel-draft/tests/`

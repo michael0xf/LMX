@@ -399,7 +399,7 @@ timeout службы равен 300 секундам. Из корня репоз
 конфигурацию проверки, сохранив существующие lock, busy markers и ограничения памяти:
 
 ```sh
-python -B - <<'PY'
+.venv/lmx-dev/bin/python -B - <<'PY'
 from pathlib import Path
 import json
 
@@ -418,7 +418,7 @@ target = root / "build/lmx_dev/acceptance-source-config.json"
 target.parent.mkdir(parents=True, exist_ok=True)
 target.write_text(json.dumps(config, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 PY
-python -B lmx-dev/bootstrap/check_kernel_draft.py --config build/lmx_dev/acceptance-source-config.json --timeout 900
+.venv/lmx-dev/bin/python -B lmx-dev/bootstrap/check_kernel_draft.py --config build/lmx_dev/acceptance-source-config.json --timeout 900
 ```
 
 Существующее отключение source checks, если оно записано в исходной конфигурации, сохраняется.

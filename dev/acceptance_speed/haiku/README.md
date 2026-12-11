@@ -2,7 +2,7 @@
 
 ## Compare two acceptance runs
 
-Run `python3 -B dev/acceptance_speed/haiku/compare_reports.py BASE NEW` with two report files or run directories. The elapsed time spans the whole checker run, including shared batch analysis and translation. Per-case translation, compilation and execution seconds are summed separately. Those sums can overlap with multiple workers.
+Run `.venv/lmx-dev/bin/python -B dev/acceptance_speed/haiku/compare_reports.py BASE NEW` with two report files or run directories. The elapsed time spans the whole checker run, including shared batch analysis and translation. Per-case translation, compilation and execution seconds are summed separately. Those sums can overlap with multiple workers.
 
 For changes that must preserve generated output, such as switching the batch from one translator process to several, add `--same-outputs`. Each case must then have matching SHA-256 values for both the generated C and its closure manifest. For optimizations that intentionally change C, compare the verdicts, exit codes, case order, target and sanitizer coverage. A stale or cancelled run cannot establish equivalence.
 
@@ -36,7 +36,7 @@ sudo apt install time
 From the repository root in WSL (after `git pull --ff-only`), with the run folder of a checker run as the argument:
 
 ```
-python3 dev/acceptance_speed/haiku/measure_step5.py build/kernel-draft/verification-YYYYMMDD-HHMMSS-XXXXXXXXXXXX
+.venv/lmx-dev/bin/python -B dev/acceptance_speed/haiku/measure_step5.py build/kernel-draft/verification-YYYYMMDD-HHMMSS-XXXXXXXXXXXX
 ```
 
 Options:
@@ -75,7 +75,7 @@ exit_code, signal, expected_exit, verdict, timed_out, c_bytes, exe_bytes, direct
 the C check, the verdicts):
 
 ```
-python3 -B -m unittest discover -s dev/acceptance_speed/haiku -p 'test_measure_step5.py' -v
+.venv/lmx-dev/bin/python -B -m unittest discover -s dev/acceptance_speed/haiku -p 'test_measure_step5.py' -v
 ```
 
 These tests and `--dry-run` were run on Windows; the measurements themselves run on WSL.

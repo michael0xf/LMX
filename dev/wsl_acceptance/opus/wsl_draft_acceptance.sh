@@ -4,8 +4,13 @@ set -u
 cd /opt/apps/LMX || exit 2
 git pull --ff-only -q || exit 3
 echo "HEAD $(git rev-parse HEAD)"
+python_bin=/opt/apps/LMX/.venv/lmx-dev/bin/python
+if [ ! -x "$python_bin" ]; then
+    echo "Missing service Python: $python_bin" >&2
+    exit 4
+fi
 mkdir -p build/lmx_dev
-python3 -B - <<'PY'
+"$python_bin" -B - <<'PY' || exit 4
 from pathlib import Path
 import json
 root = Path.cwd()
@@ -25,7 +30,7 @@ target.write_text(json.dumps(config, ensure_ascii=False, indent=2) + "\n", encod
 print("config", target)
 PY
 start=$(date +%s)
-python3 -B lmx-dev/bootstrap/check_kernel_draft.py --config build/lmx_dev/acceptance-source-config.json --timeout 900
+"$python_bin" -B lmx-dev/bootstrap/check_kernel_draft.py --config build/lmx_dev/acceptance-source-config.json --timeout 900
 rc=$?
 echo "check_kernel_draft rc $rc seconds $(( $(date +%s) - start ))"
 exit $rc

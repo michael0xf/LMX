@@ -3,6 +3,7 @@
 Scripts the lead used on 10 December 2026 to run the full acceptance of `lmx-dev/kernel-draft/` on the WSL clone `/opt/apps/LMX`
 (full checks run on WSL only: [rule](../../../AGENT_RULES.md#full-builds-on-wsl)). They were kept in a session scratchpad and are
 copied here so that the next session has them. Paths are those of this machine.
+The service Python must already exist at `/opt/apps/LMX/.venv/lmx-dev/bin/python`.
 
 | Script | What it does |
 | --- | --- |

@@ -47,7 +47,57 @@ for mode in none key allocation attach release; do
 done
 ```
 
-The same header and linker options can be used later with a generated P2 C
-artifact whose TLS runtime calls the same POSIX entry points. No generator or
-driver changes are required. These commands have not been run on WSL from this
-checkout; the POSIX execution belongs in Terra's agreed window.
+## P2 emitted-C case
+
+`p2_harness.c` includes the C that the real `l1_unit` program writes through
+`LMX_P2_TLS_PROBE_OUT`. It makes one call to `p2_tls_address_stable()` to
+initialize the key and attach one TLS block, then calls `LMX_TLS_RELEASE()`.
+It is intentionally single-threaded because the interposer counters are
+process-global. No generator or acceptance-driver changes are involved.
+
+From the repository root in the agreed Linux/WSL slot, generate the emitted
+unit by running only the `l1_unit` case. Use the same pinned compiler/profile
+arguments as the accepted short/full run; the environment variable is inherited
+by that case's process:
+
+```sh
+mkdir -p build/lmx_dev/posix_tls_faults
+export LMX_P2_TLS_PROBE_OUT="$PWD/build/lmx_dev/posix_tls_faults/p2-tls-function-pointer.c"
+.venv/lmx-dev/bin/python -B lmx-dev/bootstrap/check_kernel_draft.py \
+  --config build/lmx_dev/acceptance-source-config.json --case l1_unit \
+  --no-sanitizers --timeout 900
+unset LMX_P2_TLS_PROBE_OUT
+```
+
+Build a separate executable from that emitted source and the one-thread harness:
+
+```sh
+gcc -std=c99 -Wall -Wextra -Werror=implicit-function-declaration \
+  -DLMX_USE_PTHREAD_TLS=1 -include dev/acceptance/posix_tls_faults/interpose.h \
+  -Ibuild/lmx_dev/posix_tls_faults dev/acceptance/posix_tls_faults/p2_harness.c \
+  -o build/lmx_dev/posix_tls_faults/p2-tls-faults -pthread \
+  -Wl,--wrap=pthread_key_create -Wl,--wrap=pthread_getspecific \
+  -Wl,--wrap=pthread_setspecific -Wl,--wrap=malloc -Wl,--wrap=free
+```
+
+Use the pinned compiler required by the current acceptance window in place of
+`gcc` if that window requires it. The following command runs each mode in a
+fresh process and checks the exit status, exactly one P2 failure diagnostic,
+and the target TLS-block free count:
+
+```sh
+.venv/lmx-dev/bin/python -B dev/acceptance/posix_tls_faults/check_p2.py \
+  build/lmx_dev/posix_tls_faults/p2-tls-faults
+```
+
+Expected: `none` exits 0 and frees the attached block once; `key` and
+`allocation` exit 70 without a TLS-block free; `attach` exits 70 after freeing
+the just-allocated TLS block exactly once; `release` exits 70 without freeing
+the still-attached block. Each injected failure prints one runtime diagnostic.
+The script also verifies that all non-target malloc/free calls observed by the
+interposer were delegated. Unlike the bootstrap fixture, this minimal P2
+consumer may exercise no unrelated allocator calls, so it does not require a
+positive count.
+
+These POSIX commands have not been run on WSL from this checkout; execution
+belongs in Terra's agreed window.

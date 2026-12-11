@@ -14,6 +14,9 @@ def main():
     ap.add_argument('--parser',type=Path,required=True)
     ap.add_argument('--profile',choices=['historical','previous-l1','current'],default='historical')
     ap.add_argument('--output',type=Path,default=ROOT/'build/parser')
+    # The parser is the graph tool (graph_trans-prod.exe): the tree is asked for by its command `p0`, and the lines
+    # its driver adds to stdout are not part of the tree.
+    ap.add_argument('--graph-tool',action='store_true')
     args=ap.parse_args()
     exe=args.parser.resolve(strict=True)
     records=json.loads((ROOT/'provenance/parser-tests.json').read_text(encoding='utf-8'))['files']
@@ -62,11 +65,20 @@ def main():
                 if 'stdout_file' not in expectation:
                     raise ValueError(f'Divergence map name not a stdout case in manifest: {path}')
                 entry=divergences[path]
-                imported=ROOT/expectation['stdout_file']
-                diverged=ROOT/entry['stdout_file']
-                if diverged.read_bytes()==imported.read_bytes():
-                    raise ValueError(f'Stale divergence golden byte-equal to imported: {path}')
-                expectation['stdout_file']=str(Path(entry['stdout_file']))
+                if 'diagnostic' in entry:
+                    # A rule of the author turned an accepted legacy case into a refused one: the entry names the
+                    # exit code and the diagnostic N@L:C instead of a golden tree.
+                    if 'stdout_file' in entry or int(entry['exit'])==0:
+                        raise ValueError(f'Divergence entry names both a tree and a refusal: {path}')
+                    del expectation['stdout_file']
+                    expectation['exit']=int(entry['exit'])
+                    expectation['diagnostic']=entry['diagnostic']
+                else:
+                    imported=ROOT/expectation['stdout_file']
+                    diverged=ROOT/entry['stdout_file']
+                    if diverged.read_bytes()==imported.read_bytes():
+                        raise ValueError(f'Stale divergence golden byte-equal to imported: {path}')
+                    expectation['stdout_file']=str(Path(entry['stdout_file']))
                 expectation['diverged']=True
             inputs.append(expectation)
         if args.profile=='previous-l1':
@@ -80,24 +92,28 @@ def main():
         if expect.get('diverged'):
             case['diverged']=True
         try:
-            run=subprocess.run([str(exe),str(source)],cwd=ROOT,env=env,capture_output=True,timeout=15)
+            command=[str(exe),'0','entry','0','--','p0',str(source)] if args.graph_tool else [str(exe),str(source)]
+            run=subprocess.run(command,cwd=ROOT,env=env,capture_output=True,timeout=15)
             case['exit']=run.returncode
-            (args.output/f'{i:04d}.stdout').write_bytes(run.stdout)
+            stdout=run.stdout
+            if args.graph_tool:
+                stdout=b''.join(line for line in stdout.splitlines(keepends=True) if not line.startswith((b'l2_eternal_driver',b'FAIL [exit]')))
+            (args.output/f'{i:04d}.stdout').write_bytes(stdout)
             (args.output/f'{i:04d}.stderr').write_bytes(run.stderr)
             ok=run.returncode==expect['exit']
             if 'stdout_file' in expect:
                 # Line endings are not part of the golden: C stdout in text mode emits CRLF on Windows, the
                 # repository is LF everywhere (author, 2026-09-27); compare both sides normalised.
-                ok=ok and run.stdout.replace(b'\r\n',b'\n')==(ROOT/expect['stdout_file']).read_bytes().replace(b'\r\n',b'\n')
+                ok=ok and stdout.replace(b'\r\n',b'\n')==(ROOT/expect['stdout_file']).read_bytes().replace(b'\r\n',b'\n')
             if 'diagnostic' in expect:
                 match=re.search(rb'P0 parse error (\d+) at (\d+):(\d+)',run.stderr)
                 diagnostic=(match[1]+b'@'+match[2]+b':'+match[3]).decode() if match else ''
                 case['diagnostic']=diagnostic
                 ok=ok and (diagnostic==expect['diagnostic'] or (expect['diagnostic']=='32@' and diagnostic.startswith('32@')))
             for text in expect.get('stdout_contains',[]):
-                ok=ok and text.encode('utf-8') in run.stdout
+                ok=ok and text.encode('utf-8') in stdout
             if 'stdout_exact' in expect:
-                actual=run.stdout.decode('utf-8').replace('\r\n','\n')
+                actual=stdout.decode('utf-8').replace('\r\n','\n')
                 ok=ok and actual==expect['stdout_exact']
             case['passed']=bool(ok)
         except subprocess.TimeoutExpired:

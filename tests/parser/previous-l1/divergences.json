@@ -24,6 +24,30 @@
     "commit": "bc228814aef8e0a1aadbe83266574cdb80ddfd3d"
   },
   {
+    "name": "tests/repeat_head_groups.lmx",
+    "stdout_file": "tests/parser/previous-l1/goldens/repeat_head_groups.stdout",
+    "reason": "P0 sole-anonymous-container normalize: frame [2][2] body lost one sole anonymous Structure around atoms int grouped; surrounding group frames unchanged.",
+    "commit": "bc228814aef8e0a1aadbe83266574cdb80ddfd3d"
+  },
+  {
+    "name": "tests/short_form_body_after_inline_return.lmx",
+    "stdout_file": "tests/parser/previous-l1/goldens/short_form_body_after_inline_return.stdout",
+    "reason": "P0 sole-anonymous-container normalize: const body lost one sole anonymous Structure wrapping the sole LmP0Text frame; PositionalSkip and sibling const unchanged.",
+    "commit": "bc228814aef8e0a1aadbe83266574cdb80ddfd3d"
+  },
+  {
+    "name": "tests/t1.lmx",
+    "stdout_file": "tests/parser/previous-l1/goldens/t1.stdout",
+    "reason": "P0 sole-anonymous-container normalize: sources body lost one sole anonymous Structure around its sole atom; System\\out\\println lost one sole anonymous Structure around its 7-field expression; other frames unchanged.",
+    "commit": "bc228814aef8e0a1aadbe83266574cdb80ddfd3d"
+  },
+  {
+    "name": "tests/t2.lmx",
+    "stdout_file": "tests/parser/previous-l1/goldens/t2.stdout",
+    "reason": "P0 sole-anonymous-container normalize: sources sole-Structure unwrap plus several System\\out\\println frames each lost one sole anonymous Structure around their expression fields; control-flow frames otherwise unchanged.",
+    "commit": "bc228814aef8e0a1aadbe83266574cdb80ddfd3d"
+  },
+  {
     "name": "tests/brace_mark_string_payload.lmx",
     "stdout_file": "tests/parser/previous-l1/goldens/brace_mark_string_payload.stdout",
     "reason": "The content of a string goes through the Mix scanner (the author, 2026-11-11, journal #mark-errors-and-string-marks, #mix-tree-at-character-of-atom): the string atom keeps its text whole and holds the mix tree of each correct mark at the number of the character the mark starts at. The string of text holds the tree of `{mark}` at character 6; nothing else changed.",
@@ -38,13 +62,13 @@
   {
     "name": "tests/t0.lmx",
     "stdout_file": "tests/parser/previous-l1/goldens/t0.stdout",
-    "reason": "The content of a string goes through the Mix scanner (the author, 2026-11-11, journal #mark-errors-and-string-marks, #mix-tree-at-character-of-atom): the string atom keeps its text whole and holds the mix tree of each correct mark at the number of the character the mark starts at. The string of the paragraph holds the trees of `{color: red}` at character 14 and of `{end}` at character 34; nothing else changed. The blank-line rule (author, 2026-11-20, docs/TZ/LMX_Fable_TZ_Blank_Line_Block_Terminator_2026-11-20.md) changed this output again: the input has a blank line before an indented line.",
+    "reason": "The content of a string goes through the Mix scanner (the author, 2026-11-11, journal #mark-errors-and-string-marks, #mix-tree-at-character-of-atom): the string atom keeps its text whole and holds the mix tree of each correct mark at the number of the character the mark starts at. The string of the paragraph holds the trees of `{color: red}` at character 14 and of `{end}` at character 34; nothing else changed.",
     "commit": "slice 359"
   },
   {
     "name": "tests/test4.lmx",
     "stdout_file": "tests/parser/previous-l1/goldens/test4.stdout",
-    "reason": "The content of a string goes through the Mix scanner (the author, 2026-11-11, journal #mark-errors-and-string-marks, #mix-tree-at-character-of-atom): the string atom keeps its text whole and holds the mix tree of each correct mark at the number of the character the mark starts at. The string of the paragraph holds the trees of `{red}` at character 14 and of `{end}` at character 27; nothing else changed. The blank-line rule (author, 2026-11-20, docs/TZ/LMX_Fable_TZ_Blank_Line_Block_Terminator_2026-11-20.md) changed this output again: the input has a blank line before an indented line.",
+    "reason": "The content of a string goes through the Mix scanner (the author, 2026-11-11, journal #mark-errors-and-string-marks, #mix-tree-at-character-of-atom): the string atom keeps its text whole and holds the mix tree of each correct mark at the number of the character the mark starts at. The string of the paragraph holds the trees of `{red}` at character 14 and of `{end}` at character 27; nothing else changed.",
     "commit": "slice 359"
   },
   {
@@ -53,20 +77,5 @@
     "diagnostic": "13@26:3",
     "reason": "One parser in every block (the author, 2026-11-11, journal #same-parser-inside-brackets): inside round brackets a level drop of more than one step without a tail cutter is a parse error, as outside brackets. The third group of the case drops from `. . . test2` to `. print`; its first two groups give the trees they gave.",
     "commit": "slice 359"
-  },
-  {
-    "name": "tests/if_else_dotted_empty_body_gap_probe.lmx",
-    "stdout_file": "tests/parser/previous-l1/goldens/if_else_dotted_empty_body_gap_probe.stdout",
-    "reason": "Blank-line rule (author, 2026-11-20, docs/TZ/LMX_Fable_TZ_Blank_Line_Block_Terminator_2026-11-20.md): a blank physical line closes the whole current block; the input has a blank line before an indented line, so the form before it is no longer resumed."
-  },
-  {
-    "name": "tests/if_else_dotted_nested_empty_body_gap_probe.lmx",
-    "stdout_file": "tests/parser/previous-l1/goldens/if_else_dotted_nested_empty_body_gap_probe.stdout",
-    "reason": "Blank-line rule (author, 2026-11-20, docs/TZ/LMX_Fable_TZ_Blank_Line_Block_Terminator_2026-11-20.md): a blank physical line closes the whole current block; the input has a blank line before an indented line, so the form before it is no longer resumed."
-  },
-  {
-    "name": "tests/if_else_empty_body_gap_probe.lmx",
-    "stdout_file": "tests/parser/previous-l1/goldens/if_else_empty_body_gap_probe.stdout",
-    "reason": "Blank-line rule (author, 2026-11-20, docs/TZ/LMX_Fable_TZ_Blank_Line_Block_Terminator_2026-11-20.md): a blank physical line closes the whole current block; the input has a blank line before an indented line, so the form before it is no longer resumed."
   }
 ]

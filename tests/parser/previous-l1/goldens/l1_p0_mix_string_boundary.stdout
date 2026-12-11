@@ -1,4 +1,4 @@
-structure fields=2
+structure fields=1
   frame head="root" body=structure fields=5
     MIX structure fields=1
       frame head="meta" body=structure fields=2
@@ -16,5 +16,5 @@ structure fields=2
       atom ""keep {unclosed exact""
     frame head="after" body=structure fields=1
       atom "survives"
-  frame head="end" body=structure fields=1
-    atom "root"
+    Tail cutter trailer spelling="end" fields=1
+      atom "root"

@@ -111,56 +111,8 @@ RunningWork:
             @KernelArena: canonical Types\arena_to_ref_KernelArena\canonical(arena)
             if: canonical = 0
                 return: 0
-            @KernelArena: donor Message\canonical_chunk_size\open(canonical 8192U)
-            if: donor = 0
-                return: 0
-            # the reply is made in a ready donor of the starter's own canonical arena: taking it attaches the donor to the starter's
-            # arena, and the attach refuses two arenas of different canonical (the ownership preflight)
-            @KernelArena: starter_space Thread\item_to_ref_KernelArena\arena(starter)
-            if: starter_space = 0
-                return: 0
-            @KernelArena: reply_canonical Types\arena_to_ref_KernelArena\canonical(starter_space)
-            if: reply_canonical = 0
-                return: 0
-            @KernelArena: reply_donor Message\canonical_chunk_size\open(reply_canonical 8192U)
-            if: reply_donor = 0
-                return: 0
-            @lmx: item arena_entry_argument\prepare(donor entry argument)
-            if: item = 0
-                return: 0
-            @lmx: message Message\arena_graph\plain(donor item)
-            if: message = 0
-                return: 0
-            @KernelArena: child_arena Message\canonical_chunk_size\open(canonical 8192U)
-            if: child_arena = 0
-                return: 0
-            @lmx: child_graph Graph\arena_parent_count\create(starter_arena 0 0U)
-            @lmx: child Child\source_arena_child_arena_graph_eternal_roots_limit\create(starter_arena child_arena child_graph 0 100000U)
-            if: child = 0
-                return: 0
-            if: ThreadMail\arena_item_target_donor_queue\accept(child_arena child message donor Post\lane\inbox) != Post\status\ok
-                return: 0
-            Thread\item\make_current(child)
-            @lmx: received ThreadMail\item_queue_to_ref_lmx\take(child Post\lane\inbox)
-            Thread\item\make_current(starter)
-            if: received != message
-                return: 0
-            # the ticket of this request: the starter numbers its requests, as the parser service does
-            @ThreadFields: starter_fields Thread\item_to_ref_ThreadFields\fields(starter)
-            if: starter_fields = 0
-                return: 0
-            \starter_fields\requests += 1U
-            size_t: ticket \starter_fields\requests
-            # the payload keeps the child, the starter, its arena, the reply donor and the ticket: the carrier posts the reply from the child
-            @RunningWorkFields: payload_fields (cast: (@RunningWorkFields) item\storage)
-            \payload_fields\child := child,
-            \payload_fields\starter := starter,
-            \payload_fields\starter_arena := (cast: (@) starter_space),
-            \payload_fields\reply_donor := (cast: (@) reply_donor),
-            \payload_fields\ticket := ticket
-            if: RunningWork\item\launch(item) != 0
-                return: 0
-            # the caller holds a handle the starter owns: it keeps the carrier, the callback, the payload and the ticket, and no reference into the child
+            # Complete the starter-owned handle before acquiring a donor or starting a carrier.
+            # On any later refusal the partial handle stays in the starter's arena, but no worker is orphaned.
             @lmx: handle RuntimeRecords\arena_parent_count\create_shape(starter_arena, 0, sizeof(RunningWorkFields) / sizeof(@))
             if: handle = 0
                 return: 0
@@ -173,12 +125,77 @@ RunningWork:
             held\started := RuntimeRecords\arena_value_to_ref_int\make(starter_arena 0)
             held\status := RuntimeRecords\arena_value_to_ref_int\make(starter_arena 0)
             held\child := RuntimeRecords\arena_value_to_ref_ref\make(starter_arena 0)
-            held\payload := RuntimeRecords\arena_value_to_ref_ref\make(starter_arena item)
-            held\ticket := RuntimeRecords\arena_value_to_ref_size_t\make(starter_arena ticket)
+            held\payload := RuntimeRecords\arena_value_to_ref_ref\make(starter_arena 0)
+            held\ticket := RuntimeRecords\arena_value_to_ref_size_t\make(starter_arena 0U)
             held\starter := RuntimeRecords\arena_value_to_ref_ref\make(starter_arena 0)
             held\starter_arena := RuntimeRecords\arena_value_to_ref_ref\make(starter_arena 0)
             held\reply_donor := RuntimeRecords\arena_value_to_ref_ref\make(starter_arena 0)
             if: RuntimeRecords\item\complete(handle) = 0
+                return: 0
+            @KernelArena: donor Message\canonical_chunk_size\open(canonical 8192U)
+            if: donor = 0
+                return: 0
+            # the reply is made in a ready donor of the starter's own canonical arena: taking it attaches the donor to the starter's
+            # arena, and the attach refuses two arenas of different canonical (the ownership preflight)
+            @KernelArena: starter_space Thread\item_to_ref_KernelArena\arena(starter)
+            if: starter_space = 0
+                RunningWork\abandoned\clean(0 0 0 donor 0)
+                return: 0
+            @KernelArena: reply_canonical Types\arena_to_ref_KernelArena\canonical(starter_space)
+            if: reply_canonical = 0
+                RunningWork\abandoned\clean(0 0 0 donor 0)
+                return: 0
+            @KernelArena: reply_donor Message\canonical_chunk_size\open(reply_canonical 8192U)
+            if: reply_donor = 0
+                RunningWork\abandoned\clean(0 0 0 donor 0)
+                return: 0
+            @lmx: item arena_entry_argument\prepare(donor entry argument)
+            if: item = 0
+                RunningWork\abandoned\clean(0 0 0 donor reply_donor)
+                return: 0
+            @lmx: message Message\arena_graph\plain(donor item)
+            if: message = 0
+                RunningWork\abandoned\clean(item 0 0 donor reply_donor)
+                return: 0
+            @KernelArena: child_arena Message\canonical_chunk_size\open(canonical 8192U)
+            if: child_arena = 0
+                RunningWork\abandoned\clean(item 0 0 donor reply_donor)
+                return: 0
+            @lmx: child_graph Graph\arena_parent_count\create(starter_arena 0 0U)
+            @lmx: child Child\source_arena_child_arena_graph_eternal_roots_limit\create(starter_arena child_arena child_graph 0 100000U)
+            if: child = 0
+                RunningWork\abandoned\clean(item 0 child_arena donor reply_donor)
+                return: 0
+            if: ThreadMail\arena_item_target_donor_queue\accept(child_arena child message donor Post\lane\inbox) != Post\status\ok
+                RunningWork\abandoned\clean(item child child_arena donor reply_donor)
+                return: 0
+            # accept transfers donor ownership to the mailbox; take will release the donor object itself.
+            donor := 0
+            Thread\item\make_current(child)
+            @lmx: received ThreadMail\item_queue_to_ref_lmx\take(child Post\lane\inbox)
+            Thread\item\make_current(starter)
+            if: received != message
+                RunningWork\abandoned\clean(item child child_arena donor reply_donor)
+                return: 0
+            # the ticket of this request: the starter numbers its requests, as the parser service does
+            @ThreadFields: starter_fields Thread\item_to_ref_ThreadFields\fields(starter)
+            if: starter_fields = 0
+                RunningWork\abandoned\clean(item child child_arena donor reply_donor)
+                return: 0
+            \starter_fields\requests += 1U
+            size_t: ticket \starter_fields\requests
+            # the payload keeps the child, the starter, its arena, the reply donor and the ticket: the carrier posts the reply from the child
+            @RunningWorkFields: payload_fields (cast: (@RunningWorkFields) item\storage)
+            \payload_fields\child := child,
+            \payload_fields\starter := starter,
+            \payload_fields\starter_arena := (cast: (@) starter_space),
+            \payload_fields\reply_donor := (cast: (@) reply_donor),
+            \payload_fields\ticket := ticket
+            \held\payload := item,
+            \held\ticket := ticket
+            if: RunningWork\item\launch(item) != 0
+                \held\payload := 0
+                RunningWork\abandoned\clean(item child child_arena donor reply_donor)
                 return: 0
             return: handle
         prepare:
@@ -213,6 +230,28 @@ RunningWork:
             \fields\callback := callback
             return: item
         ---
+    abandoned:
+        @lmx: item
+        @lmx: child
+        @KernelArena: child_arena
+        @KernelArena: donor
+        @KernelArena: reply_donor
+        clean:
+            # Before take, a posted donor belongs to the child's mailbox. After take its chunks belong to
+            # child_arena and the donor itself has already been released. Never release it twice.
+            if: item != 0 && RunningWork\item\join(item) != 0
+                # An unexpected failed join leaves the carrier owned by its item. Do not free its arena.
+                return
+            int: closed 1
+            if: child != 0
+                if: ThreadMail\arena_item\close(child_arena child) != Post\status\ok
+                    closed := 0
+            if: child_arena != 0 && closed != 0
+                Ownership\arena\release(child_arena)
+            if: donor != 0
+                Ownership\arena\release(donor)
+            if: reply_donor != 0
+                Ownership\arena\release(reply_donor)
     arena_entry:
         @KernelArena: arena
         @Call: entry

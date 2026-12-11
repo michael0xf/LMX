@@ -22,6 +22,14 @@ Platform:
             c.fflush(c.NULL)
             c.abort()
         ---
+    text_count:
+        @char: text
+        size_t: count
+        line:
+            if: count != 0U
+                Platform\stream_bytes_count\write(c.stdout text count)
+            c.putchar('\n')
+        ---
     text_code:
         @char: text
         int: code

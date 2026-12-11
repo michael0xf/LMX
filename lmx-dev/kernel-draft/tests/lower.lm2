@@ -148,7 +148,7 @@ LowerCheck:
                         same := 1
                     else:
                         Platform\text\line("expected the refusal:")
-                        Platform\text\line(declarations)
+                        Platform\text_count\line(declarations declarations_bytes)
                         if: outcome = 0
                             Platform\text\line("the unit was lowered")
                         if: outcome != 0 && refusal\rule != 0
